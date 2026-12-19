@@ -29,7 +29,7 @@ Na ekranie startowym jest przycisk **Wyślij ekran TV na Chromecast**.
 - iPhone nie potrafi wysłać strony na Chromecast. Zamiast tego otwórz link w przeglądarce telewizora albo wyślij go z komputera.
 - Lepsza wersja (opcjonalnie): ekran gry działa wtedy na samym Chromecaście, a nie jest przesyłany z komputera, więc nie miga i komputer można zamknąć.
   1. Zarejestruj się na https://cast.google.com/publish (jednorazowa opłata 5 USD).
-  2. Wybierz **Add new application** → **Custom Receiver**. Jako adres podaj `https://mekvbe.github.io/pa-stwa-miasta/?cast=1#tv`.
+  2. Wybierz **Add new application** → **Custom Receiver**. Jako adres podaj `https://mekvbe.github.io/?cast=1#tv`.
   3. Kliknij **Publish**.
   4. Wpisz otrzymany identyfikator aplikacji do pola `castAppId` w pliku `firebase-config.js`.
 

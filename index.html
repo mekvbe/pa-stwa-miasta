@@ -1767,6 +1767,7 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
 <script>
 (() => {
 "use strict";
+const SITE_ADDR = () => (location.host + location.pathname).replace(/\/(index\.html)?$/, "");
 // wydanie aplikacji: "all" = wszystkie gry, "pm" = samo Państwa-Miasta Party (osobny artefakt)
 const EDITION = "pm";
 const PMONLY = EDITION === "pm";
@@ -5623,7 +5624,7 @@ function renderTvWait(){
     h("div", {class:"logo"}, "Wielki mix gier", h("span", {class:"pl", text:"PL"})),
     PMONLY ? h("div", {class:"ed-sub", text:"Państwa-Miasta Party"}) : null,
     h("div", {class:"parade", style:"justify-content:center"}, AV.slice(0, 10).map((_, i) => avEl(i * 2))),
-    h("p", {text:T ? "Gra jest połączona." : "Na telefonach: otwórzcie ten link → „Dołącz do gry” → wpiszcie kod:"}),
+    h("p", {text:T ? "Gra jest połączona." : `Na telefonach wejdźcie na ${SITE_ADDR()} → „Dołącz do gry” → wpiszcie kod:`}),
     T ? null : h("div", {class:"logo", style:"font-size:16vh;color:var(--amber);letter-spacing:.12em", text:TVCODE}),
     h("button", {class:"tvstartbtn", onclick:() => enableScreen(false), text:"Włącz pełny ekran i dźwięk"}),
     h("button", {class:"tvstartbtn alt", onclick:() => enableScreen(true), text:"Przesyłam przez Google Cast / AirPlay"}),
@@ -5710,7 +5711,7 @@ function tvPreview(){
   const fresh = lastPvG !== id; lastPvG = id;
   const gn = String(T.gn || "");
   // wydanie z jedną grą: ustawienia są ekranem startowym, więc kod do dołączenia musi być duży
-  const joinCode = PMONLY && T.code ? h("div", {class:"pv-join"}, h("small", {text:"Dołącz telefonem · ten sam link → „Dołącz do gry” → kod"}), h("b", {text:T.code}),
+  const joinCode = PMONLY && T.code ? h("div", {class:"pv-join"}, h("small", {text:`Dołącz telefonem · ${SITE_ADDR()} → „Dołącz do gry” → kod`}), h("b", {text:T.code}),
     h("span", {text:T.ros.length < 3 ? `Potrzeba co najmniej 3 graczy – jest ${T.ros.length}` : `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} · maks. ${MAX_PLAYERS}`})) : null;
   return h("div", {class:"tvscreen"},
     heroSplit(id, `${gn && gn !== "prowadzący" ? gn : "Prowadzący"} ustawia grę…`, g.name, g.desc, sets, T.pv.t ? tvTeams(null) : joinCode, fresh),
