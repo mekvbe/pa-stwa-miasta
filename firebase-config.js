@@ -3,5 +3,7 @@
  */
 window.WMG_FIREBASE = {
   databaseURL: "https://panstwamiasta-bd798-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "panstwamiasta-bd798"
+  projectId: "panstwamiasta-bd798",
+  // identyfikator aplikacji Chromecast (Google Cast SDK Developer Console) – opcjonalnie, patrz README
+  castAppId: ""
 };

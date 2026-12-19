@@ -1701,12 +1701,18 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
 @media (prefers-reduced-motion:reduce){.pbi-floorpulse{animation:none}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tvboard-inner{transform:none}}
+.castbtn{margin-top:14px;display:flex;align-items:center;gap:12px;background:transparent;color:var(--ink-2,#e9ecf5);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font:inherit;cursor:pointer}
+.castbtn svg{width:28px;height:28px;flex:none}.castbtn b{font-weight:800;font-size:17px}
+.castbtn:hover{border-color:var(--sel)}
+.castmsg{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;line-height:1.4}
+.castmsg.ok{border-color:#3ecf8e;color:#bff3dc}
 .netwarn{margin-top:10px;padding:10px 12px;border:2px solid #ffb020;border-radius:10px;color:#ffd27a;background:rgba(255,176,32,.08);font-weight:700}
 </style>
 <script src="firebase/firebase-app-compat.js"></script>
 <script src="firebase/firebase-database-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="net-firebase.js"></script>
+<script src="cast.js"></script>
 </head>
 <body>
 
@@ -1721,6 +1727,8 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
       <button class="choice" id="goTv"><b>Ekran TV</b><span>Telewizor pokazuje kod gry, literę, hasła wszystkich graczy i punkty.</span></button>
       <button class="choice" id="goJoin"><b>Dołącz do gry</b><span>Na telefonie: wpisz kod z TV, imię i wybierz awatar. Od 3 do 10 graczy.</span></button>
     </div>
+    <button class="castbtn" id="goCast" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" fill="currentColor"/></svg><b>Wyślij ekran TV na Chromecast</b></button>
+    <div id="castMsg" class="castmsg" hidden></div>
     <div class="howto">
       <div><b>1.</b> Na telewizorze otwórz ten link i wybierz „Ekran TV” – pojawi się kod gry.</div>
       <div><b>2.</b> Każdy na swoim telefonie: ten sam link → „Dołącz do gry” → kod z telewizora, imię i awatar.</div>

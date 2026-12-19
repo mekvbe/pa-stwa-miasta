@@ -23,6 +23,16 @@ Dane z `firebase-config.js` nie są tajne: są widoczne w kodzie każdej strony 
 W repo otwórz **Settings → Pages**. W polu **Source** wybierz **Deploy from a branch**, ustaw gałąź **main** i folder **/ (root)**, a potem **Save**.
 Po minucie lub dwóch gra będzie dostępna pod adresem `https://<login>.github.io/<nazwa-repo>/`.
 
+## Chromecast
+Na ekranie startowym jest przycisk **Wyślij ekran TV na Chromecast**.
+- Działa w Chrome na komputerze i na telefonie z Androidem. Urządzenie i telewizor muszą być w tej samej sieci Wi-Fi.
+- iPhone nie potrafi wysłać strony na Chromecast. Zamiast tego otwórz link w przeglądarce telewizora albo wyślij go z komputera.
+- Lepsza wersja (opcjonalnie): ekran gry działa wtedy na samym Chromecaście, a nie jest przesyłany z komputera, więc nie miga i komputer można zamknąć.
+  1. Zarejestruj się na https://cast.google.com/publish (jednorazowa opłata 5 USD).
+  2. Wybierz **Add new application** → **Custom Receiver**. Jako adres podaj .
+  3. Kliknij **Publish**.
+  4. Wpisz otrzymany identyfikator aplikacji do pola  w pliku .
+
 ## Limity darmowego planu Firebase
 - Jednocześnie może być połączonych do 100 urządzeń.
 - Miesięcznie można pobrać do 10 GB danych.
