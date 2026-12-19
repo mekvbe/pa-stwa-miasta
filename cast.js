@@ -39,6 +39,24 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     }, 100);
     return;
   }
+  function fitTv() {
+    var tv = document.getElementById("tv");
+    if (!tv) return;
+    var w = window.innerWidth || document.documentElement.clientWidth,
+      h = window.innerHeight || document.documentElement.clientHeight;
+    tv.style.width = w + "px";
+    tv.style.height = h + "px";
+    tv.style.top = "0px";
+    tv.style.left = "0px";
+    document.documentElement.style.height = document.body.style.height = h + "px";
+  }
+  addEventListener("resize", fitTv);
+  addEventListener("orientationchange", fitTv);
+  addEventListener("hashchange", fitTv);
+  document.addEventListener("fullscreenchange", fitTv);
+  document.addEventListener("webkitfullscreenchange", fitTv);
+  addEventListener("DOMContentLoaded", fitTv);
+  setInterval(fitTv, 2000);
   var focusTries = 0;
   var focusStart = setInterval(() => {
     if (location.hash !== "#tv") {
