@@ -249,6 +249,10 @@ code.fmt{background:var(--ink);border:1px solid var(--line);border-radius:6px;pa
 .tvwait .logo{font-size:13vh}
 .tvwait p{font-size:2.6vh;color:var(--muted);margin:0}
 .tvstartbtn{justify-self:center;background:var(--amber);color:#1a1206;border:0;border-radius:14px;padding:2.2vh 4vh;font-size:3vh;font-weight:800}
+.tvstartbtn.alt{background:transparent;color:var(--amber);border:2px solid var(--amber);font-size:2.4vh;padding:1.6vh 3vh}
+.tvcasthint{justify-self:center;max-width:60ch;text-align:center;opacity:.7;font-size:1.8vh}
+/* tryb do przesyłania obrazu (Google Cast / AirPlay): wszystko od razu w stanie końcowym, bez zapętlonych animacji i rozmyć */
+body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .lineup{margin:auto;display:grid;gap:4vh;width:100%;text-align:center}
 .lineup h2{font-family:var(--display);font-weight:900;font-size:10vh;text-transform:uppercase;margin:0;line-height:.9}
 .lineup h2 small{display:block;font-size:.3em;letter-spacing:.3em;color:var(--amber);margin-bottom:1vh}
@@ -2879,7 +2883,7 @@ function sendState(){
   }
 }
 // wersja testowa: podgląd stanu silnika dla automatycznych symulacji (nie trafia do wersji do grania)
-if (TEST) window.__wmg = {S:() => S, bytes:() => bytes(JSON.stringify(payload())), payload:() => JSON.parse(JSON.stringify(payload())), engine:() => isEngine};
+if (TEST) window.__wmg = {rebuilds:() => tvRebuilds, S:() => S, bytes:() => bytes(JSON.stringify(payload())), payload:() => JSON.parse(JSON.stringify(payload())), engine:() => isEngine};
 function queueSend(){ if (!sendQueued){ sendQueued = true; queueMicrotask(() => { sendQueued = false; sendState(); targSendPriv(); }); } }
 function changed(){ saveHost(); queueSend(); renderHost(); }
 function quiet(){ saveHost(); queueSend(); }
@@ -5539,12 +5543,14 @@ function clockTick(){
     if (key) clockSrc = sfx("clock", true);
   }
 }
-function enableScreen(){
+function enableScreen(lite){
   started = true;
+  lite = lite === true;
+  document.body.classList.toggle("lite", lite);
   try { audio = new (window.AudioContext || window.webkitAudioContext)(); sfxGain = audio.createGain(); sfxGain.connect(audio.destination); syncSfxVol(); loadSfx(); } catch(e){ audio = null; }
   initMusic();
   for (const k in music){ const a = music[k]; a.play().then(() => { if (!musicWant[k]) a.pause(); }).catch(() => {}); }
-  try { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+  if (!lite) try { const p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch(e){}
   wakeWant(true);
   lastSig = ""; renderTv();
   try { pbSync(); } catch(e){}
@@ -5611,7 +5617,9 @@ function renderTvWait(){
     h("div", {class:"parade", style:"justify-content:center"}, AV.slice(0, 10).map((_, i) => avEl(i * 2))),
     h("p", {text:T ? "Gra jest połączona." : "Na telefonach: otwórzcie ten link → „Dołącz do gry” → wpiszcie kod:"}),
     T ? null : h("div", {class:"logo", style:"font-size:16vh;color:var(--amber);letter-spacing:.12em", text:TVCODE}),
-    h("button", {class:"tvstartbtn", onclick:enableScreen, text:"Włącz pełny ekran i dźwięk"})));
+    h("button", {class:"tvstartbtn", onclick:() => enableScreen(false), text:"Włącz pełny ekran i dźwięk"}),
+    h("button", {class:"tvstartbtn alt", onclick:() => enableScreen(true), text:"Przesyłam przez Google Cast / AirPlay"}),
+    h("small", {class:"tvcasthint", text:"Tryb do przesyłania: bez pełnego ekranu i bez ruchomych efektów, żeby obraz na telewizorze nie migał."})));
 }
 
 /* ---- TV rendering ---- */
@@ -5715,7 +5723,46 @@ function teamWinner(sc, title){
   const w = s0 > s1 ? 0 : 1;
   return winner(title, T.tm[w][0] || "Drużyna", TC[w], null, `${s0} : ${s1}`);
 }
+// Przebudowa ekranu TV nie może restartować animacji (przy Google Cast / AirPlay wyglądało to jak miganie):
+// przed przebudową zapamiętujemy postęp animacji każdego elementu (po jego miejscu w drzewie), potem go przywracamy.
+function animKey(el, root){
+  let k = "";
+  while (el && el !== root){ const p = el.parentElement; if (!p) return null; k = Array.prototype.indexOf.call(p.children, el) + el.tagName + "." + (el.getAttribute("class") || "") + "/" + k; el = p; }
+  return el === root ? k : null;
+}
+function animEach(root, fn){
+  if (!document.getAnimations) return;
+  for (const a of document.getAnimations()){
+    const e = a.effect; if (!e || !e.target || !a.animationName || !e.getTiming) continue;
+    const key = animKey(e.target, root); if (key == null) continue;
+    const t = e.getTiming();
+    fn(a, key + "|" + (e.pseudoElement || "") + "|" + a.animationName + "|" + t.delay + "|" + t.duration + "|" + t.iterations);
+  }
+}
+// Czas startu każdej animacji z poprzedniego rysowania (po miejscu elementu w drzewie). Po przebudowie ten sam
+// element dostaje ten sam czas startu, więc nic nie zaczyna się od nowa – również animacje wejścia, które już się skończyły.
+let animPrev = new Map();
+function animKeep(root){
+  const next = new Map(), now = document.timeline ? document.timeline.currentTime : null, wall = Date.now();
+  try {
+    animEach(root, (a, k) => {
+      if (next.has(k)) return;
+      const p = animPrev.get(k), t0 = p ? p.t : null;
+      if (t0 != null && a.startTime !== t0) a.startTime = t0;
+      next.set(k, {t: t0 != null ? t0 : (a.startTime != null ? a.startTime : now), seen: wall});
+    });
+    // animacja, która się skończyła, znika z listy – pamiętamy ją jeszcze chwilę, żeby nie odpaliła się ponownie
+    animPrev.forEach((v, k) => { if (!next.has(k) && wall - v.seen < 20000) next.set(k, v); });
+  } catch(e){}
+  animPrev = next;
+}
+let tvRebuilds = 0;
 function renderTv(){
+  renderTvInner();
+  if (started) animKeep($("#stage"));
+  tvRebuilds++;
+}
+function renderTvInner(){
   if (!T){ renderTvWait(); return; }
   const st = $("#stage");
   const lobbyNow = T.app === "menu" && !(T.pv && gameById(T.pv.g) && T.pv.c);
