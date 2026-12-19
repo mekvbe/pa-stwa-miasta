@@ -1428,6 +1428,10 @@ body[data-acc="pm"] .pcard.pm-note::before{content:"";position:absolute;left:0;r
 .pm-ans > b{font-family:var(--np-serif);font-weight:700;font-size:max(2.8vh, min(calc(var(--rh) * .48), 4.4vh));font-size:clamp(2.8vh,calc(var(--rh) * .48),4.4vh);line-height:1.05;color:var(--np-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pm-ans > small{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3vh 1vw;font-family:var(--body);font-size:max(1.5vh, min(calc(var(--rh) * .22), 2vh));font-size:clamp(1.5vh,calc(var(--rh) * .22),2vh);font-weight:600;color:rgba(29,23,17,.6)}
 .pm-ans .nick{color:rgba(29,23,17,.8);font-weight:700}
+.pm-no{font-family:var(--display);font-weight:900;font-size:calc(var(--rh) * .38);color:rgba(29,23,17,.75)}
+.pm-ans .rjby{color:#a3352b;font-weight:700}
+.pmt-no{font-family:var(--display);font-weight:900;font-size:13px;color:rgba(29,23,17,.7);border-radius:50%;background:rgba(29,23,17,.08)}
+.pmt-nick.rjby{color:#a3352b}
 .pm-ans .st{text-transform:lowercase}
 .pm-ans .st::before{content:"·";margin-right:1vw;color:rgba(29,23,17,.35)}
 .pm-ans .chk{color:#8d4a12;font-weight:700}
@@ -9087,6 +9091,35 @@ Impreza | drętwa | legendarna`
       at: a.at
     };
   }
+  function pmAnon(rows, key) {
+    var seed = 2166136261;
+    var _iterator2 = _createForOfIteratorHelper(String(key)),
+      _step2;
+    try {
+      for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+        var ch = _step2.value;
+        seed ^= ch.charCodeAt(0);
+        seed = Math.imul(seed, 16777619) >>> 0;
+      }
+    } catch (err) {
+      _iterator2.e(err);
+    } finally {
+      _iterator2.f();
+    }
+    var a = rows.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      seed = Math.imul(seed, 1103515245) + 12345 >>> 0;
+      var j = (seed >>> 8) % (i + 1);
+      var t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    a.forEach((x, k) => {
+      x.no = k + 1;
+    });
+    return a;
+  }
+  var pmRjNames = (x, ros) => (Array.isArray(x.rj) ? x.rj : []).filter(v => ros[v]).map(v => String(ros[v][0]));
   var pmRowsOf = (g, ros) => (Array.isArray(g.rows) ? g.rows : []).filter(x => Array.isArray(x) && ros[int(x[0], -1)]).map(x => {
     var _x$, _x$2;
     return {
@@ -9272,10 +9305,10 @@ Impreza | drętwa | legendarna`
       return;
     }
     if (ph === "review") {
-      var rows = pmRowsOf(g, T.ros),
-        _c = int(g.c, 0),
+      var _c = int(g.c, 0),
         _n = cats.length,
-        vk = String(g.vk || "");
+        vk = String(g.vk || ""),
+        rows = pmAnon(pmRowsOf(g, T.ros), vk);
       var fresh = pmSeen._vk !== vk;
       if (fresh) pmSeen = {
         _vk: vk
@@ -9340,23 +9373,24 @@ Impreza | drętwa | legendarna`
         pmSeen[x.pi] = total;
         var chg = was != null && was !== total;
         var status = code === "l" ? "zła litera" : code === "x" ? "odrzucone" : "";
-        var av = avEl(tvAv(x.pi));
-        return h("div", {
+        var rjn = code === "e" ? [] : pmRjNames(x, T.ros);
+        var row = h("div", {
           class: `pm-row c-${code}${flag ? " flag" : ""}${two && k === perCol ? " coltop" : ""}`,
           style: `--k:${k}`
         }, h("span", {
-          class: "pm-av"
-        }, av), h("div", {
+          class: "pm-av pm-no",
+          text: String(x.no)
+        }), h("div", {
           class: "pm-ans"
         }, h("b", {
           class: x.tx.length > (two ? 15 : 24) ? "lng" : "",
           text: x.tx || "—"
-        }), h("small", {}, h("span", {
-          class: "nick",
-          text: tvName(x.pi)
-        }), status ? h("span", {
+        }), h("small", {}, status ? h("span", {
           class: "st",
           text: status
+        }) : null, rjn.length ? h("span", {
+          class: "rjby",
+          text: `✕ ${rjn.join(", ")}`
         }) : null, flag ? h("span", {
           class: "chk",
           text: `${x.rj.length}/${x.need}`
@@ -9369,6 +9403,8 @@ Impreza | drętwa | legendarna`
           class: "num " + (pts <= 0 ? "zero" : code === "d" ? "half" : "full"),
           text: pts > 0 ? "+" + pts : "0"
         })));
+        if (TEST) row.dataset.pi = x.pi;
+        return row;
       }));
       var wrap = h("div", {
         class: "pm-listwrap" + (two ? " two" : "")
@@ -9881,7 +9917,8 @@ Impreza | drętwa | legendarna`
     var vk = String(g.vk || ""),
       c = int(g.c, 0),
       cat = cats[c] || "",
-      rows = pmRowsOf(g, PT.ros);
+      raw = pmRowsOf(g, PT.ros),
+      rows = pmAnon(raw, vk);
     var V = pmVotes[vk];
     if (!V) {
       var sr = rows.find(x => x.st.includes(me));
@@ -9897,7 +9934,7 @@ Impreza | drętwa | legendarna`
       V,
       menu: pMenuOpen,
       el: null,
-      sig: rows.map(x => x.pi).join(","),
+      sig: raw.map(x => x.pi).join(","),
       items: {},
       at: 0,
       born: Date.now()
@@ -9923,12 +9960,13 @@ Impreza | drętwa | legendarna`
     [...rows.filter(x => x.pi === me), ...rows.filter(x => x.pi !== me)].forEach(x => {
       var mine = x.pi === me,
         it = {};
+      it.no = x.no;
       it.ans = h("b", {
         class: "pmt-ans"
       });
       it.nick = h("span", {
         class: "pmt-nick",
-        text: mine ? "Ty" : PT.ros[x.pi][0]
+        text: mine ? "Twoje hasło" : `Hasło ${x.no}`
       });
       it.st = h("span", {
         class: "pmt-st"
@@ -9947,8 +9985,9 @@ Impreza | drętwa | legendarna`
       }, h("div", {
         class: "pmt-top"
       }, h("span", {
-        class: "pmt-av"
-      }, avEl(PT.ros[x.pi][1])), it.nick, it.bonus, it.pts), it.ans);
+        class: "pmt-av pmt-no",
+        text: String(x.no)
+      }), it.nick, it.bonus, it.pts), it.ans);
       if (mine) it.row.append(h("div", {
         class: "pmt-act mine"
       }, it.rj));
@@ -9975,6 +10014,7 @@ Impreza | drętwa | legendarna`
           class: "pmt-act"
         }, it.star, it.rep));
       }
+      if (TEST) it.row.dataset.pi = x.pi;
       u.items[x.pi] = it;
       list.append(it.row);
     });
@@ -10037,6 +10077,11 @@ Impreza | drętwa | legendarna`
       it.ans.textContent = x.tx || "—";
       it.ans.classList.toggle("lng", (x.tx || "").length > 14);
       it.st.textContent = code === "l" ? "zła litera" : code === "x" ? "odrzucone" : "";
+      var rjn = code === "e" ? [] : pmRjNames(x, PT.ros),
+        base = x.pi === u.me ? "Twoje hasło" : `Hasło ${it.no}`;
+      var nt = rjn.length ? `✕ ${rjn.join(", ")}` : base;
+      if (it.nick.textContent !== nt) it.nick.textContent = nt;
+      it.nick.classList.toggle("rjby", rjn.length > 0);
       it.rj.textContent = code === "x" ? "odrzucone" : code === "l" ? "zła litera" : x.rj.length && code !== "e" ? `zgłoszenia ${x.rj.length}/${x.need}` : "";
       var t = pts > 0 ? "+" + pts : "0";
       if (it.pts.textContent !== t) {
@@ -10053,7 +10098,7 @@ Impreza | drętwa | legendarna`
         it.rep.disabled = !has;
         it.rep.setAttribute("aria-pressed", String(on));
         it.rep.textContent = x.rj.length && code !== "e" ? `✕ ${x.rj.length}/${x.need}` : "✕";
-        it.rep.setAttribute("aria-label", on ? `Cofnij zgłoszenie odpowiedzi gracza ${PT.ros[x.pi][0]}` : `Zgłoś błąd w odpowiedzi gracza ${PT.ros[x.pi][0]}`);
+        it.rep.setAttribute("aria-label", on ? `Cofnij zgłoszenie hasła ${it.no}` : `Zgłoś błąd w haśle ${it.no}`);
         var s = V.s === x.pi;
         it.star.disabled = !has;
         it.star.setAttribute("aria-pressed", String(s));
@@ -10132,11 +10177,11 @@ Impreza | drętwa | legendarna`
       var order = shuffle(players.map((_, i) => i)),
         out = [];
       var ok = true;
-      var _iterator2 = _createForOfIteratorHelper(order),
-        _step2;
+      var _iterator3 = _createForOfIteratorHelper(order),
+        _step3;
       try {
-        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-          var pi = _step2.value;
+        for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+          var pi = _step3.value;
           var avail = shuffle(fruits.filter(f => cnt[f] > 0)).sort((a, b) => cnt[b] - cnt[a]);
           if (avail.length < 2) {
             ok = false;
@@ -10147,9 +10192,9 @@ Impreza | drętwa | legendarna`
           cnt[avail[1]]--;
         }
       } catch (err) {
-        _iterator2.e(err);
+        _iterator3.e(err);
       } finally {
-        _iterator2.f();
+        _iterator3.f();
       }
       if (ok) fr = out;
     };
@@ -10276,11 +10321,11 @@ Impreza | drętwa | legendarna`
     var z = TG(),
       res = {},
       winsByP = {};
-    var _iterator3 = _createForOfIteratorHelper(z.fruits),
-      _step3;
+    var _iterator4 = _createForOfIteratorHelper(z.fruits),
+      _step4;
     try {
       var _loop2 = function _loop2() {
-        var f = _step3.value;
+        var f = _step4.value;
         var sel = tSellers(f);
         if (!sel.length) return 1;
         var n = sel.length,
@@ -10301,11 +10346,11 @@ Impreza | drętwa | legendarna`
           earn[pi] = winners.includes(pi) ? we : 10;
           flag[pi] = winners.includes(pi) ? "w" : "";
         });
-        var _iterator5 = _createForOfIteratorHelper(pacts),
-          _step5;
+        var _iterator6 = _createForOfIteratorHelper(pacts),
+          _step6;
         try {
           var _loop3 = function _loop3() {
-            var pc = _step5.value;
+            var pc = _step6.value;
             var betrayers = winners.filter(x => pc.mem.includes(x) && price[x] < pc.p);
             pc.mem.forEach(m => {
               if (price[m] === pc.p) z.players[m].kept++;else z.players[m].broke++;
@@ -10321,13 +10366,13 @@ Impreza | drętwa | legendarna`
               }
             });
           };
-          for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
+          for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
             if (_loop3()) continue;
           }
         } catch (err) {
-          _iterator5.e(err);
+          _iterator6.e(err);
         } finally {
-          _iterator5.f();
+          _iterator6.f();
         }
         traitors.forEach(x => flag[x] = "t");
         sel.forEach(pi => {
@@ -10364,13 +10409,13 @@ Impreza | drętwa | legendarna`
           mult: tMult(f)
         };
       };
-      for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+      for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
         if (_loop2()) continue;
       }
     } catch (err) {
-      _iterator3.e(err);
+      _iterator4.e(err);
     } finally {
-      _iterator3.f();
+      _iterator4.f();
     }
     z.players.forEach((p, i) => {
       if (p.md) return;
@@ -10378,24 +10423,24 @@ Impreza | drętwa | legendarna`
       var ok = [wins.length >= 2, p.er >= 800, wins.some(x => x >= 350), p.won >= 3, wins.some(x => x <= 80), p.money >= 1500][p.mis];
       if (ok) p.md = true;
     });
-    var _iterator4 = _createForOfIteratorHelper(z.moves),
-      _step4;
+    var _iterator5 = _createForOfIteratorHelper(z.moves),
+      _step5;
     try {
       var _loop4 = function _loop4() {
-        var mv = _step4.value;
+        var mv = _step5.value;
         var p = z.players[mv.pi];
         if (p.fr.includes(mv.from) && !p.fr.includes(mv.to) && z.fruits.includes(mv.to) && tSellers(mv.from).length > 1) {
           p.fr = p.fr.map(x => x === mv.from ? mv.to : x).sort((a, b) => a - b);
           mv.done = true;
         }
       };
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
+      for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
         _loop4();
       }
     } catch (err) {
-      _iterator4.e(err);
+      _iterator5.e(err);
     } finally {
-      _iterator4.f();
+      _iterator5.f();
     }
     z.res = res;
     z.phase = "reveal";
@@ -11706,11 +11751,11 @@ Impreza | drętwa | legendarna`
   }
   function animEach(root, fn) {
     if (!document.getAnimations) return;
-    var _iterator6 = _createForOfIteratorHelper(document.getAnimations()),
-      _step6;
+    var _iterator7 = _createForOfIteratorHelper(document.getAnimations()),
+      _step7;
     try {
-      for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
-        var a = _step6.value;
+      for (_iterator7.s(); !(_step7 = _iterator7.n()).done;) {
+        var a = _step7.value;
         var e = a.effect;
         if (!e || !e.target || !a.animationName || !e.getTiming) continue;
         var key = animKey(e.target, root);
@@ -11719,9 +11764,9 @@ Impreza | drętwa | legendarna`
         fn(a, key + "|" + (e.pseudoElement || "") + "|" + a.animationName + "|" + t.delay + "|" + t.duration + "|" + t.iterations);
       }
     } catch (err) {
-      _iterator6.e(err);
+      _iterator7.e(err);
     } finally {
-      _iterator6.f();
+      _iterator7.f();
     }
   }
   var animPrev = new Map();
