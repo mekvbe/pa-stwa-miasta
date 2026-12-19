@@ -42,6 +42,13 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
   function fitTv() {
     var tv = document.getElementById("tv");
     if (!tv) return;
+    if (location.hash !== "#tv") {
+      if (tv.style.width) {
+        tv.style.width = tv.style.height = "";
+        document.documentElement.style.height = document.body.style.height = "";
+      }
+      return;
+    }
     var w = window.innerWidth || document.documentElement.clientWidth,
       h = window.innerHeight || document.documentElement.clientHeight;
     tv.style.width = w + "px";
