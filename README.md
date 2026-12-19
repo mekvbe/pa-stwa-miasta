@@ -1,6 +1,6 @@
-# Państwa-Miasta Party
+# WIELKIMIXGIERPL – gry imprezowe przed telewizorem
 
-Gra imprezowa: telewizor pokazuje grę, a telefony dołączają kodem. Nie trzeba się logować ani być w jednej sieci Wi-Fi.
+Telewizor pokazuje grę, a telefony dołączają kodem. W zestawie: Plansza, Czytanie w myślach, Ankieta, Quiz i Państwa-Miasta Party (Kalambury, Kto z nas? i Targ są jeszcze zablokowane). Nie trzeba się logować ani być w jednej sieci Wi-Fi.
 Strona działa na GitHub Pages, a telefony łączą się przez darmową bazę Firebase Realtime Database.
 
 ## Jak grać

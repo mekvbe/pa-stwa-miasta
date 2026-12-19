@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Państwa-Miasta Party</title>
+<title>WIELKIMIXGIERPL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&family=Courier+Prime:wght@400;700&family=Caveat:wght@600;700&display=swap">
@@ -1773,18 +1773,17 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
 <section id="start" class="view" hidden>
   <div class="start-wrap">
     <div class="logo">Wielki mix gier<span class="pl">PL</span></div>
-    <div class="ed-sub" style="font-size:clamp(26px,5vw,48px);text-align:left">Państwa-Miasta Party</div>
     <div class="parade" id="parade" aria-hidden="true"></div>
     <div class="start-grid">
-      <button class="choice" id="goTv"><b>Ekran TV</b><span>Telewizor pokazuje kod gry, literę, hasła wszystkich graczy i punkty.</span></button>
-      <button class="choice" id="goJoin"><b>Dołącz do gry</b><span>Na telefonie: wpisz kod z TV, imię i wybierz awatar. Od 3 do 10 graczy.</span></button>
+      <button class="choice" id="goTv"><b>Ekran TV</b><span>Telewizor pokazuje kod gry, plansze, hasła, punkty i zegary.</span></button>
+      <button class="choice" id="goJoin"><b>Dołącz do gry</b><span>Na telefonie lub laptopie: wpisz kod z TV i wybierz – grasz czy prowadzisz.</span></button>
     </div>
     <button class="castbtn" id="goCast" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" fill="currentColor"/></svg><b>Wyślij ekran TV na Chromecast</b></button>
     <div id="castMsg" class="castmsg" hidden></div>
     <div class="howto">
       <div><b>1.</b> Na telewizorze otwórz ten link i wybierz „Ekran TV” – pojawi się kod gry.</div>
-      <div><b>2.</b> Każdy na swoim telefonie: ten sam link → „Dołącz do gry” → kod z telewizora, imię i awatar.</div>
-      <div><b>3.</b> Pierwsza osoba, która dołączy, zostaje gospodarzem: ustawia grę i ją uruchamia, a przy tym gra jak wszyscy.</div>
+      <div><b>2.</b> Każdy na swoim telefonie: ten sam link → „Dołącz do gry” → kod. Wybierasz „Gram” albo „Tylko prowadzę”.</div>
+      <div><b>3.</b> Jeśli nikt nie prowadzi, gospodarzem zostaje pierwsza osoba, która dołączyła – dostaje ustawienia i wybiera gry.</div>
       <div><b>Bez logowania:</b> wystarczy ten link. Telefony mogą być na danych komórkowych, a telewizor na innym Wi-Fi.</div>
       <div id="netWarn" class="netwarn" hidden></div>
     </div>
@@ -1834,7 +1833,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
   "use strict";
 
   var SITE_ADDR = () => (location.host + location.pathname).replace(/\/(index\.html)?$/, "");
-  var EDITION = "pm";
+  var EDITION = "all";
   var PMONLY = EDITION === "pm";
   var $ = s => document.querySelector(s);
   function h(tag, attrs, ...kids) {
