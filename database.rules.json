@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "wmg": {
+      "v1": {
+        "pres": {
+          ".read": true,
+          "$peer": {
+            ".write": "$peer.length <= 24",
+            ".validate": "newData.hasChildren(['j', 't']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').isNumber()"
+          }
+        },
+        "ev": {
+          "$topic": {
+            ".read": "$topic === 'state' || $topic === 'priv'",
+            "$peer": {
+              ".write": "($topic === 'state' || $topic === 'priv') && $peer.length <= 24",
+              ".validate": "newData.hasChildren(['j', 't']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').isNumber()"
+            }
+          }
+        }
+      }
+    }
+  }
+}

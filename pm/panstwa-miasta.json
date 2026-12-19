@@ -1,0 +1,267 @@
+{
+  "_opis": "Państwa-Miasta Party (motyw gazety) – konfiguracja. Kategoria to napis albo {\"nazwa\": pełne pytanie, \"dzial\": krótka nazwa działu na TV}. Punkty, progi, litery i wszystkie napisy redakcji zmieniasz tutaj, bez ruszania kodu gry.",
+  "kategorie": {
+    "klasyczne": [
+      "Państwo",
+      "Miasto",
+      "Rzeka",
+      "Zwierzę",
+      "Roślina",
+      "Imię",
+      "Zawód",
+      "Rzecz"
+    ],
+    "imprezowe": [
+      {
+        "nazwa": "Wymówka, żeby nie przyjść do pracy",
+        "dzial": "Wymówka do szefa"
+      },
+      {
+        "nazwa": "Coś, czego nie mówi się na pierwszej randce",
+        "dzial": "Randka – tabu"
+      },
+      {
+        "nazwa": "Imię dla psa sąsiada",
+        "dzial": "Pies sąsiada"
+      },
+      {
+        "nazwa": "Powód wyrzucenia z imprezy",
+        "dzial": "Wyrzucony z imprezy"
+      },
+      {
+        "nazwa": "Najgorszy prezent",
+        "dzial": "Najgorszy prezent"
+      },
+      {
+        "nazwa": "Tekst na podryw",
+        "dzial": "Podryw"
+      },
+      {
+        "nazwa": "Rzecz, którą chowasz przed gośćmi",
+        "dzial": "Ukryte przed gośćmi"
+      },
+      {
+        "nazwa": "Co krzyczysz, gdy uderzysz się w mały palec",
+        "dzial": "Mały palec"
+      },
+      {
+        "nazwa": "Nazwa zespołu disco polo",
+        "dzial": "Disco polo"
+      },
+      {
+        "nazwa": "Danie, którego nie podasz teściowej",
+        "dzial": "Menu dla teściowej"
+      },
+      {
+        "nazwa": "Hasło do Wi-Fi u babci",
+        "dzial": "Wi-Fi u babci"
+      },
+      {
+        "nazwa": "Nazwa dla nowego koktajlu",
+        "dzial": "Koktajl"
+      },
+      {
+        "nazwa": "Pierwsze słowo po przebudzeniu w niedzielę",
+        "dzial": "Niedzielny poranek"
+      },
+      {
+        "nazwa": "Wymówka, czemu nie odpisałeś",
+        "dzial": "Nie odpisałem, bo…"
+      },
+      {
+        "nazwa": "Ksywka dla szefa",
+        "dzial": "Ksywka szefa"
+      },
+      {
+        "nazwa": "Coś, co znajdziesz w torebce mamy",
+        "dzial": "Torebka mamy"
+      },
+      {
+        "nazwa": "Rzecz, której boi się kot",
+        "dzial": "Strach kota"
+      },
+      {
+        "nazwa": "Najgorsza nazwa dla statku",
+        "dzial": "Nazwa statku"
+      },
+      {
+        "nazwa": "Tytuł twojej autobiografii",
+        "dzial": "Autobiografia"
+      },
+      {
+        "nazwa": "Co mówisz, gdy zapomnisz czyjegoś imienia",
+        "dzial": "Zapomniane imię"
+      },
+      {
+        "nazwa": "Powód kłótni na grupie rodzinnej",
+        "dzial": "Grupa rodzinna"
+      },
+      {
+        "nazwa": "Najdziwniejsze miejsce na randkę",
+        "dzial": "Dziwna randka"
+      },
+      {
+        "nazwa": "Coś, co pachnie jak poniedziałek",
+        "dzial": "Zapach poniedziałku"
+      },
+      {
+        "nazwa": "Nazwa perfum dla mechanika",
+        "dzial": "Perfumy mechanika"
+      },
+      {
+        "nazwa": "Zakazany temat przy wigilijnym stole",
+        "dzial": "Wigilijne tabu"
+      },
+      {
+        "nazwa": "Supermoc, która nikomu się nie przyda",
+        "dzial": "Bezużyteczna supermoc"
+      },
+      {
+        "nazwa": "Co robisz o 3 w nocy",
+        "dzial": "Godzina 3:00"
+      },
+      {
+        "nazwa": "Rzecz, którą wszyscy pożyczają i nie oddają",
+        "dzial": "Pożyczone na zawsze"
+      },
+      {
+        "nazwa": "Imię dla kaktusa",
+        "dzial": "Imię kaktusa"
+      },
+      {
+        "nazwa": "Wymówka na spóźnienie",
+        "dzial": "Spóźnienie"
+      },
+      {
+        "nazwa": "Nazwa nowej partii politycznej z sąsiedztwa",
+        "dzial": "Partia z osiedla"
+      },
+      {
+        "nazwa": "Najgorszy temat na prezentację",
+        "dzial": "Temat prezentacji"
+      },
+      {
+        "nazwa": "Rzecz, którą powiesz kanarowi",
+        "dzial": "Rozmowa z kanarem"
+      },
+      {
+        "nazwa": "Ulubione zajęcie leniwca",
+        "dzial": "Hobby leniwca"
+      },
+      {
+        "nazwa": "Coś, co zgubiłeś na weselu",
+        "dzial": "Zguba z wesela"
+      },
+      {
+        "nazwa": "Nazwa nocnego klubu na wsi",
+        "dzial": "Klub na wsi"
+      },
+      {
+        "nazwa": "Smak chipsów, którego nikt nie kupi",
+        "dzial": "Smak chipsów"
+      },
+      {
+        "nazwa": "Powód, żeby nie iść na siłownię",
+        "dzial": "Wymówka od siłowni"
+      },
+      {
+        "nazwa": "Pierwsza rzecz, którą zrobisz po wygranej w lotto",
+        "dzial": "Wygrana w lotto"
+      },
+      {
+        "nazwa": "Imię dla robota sprzątającego",
+        "dzial": "Robot sprzątający"
+      },
+      {
+        "nazwa": "Coś, co mówi kierowca autobusu",
+        "dzial": "Kierowca autobusu"
+      },
+      {
+        "nazwa": "Hasło reklamowe dla pierogów",
+        "dzial": "Reklama pierogów"
+      },
+      {
+        "nazwa": "Rzecz, której nie wkłada się do mikrofalówki",
+        "dzial": "Mikrofalówka"
+      },
+      {
+        "nazwa": "Nazwa wyścigowego ślimaka",
+        "dzial": "Wyścig ślimaków"
+      },
+      {
+        "nazwa": "Co znajdziesz pod łóżkiem nastolatka",
+        "dzial": "Pod łóżkiem nastolatka"
+      },
+      {
+        "nazwa": "Najgorsza piosenka na pierwszy taniec",
+        "dzial": "Pierwszy taniec"
+      }
+    ]
+  },
+  "punkty": {
+    "unikalna": 10,
+    "powtorzona": 5,
+    "jedyna_w_kategorii": 15,
+    "gwiazdka": 1
+  },
+  "progi": {
+    "_odrzucenie_opis": "Odpowiedź przepada, gdy odrzuci ją WIĘCEJ niż ten ułamek pozostałych graczy (0.5 = więcej niż połowa).",
+    "odrzucenie": 0.5,
+    "sekundy_po_stop": 10,
+    "zbieranie_odpowiedzi_ms": 1800,
+    "max_dlugosc_odpowiedzi": 32
+  },
+  "litery": {
+    "latwe": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "R",
+      "S",
+      "T",
+      "W",
+      "Z"
+    ],
+    "trudne": [
+      "E",
+      "F",
+      "H",
+      "I",
+      "J",
+      "Ł",
+      "U"
+    ]
+  },
+  "teksty": {
+    "gazeta": "Kurier Mix Gier",
+    "podtytul": "Dziennik niezależny od zdrowego rozsądku",
+    "cena": "Cena: 1 punkt",
+    "dzial": "DZIAŁ:",
+    "litera": "LITERA WYDANIA",
+    "deadline": "DEADLINE DRUKU",
+    "redakcja": "W REDAKCJI",
+    "stop": "ZATRZYMAĆ PRASY!",
+    "fake": "FAKE NEWS",
+    "przedruk": "PRZEDRUK",
+    "wylacznosc": "WYŁĄCZNOŚĆ!",
+    "jedyna": "JEDYNY REPORTER!",
+    "pusta": "brak materiału",
+    "zla_litera": "nie na temat",
+    "podpis": "— pisze",
+    "nastepny_dzial": "NASTĘPNY DZIAŁ",
+    "gotowe": "Gotowe – oddaję do druku",
+    "notowania": "NOTOWANIA GIEŁDOWE",
+    "news_dnia": "NEWS DNIA",
+    "zwyciezca": "ZWYCIĘZCA WYDANIA",
+    "najwiekszy_fake": "NAJWIĘKSZY FAKE NEWS",
+    "ostatnia_chwila": "Z OSTATNIEJ CHWILI"
+  }
+}
