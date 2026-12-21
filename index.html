@@ -42,6 +42,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #start{display:grid;place-items:center;padding-top:40px;padding-bottom:40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .start-wrap{width:min(860px,100%);display:grid;grid-gap:28px;gap:28px}
 #start .logo{font-size:max(52px, min(10vw, 112px));font-size:clamp(52px,10vw,112px)}
+.start-corner{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:20;display:flex;align-items:center}
+.start-corner>*+*{margin-left:10px}
+.cornerbtn{background:rgba(14,19,34,.85);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.cornerbtn:hover,.cornerbtn:focus{border-color:var(--sel)}
+.coffee{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(14,19,34,.85);border:1px solid var(--line);-webkit-text-decoration:none;text-decoration:none;font-size:19px;opacity:.75;transition:opacity .15s, transform .15s}
+.coffee:hover,.coffee:focus{opacity:1;transform:scale(1.08)}
+.isphone #goTv,.isphone #goCast,.isphone #castMsg{display:none!important}
+.gov{width:min(980px,100%)}
+.gov-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:14px;gap:14px}
+.gov-item{display:grid;grid-template-columns:auto 1fr;grid-gap:14px;gap:14px;align-items:start;padding:12px;border-radius:14px;background:var(--ink);border:1px solid var(--line)}
+.gov-item .gcard{--cw:118px;cursor:default;position:relative}
+.gov-item b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05}
+.gov-item p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
+.gov-item small{display:block;margin-top:8px;font-weight:800;font-size:12px;color:var(--amber)}
+.gov-soon{color:var(--muted);font-size:14px;margin:0}
 .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-gap:16px;gap:16px}
 .choice{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-gap:8px;gap:8px;transition:border-color .15s, transform .15s}
 .choice:hover{border-color:var(--sel);transform:translateY(-2px)}
@@ -236,6 +251,7 @@ code.fmt{background:var(--ink);border:1px solid var(--line);border-radius:6px;pa
 #tv .stage{position:absolute;top:0;right:0;bottom:0;left:0;padding:3vh 3vw;display:grid}
 .tvstatus{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:calc(14px + env(safe-area-inset-left,0px));z-index:20;transition:opacity .6s}
 .tvstatus.fade{opacity:.15}
+.tvstatus,.tvstatus.fade{opacity:0;pointer-events:none}
 .tvboard{--cell:min(94vw / var(--cols), 88vh / var(--rows));display:grid;width:min(94vw,calc(88vh * var(--cols) / var(--rows)));aspect-ratio:var(--cols)/var(--rows);margin:auto;perspective:1400px}
 .tvboard-inner{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));width:100%;height:100%;transform:rotateX(14deg);transform-origin:50% 80%}
 .ttile{position:relative;border:3px solid;display:grid;place-items:center;text-align:center;padding:4%;overflow:visible;transition:background-color .6s, border-color .6s}
@@ -1768,6 +1784,57 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
 @media (prefers-reduced-motion:reduce){.pbi-floorpulse{animation:none}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tvboard-inner{transform:none}}
+.gc-cu{background:linear-gradient(165deg,#ffd166,#ef476f)}
+body[data-acc="cu"]{--g1:#ffd166;--g2:#ef476f}
+body[data-bg="cu"]::after{background:
+  repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,209,102,.06) 0,rgba(255,209,102,.06) 6deg,transparent 6deg, transparent 12deg),
+  radial-gradient(60% 55% at 50% 45%,rgba(239,71,111,.2),transparent 70%);background:
+  repeating-conic-gradient(from 0deg at 50% 45%,rgba(255,209,102,.06) 0 6deg,transparent 6deg 12deg),
+  radial-gradient(60% 55% at 50% 45%,rgba(239,71,111,.2),transparent 70%)}
+.t-cu{background:linear-gradient(160deg,#3a1630,#120c22)}
+.t-cu .tcu{position:absolute;left:10%;right:30%;top:14%;bottom:14%;border-radius:3cqw;overflow:hidden;background:#fff6e0;display:grid;place-items:center;font-size:22cqw}
+.t-cu .tcu i{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.t-cu .tcu i b{background:#2a2148;border:.4cqw solid rgba(255,209,102,.3)}
+.t-cu .tcu i b.o{background:transparent;border-color:transparent}
+.t-cu .ta{width:26cqw;height:26cqw;right:3cqw;bottom:6cqw}
+.cu-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%}
+.cu-wrap>*+*{margin-top:1.6vh}
+.cu-frame{position:relative;width:86vh;height:64vh;max-width:100%;border-radius:2.4vh;overflow:hidden;background:#fff6e0;box-shadow:0 0 0 .5vh rgba(255,255,255,.14),0 3vh 8vh rgba(0,0,0,.5)}
+.cu-inner{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+.cu-inner.flip .cu-pic{transform:rotate(180deg)}
+img.cu-pic{width:100%;height:100%;object-fit:contain}
+.cu-pic.em{font-size:44vh;line-height:1.1}
+.cu-tiles{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}
+.cu-tiles i{background:linear-gradient(145deg,#2a2148,#17122c);border:.25vh solid rgba(255,209,102,.22);transition:opacity .35s}
+.cu-tiles i.off{opacity:0}
+.cu-spot{position:absolute;top:0;left:0;right:0;bottom:0}
+.cu-badge{position:absolute;left:1.6vh;top:1.6vh;z-index:3;padding:.6vh 1.4vh;border-radius:99px;background:rgba(10,12,24,.85);color:#fff;font-weight:800;font-size:2.4vh}
+.cu-mult{position:absolute;right:1.6vh;top:1.6vh;z-index:3;padding:.4vh 1.6vh;border-radius:1.4vh;background:var(--amber);color:#1b1226;font-family:var(--display);font-weight:900;font-size:5vh}
+.cu-answer{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:5vh 2vh 2vh;text-align:center;background:linear-gradient(rgba(8,10,20,0),rgba(8,10,20,.92) 45%)}
+.cu-answer small{display:block;font-size:2.2vh;color:#c9cbe0;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.cu-answer b{font-family:var(--display);font-weight:900;font-size:8vh;line-height:1;text-transform:uppercase;color:#fff}
+.cu-duel{display:flex;align-items:center;font-family:var(--display);font-weight:900;font-size:4.4vh;text-transform:uppercase}
+.cu-duel>*+*{margin-left:1.4vw}
+.cu-duel .av{width:7vh;height:7vh}
+.cu-note{margin:0;font-size:3vh;font-weight:800;color:var(--ok)}
+.cu-twist{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;animation:cuTw .6s cubic-bezier(.2,1.4,.4,1) both}
+.cu-twist>*+*{margin-top:1.4vh}
+.cu-twist .ic{font-size:22vh;line-height:1}
+.cu-twist small{font-size:2.8vh;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.cu-twist b{font-family:var(--display);font-weight:900;font-size:11vh;line-height:.95;text-transform:uppercase}
+.cu-twist p{margin:0;font-size:3.4vh;max-width:60vw}
+@keyframes cuTw{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.cu-ptw{display:flex;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.35)}
+.cu-ptw .ic{font-size:34px;margin-right:12px}
+.cu-ptw b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase}
+.cu-ptw small{color:var(--muted)}
+.cu-znam{width:100%;min-height:40vh;font-size:56px!important;font-family:var(--display);font-weight:900;border-radius:28px!important;margin-top:12px}
+.cu-hans{display:flex;align-items:center;padding:12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);margin:8px 0}
+.cu-hans>*+*{margin-left:14px}
+.cu-hprev{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fff6e0;flex:none}
+.cu-hprev.em{display:grid;place-items:center;font-size:56px}
+.cu-hans small{display:block;color:var(--muted);font-weight:700}
+.cu-hans b{font-family:var(--display);font-size:30px;text-transform:uppercase}
 .tvstartbtn:focus,.choice:focus,.castbtn:focus{outline:5px solid #fff;outline-offset:5px}
 .castbtn{margin-top:14px;display:flex;align-items:center;gap:12px;background:transparent;color:var(--ink-2,#e9ecf5);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font:inherit;cursor:pointer}
 .castbtn svg{width:28px;height:28px;flex:none}.castbtn b{font-weight:800;font-size:17px}
@@ -1789,6 +1856,10 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
 
 <!-- START -->
 <section id="start" class="view" hidden>
+  <div class="start-corner">
+    <button class="cornerbtn" id="goGames" type="button">Zobacz dostępne gry</button>
+    <a class="coffee" id="coffee" href="https://buycoffee.to/wielkimixgierpl" target="_blank" rel="noopener" title="Gra jest darmowa – możesz postawić nam kawę" aria-label="Wesprzyj grę – postaw kawę (buycoffee.to)">☕</a>
+  </div>
   <div class="start-wrap">
     <div class="logo">Wielki mix gier<span class="pl">PL</span></div>
     <div class="parade" id="parade" aria-hidden="true"></div>
@@ -2345,6 +2416,19 @@ ${p.bl ? blush(B.fy) : ""}${EYES[p.e](B.fy)}${MOUTH[p.m](B.fy + 15)}${ACC[p.a](B
     max: 10,
     modes: ["Każdy na siebie"]
   }, {
+    id: "cu",
+    name: "Czas ucieka",
+    av: 6,
+    desc: "Zasłonięty obrazek odsłania się z każdą sekundą. Kto pierwszy zgadnie, ten zgarnia punkty – a po drodze plot twisty: pół czasu, podwójne punkty, pojedynki i złodziej punktów.",
+    meta: "2–12 graczy · każdy na siebie",
+    host: true,
+    tag: "Co jest na obrazku?",
+    badge: "2–12",
+    bg: "⏳",
+    min: 2,
+    max: SOLO_MAX,
+    modes: ["Każdy na siebie"]
+  }, {
     soon: true,
     id: "kal",
     name: "Kalambury",
@@ -2403,6 +2487,7 @@ ${p.bl ? blush(B.fy) : ""}${EYES[p.e](B.fy)}${MOUTH[p.m](B.fy + 15)}${ACC[p.a](B
     kzn: ["Czytamy pytanie", "Odliczanie 3, 2, 1", "Wszyscy naraz wskazują palcem", "Zbieramy tytuły"],
     mys: ["Telepata widzi ukrytą liczbę", "Daje przykład pasujący do skali", "Reszta celuje na tarczy 0–100", "Odległość = punkty, najmniej wygrywa"],
     pm: ["Losujemy literę", "Wpisujesz hasła w telefonie", "STOP = reszta ma 10 s", "Unikat 10 · powtórka 5 · jedyny 15"],
+    cu: ["Obrazek odsłania się z każdą sekundą", "Znasz? Wciśnij ZNAM! w telefonie", "Prowadzący zalicza i daje punkty", "Co rundę może wpaść plot twist"],
     targ: ["Każdy sprzedaje 2 owoce", "Najniższa cena wygrywa rynek", "Pakty można zdradzić", "Najwięcej pieniędzy wygrywa"]
   };
   var DEFAULT_CATS = [{
@@ -6275,6 +6360,194 @@ Impreza | drętwa | legendarna`
       ok
     };
   }).filter(Boolean);
+  var CU_TW = {
+    norm: {
+      n: "Zwykła runda",
+      d: "Kto pierwszy zgadnie, bierze 3 pkt.",
+      p: 3,
+      ic: "⏳"
+    },
+    x2: {
+      n: "Podwójne punkty",
+      d: "Za trafienie aż 6 pkt!",
+      p: 6,
+      ic: "💰"
+    },
+    half: {
+      n: "Pół czasu",
+      d: "Zegar dostał zadyszki – macie połowę czasu. 4 pkt.",
+      p: 4,
+      tm: .5,
+      ic: "⚡"
+    },
+    speed: {
+      n: "Wyścig z mnożnikiem",
+      d: "Start od 10 pkt – z każdą sekundą mniej. Nie zwlekaj!",
+      p: 10,
+      ic: "🏎️"
+    },
+    duel: {
+      n: "Pojedynek 1 na 1",
+      d: "Zgadują tylko dwie osoby, reszta kibicuje. 5 pkt.",
+      p: 5,
+      ic: "⚔️"
+    },
+    all: {
+      n: "Wszyscy na raz",
+      d: "Każdy, kto zgadnie, dostaje 2 pkt.",
+      p: 2,
+      ic: "🎉"
+    },
+    risk: {
+      n: "Ryzyko",
+      d: "Trafienie +4, pudło −2. Odważysz się?",
+      p: 4,
+      miss: 2,
+      ic: "🎲"
+    },
+    steal: {
+      n: "Złodziej punktów",
+      d: "Kto zgadnie, zabiera liderowi 3 pkt.",
+      p: 3,
+      ic: "💸"
+    },
+    flip: {
+      n: "Do góry nogami",
+      d: "Obrazek stanął na głowie. 4 pkt.",
+      p: 4,
+      ic: "🙃"
+    },
+    blink: {
+      n: "Migawka",
+      d: "Obrazek miga – łap go wzrokiem. 4 pkt.",
+      p: 4,
+      ic: "💡"
+    },
+    glance: {
+      n: "Jedno spojrzenie",
+      d: "Na sekundę pokażemy wszystko… a potem znika. 5 pkt.",
+      p: 5,
+      ic: "👀"
+    },
+    under: {
+      n: "Szansa dla goniących",
+      d: "Dolna połowa tabeli gra za podwójne!",
+      p: 3,
+      ic: "🆙"
+    },
+    gold: {
+      n: "Złota runda",
+      d: "Wielki finał – 9 pkt za trafienie!",
+      p: 9,
+      ic: "🏆"
+    }
+  };
+  var CU_REV = ["tiles", "zoom", "blur", "spot"];
+  var cuIsImg = s => /^https?:\/\//i.test(s) || /\.(jpe?g|png|gif|webp|avif|svg)(\?.*)?$/i.test(s);
+  var parseCu = text => parseLines(text).filter(l => !l.startsWith("#")).map(l => {
+    var i = l.indexOf(" = ");
+    if (i < 1) return null;
+    var img = l.slice(0, i).trim(),
+      ans = l.slice(i + 3).trim();
+    return img && ans ? {
+      img,
+      ans
+    } : null;
+  }).filter(Boolean);
+  var cuShow = ans => String(ans).split("/").map(s => s.trim()).filter(Boolean)[0] || String(ans);
+  var DEF_CU = [{
+    id: "demo",
+    name: "Demo – emoji",
+    text: `🦒 = żyrafa
+🐘 = słoń
+🦁 = lew
+🐧 = pingwin
+🦊 = lis
+🐙 = ośmiornica
+🦀 = krab
+🐢 = żółw
+🦋 = motyl
+🐝 = pszczoła
+🦉 = sowa
+🐬 = delfin
+🦈 = rekin
+🐊 = krokodyl
+🦓 = zebra
+🐪 = wielbłąd
+🦔 = jeż
+🐌 = ślimak
+🦄 = jednorożec
+🐉 = smok
+🍕 = pizza
+🍔 = hamburger/burger
+🍩 = pączek/donut
+🍉 = arbuz
+🍍 = ananas
+🥕 = marchewka
+🌽 = kukurydza
+🍄 = grzyb/muchomor
+🧀 = ser
+🥨 = precel
+🍓 = truskawka
+🍌 = banan
+🥑 = awokado
+🥐 = rogalik/croissant
+🍿 = popcorn
+🍦 = lody
+🎸 = gitara
+🎺 = trąbka
+🥁 = bęben/perkusja
+🎻 = skrzypce
+🔭 = teleskop
+🔬 = mikroskop
+⌚ = zegarek
+📷 = aparat
+💡 = żarówka
+🔑 = klucz
+✂️ = nożyczki
+☂️ = parasol
+🎈 = balon
+🎁 = prezent
+🏆 = puchar
+⚓ = kotwica
+🚁 = helikopter
+🚂 = lokomotywa/pociąg
+🚀 = rakieta
+⛵ = żaglówka/łódka
+🚲 = rower
+🚒 = wóz strażacki/straż pożarna
+🛸 = ufo/latający spodek
+🌋 = wulkan
+🗽 = Statua Wolności
+🏰 = zamek
+🌈 = tęcza
+⛄ = bałwan
+🌵 = kaktus
+🌻 = słonecznik
+🌙 = księżyc
+🎡 = diabelski młyn
+🎢 = kolejka górska/rollercoaster
+⛺ = namiot
+⚽ = piłka/piłka nożna
+🏀 = koszykówka/piłka do kosza
+🎳 = kręgle
+🏓 = ping pong/tenis stołowy
+🥊 = rękawica bokserska/boks
+🎯 = tarcza/rzutki
+🤖 = robot
+👻 = duch
+🎅 = Mikołaj/Święty Mikołaj
+👽 = kosmita/ufoludek
+🧛 = wampir/Drakula
+💩 = kupa/kupka`
+  }, {
+    id: "zdjecia",
+    name: "Moje zdjęcia",
+    text: `# Jedno zdjęcie w linii: plik lub link = odpowiedź
+# Pliki wrzuć do folderu cu/zdjecia/ na stronie gry, np.:
+# cu/zdjecia/wieza.jpg = Wieża Eiffla
+# https://example.com/kot.jpg = kot`
+  }];
   function defaultContent() {
     return {
       floorCats: DEFAULT_CATS.map(c => ({
@@ -6286,7 +6559,8 @@ Impreza | drętwa | legendarna`
       ank: clone(DEF_ANK),
       quiz: clone(DEF_QUIZ),
       kzn: clone(DEF_KZN),
-      mys: clone(DEF_MYS)
+      mys: clone(DEF_MYS),
+      cu: clone(DEF_CU)
     };
   }
   var SAMPLE_NAMES = ["Ania", "Bartek", "Celina", "Darek", "Ewa", "Filip", "Gosia", "Hubert"];
@@ -6344,7 +6618,72 @@ Impreza | drętwa | legendarna`
     if (m === "start") initStart();else if (m === "client") initClient(hsh === "prowadzacy" ? "host" : null);else initTv();
   }
   window.addEventListener("hashchange", route);
+  var IS_PHONE = (() => {
+    try {
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPod|Android.*Mobile|Mobile.*Firefox|Windows Phone|Opera Mini/i.test(ua)) return true;
+      return !!(window.matchMedia && matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600);
+    } catch (e) {
+      return false;
+    }
+  })();
+  function openGamesOverview() {
+    var old = document.querySelector(".picker.govp");
+    if (old) old.remove();
+    var ready = GAMES.filter(g => !g.soon),
+      soon = GAMES.filter(g => g.soon);
+    var close = () => {
+      box.remove();
+      document.removeEventListener("keydown", esc);
+      var b = $("#goGames");
+      if (b) b.focus();
+    };
+    var esc = e => {
+      if (e.key === "Escape" || e.key === "Backspace") close();
+    };
+    var box = h("div", {
+      class: "picker govp",
+      onclick: e => {
+        if (e.target === box) close();
+      }
+    }, h("div", {
+      class: "picker-box gov",
+      role: "dialog",
+      "aria-label": "Dostępne gry"
+    }, h("header", {}, h("h3", {
+      text: `Dostępne gry (${ready.length})`
+    }), h("button", {
+      class: "btn",
+      type: "button",
+      id: "govClose",
+      onclick: close,
+      text: "Zamknij"
+    })), h("div", {
+      class: "gov-list"
+    }, ready.map(g => {
+      var c = gameCard(g.id);
+      c.classList.add("on");
+      return h("div", {
+        class: "gov-item"
+      }, c, h("div", {}, h("b", {
+        text: g.name
+      }), h("p", {
+        text: g.desc
+      }), h("small", {
+        text: g.meta
+      })));
+    })), soon.length ? h("p", {
+      class: "gov-soon",
+      text: "Wkrótce: " + soon.map(g => g.name).join(", ")
+    }) : null));
+    document.body.append(box);
+    document.addEventListener("keydown", esc);
+    var cb = $("#govClose");
+    if (cb) cb.focus();
+  }
   function initStart() {
+    if (IS_PHONE) document.body.classList.add("isphone");
+    $("#goGames").onclick = openGamesOverview;
     var p = $("#parade");
     p.textContent = "";
     AV.forEach((_, i) => p.append(avEl(i)));
@@ -6404,6 +6743,12 @@ Impreza | drętwa | legendarna`
       limit: 90,
       bots: 0
     },
+    cu: {
+      pack: "demo",
+      rounds: 10,
+      time: 30,
+      chaos: "duzo"
+    },
     au: {
       m: true,
       mv: 60,
@@ -6455,6 +6800,9 @@ Impreza | drętwa | legendarna`
         phase: "setup"
       },
       targ: {
+        phase: "setup"
+      },
+      cu: {
         phase: "setup"
       },
       cues: [],
@@ -6530,6 +6878,10 @@ Impreza | drętwa | legendarna`
     if (!_S.pm) _S.pm = {
       phase: "setup"
     };
+    if (!_S.cu) _S.cu = {
+      phase: "setup"
+    };
+    _S.cu.run = false;
     setupHostUi();
     hostNet();
     renderHost();
@@ -6679,12 +7031,20 @@ Impreza | drętwa | legendarna`
       if (_ph6 === "table") return [B, .5];
       return ["theme", _ph6 === "final" ? .45 : 1];
     }
-    if (app === "mys") {
-      var _ph7 = _S.mys.phase;
-      if (_ph7 === "guess") return [B, .8];
-      if (_ph7 === "hint") return [B, .35];
-      if (_ph7 === "reveal") return [B, .25];
+    if (app === "cu") {
+      var z = _S.cu,
+        _ph7 = z.phase;
+      if (_ph7 === "run") return [B, z.run ? 1 : .35];
+      if (_ph7 === "twist") return [B, .55];
+      if (_ph7 === "reveal") return [B, .3];
       return ["theme", _ph7 === "final" ? .45 : 1];
+    }
+    if (app === "mys") {
+      var _ph8 = _S.mys.phase;
+      if (_ph8 === "guess") return [B, .8];
+      if (_ph8 === "hint") return [B, .35];
+      if (_ph8 === "reveal") return [B, .25];
+      return ["theme", _ph8 === "final" ? .45 : 1];
     }
     return ["theme", 1];
   }
@@ -6696,6 +7056,7 @@ Impreza | drętwa | legendarna`
     if (_S.app === "kal" && _S.kal.phase === "run") return [Math.round(_S.kal.t), !!_S.kal.run, "k" + _S.kal.turns];
     if (_S.app === "targ" && _S.targ.phase === "offers" && _S.targ.limit) return [Math.round(_S.targ.t), !!_S.targ.run, "t" + _S.targ.r];
     if (_S.app === "quiz" && _S.quiz.phase === "q") return [Math.round(_S.quiz.t), !!_S.quiz.run, "q" + _S.quiz.qi];
+    if (_S.app === "cu" && _S.cu.phase === "run") return [Math.round(_S.cu.t), !!_S.cu.run, "c" + _S.cu.ri];
     if (_S.app === "pm" && (_S.pm.phase === "write" && _S.pm.run || _S.pm.phase === "review" && _S.pm.vt && _S.pm.run)) return [Math.round(_S.pm.t), true, "p" + _S.pm.r + _S.pm.phase + (_S.pm.c || 0)];
     if (_S.app === "mys" && (_S.mys.phase === "hint" || _S.mys.phase === "guess") && _S.mys.run) return [Math.round(_S.mys.t), true, "m" + _S.mys.r + _S.mys.phase];
     return null;
@@ -6806,7 +7167,7 @@ Impreza | drętwa | legendarna`
   }
   function phoneAction(idx, a) {
     var _a$v, _S$kal$turns, _a$v2;
-    if (a.k === "ans" && _S.app === "quiz") quizAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "vote" && _S.app === "kzn") kznVote(idx, String(a.q), int(a.v, -1));else if (a.k === "mysH" && _S.app === "mys") mysHint(idx, String(a.q), String((_a$v = a.v) !== null && _a$v !== void 0 ? _a$v : ""));else if (a.k === "mysG" && _S.app === "mys") mysGuess(idx, String(a.q), int(a.v, -1));else if ((a.k === "pmA" || a.k === "pmS") && _S.app === "pm") pmAnswers(idx, String(a.q), a.v, a.k === "pmS");else if (a.k === "pmV" && _S.app === "pm") pmVote(idx, String(a.q), a.v);else if (a.k === "kal" && _S.app === "kal" && String(a.q) === String((_S$kal$turns = _S.kal.turns) !== null && _S$kal$turns !== void 0 ? _S$kal$turns : 0) && idx === kalPerf()) {
+    if (a.k === "ans" && _S.app === "quiz") quizAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "cuB" && _S.app === "cu") cuBuzz(idx, String(a.q));else if (a.k === "cuA" && _S.app === "cu") cuAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "vote" && _S.app === "kzn") kznVote(idx, String(a.q), int(a.v, -1));else if (a.k === "mysH" && _S.app === "mys") mysHint(idx, String(a.q), String((_a$v = a.v) !== null && _a$v !== void 0 ? _a$v : ""));else if (a.k === "mysG" && _S.app === "mys") mysGuess(idx, String(a.q), int(a.v, -1));else if ((a.k === "pmA" || a.k === "pmS") && _S.app === "pm") pmAnswers(idx, String(a.q), a.v, a.k === "pmS");else if (a.k === "pmV" && _S.app === "pm") pmVote(idx, String(a.q), a.v);else if (a.k === "kal" && _S.app === "kal" && String(a.q) === String((_S$kal$turns = _S.kal.turns) !== null && _S$kal$turns !== void 0 ? _S$kal$turns : 0) && idx === kalPerf()) {
       if (a.v === "ok") kalHit();else if (a.v === "skip") kalSkip();else if (a.v === "start" && _S.kal.phase === "turn") kalGo();
     } else if (a.k === "floor" && _S.app === "floor" && autoMode()) floorPhone(idx, String(a.q), int(a.v, -99));else if (a.k === "ank" && _S.app === "ank") ankGuess(idx, String(a.q), String((_a$v2 = a.v) !== null && _a$v2 !== void 0 ? _a$v2 : ""));else if (a.k === "targ" && _S.app === "targ" && _S.targ.players) targAction(tByName(_S.roster[idx].name), String(a.q), a.v);
   }
@@ -6975,9 +7336,19 @@ Impreza | drętwa | legendarna`
           _T = _S.cfg.quiz.time * 1000;
         bots.forEach(i => plan("q" + qk + ":" + i, rnd(1500, Math.max(2500, _T * .85)), () => act(i, "ans", qk, Math.random() < .6 ? q.ok : Math.floor(Math.random() * q.a.length))));
       }
+    } else if (app === "cu") {
+      var _z = _S.cu;
+      if (_z.list && _z.phase === "run" && _z.run) {
+        var k = cuKey(),
+          Tm = _z.T;
+        bots.forEach(i => {
+          if (!cuCan(i)) return;
+          if (_z.opts) plan("cu" + k + ":" + i, rnd(1500, Math.max(2500, Tm * .8)), () => act(i, "cuA", k, Math.random() < .6 ? _z.ok : Math.floor(Math.random() * _z.opts.length)));else plan("cb" + k + ":" + i + ":" + _z.lock.length, rnd(2000, Math.max(3000, Tm * .7)), () => act(i, "cuB", k, 1));
+        });
+      }
     } else if (app === "kzn") {
-      var _z = _S.kzn;
-      if (_z.phase === "point") {
+      var _z2 = _S.kzn;
+      if (_z2.phase === "point") {
         var vk = kznKey();
         bots.forEach(i => plan("v" + vk + ":" + i, rnd(1500, 7000), () => {
           var o = _S.roster.map((_, k) => k).filter(k => k !== i);
@@ -6987,15 +7358,15 @@ Impreza | drętwa | legendarna`
     } else if (app === "pm") {
       pmBots(bots, plan, act, rnd, pick);
     } else if (app === "mys") {
-      var _z2 = _S.mys;
-      if (!_z2.cards) return;
-      var k = mysKey();
-      if (_z2.phase === "hint" && isBot(_z2.tp)) plan("mh" + k, rnd(3000, 6000), () => {
-        var s = mysBotHint(_z2.card || {}, _z2.tg);
-        if (s) act(_z2.tp, "mysH", k, s);else mysReveal();
+      var _z3 = _S.mys;
+      if (!_z3.cards) return;
+      var _k = mysKey();
+      if (_z3.phase === "hint" && isBot(_z3.tp)) plan("mh" + _k, rnd(3000, 6000), () => {
+        var s = mysBotHint(_z3.card || {}, _z3.tg);
+        if (s) act(_z3.tp, "mysH", _k, s);else mysReveal();
       });
-      if (_z2.phase === "guess") bots.forEach(i => {
-        if (i !== _z2.tp) plan("mg" + k + ":" + i, rnd(2500, 9000), () => act(i, "mysG", k, mysBotGuess(_z2.card || {}, _z2.hint, _z2.tg)));
+      if (_z3.phase === "guess") bots.forEach(i => {
+        if (i !== _z3.tp) plan("mg" + _k + ":" + i, rnd(2500, 9000), () => act(i, "mysG", _k, mysBotGuess(_z3.card || {}, _z3.hint, _z3.tg)));
       });
     } else if (app === "ank") {
       var a = _S.ank;
@@ -7178,7 +7549,7 @@ Impreza | drętwa | legendarna`
     if (_S.app === "floor") {
       Object.assign(msg, floorPayload());
       msg.ros = [];
-    } else if (_S.app === "kal") msg.g = kalPayload();else if (_S.app === "ank") msg.g = ankPayload();else if (_S.app === "quiz") msg.g = quizPayload();else if (_S.app === "kzn") msg.g = kznPayload();else if (_S.app === "mys") msg.g = mysPayload();else if (_S.app === "pm") msg.g = pmPayload();else if (_S.app === "targ") {
+    } else if (_S.app === "kal") msg.g = kalPayload();else if (_S.app === "ank") msg.g = ankPayload();else if (_S.app === "quiz") msg.g = quizPayload();else if (_S.app === "kzn") msg.g = kznPayload();else if (_S.app === "mys") msg.g = mysPayload();else if (_S.app === "pm") msg.g = pmPayload();else if (_S.app === "cu") msg.g = cuPayload();else if (_S.app === "targ") {
       msg.g = targPayload();
       msg.ros = [];
     }
@@ -7375,7 +7746,7 @@ Impreza | drętwa | legendarna`
     if (!_S) return;
     var ch = false;
     botsTick();
-    if (_S.app === "floor") ch = floorTick(dt);else if (_S.app === "kal") ch = kalTick(dt);else if (_S.app === "quiz") ch = quizTick(dt);else if (_S.app === "kzn") ch = kznTick(dt);else if (_S.app === "mys") ch = mysTick(dt);else if (_S.app === "pm") ch = pmTick(dt);else if (_S.app === "ank") ch = ankTick(dt);else if (_S.app === "targ") ch = targTick(dt);
+    if (_S.app === "floor") ch = floorTick(dt);else if (_S.app === "kal") ch = kalTick(dt);else if (_S.app === "quiz") ch = quizTick(dt);else if (_S.app === "kzn") ch = kznTick(dt);else if (_S.app === "mys") ch = mysTick(dt);else if (_S.app === "pm") ch = pmTick(dt);else if (_S.app === "cu") ch = cuTick(dt);else if (_S.app === "ank") ch = ankTick(dt);else if (_S.app === "targ") ch = targTick(dt);
     if (ch) changed();else paintLive();
   }
   var liveEls = null;
@@ -7640,7 +8011,7 @@ Impreza | drętwa | legendarna`
       live = g && gameInProgress(_S.app);
     var ctrl = [];
     if (g) {
-      var pz = _S.app === "floor" && _S.floor.phase === "duel" && _S.floor.duel ? [fToggle, _S.floor.duel.run] : _S.app === "kal" && _S.kal.phase === "run" ? [kalGo, _S.kal.run] : _S.app === "quiz" && _S.quiz.phase === "q" && _S.quiz.t > 0 ? [quizToggle, _S.quiz.run] : null;
+      var pz = _S.app === "floor" && _S.floor.phase === "duel" && _S.floor.duel ? [fToggle, _S.floor.duel.run] : _S.app === "kal" && _S.kal.phase === "run" ? [kalGo, _S.kal.run] : _S.app === "quiz" && _S.quiz.phase === "q" && _S.quiz.t > 0 ? [quizToggle, _S.quiz.run] : _S.app === "cu" && _S.cu.phase === "run" && _S.cu.t > 0 && _S.cu.pick == null && !autoMode() ? [cuToggle, _S.cu.run] : null;
       if (pz) ctrl.push(h("button", {
         class: "btn",
         text: pz[1] ? "Pauza" : "Wznów",
@@ -7836,7 +8207,8 @@ Impreza | drętwa | legendarna`
       kzn: kznStart,
       mys: mysStart,
       pm: pmStart,
-      targ: targStart
+      targ: targStart,
+      cu: cuStart
     })[id]();
     if (!_S[id] || _S[id].phase === "setup") {
       _S.app = prev;
@@ -7985,6 +8357,14 @@ Impreza | drętwa | legendarna`
       }, h("b", {
         text: "Kurier"
       }), h("i"), h("i"), h("i")));
+    } else if (id === "cu") {
+      t.append(h("div", {
+        class: "tcu"
+      }, "🦒", h("i", {}, Array.from({
+        length: 12
+      }, (_, i) => h("b", {
+        class: [1, 5, 6, 10].includes(i) ? "o" : ""
+      })))), avEl(6, "ta"));
     } else if (id === "kzn") {
       t.append(h("div", {
         class: "tkto",
@@ -8010,6 +8390,11 @@ Impreza | drętwa | legendarna`
       mix: "mix kategorii",
       imp: "kategorie imprezowe"
     }[c.mix] || "mix kategorii", `${c.n} ${plural(c.n, "kategoria", "kategorie", "kategorii")}${c.keep ? " (stałe)" : " co rundę"}`, `${c.rounds} ${plural(c.rounds, "runda", "rundy", "rund")} · ${c.rt} s`, c.hard ? "z trudnymi literami" : "bez trudnych liter"];
+    if (id === "cu") return [`obrazki: ${packName(C.cu, c.pack)}`, `${c.rounds} ${plural(c.rounds, "runda", "rundy", "rund")}`, `${c.time} s na obrazek`, {
+      duzo: "dużo plot twistów",
+      malo: "trochę plot twistów",
+      off: "bez plot twistów"
+    }[c.chaos] || "plot twisty"];
     if (id === "targ") return [`${c.rounds} ${plural(c.rounds, "runda", "rundy", "rund")}`, `oferty: ${{
       "90": "90 s",
       "180": "3 min",
@@ -8533,6 +8918,32 @@ Impreza | drętwa | legendarna`
         text: `Wyłączność ${PMC.punkty.unikalna} pkt · przedruk ${PMC.punkty.powtorzona} · jedyny reporter w dziale ${PMC.punkty.jedyna_w_kategorii} · gwiazdka +${PMC.punkty.gwiazdka} · FAKE NEWS, gdy odrzuci więcej niż ${Math.round(PMC.progi.odrzucenie * 100)}% pozostałych · po STOP zostaje ${PMC.progi.sekundy_po_stop} s`
       })));
       if (n < 3) err = "Potrzeba co najmniej 3 graczy.";
+    } else if (id === "cu") {
+      var items = parseCu(packText(C.cu, cfg.pack)).length;
+      var segC = h("div", {
+        class: "seg wide",
+        style: "grid-template-columns:repeat(3,1fr)"
+      }, [["duzo", "Dużo"], ["malo", "Trochę"], ["off", "Bez"]].map(([v, l]) => h("button", {
+        type: "button",
+        "aria-pressed": cfg.chaos === v ? "true" : "false",
+        text: l,
+        onclick: () => {
+          cfg.chaos = v;
+          changed();
+        }
+      })));
+      var pk = packPicker(id, C.cu);
+      pk.onchange = () => {
+        cfg.pack = pk.value;
+        changed();
+      };
+      groups.push(sgroup("Obrazki", null, srow("Pakiet", pk, `${items} ${plural(items, "obrazek", "obrazki", "obrazków")} · swoje dodasz w zakładce Treści`)), sgroup("Rozgrywka", null, srow("Liczba rund", stepper("cuR", cfg.rounds, 3, 20, 1, "", v => cfg.rounds = v)), srow("Czas na obrazek", optSeg("cuT", "Czas na obrazek", [20, 30, 45, 60], cfg.time, " s", v => cfg.time = v))), sgroup("Plot twisty", null, h("div", {
+        class: "sgroup-pad"
+      }, segC, h("p", {
+        class: "hint",
+        text: "Pół czasu, podwójne punkty, pojedynek 1 na 1, wyścig z malejącymi punktami, złodziej punktów, obrazek do góry nogami, migawka… Ostatnia runda jest złota."
+      }))));
+      if (vipMode()) err = "Czas ucieka potrzebuje prowadzącego, który widzi odpowiedzi i zalicza je na głos. Niech ktoś dołączy jako „Tylko prowadzę” albo przełącz się na prowadzenie: menu ☰ → Mój tryb.";else if (n < 2) err = "Potrzeba co najmniej 2 graczy.";else if (!items) err = "Ten pakiet jest pusty – dodaj obrazki w zakładce Treści albo wybierz „Demo – emoji”.";
     } else if (id === "targ") {
       var segOf = (key, opts) => h("div", {
         class: "seg wide",
@@ -8666,21 +9077,26 @@ Impreza | drętwa | legendarna`
           text: `${zl(tp(i).money)} · ${(_tp$pts = tp(i).pts) !== null && _tp$pts !== void 0 ? _tp$pts : 0} pkt`
         }));
       }))];
+    } else if (id === "cu") {
+      var _b = cuBoard().filter(x => R[x[0]]);
+      body = [h("h3", {
+        text: _b.length && _b[0][1] > 0 ? `Wygrywa ${nm(_b[0][0])}` : "Nikt nie zdobył punktów"
+      }), _b.length ? list(_b.slice(0, 12).map(([i, p]) => [i, `${p} pkt`])) : null];
     } else if (id === "kzn") {
       var r = kznRank().filter(x => R[x[0]]);
       body = [h("h3", {
         text: r.length ? `Najwięcej tytułów: ${nm(r[0][0])}` : "Nikt nie zebrał tytułów"
       }), r.length ? list(r) : null];
     } else if (id === "pm") {
-      var _b = pmBoard();
+      var _b2 = pmBoard();
       body = [h("h3", {
-        text: _b.length ? `Zwycięzca wydania: ${nm(_b[0][0])}` : "Brak wyników"
-      }), _b.length ? list(_b.slice(0, 12).map(([i, p]) => [i, `${p} pkt`])) : null];
+        text: _b2.length ? `Zwycięzca wydania: ${nm(_b2[0][0])}` : "Brak wyników"
+      }), _b2.length ? list(_b2.slice(0, 12).map(([i, p]) => [i, `${p} pkt`])) : null];
     } else if (id === "mys") {
-      var _b2 = mysBoard();
+      var _b3 = mysBoard();
       body = [h("h3", {
-        text: _b2.length ? `Najlepiej czyta w myślach: ${nm(_b2[0][0])}` : "Brak wyników"
-      }), _b2.length ? list(_b2.slice(0, 12).map(([i, p]) => [i, `${p} pkt`])) : null, h("p", {
+        text: _b3.length ? `Najlepiej czyta w myślach: ${nm(_b3[0][0])}` : "Brak wyników"
+      }), _b3.length ? list(_b3.slice(0, 12).map(([i, p]) => [i, `${p} pkt`])) : null, h("p", {
         class: "hint",
         text: "Najmniej punktów wygrywa."
       })];
@@ -8769,7 +9185,8 @@ Impreza | drętwa | legendarna`
       kzn: hostKzn,
       mys: hostMys,
       pm: hostPm,
-      targ: hostTarg
+      targ: hostTarg,
+      cu: hostCu
     })[id](root);
   }
   function gameInProgress(id) {
@@ -8829,6 +9246,7 @@ Impreza | drętwa | legendarna`
     if (_S.floor.duel) _S.floor.duel.run = false;
     _S.kal.run = false;
     _S.quiz.run = false;
+    if (_S.cu) _S.cu.run = false;
   }
   function endGame(id) {
     stopTimers();
@@ -8868,7 +9286,7 @@ Impreza | drętwa | legendarna`
   }
   function resetGames() {
     stopTimers();
-    ["floor", "kal", "ank", "quiz", "kzn", "mys", "pm", "targ"].forEach(id => _S[id] = {
+    ["floor", "kal", "ank", "quiz", "kzn", "mys", "pm", "targ", "cu"].forEach(id => _S[id] = {
       phase: "setup"
     });
     _S.app = "menu";
@@ -11082,6 +11500,874 @@ Impreza | drętwa | legendarna`
       onclick: quizReveal,
       text: "Nikt nie wie – odkryj"
     })));
+  }
+  var cufid = 0;
+  function cuPlan(R, chaos, n) {
+    var prob = chaos === "duzo" ? .75 : chaos === "malo" ? .35 : 0;
+    var pool = ["x2", "half", "speed", "duel", "all", "risk", "steal", "flip", "blink", "glance", "under"].filter(k => !(k === "duel" && n < 3) && !(k === "under" && n < 4));
+    var out = [];
+    var prev = "";
+    var _loop = function _loop(r) {
+      var k = "norm";
+      if (r === R - 1 && prob > 0 && R > 2) k = "gold";else if (r > 0 && Math.random() < prob) {
+        var ok = pool.filter(x => x !== prev && !(r < 2 && (x === "steal" || x === "under")));
+        if (ok.length) k = ok[Math.floor(Math.random() * ok.length)];
+      }
+      out.push(k);
+      prev = k;
+    };
+    for (var r = 0; r < R; r++) {
+      _loop(r);
+    }
+    return out;
+  }
+  function cuStart() {
+    var cfg = _S.cfg.cu,
+      all = parseCu(packText(C.cu, cfg.pack)),
+      n = _S.roster.length;
+    if (!all.length || n < 2 || vipMode()) return;
+    var list = shuffle(all).slice(0, Math.min(cfg.rounds, all.length));
+    _S.cu = {
+      phase: "twist",
+      list,
+      plan: cuPlan(list.length, cfg.chaos, n),
+      ri: 0,
+      pts: {},
+      key: Math.random().toString(36).slice(2, 7)
+    };
+    cuRound();
+    newBattle();
+    cue("gamestart");
+    changed();
+  }
+  var cuQ = () => _S.cu.list[_S.cu.ri];
+  var cuTw = () => CU_TW[_S.cu.tw] || CU_TW.norm;
+  var cuKey = () => _S.cu.key + ":" + _S.cu.ri;
+  function cuBoard() {
+    var p = _S.cu && _S.cu.pts || {};
+    return _S.roster.map((_, i) => [i, p[i] || 0]).sort((a, b) => b[1] - a[1]);
+  }
+  function cuRound() {
+    var z = _S.cu,
+      cfg = _S.cfg.cu;
+    z.tw = z.plan[z.ri] || "norm";
+    z.rs = CU_REV[Math.floor(Math.random() * CU_REV.length)];
+    z.sd = Math.floor(Math.random() * 1e6);
+    z.T = Math.round(cfg.time * 1000 * (CU_TW[z.tw].tm || 1));
+    z.t = z.T;
+    z.run = false;
+    z.twT = 3800;
+    z.q = [];
+    z.pick = null;
+    z.lock = [];
+    z.gain = {};
+    z.win = [];
+    z.ans = {};
+    z.fl = null;
+    z.wasRun = false;
+    z.stole = null;
+    z.duel = null;
+    z.under = null;
+    z.aAct = null;
+    var b = cuBoard();
+    if (z.tw === "duel") {
+      var top = b[0],
+        low = b[b.length - 1];
+      z.duel = top && low && top[1] > low[1] ? [top[0], low[0]] : shuffle(_S.roster.map((_, i) => i)).slice(0, 2);
+    }
+    if (z.tw === "under") z.under = b.slice(b.length - Math.max(1, Math.floor(b.length / 2))).map(x => x[0]);
+    if (autoMode()) {
+      var q = cuQ(),
+        good = cuShow(q.ans),
+        seen = new Set([normTxt(good)]),
+        other = [];
+      shuffle(parseCu(packText(C.cu, cfg.pack))).forEach(x => {
+        var a = cuShow(x.ans),
+          k = normTxt(a);
+        if (!seen.has(k) && other.length < 3) {
+          seen.add(k);
+          other.push(a);
+        }
+      });
+      z.opts = shuffle([good, ...other]);
+      z.ok = z.opts.indexOf(good);
+    } else {
+      z.opts = null;
+      z.ok = -1;
+    }
+    cue("choose");
+  }
+  var cuCan = i => {
+    var z = _S.cu;
+    return !!_S.roster[i] && !z.lock.includes(i) && !(z.duel && !z.duel.includes(i)) && !(z.tw === "all" && z.win.includes(i));
+  };
+  function cuPts(i, t) {
+    var z = _S.cu,
+      tm = t == null ? z.t : t;
+    var p = z.tw === "speed" ? Math.max(1, Math.ceil(10 * tm / Math.max(1, z.T))) : cuTw().p;
+    if (z.under && z.under.includes(i)) p *= 2;
+    return p;
+  }
+  function cuAdd(i, p) {
+    var z = _S.cu;
+    z.pts[i] = (z.pts[i] || 0) + p;
+    z.gain[i] = (z.gain[i] || 0) + p;
+  }
+  function cuSteal(i) {
+    var z = _S.cu,
+      b = cuBoard().filter(x => x[0] !== i);
+    if (!b.length || b[0][1] <= 0) return;
+    var v = b[0][0],
+      s = Math.min(3, b[0][1]);
+    cuAdd(v, -s);
+    z.stole = [i, v, s];
+  }
+  function cuGo() {
+    var z = _S.cu;
+    if (z.phase !== "twist") return;
+    z.phase = "run";
+    z.run = true;
+    cue("start");
+    changed();
+  }
+  function cuToggle() {
+    var z = _S.cu;
+    if (z.phase !== "run" || z.pick != null || z.t <= 0) return;
+    z.run = !z.run;
+    changed();
+  }
+  function cuPick(i) {
+    var z = _S.cu;
+    if (z.phase !== "run" || z.pick != null || !cuCan(i)) return false;
+    z.pick = i;
+    z.q = z.q.filter(x => x !== i);
+    if (z.run) {
+      z.wasRun = true;
+      z.run = false;
+    }
+    cue("choose");
+    changed();
+    return true;
+  }
+  function cuPull() {
+    var z = _S.cu;
+    while (z.pick == null && z.q.length) {
+      var i = z.q.shift();
+      if (cuCan(i) && cuPick(i)) return true;
+    }
+    return false;
+  }
+  function cuBuzz(i, key) {
+    var z = _S.cu;
+    if (z.phase !== "run" || z.opts || key !== cuKey() || !cuCan(i) || z.q.includes(i) || z.pick === i) return;
+    z.q.push(i);
+    cue("join");
+    if (z.pick == null && cuPull()) return;
+    changed();
+  }
+  function cuResume() {
+    var z = _S.cu;
+    if (z.pick == null && !cuPull() && z.wasRun && z.t > 0) {
+      z.run = true;
+      z.wasRun = false;
+    }
+  }
+  function cuJudge(ok) {
+    var z = _S.cu,
+      i = z.pick;
+    if (z.phase !== "run" || i == null) return;
+    z.pick = null;
+    if (ok) {
+      var p = cuPts(i);
+      cuAdd(i, p);
+      z.win.push(i);
+      if (z.tw === "steal") cuSteal(i);
+      z.fl = {
+        t: "ok",
+        i,
+        p,
+        id: ++cufid
+      };
+      cue("ok");
+      if (z.tw !== "all" || !_S.roster.some((_, k) => cuCan(k))) {
+        cuReveal();
+        return;
+      }
+    } else {
+      z.lock.push(i);
+      var m = z.tw === "risk" ? CU_TW.risk.miss : 0;
+      if (m) cuAdd(i, -m);
+      z.fl = {
+        t: "bad",
+        i,
+        p: -m,
+        id: ++cufid
+      };
+      cue("pass");
+      if (!_S.roster.some((_, k) => cuCan(k))) {
+        cuReveal();
+        return;
+      }
+    }
+    cuResume();
+    changed();
+  }
+  function cuCancel() {
+    var z = _S.cu;
+    if (z.pick == null) return;
+    z.pick = null;
+    cuResume();
+    changed();
+  }
+  function cuAnswer(i, key, v) {
+    var z = _S.cu;
+    if (z.phase !== "run" || !z.opts || !z.run || key !== cuKey() || !cuCan(i) || z.ans[i] || v < 0 || v >= z.opts.length) return;
+    z.ans[i] = {
+      v,
+      t: z.t
+    };
+    cue("join");
+    if (phonesAllDone(k => !!z.ans[k] || !cuCan(k))) {
+      cuReveal();
+      return;
+    }
+    changed();
+  }
+  function cuReveal() {
+    var z = _S.cu;
+    if (z.phase !== "run" && z.phase !== "twist") return;
+    if (z.opts) {
+      var good = Object.entries(z.ans).filter(([, a]) => a.v === z.ok).sort((a, b) => b[1].t - a[1].t);
+      good.forEach(([k, a], n) => {
+        var i = +k,
+          full = cuPts(i, a.t);
+        cuAdd(i, n === 0 || z.tw === "all" || z.tw === "speed" ? full : Math.ceil(full / 2));
+        z.win.push(i);
+        if (n === 0 && z.tw === "steal") cuSteal(i);
+      });
+      if (z.tw === "risk") Object.entries(z.ans).forEach(([k, a]) => {
+        if (a.v !== z.ok) cuAdd(+k, -CU_TW.risk.miss);
+      });
+    }
+    z.phase = "reveal";
+    z.run = false;
+    z.pick = null;
+    z.q = [];
+    cue(z.win.length ? "ok" : "pass");
+    changed();
+  }
+  function cuNext() {
+    var z = _S.cu;
+    if (z.phase !== "reveal") return;
+    z.ri++;
+    if (z.ri >= z.list.length) {
+      z.phase = "final";
+      cue("champion");
+    } else {
+      z.phase = "twist";
+      cuRound();
+    }
+    changed();
+  }
+  function cuTick(dt) {
+    var z = _S.cu;
+    if (!z.list) return false;
+    if (z.phase === "twist") {
+      z.twT -= dt;
+      if (z.twT <= 0) cuGo();
+      return false;
+    }
+    if (autoMode()) {
+      autoKey(z, z.phase + ":" + z.ri);
+      if (!z.aAct && z.phase === "reveal") autoSet(z, "next", 6500);
+      if (autoStep(z, dt) === "next" && z.phase === "reveal") {
+        cuNext();
+        return false;
+      }
+    }
+    if (z.phase === "run" && z.run) {
+      z.t -= dt;
+      if (z.t <= 0) {
+        z.t = 0;
+        z.run = false;
+        cue("timeout");
+        cuReveal();
+      }
+    }
+    return false;
+  }
+  function cuPayload() {
+    var z = _S.cu;
+    if (!z.list) return {
+      ph: z.phase || "setup"
+    };
+    var lb = cuBoard().slice(0, 12);
+    if (z.phase === "final") return {
+      ph: "final",
+      lb
+    };
+    var q = cuQ(),
+      rv = z.phase === "reveal";
+    var o = {
+      ph: z.phase,
+      ri: z.ri + 1,
+      R: z.list.length,
+      tw: z.tw,
+      rs: z.rs,
+      sd: z.sd,
+      T: z.T,
+      t: Math.round(z.t),
+      run: !!z.run,
+      img: clamp(q.img, 300),
+      pick: z.pick,
+      qu: z.q.slice(0, 6),
+      lock: z.lock.slice(0, 12),
+      duel: z.duel,
+      un: z.under,
+      lb,
+      key: cuKey(),
+      f: z.fl,
+      au: !!z.opts
+    };
+    if (z.opts) {
+      o.op = z.opts.map(x => clamp(x, 40));
+      o.an = Object.keys(z.ans).map(Number);
+    }
+    if (rv) {
+      o.ans = clamp(cuShow(q.ans), 60);
+      o.ok = z.ok;
+      o.gn = Object.entries(z.gain).map(([i, g]) => [+i, g]);
+      o.win = z.win.slice(0, 12);
+      o.st = z.stole;
+      if (z.opts) o.my = Object.entries(z.ans).map(([i, a]) => [+i, a.v]);
+    }
+    return o;
+  }
+  KEYS.cu = {
+    go: () => {
+      var z = _S.cu;
+      if (z.phase === "twist") cuGo();else if (z.phase === "run") {
+        if (z.pick != null) cuJudge(true);
+      } else if (z.phase === "reveal") cuNext();
+    },
+    p: () => cuJudge(false),
+    x: () => cuJudge(false),
+    s: cuToggle
+  };
+  function hostCu(root) {
+    var z = _S.cu;
+    if (!z.list) return;
+    var q = cuQ(),
+      tw = cuTw(),
+      rv = z.phase === "reveal",
+      nm = i => (_S.roster[i] || {}).name || "?";
+    var r = h("div", {
+      class: "rail"
+    });
+    root.append(r);
+    r.append(h("div", {
+      class: "eyebrow",
+      text: `Runda ${z.ri + 1} z ${z.list.length} · ${tw.ic} ${tw.n}`
+    }), h("p", {
+      class: "hint",
+      text: tw.d + (z.duel ? ` Grają: ${nm(z.duel[0])} vs ${nm(z.duel[1])}.` : "") + (z.under ? ` Podwójnie: ${z.under.map(nm).join(", ")}.` : "")
+    }));
+    var prev = cuIsImg(q.img) ? h("img", {
+      class: "cu-hprev",
+      src: q.img,
+      alt: ""
+    }) : h("div", {
+      class: "cu-hprev em",
+      text: q.img
+    });
+    r.append(h("div", {
+      class: "cu-hans"
+    }, prev, h("div", {}, h("small", {
+      text: "Odpowiedź (widzisz tylko ty)"
+    }), h("b", {
+      text: String(q.ans).replace(/\//g, " / ")
+    }))));
+    if (z.phase === "twist") {
+      r.append(h("div", {
+        class: "row"
+      }, h("button", {
+        class: "btn primary big",
+        onclick: cuGo
+      }, "Start teraz", h("kbd", {
+        text: "Enter"
+      }))));
+      return;
+    }
+    var top = cuBoard().filter(x => x[1] !== 0).slice(0, 6);
+    var table = h("p", {
+      class: "hint",
+      text: top.length ? "Tabela: " + top.map(([i, p]) => `${nm(i)} ${p}`).join(" · ") : "Nikt jeszcze nie ma punktów."
+    });
+    if (rv) {
+      var g = Object.entries(z.gain).filter(([, v]) => v).map(([i, v]) => `${nm(+i)} ${v > 0 ? "+" : ""}${v}`);
+      r.append(h("h3", {
+        text: z.win.length ? `Zgadli: ${z.win.map(nm).join(", ")}` : "Nikt nie zgadł"
+      }), g.length ? h("p", {
+        class: "hint",
+        text: "Punkty: " + g.join(" · ") + (z.stole ? ` (złodziej zabrał ${z.stole[2]} pkt: ${nm(z.stole[1])})` : "")
+      }) : "", table, h("div", {
+        class: "row"
+      }, h("button", {
+        class: "btn primary big",
+        onclick: cuNext
+      }, z.ri + 1 >= z.list.length ? "Pokaż wyniki" : "Następna runda", h("kbd", {
+        text: "Enter"
+      }))));
+      return;
+    }
+    var clk = h("div", {
+      class: "bigclock num",
+      text: fmtS(z.t)
+    });
+    liveEls = [{
+      el: clk,
+      box: null,
+      get: () => _S.cu.t,
+      fmt: fmtS
+    }];
+    r.append(h("div", {
+      class: "row",
+      style: "align-items:baseline;gap:16px"
+    }, clk, h("span", {
+      class: "hint",
+      text: z.tw === "speed" ? "punkty spadają z każdą sekundą" : `za trafienie: ${tw.p} pkt`
+    })), table);
+    if (z.pick != null) {
+      var p = _S.roster[z.pick];
+      r.append(h("h3", {}, h("span", {
+        style: "display:inline-flex;gap:10px;align-items:center"
+      }, (() => {
+        var a = avEl(p ? p.av : 0);
+        a.style.cssText = "width:48px;height:48px";
+        return a;
+      })(), `Odpowiada: ${p ? p.name : "?"}`)), h("div", {
+        class: "row"
+      }, h("button", {
+        class: "btn ok big",
+        onclick: () => cuJudge(true)
+      }, `Dobrze +${cuPts(z.pick)}`, h("kbd", {
+        text: "Spacja"
+      })), h("button", {
+        class: "btn bad big",
+        onclick: () => cuJudge(false)
+      }, z.tw === "risk" ? `Źle −${CU_TW.risk.miss}` : "Źle", h("kbd", {
+        text: "P"
+      }))), z.q.length ? h("p", {
+        class: "hint",
+        text: "Następni w kolejce: " + z.q.map(nm).join(", ")
+      }) : "", h("div", {
+        class: "row"
+      }, h("button", {
+        class: "btn",
+        text: "Pomyłka – nikt nie odpowiada",
+        onclick: cuCancel
+      })));
+      return;
+    }
+    r.append(h("p", {
+      class: "hint",
+      text: "Gracze odpowiadają na głos. Kliknij osobę, która krzyknęła pierwsza – zegar stanie, a ty zaliczasz albo nie. Kto wciśnie „ZNAM!” w telefonie, zgłasza się sam."
+    }), h("div", {
+      class: "pgrid"
+    }, _S.roster.map((p, i) => h("button", {
+      disabled: !cuCan(i),
+      style: cuCan(i) ? "" : "opacity:.3",
+      onclick: () => cuPick(i)
+    }, avEl(p.av), h("span", {
+      text: p.name
+    }), h("small", {
+      class: "num",
+      style: "color:var(--amber)",
+      text: String(z.pts[i] || 0) + (z.win.includes(i) ? " ✓" : "")
+    })))), h("div", {
+      class: "row"
+    }, h("button", {
+      class: "btn",
+      onclick: cuToggle,
+      disabled: z.t <= 0
+    }, z.run ? "Pauza" : "Wznów", h("kbd", {
+      text: "S"
+    })), h("button", {
+      class: "btn",
+      onclick: cuReveal,
+      text: z.tw === "all" && z.win.length ? "Koniec rundy – odsłoń" : "Nikt nie zgadł – odsłoń"
+    })));
+  }
+  function cuRng(seed) {
+    var s = seed >>> 0 || 1;
+    return () => {
+      s = Math.imul(s, 1664525) + 1013904223 >>> 0;
+      return s / 4294967296;
+    };
+  }
+  function tvCu(st) {
+    var g = T.g || {},
+      ph = g.ph;
+    if (ph === "setup") {
+      st.append(intro("cu"));
+      return;
+    }
+    var lbAll = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]);
+    if (ph === "final") {
+      var lb = lbAll,
+        w = lb.length && int(lb[0][1], 0) > 0 ? int(lb[0][0], 0) : -1;
+      st.append(h("div", {
+        class: "kzn",
+        style: "gap:2.4vh"
+      }, w >= 0 ? h("div", {
+        class: "win",
+        style: "display:grid;gap:1vh;justify-items:center"
+      }, h("small", {
+        text: "Czas ucieka wygrywa"
+      }), (() => {
+        var a = avEl(tvAv(w));
+        a.style.cssText = "width:20vh;height:20vh;animation:winjump .7s ease-in-out infinite alternate";
+        return a;
+      })(), h("div", {
+        class: "q",
+        style: `font-size:10vh;color:${pcol(w)}`,
+        text: tvName(w)
+      })) : null, lb.length ? h("div", {
+        class: "rank"
+      }, lb.slice(0, 6).map((x, i) => {
+        var pi = int(x[0], 0);
+        return h("div", {}, h("span", {
+          class: "p",
+          text: String(i + 1)
+        }), avEl(tvAv(pi)), h("b", {
+          style: `color:${pcol(pi)}`,
+          text: tvName(pi)
+        }), h("i", {
+          class: "num",
+          text: String(int(x[1], 0))
+        }));
+      })) : h("div", {
+        class: "q",
+        style: "font-size:7vh",
+        text: "Nikt nie zdobył punktów"
+      })));
+      return;
+    }
+    var tw = CU_TW[g.tw] || CU_TW.norm,
+      rv = ph === "reveal",
+      run = ph === "run";
+    var gain = {};
+    (Array.isArray(g.gn) ? g.gn : []).forEach(x => {
+      if (Array.isArray(x)) gain[int(x[0], -1)] = int(x[1], 0);
+    });
+    var un = new Set((Array.isArray(g.un) ? g.un : []).map(x => int(x, -1))),
+      du = Array.isArray(g.duel) ? g.duel.map(x => int(x, -1)) : null;
+    var lock = new Set((Array.isArray(g.lock) ? g.lock : []).map(x => int(x, -1))),
+      an = new Set((Array.isArray(g.an) ? g.an : []).map(x => int(x, -1)));
+    var side = tvSideTable(rv ? "Tabela po rundzie" : "Tabela", lbAll.map(x => {
+      var pi = int(x[0], 0),
+        gv = gain[pi] || 0;
+      var tag = rv ? gv ? [(gv > 0 ? "+" : "") + gv, gv > 0 ? "up" : ""] : ["", ""] : lock.has(pi) ? ["✗", ""] : du && !du.includes(pi) ? ["–", ""] : an.has(pi) ? ["✓", "ok"] : un.has(pi) ? ["×2", "ok"] : ["", ""];
+      return [pi, int(x[1], 0), tag[0], tag[1], rv && gv > 0];
+    }));
+    var nmL = a => a.map(i => tvName(i)).join(", ");
+    var extra = du && du.length === 2 ? h("div", {
+      class: "cu-duel"
+    }, avEl(tvAv(du[0])), h("b", {
+      style: `color:${pcol(du[0])}`,
+      text: tvName(du[0])
+    }), h("span", {
+      text: "⚔️"
+    }), h("b", {
+      style: `color:${pcol(du[1])}`,
+      text: tvName(du[1])
+    }), avEl(tvAv(du[1]))) : un.size ? h("p", {
+      class: "cu-note",
+      text: `Za podwójne grają: ${nmL([...un])}`
+    }) : null;
+    if (ph === "twist") {
+      var _main = tvGame(st, {
+        info: `Runda ${int(g.ri, 1)} / ${int(g.R, 1)}`,
+        sub: "Czas ucieka",
+        status: "Za chwilę start…",
+        side
+      });
+      _main.append(h("div", {
+        class: "cu-twist" + (g.tw === "norm" ? " calm" : "")
+      }, h("small", {
+        text: g.tw === "norm" ? `Runda ${int(g.ri, 1)}` : "Plot twist!"
+      }), h("div", {
+        class: "ic",
+        text: tw.ic
+      }), h("b", {
+        text: tw.n
+      }), h("p", {
+        text: tw.d
+      }), extra));
+      return;
+    }
+    var win = (Array.isArray(g.win) ? g.win : []).map(x => int(x, -1)).filter(i => T.ros[i]);
+    var main = tvGame(st, {
+      info: `Runda ${int(g.ri, 1)} / ${int(g.R, 1)}`,
+      sub: `${tw.ic} ${tw.n}`,
+      clock: run ? {
+        get: liveMs,
+        run: !!g.run
+      } : null,
+      status: rv ? win.length ? `✓ ${nmL(win.slice(0, 3))}` : "Nikt nie zgadł" : null,
+      statusCls: win.length ? "ok" : "",
+      side
+    });
+    var img = String(g.img || ""),
+      isImg = cuIsImg(img);
+    var pic = isImg ? h("img", {
+      class: "cu-pic",
+      src: img,
+      alt: "",
+      draggable: "false"
+    }) : h("div", {
+      class: "cu-pic em",
+      text: img || "?"
+    });
+    var inner = h("div", {
+      class: "cu-inner" + (g.tw === "flip" && !rv ? " flip" : "")
+    }, pic);
+    var rs = rv ? "none" : String(g.rs || "tiles"),
+      frame = h("div", {
+        class: "cu-frame"
+      }, inner);
+    var rnd = cuRng(int(g.sd, 1));
+    var tiles = null,
+      spot = null,
+      order = null;
+    if (rs === "tiles") {
+      order = Array.from({
+        length: 24
+      }, (_, i) => i);
+      for (var i = 23; i > 0; i--) {
+        var j = Math.floor(rnd() * (i + 1));
+        var t = order[i];
+        order[i] = order[j];
+        order[j] = t;
+      }
+      tiles = h("div", {
+        class: "cu-tiles"
+      }, order.map(() => h("i")));
+      frame.append(tiles);
+    }
+    if (rs === "spot") {
+      spot = h("div", {
+        class: "cu-spot"
+      });
+      frame.append(spot);
+    }
+    var ox = 20 + 60 * rnd(),
+      oy = 20 + 60 * rnd(),
+      a0 = rnd() * 6.28,
+      b0 = rnd() * 6.28;
+    if (rs === "zoom") inner.style.transformOrigin = `${ox.toFixed(1)}% ${oy.toFixed(1)}%`;
+    frame.append(h("div", {
+      class: "cu-badge",
+      text: `${tw.ic} ${tw.n}`
+    }));
+    var mult = g.tw === "speed" && run ? h("div", {
+      class: "cu-mult num"
+    }) : null;
+    if (mult) frame.append(mult);
+    if (rv) frame.append(h("div", {
+      class: "cu-answer"
+    }, h("small", {
+      text: "To był:"
+    }), h("b", {
+      text: String(g.ans || "")
+    })));
+    var T0 = Math.max(1, Number(g.T) || 30000);
+    var lastShown = -1;
+    var paint = ms => {
+      var p = rv ? 1 : run ? 1 - ms / T0 : 0;
+      if (g.tw === "glance" && run && T0 - ms < 1300 && ms > 0) p = 1;
+      var f = rv ? 1 : Math.min(1, .03 + .97 * Math.max(0, p));
+      if (tiles) {
+        var n = Math.floor(24 * f);
+        if (n !== lastShown) {
+          lastShown = n;
+          Array.from(tiles.children).forEach((el, k) => el.className = order[k] < n ? "off" : "");
+        }
+      }
+      if (rs === "zoom") inner.style.transform = `scale(${(1 + 7 * Math.pow(1 - f, 1.6)).toFixed(3)})`;
+      if (rs === "blur") pic.style.filter = `blur(${(5 * Math.pow(1 - f, 1.2)).toFixed(2)}vh)`;
+      if (spot) {
+        var r = 4 + 78 * Math.pow(f, 1.15),
+          cx = 50 + 32 * Math.sin(a0 + f * 5),
+          cy = 50 + 28 * Math.cos(b0 + f * 4);
+        spot.style.background = f >= 1 ? "transparent" : `radial-gradient(circle at ${cx.toFixed(1)}% ${cy.toFixed(1)}%, transparent ${r.toFixed(1)}vh, #120c22 ${(r + 1.2).toFixed(1)}vh)`;
+      }
+      if (g.tw === "blink" && !rv) inner.style.opacity = run && Math.floor(Date.now() / 450) % 3 === 0 ? "1" : ".04";
+      if (mult) mult.textContent = `${Math.max(1, Math.ceil(10 * ms / T0))} pkt`;
+      return "";
+    };
+    var live = run ? liveMs : () => 0;
+    paint(live());
+    tvLive.push({
+      el: h("span"),
+      box: null,
+      get: live,
+      fmt: paint
+    });
+    main.append(h("div", {
+      class: "cu-wrap"
+    }, extra, frame));
+    var bz = int(g.pick, -1);
+    if (run && bz >= 0 && T.ros[bz]) st.append(h("div", {
+      class: "overlay soft"
+    }, h("div", {
+      class: "win"
+    }, h("small", {
+      text: "Odpowiada"
+    }), avEl(tvAv(bz)), h("b", {
+      style: `color:${pcol(bz)}`,
+      text: tvName(bz)
+    }))));
+    if (g.f) {
+      var fi = int(g.f.i, -1),
+        fp = int(g.f.p, 0);
+      if (g.f.t === "bad") showFlash(st, "cu", g.f, "bad", `✗ ${fi >= 0 ? tvName(fi) : ""}${fp < 0 ? " " + fp : ""}`, 1200);else showFlash(st, "cu", g.f, "ok", `+${fp} ${fi >= 0 ? tvName(fi) : ""}`, 1400);
+    }
+  }
+  function phoneCu(root, g, me) {
+    var ph = g.ph;
+    if (ph === "setup") return phoneWait(root, "Za chwilę: Czas ucieka", "Patrz na telewizor – obrazek będzie się odsłaniał. Odpowiadasz na głos, prowadzący zalicza i daje punkty.");
+    if (ph === "final") {
+      var lb = Array.isArray(g.lb) ? g.lb : [],
+        pos = lb.findIndex(x => Array.isArray(x) && int(x[0], -1) === me);
+      return phoneWait(root, "Koniec gry!", pos >= 0 ? `Twoje miejsce: ${pos + 1} · ${int(lb[pos][1], 0)} pkt` : "Wyniki na telewizorze.");
+    }
+    var tw = CU_TW[g.tw] || CU_TW.norm,
+      key = String(g.key || "");
+    var du = Array.isArray(g.duel) ? g.duel.map(x => int(x, -1)) : null,
+      un = (Array.isArray(g.un) ? g.un : []).map(x => int(x, -1));
+    var card = h("div", {
+      class: "pcard"
+    }, h("div", {
+      class: "row",
+      style: "justify-content:space-between"
+    }, h("div", {
+      class: "eyebrow",
+      text: `Runda ${int(g.ri, 1)}/${int(g.R, 1)}`
+    }), ph === "run" ? phoneTimer(g) : null), h("div", {
+      class: "cu-ptw"
+    }, h("span", {
+      class: "ic",
+      text: tw.ic
+    }), h("div", {}, h("b", {
+      text: tw.n
+    }), h("small", {
+      text: tw.d
+    }))));
+    root.append(card);
+    var note = du && du.includes(me) ? "⚔️ Grasz w pojedynku!" : du ? "To pojedynek – tym razem kibicujesz." : un.includes(me) ? "🆙 Grasz za podwójne punkty!" : "";
+    if (ph === "twist") {
+      card.append(h("div", {
+        class: "pstatus",
+        text: note || "📺 Patrz na telewizor…"
+      }));
+      return;
+    }
+    if (ph === "reveal") {
+      var mine = (Array.isArray(g.gn) ? g.gn : []).find(x => Array.isArray(x) && int(x[0], -1) === me),
+        gv = mine ? int(mine[1], 0) : 0;
+      card.append(h("div", {
+        class: "pbig",
+        text: `To był: ${String(g.ans || "")}`
+      }), h("div", {
+        class: "pstatus " + (gv > 0 ? "ok" : gv < 0 ? "bad" : ""),
+        text: gv > 0 ? `Brawo! +${gv} pkt` : gv < 0 ? `${gv} pkt` : "Tym razem bez punktów"
+      }));
+      return;
+    }
+    if (me < 0) {
+      card.append(h("div", {
+        class: "pstatus",
+        text: "Nie widzę cię w ekipie – sprawdź imię."
+      }));
+      return;
+    }
+    if (du && !du.includes(me)) {
+      card.append(h("div", {
+        class: "pstatus",
+        text: note
+      }));
+      return;
+    }
+    if ((g.lock || []).includes(me)) {
+      card.append(h("div", {
+        class: "pstatus bad",
+        text: "W tej rundzie już odpadłeś – patrz na TV."
+      }));
+      return;
+    }
+    if (note) card.append(h("div", {
+      class: "pstatus ok",
+      text: note
+    }));
+    if (g.au) {
+      var ch = pChosen[key],
+        opts = Array.isArray(g.op) ? g.op : [];
+      if (ch != null || (g.an || []).includes(me)) {
+        card.append(sentBox("Odpowiedź wysłana", "wynik pokaże się na telewizorze"));
+        return;
+      }
+      card.append(h("div", {
+        class: "pans"
+      }, opts.map((a, i) => h("button", {
+        type: "button",
+        disabled: !g.run,
+        onclick: () => {
+          pChosen[key] = i;
+          phoneDo("cuA", key, i);
+          renderPhone(true);
+        }
+      }, h("span", {
+        class: "l",
+        text: "ABCD"[i]
+      }), h("span", {
+        text: String(a)
+      })))), g.run ? "" : h("div", {
+        class: "pstatus",
+        text: "Pauza…"
+      }));
+      return;
+    }
+    if (int(g.pick, -1) === me) {
+      card.append(h("div", {
+        class: "pstatus ok sentbox"
+      }, h("b", {
+        text: "Mów! Odpowiadasz"
+      }), h("span", {
+        text: "Prowadzący cię słucha"
+      })));
+      return;
+    }
+    var qi = (g.qu || []).indexOf(me),
+      t0 = pChosen["b" + key];
+    if (qi >= 0 || t0 && Date.now() - t0 < 2500) {
+      card.append(sentBox("Zgłoszone!", qi > 0 ? `jesteś ${qi + 1}. w kolejce` : "za chwilę twoja kolej"));
+      return;
+    }
+    card.append(h("button", {
+      class: "btn primary big cu-znam",
+      type: "button",
+      onclick: () => {
+        pChosen["b" + key] = Date.now();
+        phoneDo("cuB", key, 1);
+        renderPhone(true);
+        setTimeout(() => renderPhone(true), 2600);
+      }
+    }, "ZNAM!"), h("p", {
+      class: "hint",
+      style: "text-align:center",
+      text: "Odpowiadasz na głos. Przycisk tylko zgłasza, że wiesz – zegar staje i mówisz odpowiedź. Możesz też po prostu krzyknąć."
+    }));
   }
   function kznStart() {
     var list = parseLines(packText(C.kzn, _S.cfg.kzn.pack));
@@ -13457,7 +14743,7 @@ Impreza | drętwa | legendarna`
     var F = tFruitCount(n),
       fruits = shuffle(FRUITS.map((_, i) => i)).slice(0, F).sort((a, b) => a - b);
     var fr = null;
-    var _loop = function _loop() {
+    var _loop2 = function _loop2() {
       var cnt = {};
       fruits.forEach((f, k) => cnt[f] = Math.floor(2 * n / F) + (k < 2 * n % F ? 1 : 0));
       var order = shuffle(players.map((_, i) => i)),
@@ -13485,7 +14771,7 @@ Impreza | drętwa | legendarna`
       if (ok) fr = out;
     };
     for (var tries = 0; tries < 300 && !fr; tries++) {
-      _loop();
+      _loop2();
     }
     if (!fr) return;
     players.forEach((p, i) => Object.assign(p, {
@@ -13610,7 +14896,7 @@ Impreza | drętwa | legendarna`
     var _iterator4 = _createForOfIteratorHelper(z.fruits),
       _step4;
     try {
-      var _loop2 = function _loop2() {
+      var _loop3 = function _loop3() {
         var f = _step4.value;
         var sel = tSellers(f);
         if (!sel.length) return 1;
@@ -13635,7 +14921,7 @@ Impreza | drętwa | legendarna`
         var _iterator6 = _createForOfIteratorHelper(pacts),
           _step6;
         try {
-          var _loop3 = function _loop3() {
+          var _loop4 = function _loop4() {
             var pc = _step6.value;
             var betrayers = winners.filter(x => pc.mem.includes(x) && price[x] < pc.p);
             pc.mem.forEach(m => {
@@ -13653,7 +14939,7 @@ Impreza | drętwa | legendarna`
             });
           };
           for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
-            if (_loop3()) continue;
+            if (_loop4()) continue;
           }
         } catch (err) {
           _iterator6.e(err);
@@ -13696,7 +14982,7 @@ Impreza | drętwa | legendarna`
         };
       };
       for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
-        if (_loop2()) continue;
+        if (_loop3()) continue;
       }
     } catch (err) {
       _iterator4.e(err);
@@ -13712,7 +14998,7 @@ Impreza | drętwa | legendarna`
     var _iterator5 = _createForOfIteratorHelper(z.moves),
       _step5;
     try {
-      var _loop4 = function _loop4() {
+      var _loop5 = function _loop5() {
         var mv = _step5.value;
         var p = z.players[mv.pi];
         if (p.fr.includes(mv.from) && !p.fr.includes(mv.to) && z.fruits.includes(mv.to) && tSellers(mv.from).length > 1) {
@@ -13721,7 +15007,7 @@ Impreza | drętwa | legendarna`
         }
       };
       for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
-        _loop4();
+        _loop5();
       }
     } catch (err) {
       _iterator5.e(err);
@@ -14129,10 +15415,11 @@ Impreza | drętwa | legendarna`
       ank: ["Jedno pytanie w linii: pytanie, potem odpowiedzi z punktami, oddzielone pionową kreską.", "Co jest zielone? | Trawa 40 | Żaba 25 | Ogórek 15"],
       quiz: ["Jedno pytanie w linii: pytanie | odpowiedzi. Gwiazdka oznacza dobrą (max 4 odpowiedzi).", "Ile nóg ma pająk? | *8 | 6 | 10 | 12"],
       kzn: ["Jedno pytanie w linii, bez początku „Kto z nas najpewniej”.", "zaśnie pierwszy na imprezie"],
-      mys: ["Jedna karta w linii: kategoria | lewy koniec | prawy koniec. Same dwa końce = karta otwarta.", "Klub piłkarski | najsłabszy | najlepszy"]
+      mys: ["Jedna karta w linii: kategoria | lewy koniec | prawy koniec. Same dwa końce = karta otwarta.", "Klub piłkarski | najsłabszy | najlepszy"],
+      cu: ["Jeden obrazek w linii: emoji, plik albo link = odpowiedź. Pliki wrzuć do folderu cu/zdjecia/ na stronie gry. Kilka dobrych odpowiedzi oddziel ukośnikiem. Linie z # są pomijane.", "cu/zdjecia/wieza.jpg = Wieża Eiffla"]
     }[contentGame] || ["", ""];
     var list = C[contentGame];
-    var counter = text => contentGame === "ank" ? parseAnk(text).length : contentGame === "quiz" ? parseQuiz(text).length : contentGame === "mys" ? parseMys(text).length : parseLines(text).length;
+    var counter = text => contentGame === "ank" ? parseAnk(text).length : contentGame === "quiz" ? parseQuiz(text).length : contentGame === "mys" ? parseMys(text).length : contentGame === "cu" ? parseCu(text).length : parseLines(text).length;
     root.append(h("div", {
       class: "form-grid",
       style: "max-width:none;margin-top:14px"
@@ -14603,14 +15890,14 @@ Impreza | drętwa | legendarna`
       audio = null;
     }
     initMusic();
-    var _loop5 = function _loop5(k) {
+    var _loop6 = function _loop6(k) {
       var a = music[k];
       a.play().then(() => {
         if (!musicWant[k]) a.pause();
       }).catch(() => {});
     };
     for (var k in music) {
-      _loop5(k);
+      _loop6(k);
     }
     if (!lite) try {
       var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
@@ -14651,7 +15938,7 @@ Impreza | drętwa | legendarna`
   function sanitize(d) {
     var _d$code;
     if (!d || typeof d !== "object") return null;
-    d.app = ["menu", "floor", "kal", "ank", "quiz", "kzn", "mys", "pm", "targ"].includes(d.app) ? d.app : "menu";
+    d.app = ["menu", "floor", "kal", "ank", "quiz", "kzn", "mys", "pm", "targ", "cu"].includes(d.app) ? d.app : "menu";
     d.code = String((_d$code = d.code) !== null && _d$code !== void 0 ? _d$code : "").replace(/[^A-Z0-9]/g, "").slice(0, 8);
     d.np = int(d.np, 0);
     d.dd = Array.isArray(d.dd) ? d.dd.map(x => String(x !== null && x !== void 0 ? x : "")).slice(0, 6) : [];
@@ -14770,9 +16057,7 @@ Impreza | drętwa | legendarna`
     }) : null, h("div", {
       class: "parade",
       style: "justify-content:center"
-    }, AV.slice(0, 10).map((_, i) => avEl(i * 2))), h("p", {
-      text: T ? "Gra jest połączona." : `Na telefonach wejdźcie na ${SITE_ADDR()} → „Dołącz do gry” → wpiszcie kod:`
-    }), T ? null : h("div", {
+    }, AV.slice(0, 10).map((_, i) => avEl(i * 2))), T ? null : h("div", {
       class: "l-hrow"
     }, h("div", {
       class: "logo",
@@ -15226,7 +16511,8 @@ Impreza | drętwa | legendarna`
       kzn: tvKzn,
       mys: tvMys,
       pm: tvPm,
-      targ: tvTarg
+      targ: tvTarg,
+      cu: tvCu
     })[app](st);
     tvRoundOverlay(st);
   }
@@ -16028,7 +17314,7 @@ Impreza | drętwa | legendarna`
       x.dn = x.d / maxD;
     });
     var pair = null;
-    var _loop6 = function _loop6() {
+    var _loop7 = function _loop7() {
       var x = _tiles[_i];
       var nb = tiles.find(y => y.ow !== x.ow && (y.r === x.r && y.c === x.c + 1 || y.c === x.c && y.r === x.r + 1));
       if (nb && x.st && nb.st) {
@@ -16037,7 +17323,7 @@ Impreza | drętwa | legendarna`
       }
     };
     for (var _i = 0, _tiles = tiles; _i < _tiles.length; _i++) {
-      if (_loop6()) break;
+      if (_loop7()) break;
     }
     var hot = tiles.length ? tiles.reduce((a, b) => b.d < a.d ? b : a) : null;
     wrap.append(inner);
@@ -17088,7 +18374,7 @@ Impreza | drętwa | legendarna`
     T.o.forEach((o, i) => {
       if (o >= 0) (groups[o] = groups[o] || []).push(i);
     });
-    var _loop7 = function _loop7() {
+    var _loop8 = function _loop8() {
       var g = groups[o];
       var cr = g.reduce((s, i) => s + Math.floor(i / T.c), 0) / g.length,
         cc = g.reduce((s, i) => s + i % T.c, 0) / g.length;
@@ -17104,7 +18390,7 @@ Impreza | drętwa | legendarna`
       out[o] = best;
     };
     for (var o in groups) {
-      _loop7();
+      _loop8();
     }
     return out;
   }
@@ -17839,7 +19125,7 @@ Impreza | drętwa | legendarna`
             };
           }
         });
-        for (var _k in cPeers) if (cPeers[_k].room && !seen.has(_k)) delete cPeers[_k];
+        for (var _k2 in cPeers) if (cPeers[_k2].room && !seen.has(_k2)) delete cPeers[_k2];
       }, () => {});
       phoneSend();
     });
@@ -18056,6 +19342,7 @@ Impreza | drętwa | legendarna`
       me = myIdx();
     if (me < 0 && PH.role === "player" && (PT.ros || []).length >= MAX_PLAYERS) return phoneWait(root, "Komplet graczy", `W tej grze jest już ${MAX_PLAYERS} osób – to maksimum. Możesz kibicować przy telewizorze albo dołączyć, gdy ktoś wyjdzie.`);
     if (PT.app === "quiz") return phoneQuiz(root, g, me);
+    if (PT.app === "cu") return phoneCu(root, g, me);
     if (PT.app === "kzn") return phoneKzn(root, g, me);
     if (PT.app === "mys") return phoneMys(root, g, me);
     if (PT.app === "pm") return phonePm(root, g, me);
@@ -18108,7 +19395,14 @@ Impreza | drętwa | legendarna`
       type: "button",
       text: "Zmień kod, tryb, imię lub awatar",
       onclick: leave
-    }), twoStep("Wyjdź z gry", "Na pewno?", leave, "bad")));
+    }), twoStep("Wyjdź z gry", "Na pewno?", leave, "bad"), h("a", {
+      class: "btn",
+      href: "https://buycoffee.to/wielkimixgierpl",
+      target: "_blank",
+      rel: "noopener",
+      style: "text-align:center;text-decoration:none",
+      text: "☕ Gra jest darmowa – postaw nam kawę"
+    })));
   }
   function phoneWait(root, title, sub) {
     var gid = PT && PT.app !== "menu" ? PT.app : null;
