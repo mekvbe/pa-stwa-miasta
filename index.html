@@ -930,7 +930,13 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
   .pans button{min-height:56px;font-size:17px}
   .pgrid{grid-template-columns:repeat(3,1fr)}
 }
-/* dołączanie: kompakt */
+/* dołączanie: kompakt, przycisk zawsze na dole ekranu */
+#phoneRoot > form.joinwrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
+.joinwrap > .pcard{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start}
+.joinwrap > .joingo{flex:none;width:100%;font-size:20px;padding:16px}
+.joinform .why:empty{display:none}
+@media (max-height:600px){.joinform p.hint{display:none}#phoneRoot > .logo{font-size:22px !important}}
+@media (max-height:700px){.joinform{padding:12px;gap:10px}.joinform .codebig input{font-size:26px;padding:4px}.avpick{grid-template-rows:repeat(2,46px);grid-auto-columns:46px}}
 .fan.joinfan{--cw:min(28vw,15dvh);height:calc(var(--cw) * 1.48)}
 #phoneRoot > .logo{font-size:26px !important;margin-top:0 !important}
 .joinform{gap:12px}
@@ -19514,17 +19520,6 @@ Impreza | drętwa | legendarna`
       phoneSend();
       renderPhone(true);
     };
-    var jf = buildFan("joinfan");
-    var ji = Math.min(2, GAMES.length - 1);
-    fanLayout(jf, GAMES[ji].id);
-    var jt = setInterval(() => {
-      if (!jf.isConnected) {
-        clearInterval(jt);
-        return;
-      }
-      ji = (ji + 1) % GAMES.length;
-      fanLayout(jf, GAMES[ji].id);
-    }, 2600);
     root.append(h("div", {
       class: "logo",
       style: "font-size:30px;text-align:center;margin-top:6px"
@@ -19535,16 +19530,16 @@ Impreza | drętwa | legendarna`
       class: "ed-sub",
       style: "font-size:20px;text-align:center",
       text: "Państwa-Miasta Party"
-    }) : null, jf);
+    }) : "");
     root.append(h("form", {
-      class: "pcard joinform",
+      class: "joinwrap",
       onsubmit: e => {
         e.preventDefault();
         join();
       }
-    }, h("h2", {
-      text: "Dołącz do gry"
-    }), h("div", {
+    }, h("div", {
+      class: "pcard joinform"
+    }, h("div", {
       class: "field codebig"
     }, h("label", {
       for: "pCode",
@@ -19553,11 +19548,11 @@ Impreza | drętwa | legendarna`
       class: "field"
     }, h("label", {
       text: "Tryb"
-    }), seg, roleHint), playerBits, h("button", {
-      class: "btn primary big",
+    }), seg, roleHint), playerBits, why), h("button", {
+      class: "btn primary big joingo",
       type: "submit",
-      text: "Dołącz"
-    }), why));
+      text: "Dołącz do gry"
+    })));
     if (qrJoin) {
       qrJoin = false;
       code.closest(".field").append(h("small", {
