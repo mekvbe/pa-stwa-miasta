@@ -935,6 +935,16 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
 .joinwrap > .pcard{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start}
 .joinwrap > .joingo{flex:none;width:100%;font-size:20px;padding:16px}
 .joinform .why:empty{display:none}
+.avtop{display:flex;align-items:center;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.avcirc{flex:none;width:72px;height:72px;border-radius:50%;background:var(--ink);border:3px solid var(--amber);display:grid;place-items:center;margin-right:14px;box-shadow:0 0 0 4px rgba(255,181,71,.15)}
+.avcirc .av{width:56px;height:56px}
+.avtxt b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05}
+.avtxt small{display:block;margin-top:4px;color:var(--amber);font-weight:700;font-size:13px}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));grid-gap:6px;gap:6px;margin-top:12px}
+.avgrid[hidden]{display:none}
+.avgrid button{background:var(--ink);border:2px solid var(--line);border-radius:50%;padding:4px;aspect-ratio:1;min-width:0;width:100%}
+.avgrid button .av{width:100%;height:100%}
+.avgrid button[aria-pressed="true"]{border-color:var(--amber);background:rgba(255,181,71,.12)}
 @media (max-height:600px){.joinform p.hint{display:none}#phoneRoot > .logo{font-size:22px !important}}
 @media (max-height:700px){.joinform{padding:12px;gap:10px}.joinform .codebig input{font-size:26px;padding:4px}.avpick{grid-template-rows:repeat(2,46px);grid-auto-columns:46px}}
 .fan.joinfan{--cw:min(28vw,15dvh);height:calc(var(--cw) * 1.48)}
@@ -19450,22 +19460,48 @@ Impreza | drętwa | legendarna`
     var why = h("p", {
       class: "why"
     });
-    var avName = h("p", {
-      class: "hint",
-      text: `${AV[PH.av].n} – ${AV[PH.av].s}`
-    });
+    var avName = h("b", {
+        text: AV[PH.av].n
+      }),
+      avSub = h("small", {
+        text: "Dotknij, żeby zmienić awatar ▾"
+      });
+    var avCirc = h("span", {
+      class: "avcirc"
+    }, avEl(PH.av));
     var grid = h("div", {
-      class: "avpick"
+      class: "avgrid",
+      hidden: true
     }, AV.map((a, i) => h("button", {
       type: "button",
       "aria-pressed": i === PH.av ? "true" : "false",
       title: a.n,
+      "aria-label": a.n,
       onclick: () => {
         PH.av = i;
         grid.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", k === i ? "true" : "false"));
-        avName.textContent = `${a.n} – ${a.s}`;
+        avCirc.textContent = "";
+        avCirc.append(avEl(i));
+        avName.textContent = a.n;
+        toggleAv(false);
       }
     }, avEl(i))));
+    var avBtn = h("button", {
+      type: "button",
+      class: "avtop",
+      "aria-expanded": "false",
+      onclick: () => toggleAv(grid.hidden)
+    }, avCirc, h("span", {
+      class: "avtxt"
+    }, avName, avSub));
+    var toggleAv = open => {
+      grid.hidden = !open;
+      avBtn.setAttribute("aria-expanded", String(open));
+      avSub.textContent = open ? "Wybierz awatar ▴" : "Dotknij, żeby zmienić awatar ▾";
+    };
+    var avBits = h("div", {
+      class: "avwrap"
+    }, avBtn, grid);
     var playerBits = h("div", {
       style: "display:grid;gap:14px"
     }, h("div", {
@@ -19473,11 +19509,7 @@ Impreza | drętwa | legendarna`
     }, h("label", {
       for: "pName",
       text: "Imię"
-    }), name), h("div", {
-      class: "field"
-    }, h("label", {
-      text: "Twój awatar"
-    }), grid, avName));
+    }), name));
     var roleHint = h("p", {
       class: "hint"
     });
@@ -19490,6 +19522,7 @@ Impreza | drętwa | legendarna`
       PH.role = r;
       seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === r ? "true" : "false"));
       playerBits.hidden = r === "host";
+      avBits.hidden = r === "host";
       roleHint.textContent = r === "host" ? "Prowadzisz i nie grasz." : PMONLY ? "Pierwsza osoba w grze zostaje gospodarzem: ustawia i uruchamia grę, a przy tym gra jak wszyscy." : "Pierwsza osoba w grze zostaje gospodarzem i wybiera gry.";
     };
     [["player", "Gram"], ["host", "Tylko prowadzę"]].forEach(([r, l]) => seg.append(h("button", {
@@ -19539,7 +19572,7 @@ Impreza | drętwa | legendarna`
       }
     }, h("div", {
       class: "pcard joinform"
-    }, h("div", {
+    }, avBits, h("div", {
       class: "field codebig"
     }, h("label", {
       for: "pCode",
