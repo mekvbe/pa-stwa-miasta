@@ -325,6 +325,19 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .pv-join small{font-size:2vh;font-weight:800;letter-spacing:.04em;color:var(--muted)}
 .pv-join b{font-family:var(--display);font-weight:900;font-size:11vh;line-height:.9;letter-spacing:.14em;color:var(--amber);text-shadow:0 0 40px rgba(255,181,71,.35)}
 .pv-join span{font-size:2.2vh;font-weight:800;color:var(--text)}
+.qrbox{background:#fff;border-radius:1.2vh;line-height:0;box-shadow:0 0 0 .4vh rgba(255,181,71,.55),0 1vh 4vh rgba(0,0,0,.45)}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrwrap{display:flex;flex-direction:column;align-items:center}
+.qrwrap small{margin-top:1vh;font-size:1.9vh;font-weight:800;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.qr-big{width:25vh;height:25vh}.qr-mid{width:21vh;height:21vh}.qr-mini{width:8.5vh;height:8.5vh;border-radius:.8vh;box-shadow:0 0 0 .3vh rgba(255,181,71,.55)}
+.l-hrow{display:flex;align-items:center;justify-content:center}
+.l-hrow .qrwrap{margin-left:4.5vw}
+.l-codewrap{display:flex;align-items:center}
+.l-codewrap .qrbox{margin-left:1.4vw}
+.pv-joinrow{display:flex;align-items:center;margin-top:1vh}
+.pv-joinrow .pv-join{margin-top:0}
+.pv-joinrow .qrwrap{margin-left:2.4vw}
+.tvwait .l-hrow .logo{font-size:16vh}
 .l-hero{position:relative;text-align:center;display:grid;grid-gap:1vh;gap:1vh;justify-items:center}
 .l-hero small{font-size:2.2vh;font-weight:800;letter-spacing:.06em;color:var(--amber)}
 .l-hero h1{margin:0;font-family:var(--display);font-weight:900;font-size:10vh;line-height:.9;text-transform:uppercase}
@@ -1769,6 +1782,7 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{gap:8px;padding-top:10px}
 <script src="firebase-config.js"></script>
 <script src="net-firebase.js"></script>
 <script src="cast.js"></script>
+<script src="qr.js"></script>
 </head>
 <body>
 
@@ -14763,10 +14777,12 @@ Impreza | drętwa | legendarna`
     }, AV.slice(0, 10).map((_, i) => avEl(i * 2))), h("p", {
       text: T ? "Gra jest połączona." : `Na telefonach wejdźcie na ${SITE_ADDR()} → „Dołącz do gry” → wpiszcie kod:`
     }), T ? null : h("div", {
+      class: "l-hrow"
+    }, h("div", {
       class: "logo",
       style: "font-size:16vh;color:var(--amber);letter-spacing:.12em",
       text: TVCODE
-    }), h("button", {
+    }), qrWrap(TVCODE, "mid")), h("button", {
       class: "tvstartbtn",
       onclick: () => enableScreen(false),
       text: "Włącz pełny ekran i dźwięk"
@@ -14774,9 +14790,6 @@ Impreza | drętwa | legendarna`
       class: "tvstartbtn alt",
       onclick: () => enableScreen(true),
       text: "Przesyłam przez Google Cast / AirPlay"
-    }), h("small", {
-      class: "tvcasthint",
-      text: "Tryb do przesyłania: bez pełnego ekranu i bez ruchomych efektów, żeby obraz na telewizorze nie migał."
     })));
   }
   var tvLive = [],
@@ -14832,6 +14845,47 @@ Impreza | drętwa | legendarna`
   var tvFanIdx = 0,
     tvFanTimer = null,
     tvFanDir = 1;
+  var joinUrl = code => location.href.split("#")[0].split("?")[0] + "?kod=" + encodeURIComponent(code) + "#graj";
+  function qrBox(code, size) {
+    if (!code || typeof window.qrcode !== "function") return null;
+    var svg = "";
+    try {
+      var q = window.qrcode(0, "M");
+      q.addData(joinUrl(code));
+      q.make();
+      var n = q.getModuleCount(),
+        m = 3;
+      var d = "";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += "M" + c + " " + r + "h1v1h-1z";
+      svg = '<svg viewBox="' + -m + " " + -m + " " + (n + 2 * m) + " " + (n + 2 * m) + '" shape-rendering="crispEdges" aria-hidden="true"><rect x="' + -m + '" y="' + -m + '" width="' + (n + 2 * m) + '" height="' + (n + 2 * m) + '" fill="#fff"/><path d="' + d + '" fill="#0b0f1c"/></svg>';
+    } catch (e) {
+      return null;
+    }
+    var el = h("div", {
+      class: "qrbox qr-" + (size || "big"),
+      "data-code": code,
+      role: "img",
+      "aria-label": "Kod QR do dołączenia do gry " + code
+    });
+    el.innerHTML = svg;
+    return el;
+  }
+  function qrWrap(code, size, label) {
+    var b = qrBox(code, size);
+    if (!b) return null;
+    return h("div", {
+      class: "qrwrap"
+    }, b, label === false ? null : h("small", {
+      text: label || "Zeskanuj telefonem"
+    }));
+  }
+  function qrSet(box, code, size, label) {
+    if (!box || box.dataset.code === String(code || "")) return;
+    box.dataset.code = String(code || "");
+    box.textContent = "";
+    var w = qrWrap(code, size, label);
+    if (w) box.append(w);
+  }
   function tvLobbyBuild(st) {
     var fan = buildFan("tvfan");
     fan.id = "tvFan";
@@ -14846,18 +14900,26 @@ Impreza | drętwa | legendarna`
       class: "pl",
       text: "PL"
     })), h("div", {
+      class: "l-codewrap"
+    }, h("div", {
       class: "l-code"
     }, h("small", {
       text: "KOD GRY"
     }), h("b", {
       id: "lCode"
+    })), h("div", {
+      id: "lQrMini"
     }))), h("div", {
       class: "l-hero"
     }, h("small", {
       id: "lEye"
-    }), h("h1", {
+    }), h("div", {
+      class: "l-hrow"
+    }, h("h1", {
       id: "lTitle"
-    }), h("p", {
+    }), h("div", {
+      id: "lQr"
+    })), h("p", {
       id: "lSub"
     })), h("div", {
       class: "l-players",
@@ -14877,6 +14939,10 @@ Impreza | drętwa | legendarna`
       host = gn && gn !== "prowadzący" ? gn : "Prowadzący";
     $("#lCode").textContent = T.code;
     $(".l-code").style.visibility = browsing ? "visible" : "hidden";
+    qrSet($("#lQr"), T.code, "big");
+    qrSet($("#lQrMini"), T.code, "mini", false);
+    $("#lQr").hidden = !!browsing;
+    $("#lQrMini").hidden = !browsing;
     var n = T.ros.length;
     if (browsing) {
       var g = gameById(T.pv.g);
@@ -14887,8 +14953,8 @@ Impreza | drętwa | legendarna`
       $("#lSub").textContent = g.desc;
       tvFanIdx = GAMES.findIndex(x => x.id === g.id);
     } else {
-      $("#lEye").hidden = false;
-      $("#lEye").textContent = "Dołącz telefonem: otwórz link gry → „Dołącz do gry” → wpisz kod";
+      $("#lEye").hidden = true;
+      $("#lEye").textContent = "";
       $("#lTitle").textContent = T.code;
       $("#lTitle").className = "codebig";
       $("#lSub").textContent = n ? `${n} ${plural(n, "gracz", "graczy", "graczy")} w grze` : "Czekamy na pierwszych graczy…";
@@ -14963,7 +15029,7 @@ Impreza | drętwa | legendarna`
     var fresh = lastPvG !== id;
     lastPvG = id;
     var gn = String(T.gn || "");
-    var joinCode = PMONLY && T.code ? h("div", {
+    var joinBox = !T.code ? null : PMONLY ? h("div", {
       class: "pv-join"
     }, h("small", {
       text: `Dołącz telefonem · ${SITE_ADDR()} → „Dołącz do gry” → kod`
@@ -14971,7 +15037,20 @@ Impreza | drętwa | legendarna`
       text: T.code
     }), h("span", {
       text: T.ros.length < 3 ? `Potrzeba co najmniej 3 graczy – jest ${T.ros.length}` : `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} · maks. ${MAX_PLAYERS}`
+    })) : qrBox(T.code) ? h("div", {
+      class: "pv-join"
+    }, h("small", {
+      text: "Dołącz telefonem · kod"
+    }), h("b", {
+      style: "font-size:8vh",
+      text: T.code
+    }), h("span", {
+      text: `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} w grze`
     })) : null;
+    var joinQr = joinBox ? qrWrap(T.code, "mid") : null;
+    var joinCode = joinBox && joinQr ? h("div", {
+      class: "pv-joinrow"
+    }, joinBox, joinQr) : joinBox;
     return h("div", {
       class: "tvscreen"
     }, heroSplit(id, `${gn && gn !== "prowadzący" ? gn : "Prowadzący"} ustawia grę…`, g.name, g.desc, sets, T.pv.t ? tvTeams(null) : joinCode, fresh), h("div", {
@@ -15111,13 +15190,15 @@ Impreza | drętwa | legendarna`
       class: "gchip",
       text: gameById(app).name + (app === "floor" && T.d && ["ready", "countdown", "duel", "result"].includes(T.ph) ? " · Pojedynek" : "")
     }) : null, h("div", {
+      class: "l-codewrap"
+    }, h("div", {
       class: "l-code",
       style: app === "floor" && T.d && ["ready", "countdown", "duel", "result"].includes(T.ph) ? "visibility:hidden" : ""
     }, h("small", {
       text: "KOD GRY"
     }), h("b", {
       text: T.code
-    }))));
+    })), app === "menu" && T.pv && T.pv.t ? qrBox(T.code, "mini") : null)));
     if (app === "menu") {
       st.append(T.pv && gameById(T.pv.g) ? tvPreview() : tvLobby());
       return;
@@ -17708,6 +17789,7 @@ Impreza | drętwa | legendarna`
     }
     return 0;
   }
+  var qrJoin = false;
   function initClient(preRole) {
     PH = Object.assign({
       code: "",
@@ -17721,6 +17803,19 @@ Impreza | drętwa | legendarna`
     if (PH.role !== "host") PH.role = "player";
     if (PH.joined && (!PH.ja || Date.now() - PH.ja > 6 * 3600e3)) PH.joined = false;
     if (preRole && !PH.joined) PH.role = preRole;
+    try {
+      var km = /[?&]kod=([A-Za-z0-9]{4,8})/.exec(location.search);
+      if (km) {
+        var k = km[1].toUpperCase();
+        if (k !== PH.code || !PH.joined) {
+          PH.code = k;
+          PH.joined = false;
+          PH.role = "player";
+          qrJoin = true;
+        }
+        if (history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+      }
+    } catch (e) {}
     clientAt = Date.now();
     if (bc) bc.onmessage = e => clientBc(e.data);
     getRoom().then(r => {
@@ -17748,7 +17843,7 @@ Impreza | drętwa | legendarna`
             };
           }
         });
-        for (var k in cPeers) if (cPeers[k].room && !seen.has(k)) delete cPeers[k];
+        for (var _k in cPeers) if (cPeers[_k].room && !seen.has(_k)) delete cPeers[_k];
       }, () => {});
       phoneSend();
     });
@@ -18173,6 +18268,19 @@ Impreza | drętwa | legendarna`
       type: "submit",
       text: "Dołącz"
     }), why));
+    if (qrJoin) {
+      qrJoin = false;
+      code.closest(".field").append(h("small", {
+        class: "qrok",
+        style: "display:block;margin-top:6px;color:#3ecf8e;font-weight:700",
+        text: "✓ Kod wpisany ze skanu QR"
+      }));
+      if (!name.value.trim()) setTimeout(() => {
+        try {
+          name.focus();
+        } catch (e) {}
+      }, 60);
+    }
   }
   function phoneFloor(root) {
     var ph = PT.ph,
