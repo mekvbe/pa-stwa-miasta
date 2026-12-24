@@ -1952,7 +1952,7 @@ body[data-bg=fam] .fmSnow,.fmSky .fmSnow{display:block}
 .fmSnow i:nth-child(2){--t:43vh;--d:10s;opacity:.8;animation-duration:7s}
 .fmSnow i:nth-child(2):before{background-image:radial-gradient(circle,#fff 0 .33vh,transparent .45vh),radial-gradient(circle,#fff 0 .28vh,transparent .4vh),radial-gradient(circle,#fff 0 .33vh,transparent .45vh),radial-gradient(circle,#fff 0 .26vh,transparent .36vh);background-position:9vh 3vh,-19vh 21vh,23vh 33vh,-4vh 48vh}
 .fmSnow i:nth-child(3){--t:61vh;--d:9s;opacity:.9;animation-duration:6s}
-.fmSnow i:nth-child(3):before{background-image:radial-gradient(circle,#fff 0 .6vh,transparent .85vh),radial-gradient(circle,#fff 0 .48vh,transparent .7vh),radial-gradient(circle,#fff 0 .68vh,transparent .95vh);background-position:-28vh 11vh,14vh 40vh,33vh 69vh}
+.fmSnow i:nth-child(3):before{background-image:radial-gradient(circle,#fff 0 .6vh,transparent .85vh),radial-gradient(circle,#fff 0 .48vh,transparent .7vh),radial-gradient(circle,#fff 0 .68vh,transparent .95vh);background-position:-22vh -20vh,1vh 1vh,20vh 19vh}
 @keyframes fmFall{to{transform:translate3d(0,var(--t),0)}}
 @keyframes fmSway{from{transform:translate3d(-3vh,0,0)}to{transform:translate3d(4vh,0,0)}}
 .fmTV{gap:1.75vh}
@@ -2009,6 +2009,21 @@ body[data-bg=fam] .fmSnow,.fmSky .fmSnow{display:block}
 .fmMeter{width:80%;height:1vh;border-radius:1vh;background:#ffffff1f;overflow:hidden}.fmMeter span{display:block;height:100%;border-radius:1vh;background:linear-gradient(90deg,#ffc561,#d42846)}
 .fmTV.many .fmBadge .av{width:9.4vh;height:9.4vh}
 .fmGift{display:flex;align-items:center;gap:4vw}.fmGift>div{display:grid;justify-items:center;gap:1.6vh;font-size:3.8vh}.fmGift .av{width:25vh;height:25vh}.fmGift>div:last-child{animation:fmPop .4s ease-out}.fmTV .fmGift p{display:grid;justify-items:center}.fmTV .fmGift p strong{font:900 4vh/1.2 var(--display);letter-spacing:0}.fmGift p span{font-size:8vh;line-height:1;color:#ffd98c}
+.fmPodium{display:grid;grid-template-columns:repeat(3,21vw);gap:1.2vw;align-items:end;margin-top:1vh}.fmPodium>div{display:grid;justify-items:center;gap:1vh;opacity:.55}.fmPodium>.in{opacity:1}
+.fmStep{width:100%;display:grid;place-items:center;border-radius:2vh 2vh 0 0;font:900 8vh/1 var(--display);color:#fff8df;background:linear-gradient(#1b5a4d,#0b2f32);border:1px solid #a9debb4d;border-bottom:0}
+.p1 .fmStep{height:24vh;background:linear-gradient(#e8a933,#9c5a12);border-color:#ffe3a0}.p2 .fmStep{height:17vh}.p3 .fmStep{height:12vh}.fmPodium .p2.in .fmStep{background:linear-gradient(#8fa9b4,#4b6572)}.fmPodium .p3.in .fmStep{background:linear-gradient(#b8713e,#6d3a1c)}
+.fmStars{display:flex;flex-wrap:wrap;justify-content:center;gap:1vw}.fmStars>div{display:grid;justify-items:center;gap:1vh;font-size:3vh;animation:fmPop .36s ease-out}.fmPodium .fmStars .av{width:14vh;height:14vh}.fmPodium .p1 .fmStars .av{width:19vh;height:19vh;box-shadow:0 0 0 .7vh #ffd05e,0 0 6vh #ffc56180}
+.fmPodium .fmStars>div:nth-child(n+2):nth-last-child(n+2) .av,.fmPodium .fmStars>div:first-child:nth-last-child(n+3) .av,.fmPodium .fmStars>div:nth-child(n+3) .av{width:9vh;height:9vh}
+.fmPodium.wait .p1{opacity:1}.fmPodium.wait .p1 .fmStep{animation:fmGlow .8s ease-in-out infinite alternate}@keyframes fmGlow{to{filter:brightness(1.35)}}
+.fmStars.big{gap:3vw}.fmStars.big .av{width:27vh;height:27vh;box-shadow:0 0 0 .5vh #fff0bc,0 0 0 1.1vh #b3293c,0 2vh 6vh #0006}.fmStars.big b{font-size:4.4vh;margin-top:1.4vh}.fmStars.big>div:nth-child(n+4) .av,.fmStars.big>div:first-child:nth-last-child(n+4) .av{width:18vh;height:18vh}
+.fmFinal{display:grid;gap:.9vh 1vw;width:66vw}.fmFinal.two{grid-template-columns:1fr 1fr;width:88vw}.fmFinal>div,.fmTable>div{background:linear-gradient(125deg,#174842f2,#0b2f32f7);border:1px solid #a9debb4d;color:#fff9de}
+.fmFinal>div{display:flex;align-items:center;gap:1vw;padding:.9vh 1.2vw;border-radius:1.8vh;text-align:left;font-size:2.5vh}.fmFinal .av{width:6.6vh;height:6.6vh;flex:none}.fmFinal .pl{font:900 3.4vh/1 var(--display);color:#ffdc91;min-width:2.2vw}.fmFinal .who{flex:1;display:grid}.fmFinal .who span{font-size:2vh;color:#cfe9dc}.fmFinal .pts{font-weight:800;color:#ffdc91;white-space:nowrap}.fmFinal .first{background:linear-gradient(110deg,#b77a1d,#7d4312);border-color:#ffe3a0}.fmFinal .first .pl,.fmFinal .first .pts,.fmFinal .first .who span{color:#fff6d8}
+.fmTable{width:74vw;display:grid;gap:.5vh}.fmTable>div{display:grid;grid-template-columns:2.1fr .7fr 1.1fr 1.5fr .9fr;align-items:center;padding:.45vh 1.4vw;border-radius:1.3vh;font-size:2.4vh;font-weight:700}.fmTable>div.head{background:#971c34;border-color:#ffc26c88;font-size:1.9vh;padding:.8vh 1.4vw}.fmTable>div>span:first-child{text-align:left}.fmTable .who{display:flex;align-items:center;gap:.8vw}.fmTable .av{width:4.7vh;height:4.7vh;flex:none}.fmTable .hit{background:linear-gradient(110deg,#12805a,#0c6647);border-color:#8cf0c0}
+.fmTV.many .fmTable .av{width:3.7vh;height:3.7vh}.fmTV.many .fmTable>div{font-size:2.2vh;padding-top:.3vh;padding-bottom:.3vh}
+.fmTV.who{gap:1.1vh}.fmTV.who h1{font-size:4.6vh}.fmTV.who p{font-size:2.5vh}.fmTV.who .fmPics{gap:.7vh 1vw}.fmTV.who .fmPics img{width:9.6vh;height:9.6vh}
+.fmHand .fmSecret{display:grid;justify-items:center;gap:10px}.fmHand .fmSecret.small{grid-template-columns:92px auto;justify-content:center;align-items:center}.fmHand .fmSecret.small img{width:92px}.fmHand .fmSecret.small h2{font-size:22px;text-align:left}
+.fmVote{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fmHand .fmVote .btn{min-width:0;min-height:74px;font-size:21px;font-weight:900}.fmHand .fmVote .v0{background:linear-gradient(#1f9468,#106c4b);border-color:#6ee2b0}.fmHand .fmVote .v1{background:linear-gradient(#d13947,#ad1f37);border-color:#f35a60}.fmHand .fmVote .v2{grid-column:1/3;min-height:50px;font-size:16px}
+.fmHand .fmAnswer b{display:inline-block;padding:2px 12px;border-radius:20px;color:#fff;background:#3f5f69}.fmHand .fmAnswer.a0 b{background:#12805a}.fmHand .fmAnswer.a1 b{background:#b8263c}
 .fmReveal{display:flex;align-items:center;gap:4vw}.fmReveal img{width:34vh;height:34vh;object-fit:cover;border-radius:4vh;box-shadow:0 0 0 .5vh #ffd78b,0 2vh 6vh #0006;animation:fmArrive .48s ease-out}.fmReveal>div{display:grid;justify-items:center;gap:1.4vh;font-size:3vh}.fmReveal .av{width:15vh;height:15vh}.fmReveal>div>span:last-child{color:#ffdc91;font-weight:800}
 .fmAlbum{display:grid;grid-template-columns:repeat(8,1fr);gap:1vw;width:69vw;margin-top:2vh}
 .fmAlbum>div{display:grid;justify-items:center;align-content:start;gap:1vh;color:#c5e0d7;font-size:1.75vh}
@@ -3243,6 +3258,7 @@ function awardsForFamily(){
 }
  return {jury,voters,leaders,prepareHearings,casting,first,votes,score(end){points(end);return scores},awards(){points(first(11));return awardsForFamily()}}
 }
+const familyAnswers=['Tak','Nie','Trudno powiedzieć']
 function familyOpen(z){
  const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=famIds(z.names)
  z.turn++;z.frames=[];z.at=0;z.due=0;z.inbox={}
@@ -3256,23 +3272,38 @@ function familyOpen(z){
  if(r===6){g.q=z.story.title;g.roles=z.story.roles;g.note='Obsadź wszystkie role. Każda osoba może wystąpić tylko raz.';g.tag='4. Rodzinny casting'}
  if(r===7||r===9){g.a=a;g.b=b;g.note=r===7?'Jak odpowie '+z.names[a]+'?':z.names[a]+' i '+z.names[b]+' • Czy odpowiedzą tak samo?'}
  if(r===8){f.prepareHearings();let [acc,def,pro]=f.jury(d);g.q=d.q;g.note=(def===acc?'Oskarżenie i obrona • '+z.names[acc]:'Oskarżenie • '+z.names[acc]+'   /   Obrona • '+z.names[def])+'   /   Oskarżyciel • '+z.names[pro];g.caseInfo=z.deck[d.source].q;g.waitCourt=true;g.need=[]}
- if(r===9.5){g.need=[a];g.a=a;g.board=z.boardIDs;g.removed=d.removed;g.note=z.names[a]+' • Zadaj rodzinie pytanie na głos. Pozostali widzą Twoją postać na telefonach.';g.identity=d.secret;g.n=d.history.length}
+ if(r===9.5){
+ const last=d.history[d.history.length-1]
+ g.a=a;g.board=z.boardIDs;g.removed=d.removed;g.identity=d.secret;g.n=d.history.length;g.ph=d.phase
+ g.need=d.phase==='vote'?ids.filter(i=>i!==a):[a]
+ if(d.phase==='vote'){g.q='Tak czy nie?';g.note=z.names[a]+' pyta na głos • Odpowiedzcie na telefonach'}
+ else if(d.phase==='remove'){g.q=familyAnswers[last.ans]+'!';g.note='Tak '+last.n[0]+' • Nie '+last.n[1]+' • Trudno powiedzieć '+last.n[2];g.res=last.ans}
+ else g.note=d.phase==='guess'?z.names[a]+' wybiera swoją postać':z.names[a]+' zadaje na głos pytanie na „tak” lub „nie”'
+ }
  if(r===10)g.note='Oddaj połowę miliona jednej osobie i przewidź, ile osób wybierze Ciebie.'
  if(r===11){
  const awards=f.awards(),order=ids.slice().sort((x,y)=>z.scores[x]-z.scores[y])
  g.need=[];delete g.scores
- z.frames=order.map(i=>['Miejsce '+(1+ids.filter(j=>z.scores[j]>z.scores[i]).length),[[i,z.scores[i]+' pkt']]])
- .concat(order.map(i=>[awards[i].title,[[i,awards[i].why]]]),[['Wesołych Świąt!',order.reverse().map(i=>[i,z.scores[i]+' pkt'])]])
+ const place=i=>1+ids.filter(j=>z.scores[j]>z.scores[i]).length,line=i=>[i,z.scores[i]+' pkt',place(i)],top=[]
+ z.frames=[]
+ ids.map(place).filter((p,j,all)=>all.indexOf(p)===j).sort((x,y)=>y-x).forEach(p=>{
+ const who=ids.filter(i=>place(i)===p),tie=who.length>1?' ex aequo':''
+ if(p>3)return z.frames.push([p+'. miejsce'+tie,who.map(line),null,null,null,'place'])
+ if(p===1)z.frames.push(['Kto wygrywa?',top.slice(),null,null,null,'wait'])
+ top.push(...who.map(line))
+ z.frames.push([p>1?p+'. miejsce'+tie:who.length>1?'Remis na szczycie!':'Wygrywa '+z.names[who[0]]+'!',top.slice(),null,null,null,p>1?'podium':'winner'])
+ })
+ z.frames=z.frames.concat(order.map(i=>[awards[i].title,[[i,awards[i].why]],null,null,null,'award']),[['Wesołych Świąt!',order.reverse().map(i=>line(i).concat(awards[i].title)),null,null,null,'final']])
  familyReveal(z)
  }
 }
 function familyReveal(z){
  const g=z.g
- delete g.forms;delete g.identity;delete g.board;delete g.removed;delete g.roles;delete g.opts;delete g.note;delete g.caseInfo
- const [title,rows,note,ok,pic]=z.frames[z.at++]
- Object.assign(g,{result:true,q:title,rows,note,ok,pic,last:z.at===z.frames.length})
+ delete g.forms;delete g.identity;delete g.board;delete g.removed;delete g.roles;delete g.opts;delete g.note;delete g.caseInfo;delete g.ph;delete g.res
+ const [title,rows,note,ok,pic,kind]=z.frames[z.at++]
+ Object.assign(g,{result:true,q:title,rows,note,ok,pic,kind,last:z.at===z.frames.length})
  if(g.last){z.due=0;g.scores=z.scores}
- else z.due=Date.now()+(g.r===11?2950:g.r===6?2200:g.r===9.5?2050:z.at===z.frames.length-1?2300:900)
+ else z.due=Date.now()+(g.r===11?({place:2400,wait:2600,winner:4800,award:4300}[kind]||3000):g.r===6?2200:g.r===9.5?2600:g.r===10?1700:z.at===z.frames.length-1?2300:900)
 }
 function familyTick(){
  const z=_S.fam
@@ -3303,11 +3334,22 @@ function familyAction(i,{q,v}){
  v.forEach((p,t)=>(z.answers[z.k+t]=z.answers[z.k+t]||{})[i]=p)
  }else if(r===9.5){
  const d=z.deck[z.k]
- const guess=num(v&&v.pick,23);if(guess)v=[v.pick];if(!Array.isArray(v)||!v.every(x=>num(x,23)&&!d.removed.includes(x)))return
- if(!guess){
- if(d.history.length>=5||new Set(v).size!==v.length||v.length+d.removed.length>=24)return
- d.removed.push(...v);d.history.push(1)
- }else{d.pick=v[0];d.phase='locked';d.won=d.pick===d.secret?1200-200*d.history.length:0}
+ if(i!==d.a){
+ if(d.phase!=='vote'||!num(v,2))return
+ d.ballots[i]=v;got.push(i)
+ // Liczenie kończy się, gdy jedna odpowiedź ma większość albo zagłosowali wszyscy.
+ const n=[0,1,2].map(x=>Object.keys(d.ballots).filter(j=>d.ballots[j]===x).length),ans=n.findIndex(x=>x*2>need.length)
+ if(ans>=0||got.length===need.length){d.history.push({ans:ans<0?2:ans,n});d.phase='remove';familyOpen(z)}
+ changed();return
+ }
+ if(d.phase==='ask'&&v&&v.ask===1){
+ d.ballots={};d.phase='vote';familyOpen(z);changed();return
+ }
+ if(v&&num(v.pick,23)&&!d.removed.includes(v.pick)){d.pick=v.pick;d.phase='locked';d.won=d.pick===d.secret?1200-200*d.history.length:0}
+ else{
+ if(d.phase!=='remove'||!Array.isArray(v)||!v.every(x=>num(x,23)&&!d.removed.includes(x))||new Set(v).size!==v.length||v.length+d.removed.length>=24)return
+ d.removed.push(...v);d.phase=d.history.length>=5||d.removed.length===23?'guess':'ask'
+ }
  const f=familyRules(z),start=f.first(9.5),players=z.deck.filter(t=>t.r===9.5),many=players.length
  for(let j=1;j<=many;j++){
  let t=(z.k-start+j)%many
@@ -3336,6 +3378,7 @@ function familyFinish(z){
  const {k,g,names:N,price,guesses}=z,d=z.deck[k],{a,b,r,q,opts:o}=d,F=familyRules(z),I=famIds(N),cost=price[famSlot(d)],v=F.votes(k),M=familyMoney
  const count=i=>v.filter(x=>x===i).length,L=z.frames,rows=[],add=(title,i,text)=>{rows.push([i,text]);L.push([title,rows.slice()])}
  if(r===5||r===7||r===8)g.o=o
+ const before=z.scores
  if(r===9)g.o=['Tak','Nie']
  z.scores=F.score(k+(r===6?z.story.roles.length:1))
  const order=g.need.slice().sort(()=>Math.random()-.5)
@@ -3355,7 +3398,7 @@ function familyFinish(z){
  if(r===8){order.forEach(i=>add('Głosowanie ławy',-1,o[v[i]]));let n=order.filter(i=>v[i]===0).length;L.push([o[n*2>order.length?0:1]+'!',[[a,n+' za skazaniem • '+(order.length-n)+' za uniewinnieniem']],undefined,n*2>order.length?0:1])}
  if(r===9){order.filter(i=>i!==a&&i!==b).forEach(i=>add('Czy będą zgodni?',i,v[i]?'Nie':'Tak'));add('Pierwsza odpowiedź',a,o[v[a]]);add(v[a]===v[b]?'Pełna zgodność!':'Dwa różne zdania!',b,o[v[b]])
  L.forEach(x=>{x[2]=q});L[L.length-1][3]=v[a]===v[b]?0:1}
- if(r===10){order.forEach(i=>L.push(['Pół miliona trafia do…',[[i,'przekazuje'],[v[i],M(500000)]]]));L.push(['Rodzinny milion',I.map(i=>[i,M(count(i)*500000)+(guesses[i]===count(i)?' ✓':'')]),'✓ Trafna prognoza'])}
+ if(r===10){order.forEach(i=>L.push(['Pół miliona trafia do…',[[i,'przekazuje'],[v[i],M(500000)]]]));L.push(['Kto trafił?',I.map(i=>[i,M(count(i)*500000),guesses[i],count(i),z.scores[i]-before[i],+(v[v[i]]===i)]),'♥ Wzajemny wybór: +250 pkt',null,null,'table'])}
  familyReveal(z)
 }
 function familyButton(label,go,primary=false){
@@ -3377,6 +3420,14 @@ function familyPic(x){
 function familyBoard(g,rows,A,N,ids){
  const r=g.r,heads=list=>h('span',{class:'fmHeads'},list.map(x=>A(x[0])))
  const lines=(labels,from)=>h('div',{class:'fmBoard'},labels.map((label,j)=>h('div',{class:g.ok===j?'right':''},h('b',{text:(g.ok===j?'✓ ':'')+label}),heads(from.filter(x=>x[1]===g.o[j])))))
+ const K=g.kind,cell=(text,cls)=>h('span',{class:cls||'',text:String(text)})
+ if(K==='podium'||K==='wait'||K==='winner')return h('div',{class:'fmPodium '+K},[2,1,3].map(p=>{
+ const who=rows.filter(x=>x[2]===p)
+ return h('div',{class:'p'+p+(who.length?' in':'')},h('div',{class:'fmStars'},who.map(x=>h('div',{},A(x[0]),h('b',{text:N(x[0])})))),who.length?h('small',{text:who[0][1]}):null,h('div',{class:'fmStep',text:who.length||p===1?String(p):''}))
+ }))
+ if(K==='place'||K==='award')return h('div',{class:'fmStars big'},rows.map(x=>h('div',{},A(x[0]),h('b',{text:N(x[0])}),h('p',{text:x[1]}))))
+ if(K==='final')return h('div',{class:'fmFinal'+(rows.length>6?' two':'')},rows.map(x=>h('div',{class:x[2]===1?'first':''},cell(x[2]+'.','pl'),A(x[0]),h('span',{class:'who'},h('b',{text:N(x[0])}),cell(x[3])),cell(x[1],'pts'))))
+ if(K==='table')return h('div',{class:'fmTable'},h('div',{class:'head'},['Gracz','Typ','Wskazania','Od rodziny','Punkty'].map(t=>cell(t))),rows.map(x=>h('div',{class:x[2]===x[3]?'hit':''},h('span',{class:'who'},A(x[0]),h('b',{text:N(x[0])+(x[5]?' ♥':'')})),cell(x[2]),cell(x[3]+(x[2]===x[3]?' ✓':'')),cell(x[1]),cell('+'+x[4]))))
  if(g.pic!=null)return h('div',{class:'fmReveal'},familyPic(g.pic),h('div',{},A(rows[0][0]),h('b',{text:N(rows[0][0])}),h('span',{text:rows[0][1]})))
  if((r===2||r===3)&&rows.length){
  const total=rows.reduce((n,x)=>n+Number(x[1]),0),top=Math.max(...rows.map(x=>Number(x[1])))
@@ -3398,7 +3449,7 @@ function familyTV(root){
  const g=T.g,N=i=>(T.ros[i]||[])[0]||'',A=i=>{
  const f=fmFace(fmSession(g),i,(T.ros[i]||[])[1])
  return fmDemo?h('button',{class:'fmClick',title:'Zmień zdjęcie • '+N(i),onclick:()=>fmEdit(g,T.ros,i)},f):f
- },ids=famIds(T.ros),box=h('div',{class:'fmTV'+(ids.length>8?' many':'')})
+ },ids=famIds(T.ros),box=h('div',{class:'fmTV'+(ids.length>8?' many':'')+(g.board&&!g.result?' who':'')})
  root.append(box)
  if(g.r===0)return fmIntroTV(box,g,N)
  const title=g.q||''
@@ -3411,6 +3462,8 @@ function familyTV(root){
  else if(rows.length)box.append(h('div',{class:'fmRows'+(rows.length===1?' solo':rows.length<=4?' few':'')},rows.map(([i,x])=>h('div',{},i>=0?A(i):null,h('b',{text:N(i)}),h('span',{text:x})))))
  }else if(g.board){
  box.append(h('div',{class:'fmPics'},g.board.map((x,j)=>h('div',{class:g.removed.includes(j)?'gone':''},familyPic(x),h('span',{text:familyPics[x]})))))
+ if(g.ph==='vote')box.append(h('small',{text:'Głosy • '+g.got.length+' / '+g.need.length}))
+ else box.append(h('small',{text:'Zostało '+(24-g.removed.length)+' z 24 • Do wygrania '+(1200-200*Math.max(g.n,1))+' pkt'}))
  }else{
  if(g.opts&&!g.play&&!g.waitCourt)box.append(h('div',{class:'fmOpts'},g.opts.map(t=>h('span',{text:t}))))
  if(g.roles)box.append(h('div',{class:'fmOpts'},g.roles.map(t=>h('span',{text:t}))))
@@ -3443,19 +3496,37 @@ function familyPhone(root,g,i){
  if((!g.play||g.result)&&!(r===9.5&&!g.result&&i===g.a))box.append(h('button',{type:'button',class:'fmProfile',onclick:()=>fmEdit(g,PT.ros,i)},fmFace(fmSession(g),i,PT.ros[i][1]),h('span',{text:'Zmień zdjęcie'})))
  box.append(el('small',g.tag+(g.scores?'  ·  '+g.scores[i]+' pkt':'')))
  if(g.result){
- box.append(el('h2',g.q),el('p',g.note||'Spójrz na telewizor.'))
+ const mine=(g.rows||[]).find(x=>x[0]===i)
+ if(g.kind==='table'&&mine)box.append(el('h2','+'+mine[4]+' pkt'),el('p','Twój typ: '+mine[2]+' • Wskazania: '+mine[3]+(mine[2]===mine[3]?' • W punkt!':'')),el('p','Od rodziny: '+mine[1]+(mine[5]?' • ♥ Wzajemny wybór':'')))
+ else if(g.kind==='final'&&mine)box.append(el('h2',mine[2]+'. miejsce'),el('p',mine[3]))
+ else if(g.r===11&&mine)box.append(el('h2',g.kind==='award'?g.q:mine[2]+'. miejsce'),el('p',mine[1]))
+ else box.append(el('h2',g.r===11?'Gala rodzinna':g.q),el('p',g.r!==11&&g.note||'Spójrz na telewizor.'))
  if(g.last&&g.scores)box.append(el('h2',g.scores[i]+' pkt'))
  }else if(r===9.5){
- if(i!==g.a)box.append(el('h2',N(g.a)+' pyta'),familyPic(g.board[g.identity]),el('h2',familyPics[g.board[g.identity]]),el('p','Odpowiedz na głos. Nie pokazuj ekranu.'))
+ if(i!==g.a){
+ const vote=g.ph==='vote'&&!g.got.includes(i)
+ box.append(el('h2',N(g.a)+(g.ph==='remove'?' wyklucza':g.ph==='guess'?' zgaduje':' pyta')),h('div',{class:'fmSecret'+(vote?' small':'')},familyPic(g.board[g.identity]),el('h2',familyPics[g.board[g.identity]])))
+ box.append(el('p',vote?'Posłuchaj pytania i odpowiedz. Większość decyduje.':g.ph==='vote'?'Głos oddany!':g.ph==='remove'?'Rodzina odpowiada: '+familyAnswers[g.res]+'.':'Nie pokazuj ekranu i nie zdradzaj odpowiedzi.'))
+ if(vote)box.append(h('div',{class:'fmVote'},familyAnswers.map((t,j)=>{const b=btn(t,()=>send(j));b.classList.add('v'+j);return b})))
+ }
  else{
- const guess=s.guess||g.n>=5||g.removed.length===23
- box.append(el('h2',guess?'Kim jesteś?':'Kogo wykluczasz?'),el('p',guess?'Wybierz jedną postać. Wyniki na końcu.':'Pytanie '+(g.n+1)+' z 5. Zapytaj na głos i zaznacz, kto odpada. Po zatwierdzeniu nie wrócą.'))
+ const guess=s.guess||g.ph==='guess'
+ if(g.ph==='vote')box.append(el('h2','Rodzina głosuje'),el('p','Głosy: '+g.got.length+' z '+g.need.length+'. Zaraz zobaczysz odpowiedź.'))
+ else if(!guess&&g.ph==='ask'){
+ box.append(el('h2','Twoje pytanie'),el('p','Pytanie '+(g.n+1)+' z 5. Zadaj je rodzinie na głos, tak żeby dało się odpowiedzieć „tak” lub „nie”.'),btn('Pytanie zadane, głosujcie!',()=>send({ask:1}),true),btn('Wiem, kim jestem!',()=>{s.guess=true;s.picks=[];redraw()}))
+ }else{
+ if(guess)box.append(el('h2','Kim jesteś?'),el('p','Wybierz jedną postać. Wyniki na końcu.'))
+ else box.append(el('h2','Kogo wykluczasz?'),h('p',{class:'fmAnswer a'+g.res},'Rodzina mówi: ',h('b',{text:familyAnswers[g.res]+'!'})))
  box.append(h('div',{class:'fmCards'+(guess?' guess':'')},g.board.map((x,j)=>{
  const b=btn(familyPics[x],()=>{s.picks=guess?[j]:s.picks.includes(j)?s.picks.filter(y=>y!==j):[...s.picks,j];redraw()})
  b.prepend(familyPic(x));b.disabled=g.removed.includes(j);if(s.picks.includes(j))b.classList.add('primary');return b
  })))
- if(guess){if(s.picks.length===1)box.append(btn('Zatwierdź wybór',()=>send({pick:s.picks[0]}),true))}
- else box.append(h('div',{class:'fmTwo'},btn(s.picks.length?'Zatwierdź usunięcie ('+s.picks.length+')':'Zakończ turę',()=>s.picks.length+g.removed.length>=24?warn.textContent='Zostaw jedną postać.':send(s.picks),true),btn('Wiem, kim jestem!',()=>{s.guess=true;s.picks=[];redraw()})))
+ if(guess){
+ if(s.picks.length===1)box.append(btn('Stawiam na: '+familyPics[g.board[s.picks[0]]],()=>send({pick:s.picks[0]}),true))
+ if(g.ph!=='guess')box.append(btn('Wróć',()=>{s.guess=false;s.picks=[];redraw()}))
+ }
+ else box.append(h('div',{class:'fmTwo'},btn(s.picks.length?'Zatwierdź usunięcie ('+s.picks.length+')':'Nikogo nie wykluczam',()=>s.picks.length+g.removed.length>=24?warn.textContent='Zostaw jedną postać.':send(s.picks),true),btn('Wiem, kim jestem!',()=>{s.guess=true;s.picks=[];redraw()})))
+ }
  }
  }else if(g.got.includes(i)||!g.need.includes(i)){
  box.append(el('h2',g.got.includes(i)?'Zapisane!':g.waitCourt?'Czas na obronę':r===5?'Wyzwanie':r===4?'To Twoja cena':'Głosuje rodzina'),el('p',g.note||'Spójrz na telewizor.'))
