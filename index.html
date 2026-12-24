@@ -823,9 +823,35 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 #pickGo:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.4)}
 .pickwrap .cta{grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:12px}
 #pickInfo{width:52px;height:52px;border-radius:50%;font:italic 700 28px Georgia,serif}
-.pick-info{margin:auto;color:inherit;width:min(420px,calc(100% - 32px));text-align:center;gap:16px}
-.pick-info::backdrop{background:rgba(6,8,15,.82)}
-.pick-info p{margin:0;color:var(--muted);font-size:16px;line-height:1.5;text-wrap:balance}
+.pick-info{
+  --cw:clamp(86px,30vw,184px);
+  margin:auto;width:min(596px,calc(100% - 24px));max-width:none;max-height:92dvh;
+  padding:clamp(16px,5vw,36px);grid-template-columns:var(--cw) minmax(0,1fr);
+  gap:clamp(16px,5vw,36px);align-items:center;color:var(--text);text-align:left;
+  background-color:#101525;
+  background-image:radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--g2) 32%,transparent),transparent 65%);
+  border:1px solid #ffffff24;border-radius:24px;box-shadow:0 24px 80px #0009
+}
+.pick-info::backdrop{background:rgba(3,5,14,.77);backdrop-filter:blur(8px)}
+.pick-info .info-art{position:relative;cursor:default;transform:rotate(-5deg);filter:none;isolation:isolate;
+  box-shadow:0 12px 24px #0005,inset 0 0 0 1px #ffffff42}
+.info-art.gc-pm .gc-bg{color:#543720}
+.info-art .gc-bg{top:8%;left:0;right:0;font-size:calc(var(--cw)*.32);opacity:.85;color:currentColor;letter-spacing:-.04em}
+.info-art .gc-av{bottom:calc(var(--cw)*-.025)}
+.info-copy{display:grid;gap:12px;min-width:0}
+.pick-info .info-copy h3{font-size:clamp(21px,6.6vw,36px);line-height:1.04;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:balance}
+.pick-info .info-close:focus-visible{outline-offset:-5px}
+.pick-info #pickInfoTitle:focus{outline:none}
+.info-meta{margin-right:26px;color:var(--amber);font-size:12px;font-weight:800;line-height:1.4}
+.pick-info p{margin:0;color:#d0d5e6;font-size:clamp(14px,3.8vw,16px);line-height:1.48}
+.info-copy .btn{min-height:48px;font-size:17px;font-weight:800;border-radius:14px;margin-top:4px}
+.info-copy .btn:disabled{opacity:.85;font-size:14px}
+.info-close{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;border:0;border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle,#ffffff10 48%,transparent 50%);font:24px/1 system-ui;color:#e9edf8}
+.info-close:hover{background-color:#ffffff12}
+@media(max-width:365px){.pick-info{--cw:26vw;padding:15px;gap:15px}.info-copy{gap:9px}.info-meta{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.pick-info[open]{animation:info-in .2s ease-out}}
+@keyframes info-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 /* ustawienia gry */
 .s-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;grid-gap:12px;gap:12px}
 .s-title{display:grid;grid-gap:2px;gap:2px;min-width:0}
@@ -9748,9 +9774,24 @@ Impreza | drętwa | legendarna`
         var r = info.getBoundingClientRect();
         if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) info.close();
       }
-    }, h("h3", {id: "pickInfoTitle", text: game.name}),
-       h("p", {id: "pickInfoDesc", text: game.desc}),
-       h("button", {type: "button", class: "btn", text: "Zamknij", onclick: () => info.close()}));
+    }, h("button", {
+      type: "button", class: "info-close", "aria-label": "Zamknij",
+      text: "×", onclick: () => info.close()
+    }), h("div", {
+      class: "gcard info-art gc-" + game.id, "aria-hidden": "true"
+    }, h("div", {class: "gc-bg", text: game.bg}), avEl(game.av, "gc-av")),
+    h("div", {class: "info-copy"},
+      h("span", {class: "info-meta", text: game.id === "quiz" ? "2–16 graczy" : game.meta.split(" · ")[0]}),
+      h("h3", {id: "pickInfoTitle", tabindex: "-1", autofocus: true, text: game.name}),
+      h("p", {id: "pickInfoDesc", text: game.desc}),
+      h("button", {
+        type: "button", class: gameLocked(game.id) ? "btn" : "btn primary",
+        disabled: gameLocked(game.id), text: pickGoText(game.id),
+        onclick: () => {
+          info.close();
+          openSettings(game.id);
+        }
+      })));
     document.body.append(info);
     info.showModal();
     gameInfoId = game.id;
