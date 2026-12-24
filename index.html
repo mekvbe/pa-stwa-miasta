@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>WIELKIMIXGIERPL</title>
+<script>
+// Start the Cast handshake before loading fonts, Firebase and game assets.
+if (/(?:^|[?&])cast=1(?:&|$)/.test(location.search)) {
+  window.WMG_CAST_RECEIVER = true;
+  document.documentElement.classList.add("castrecv");
+  var receiverSDK = document.createElement("script");
+  receiverSDK.src = "https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js";
+  receiverSDK.onload = function () {
+    cast.framework.CastReceiverContext.getInstance().start({disableIdleTimeout:true, skipPlayersLoad:true});
+  };
+  document.head.appendChild(receiverSDK);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&family=Courier+Prime:wght@400;700&family=Caveat:wght@600;700&display=swap">
@@ -1943,6 +1956,7 @@ img.cu-pic{width:100%;height:100%;object-fit:contain}
 .castbtn svg{width:28px;height:28px;flex:none}.castbtn b{font-weight:800;font-size:17px}
 .castbtn:hover{border-color:var(--sel)}
 .castmsg{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;line-height:1.4}
+.castmsg a{display:block;color:var(--amber);padding:8px 0 2px}
 .castmsg.ok{border-color:#3ecf8e;color:#bff3dc}
 .netwarn{margin-top:10px;padding:10px 12px;border:2px solid #ffb020;border-radius:10px;color:#ffd27a;background:rgba(255,176,32,.08);font-weight:700}
 .gc-fam{background:radial-gradient(circle at 85% 70%,#ffe29e55,transparent 58%),linear-gradient(155deg,#ff8561,#dc2259 65%,#8d1744)}
@@ -2180,7 +2194,7 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 <script src="firebase-config.js?v=2.0.2"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="net-firebase.js?v=2.0.2"></script>
-<script src="cast.js?v=3"></script>
+<script src="cast.js?v=4"></script>
 <script src="qr.js"></script>
 <script src="mx/kategorie.js"></script>
 <script src="pm/pm-silnik.js"></script>
@@ -8167,7 +8181,7 @@ Impreza | drętwa | legendarna`
   }
   var mode = null;
   function route() {
-    var hsh = fmRoute(location.hash.replace("#", ""));
+    var hsh = window.WMG_CAST_RECEIVER ? "tv" : fmRoute(location.hash.replace("#", ""));
     var m = hsh === "tv" ? "tv" : hsh === "graj" || hsh === "telefon" || hsh === "prowadzacy" ? "client" : "start";
     if (m === mode) return;
     if (mode && mode !== "start") {
@@ -18662,6 +18676,7 @@ Impreza | drętwa | legendarna`
     }
   }
   function renderTvWait() {
+    var mirror = window.WMG_TAB_MIRROR;
     var st = $("#stage");
     st.textContent = "";
     st.append(h("button", {
@@ -18689,14 +18704,16 @@ Impreza | drętwa | legendarna`
       class: "logo",
       style: "font-size:16vh;color:var(--amber);letter-spacing:.12em",
       text: TVCODE
-    }), qrWrap(TVCODE, "mid")), h("button", {
+    }), qrWrap(TVCODE, "mid")), mirror ? h("div", {
+      class:"tvcasthint", text:"W Chrome wybierz Przesyłaj → Źródła → Prześlij kartę, a potem wybierz telewizor."
+    }) : h("button", {
       class: "tvstartbtn",
       onclick: () => enableScreen(false),
       text: "Włącz pełny ekran i dźwięk"
     }), h("button", {
       class: "tvstartbtn alt",
       onclick: () => enableScreen(true),
-      text: "Przesyłam przez Google Cast / AirPlay"
+      text: mirror ? "Włącz grę i dźwięk" : "Przesyłam przez Google Cast / AirPlay"
     })));
   }
   var tvLive = [],
