@@ -56,13 +56,35 @@ html,body,button,a,input,select,textarea,label,.pcard{touch-action:manipulation}
 .coffee{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(14,19,34,.85);border:1px solid var(--line);-webkit-text-decoration:none;text-decoration:none;font-size:19px;opacity:.75;transition:opacity .15s, transform .15s}
 .coffee:hover,.coffee:focus{opacity:1;transform:scale(1.08)}
 .isphone #goTv,.isphone #goCast,.isphone #castMsg{display:none!important}
-.gov{width:min(980px,100%)}
-.gov-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-gap:14px;gap:14px}
-.gov-item{display:grid;grid-template-columns:auto 1fr;grid-gap:14px;gap:14px;align-items:start;padding:12px;border-radius:14px;background:var(--ink);border:1px solid var(--line)}
-.gov-item .gcard{--cw:118px;cursor:default;position:relative}
-.gov-item b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05}
-.gov-item p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
-.gov-item small{display:block;margin-top:8px;font-weight:800;font-size:12px;color:var(--amber)}
+.picker.govp{padding:clamp(8px,2vw,24px);grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.picker-box.gov{width:min(1060px,100%);max-height:100%;padding:0;display:block;overscroll-behavior:contain}
+.gov>header{position:sticky;top:0;z-index:1;background:var(--panel);padding:14px 20px;border-bottom:1px solid var(--line)}
+.gov>header h3{font:800 clamp(18px,3vw,24px)/1.2 var(--body);text-transform:none;letter-spacing:-.03em}
+.gov #govClose{font-size:14px;padding:10px 15px;min-height:44px}
+.gov-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px}
+.gov-item{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:10px 16px;align-items:center;padding:18px;border-radius:16px;background:var(--panel-2);border:1px solid #293451}
+.gov-item .av{width:64px;height:64px;border-radius:16px;padding:5px;background:#ffffff0d}
+.gov-item h4{margin:0;font:800 19px/1.22 var(--body);letter-spacing:-.025em;color:#fff;overflow-wrap:anywhere}
+.gov-item .gov-beta{margin-left:7px;display:inline-block;vertical-align:middle;font:800 10px/1.5 var(--body);letter-spacing:.06em;color:#ffda8b;background:#493821;border-radius:5px;padding:1px 5px}
+.gov-tag{display:block;color:#ffca76;font-weight:700;font-size:14px;margin-top:3px}
+.gov-item p{grid-column:1/-1;align-self:start;margin:0;color:#d0d7e9;font-size:15px;line-height:1.5}
+.gov-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.gov-meta span{font-size:13px;font-weight:700;color:#d8e3ff;background:#26314c;border-radius:8px;padding:4px 9px}
+@media(max-width:839px){
+ .gov-list{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}
+ .gov-item{padding:14px;gap:7px 14px}
+ .gov-item .av{grid-row:1/4;align-self:start}
+ .gov-item p,.gov-meta{grid-column:2}
+ .gov>header{padding:10px 14px}
+}
+@media(max-width:539px){
+ .gov-list{padding:8px}
+ .gov-item{grid-template-columns:50px minmax(0,1fr);gap:10px;padding:13px}
+ .gov-item .av{grid-row:auto;width:50px;height:50px;border-radius:12px}
+ .gov-item p,.gov-meta{grid-column:1/-1}
+ .gov-item h4{font-size:17px}
+ .gov #govClose{padding:8px 10px}
+}
 .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-gap:16px;gap:16px}
 .choice{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-gap:8px;gap:8px;transition:border-color .15s, transform .15s}
 .choice:hover{border-color:var(--sel);transform:translateY(-2px)}
@@ -3434,10 +3456,10 @@ function familyPhone(root,g,i){
     id: "floor",
     name: "Plansza",
     av: 8,
-    desc: "Wyzwij sąsiada na pojedynek na czas. Jeśli wygrasz, przejmiesz jego pola na planszy.",
+    desc: "Wybierasz sąsiada na planszy i mierzysz się z nim w pojedynku na czas. Jeśli wygrasz, przejmujesz jego pola.",
     meta: "4–16 graczy · 1 na 1",
     host: true,
-    tag: "Pojedynki o pola",
+    tag: "Pojedynki o terytorium",
     badge: "4–16",
     bg: "VS",
     min: 4,
@@ -3447,9 +3469,9 @@ function familyPhone(root,g,i){
     id: "mys",
     name: "Czytanie w myślach",
     av: 9,
-    desc: "Jedna osoba zna liczbę od 0 do 100 i podaje wskazówkę. Jak blisko tej liczby traficie?",
+    desc: "Jedna osoba zna wylosowaną liczbę od 0 do 100 i podaje wskazówkę. Reszta próbuje zgadnąć, o jaką liczbę chodzi.",
     meta: "3–12 graczy · każdy na siebie",
-    tag: "Wyczuj liczbę",
+    tag: "Jak blisko trafisz?",
     badge: "3–12",
     bg: "0–100",
     min: 3,
@@ -3459,10 +3481,10 @@ function familyPhone(root,g,i){
     id: "ank",
     name: "Ankieta",
     av: 5,
-    desc: "Co najczęściej zabieramy na plażę? Spróbujcie trafić w najpopularniejsze odpowiedzi, zanim rywale przejmą pulę.",
+    desc: "W dwóch drużynach zgadujecie, co najczęściej odpowiadali ankietowani. Jeśli się pomylicie, druga drużyna ma szansę przejąć punkty.",
     meta: "2 drużyny",
     host: true,
-    tag: "Zgadnij ankietę",
+    tag: "Co mówią ankietowani?",
     badge: "drużyny",
     bg: "TOP",
     min: 2,
@@ -3472,9 +3494,9 @@ function familyPhone(root,g,i){
     id: "quiz",
     name: "Quiz",
     av: 1,
-    desc: "Gracie solo albo w drużynach. Oprócz pytań z odpowiedziami A–D są też zagadki liczbowe i zadania na kolejność.",
+    desc: "Gracie razem w drużynach albo każdy na siebie. Wybieracie odpowiedzi A–D, zgadujecie liczby i układacie odpowiedzi we właściwej kolejności.",
     meta: "drużyny do 16 · solo do 12",
-    tag: "A, B, C czy D?",
+    tag: "Pytania z różnych kategorii",
     badge: "solo · drużyny",
     bg: "ABCD",
     min: 2,
@@ -3485,24 +3507,24 @@ function familyPhone(root,g,i){
     id: "pm",
     name: "Państwa-Miasta Party",
     av: 11,
-    desc: "Miasto, zwierzę i coś do jedzenia na tę samą literę. Wpisujecie hasła na telefonach, a potem razem je sprawdzacie.",
+    desc: "Klasyczne państwa-miasta na telefonach. Losujecie literę, wpisujecie hasła z różnych kategorii, a potem wspólnie je sprawdzacie.",
     meta: "3–10 graczy · każdy na siebie",
-    tag: "Redakcja na literę",
+    tag: "Wszystko na jedną literę",
     badge: "3–10",
     bg: "A–Z",
     min: 3,
     max: 10,
     modes: ["Każdy na siebie"]
   }, {
-    id:"fam",name:"No przecież to Ty!",av:14,desc:"Za ile tata oddałby pilota? Spróbujcie przewidzieć, co odpowiedzą pozostali przy stole.",meta:"8 graczy · każdy na siebie",host:true,beta:true,tag:"Edycja świąteczna",badge:"8",bg:"✦",min:8,max:8,modes:["Rodzina"]
+    id:"fam",name:"No przecież to Ty!",av:14,desc:"Odpowiadacie na pytania o sobie i zgadujecie, co na te same pytania odpowiedzieli pozostali.",meta:"8 graczy · każdy na siebie",host:true,beta:true,tag:"Jak dobrze się znacie?",badge:"8",bg:"✦",min:8,max:8,modes:["Rodzina"]
   }, {
     id: "cu",
     name: "Czas ucieka",
     av: 6,
-    desc: "Obrazek odsłania się kawałek po kawałku. Ile wystarczy ci zobaczyć, żeby zgadnąć, co na nim jest?",
+    desc: "Obrazek odsłania się kawałek po kawałku, a wy próbujecie jak najszybciej zgadnąć, co przedstawia.",
     meta: "2–12 graczy · każdy na siebie",
     host: true,
-    tag: "Co jest na obrazku?",
+    tag: "Kto pierwszy zgadnie?",
     badge: "2–12",
     bg: "⏳",
     min: 2,
@@ -7916,17 +7938,15 @@ Impreza | drętwa | legendarna`
     })), h("div", {
       class: "gov-list"
     }, ready.map(g => {
-      var c = gameCard(g.id);
-      c.classList.add("on");
-      return h("div", {
-        class: "gov-item"
-      }, c, h("div", {}, h("b", {
-        text: g.name
-      }), h("p", {
-        text: g.desc
-      }), h("small", {
-        text: g.meta
-      })));
+      var details = g.meta.split(" · ");
+      if (g.id === "ank" || g.id === "quiz") details.unshift(g.min + "–" + g.max + " graczy");
+      return h("article", {class: "gov-item"},
+        avEl(g.av),
+        h("div", {},
+          h("h4", {}, g.name, g.beta ? h("span", {class: "gov-beta", text: "BETA"}) : null),
+          h("span", {class: "gov-tag", text: g.tag})),
+        h("p", {text: g.desc}),
+        h("div", {class: "gov-meta"}, details.map(label => h("span", {text: label}))));
     }))));
     document.body.append(box);
     document.addEventListener("keydown", esc);
