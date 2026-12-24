@@ -105,12 +105,17 @@
     s.host = false;
     if (room.onLost) room.onLost();
   }
+  // Separate timestamp index. Never publish game state or answers here.
+  function touch(s) {
+    return db.ref(ROOT + "/expiry/" + s.code).set({t:TS});
+  }
   function close() {
     const s = session;
     session = null;
     if (!s) return;
     s.off.forEach(stop => stop());
     if (s.uid) {
+      if (s.ready) touch(s).catch(() => {});
       for (const path of ["pres/", "actions/", "photos/", "inbox/"])
         s.ref.child(path + s.uid).remove().catch(() => {});
     }
@@ -129,6 +134,17 @@
       if (s !== session || !online) return;
       const sent = s.j;
       await ref.set({j: sent, t: TS});
+      if (s !== session || !online) return;
+      try {
+        await touch(s);
+        if (s !== session || !online) return;
+        // Submit the last-seen timestamp and presence removal together.
+        await db.ref(ROOT).onDisconnect().update({
+          ["expiry/" + s.code]: {t:TS},
+          ["rooms/" + s.code + "/pres/" + s.uid]: null
+        });
+        s.touched = now();
+      } catch (e) { console.warn("[net] expiry", normalize(e).code); }
       if (s !== session || !online) return;
       if (!s.off.length) {
         bind(s);
@@ -172,6 +188,10 @@
     if (!s) return;
     if (!s.ready) return connect(s);
     if (s.retry) room.presence({...JSON.parse(s.j), act:s.act && JSON.parse(s.act)}).catch(() => {});
+    if (now() - (s.touched || 0) > 1800000) {
+      s.touched = now();
+      touch(s).catch(e => console.warn("[net] expiry",normalize(e).code));
+    }
     if (!s.host || s.renewing) return;
     s.renewing = true;
     s.ref.child("lease").set({uid: s.uid, t: TS}).catch(e => {
