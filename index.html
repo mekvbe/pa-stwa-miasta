@@ -1709,7 +1709,15 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{background:#f7f0dc;padding:14px 14px 0
 .pm-ans > b{font-size:max(2.8vh, min(calc(var(--rh) * .46), 4.3vh));font-size:clamp(2.8vh,calc(var(--rh) * .46),4.3vh);line-height:1.2;padding-bottom:.15vh}
 .pm-ans > b.lng,.pm-list.two .pm-ans > b.lng{line-height:1.18}
 .pm-ans > small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.pm-ans > small > *{display:inline;margin-right:1vw}
+.pm-ans > small{display:flex;flex-wrap:nowrap;align-items:center;gap:.8vw;white-space:nowrap;overflow:hidden;min-height:0}
+.pm-ans .chk{font-family:var(--display);font-size:max(1.9vh, min(calc(var(--rh) * .26), 2.6vh));font-size:clamp(1.9vh,calc(var(--rh) * .26),2.6vh);font-weight:900;color:#fff;background:#b8372c;border-radius:99px;padding:.15vh 1vh;line-height:1.15;letter-spacing:.02em}
+.pm-ans .chk::before{display:none}
+.pm-ans .st{font-size:max(1.8vh, min(calc(var(--rh) * .24), 2.4vh));font-size:clamp(1.8vh,calc(var(--rh) * .24),2.4vh);font-weight:800}
+.pm-ans .st::before{display:none}
+.pm-row.c-x .st{color:#fff;background:#b8372c;border-radius:99px;padding:.1vh 1vh;text-transform:uppercase;letter-spacing:.06em;font-size:max(1.5vh, min(calc(var(--rh) * .2), 2vh));font-size:clamp(1.5vh,calc(var(--rh) * .2),2vh)}
+.pm-ans .rjav{display:inline-flex;align-items:center}
+.pm-ans .rjav .av{width:max(2.4vh, min(calc(var(--rh) * .32), 3.4vh));width:clamp(2.4vh,calc(var(--rh) * .32),3.4vh);height:max(2.4vh, min(calc(var(--rh) * .32), 3.4vh));height:clamp(2.4vh,calc(var(--rh) * .32),3.4vh);border-radius:50%;background:#fffaf0;box-shadow:0 0 0 .2vh #b8372c;margin-left:-.5vh}
+.pm-ans .rjav .av:first-child{margin-left:0}
 .pm-ans > small{font-size:max(1.5vh, min(calc(var(--rh) * .2), 2vh));font-size:clamp(1.5vh,calc(var(--rh) * .2),2vh);line-height:1.2}
 
 /* długie hasła: mniejsza czcionka i do dwóch linii zamiast ucinania */
@@ -14760,13 +14768,13 @@ Impreza | drętwa | legendarna`
         }), h("small", {}, status ? h("span", {
           class: "st",
           text: status
-        }) : null, rjn.length ? h("span", {
-          class: "rjby",
-          text: `✕ ${rjn.join(", ")}`
         }) : null, flag ? h("span", {
           class: "chk",
-          text: `${x.rj.length}/${x.need}`
-        }) : null)), h("div", {
+          text: `✕ ${x.rj.length}/${x.need}`
+        }) : null, rjn.length ? h("span", {
+          class: "rjav",
+          title: rjn.join(", ")
+        }, (Array.isArray(x.rj) ? x.rj : []).filter(v => T.ros[v]).map(v => avEl(T.ros[v][1]))) : null)), h("div", {
           class: "pm-score" + (chg ? " chg" : "")
         }, h("span", {
           class: "bonus",
