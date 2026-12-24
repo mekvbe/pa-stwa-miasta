@@ -442,6 +442,17 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .wordchips span{font-size:3vh;font-weight:800;padding:.8vh 2vh;border-radius:99px;background:rgba(54,224,140,.15);color:var(--ok);border:1px solid var(--ok)}
 .wordchips span.sk{background:rgba(255,77,94,.12);color:var(--bad);border-color:var(--bad);-webkit-text-decoration:line-through;text-decoration:line-through}
 
+/* Ankieta: telefon */
+.ank-head,.ank-result{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ank-head .ptimer{font-size:30px;color:var(--amber);white-space:nowrap}
+.ank-head .ptimer::after{content:" s";font-size:18px}
+.ank-phone .pstatus{font-size:16px;overflow-wrap:anywhere}
+.ank-phone .addrow input{min-width:0;font-size:16px}
+.ank-phone .ank-buzz{min-height:76px;font-size:21px}
+.ank-result{padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.065);overflow-wrap:anywhere}
+.ank-result b{font-variant-numeric:tabular-nums;color:var(--amber);white-space:nowrap}
+.ank-found{display:grid;gap:5px;font-weight:700;font-size:14px}
+.ank-score{font-size:14px;color:#cad5eb;text-align:center;overflow-wrap:anywhere}
 /* TV: ankieta */
 .ank{display:grid;grid-template-rows:auto 1fr auto;grid-gap:2.4vh;gap:2.4vh;height:100%}
 .ank .question{text-align:center;font-weight:800;font-size:5.2vh;line-height:1.1;text-wrap:balance;padding:0 4vw}
@@ -7245,6 +7256,48 @@ Gdzie się szuka zgubionego pilota? | Kanapa 45 | Pod poduszką 20 | Lodówka 10
 Co się mówi, gdy ktoś się spóźnia? | Korki 35 | Już jadę 30 | Zaraz będę 15 | Zaspałem 10 | Pociąg 6
 Co robisz w poniedziałek rano? | Piję kawę 40 | Narzekam 25 | Śpię dalej 15 | Idę do pracy 12 | Ćwiczę 3`
   }];
+  const ankExtra = {rodzinna: `Co zwykle stoi na stole podczas śniadania? | Chleb 30 | Masło 22 | Herbata 18 | Ser 12 | Kawa 10 | Dżem 8
+Co nosimy w portfelu? | Pieniądze 36 | Karta 26 | Dowód osobisty 18 | Zdjęcie 9 | Paragon 7 | Bilet 4
+Co można zobaczyć nocą na niebie? | Gwiazdy 42 | Księżyc 32 | Samolot 11 | Chmury 8 | Satelita 7
+Co zabierasz na piknik? | Koc 35 | Kanapki 22 | Koszyk 17 | Woda 12 | Owoce 8 | Piłka 6
+Co można kupić w piekarni? | Chleb 38 | Bułki 26 | Drożdżówka 13 | Pączek 10 | Rogal 8 | Bagietka 5
+Co można znaleźć w piórniku? | Długopis 30 | Ołówek 24 | Gumka 19 | Linijka 12 | Kredki 9 | Temperówka 6
+Co przywozisz z wakacji nad morzem? | Muszelki 32 | Magnes 25 | Piasek 17 | Bursztyn 12 | Opalenizna 9 | Zdjęcia 5
+Co znajdziesz na placu zabaw? | Huśtawka 35 | Zjeżdżalnia 28 | Piaskownica 19 | Karuzela 11 | Drabinki 7
+Wymień coś, co lata, ale nie jest ptakiem | Samolot 34 | Motyl 19 | Mucha 16 | Helikopter 13 | Balon 11 | Nietoperz 7
+Co wiesza się na choince? | Bombki 38 | Lampki 23 | Łańcuchy 16 | Cukierki 10 | Pierniki 8 | Gwiazda 5
+Co robi pies, kiedy się cieszy? | Macha ogonem 48 | Skacze 23 | Szczeka 14 | Liże 9 | Biega 6
+Co można zrobić z ziemniaków? | Frytki 32 | Placki 25 | Puree 17 | Kopytka 13 | Chipsy 8 | Kluski 5
+Co zakładasz, kiedy pada deszcz? | Kalosze 38 | Kurtka 26 | Płaszcz 18 | Kaptur 12 | Peleryna 6
+Co w domu działa na baterie? | Pilot 36 | Zegar 23 | Latarka 18 | Zabawki 12 | Myszka 7 | Waga 4`, imprezowa: `Co najczęściej zostaje po domówce? | Butelki 31 | Bałagan 26 | Chipsy 16 | Naczynia 12 | Kubki 9 | Kac 6
+Co kładzie się na pizzy? | Ser 31 | Szynka 22 | Pieczarki 19 | Salami 13 | Ananas 9 | Oliwki 6
+Co ludzie robią w windzie? | Milczą 36 | Patrzą w telefon 24 | Patrzą w lustro 18 | Rozmawiają 13 | Czekają 9
+Co może zepsuć grilla? | Deszcz 41 | Komary 24 | Brak węgla 15 | Wiatr 12 | Spalone mięso 8
+Co zwykle ginie w praniu? | Skarpetki 60 | Pieniądze 14 | Guziki 11 | Chusteczki 9 | Bielizna 6
+Co pożyczasz od znajomych na imprezie? | Ładowarka 40 | Pieniądze 21 | Bluza 15 | Telefon 13 | Perfumy 6 | Szczotka 5
+Co robisz tuż przed grupowym zdjęciem? | Uśmiecham się 37 | Poprawiam włosy 25 | Prostuję się 16 | Wciągam brzuch 13 | Robię minę 9
+Co można znaleźć pod kanapą? | Kurz 31 | Pilot 24 | Monety 18 | Skarpetki 12 | Okruchy 9 | Zabawki 6
+Co jemy w kinie? | Popcorn 50 | Nachosy 20 | Chipsy 14 | Żelki 10 | Czekolada 6
+Co zabierasz na koncert? | Bilet 35 | Telefon 24 | Woda 15 | Powerbank 12 | Pieniądze 9 | Zatyczki 5
+Co można robić przy ognisku? | Piec kiełbaski 39 | Śpiewać 26 | Grać na gitarze 16 | Rozmawiać 12 | Grzać się 7
+Co robisz, kiedy pada internet? | Restartuję router 37 | Sprawdzam telefon 22 | Dzwonię do operatora 17 | Czekam 14 | Czytam 10
+Co leży na biurku w pracy? | Komputer 31 | Kubek 22 | Długopis 17 | Telefon 14 | Dokumenty 10 | Notes 6
+Co zamawiasz w kawiarni? | Kawa 46 | Ciasto 21 | Herbata 15 | Lody 10 | Lemoniada 8
+Co kupuje się w ostatniej chwili przed imprezą? | Lód 29 | Napoje 26 | Chipsy 19 | Prezent 14 | Kubki 7 | Serwetki 5
+Gdzie znajomi umawiają się na spotkanie? | Rynek 29 | Kawiarnia 24 | Pub 19 | Park 14 | Kino 9 | Dom 5
+Co przeszkadza w oglądaniu filmu? | Rozmowy 34 | Reklamy 26 | Telefon 19 | Chrupanie 13 | Chrapanie 8
+Co robisz, kiedy słyszysz ulubioną piosenkę? | Śpiewam 39 | Tańczę 28 | Podgłaśniam 17 | Nucę 10 | Uśmiecham się 6
+Dlaczego ktoś wychodzi wcześniej z imprezy? | Praca 31 | Zmęczenie 25 | Autobus 17 | Dzieci 13 | Nuda 9 | Ból głowy 5
+Co można wygrać na loterii? | Pieniądze 41 | Samochód 25 | Wycieczka 16 | Telefon 11 | Rower 7
+Co robisz podczas długiej podróży pociągiem? | Śpię 31 | Czytam 23 | Słucham muzyki 19 | Patrzę przez okno 14 | Jem 8 | Rozmawiam 5
+Czego szukasz przed wyjściem z domu? | Klucze 38 | Telefon 27 | Portfel 16 | Buty 9 | Okulary 6 | Kurtka 4`};
+  function expandAnk(packs) {
+    for (const pack of packs) {
+      const base = DEF_ANK.find(p => p.id === pack.id);
+      if (base && pack.text === base.text) pack.text += "\n" + ankExtra[pack.id];
+    }
+    return packs;
+  }
   var DEF_QUIZ = [{
     id: "ogolny",
     name: "Ogólny",
@@ -7890,7 +7943,7 @@ Impreza | drętwa | legendarna`
         items: parseItems(c.text).concat(WMG_EXTRA.ext && WMG_EXTRA.ext[c.id] || [])
       })),
       kal: clone(DEF_KAL),
-      ank: clone(DEF_ANK),
+      ank: expandAnk(clone(DEF_ANK)),
       quiz: clone(DEF_QUIZ),
       kzn: clone(DEF_KZN),
       mys: clone(DEF_MYS),
@@ -8048,10 +8101,9 @@ Impreza | drętwa | legendarna`
       rounds: 2,
       pack: "klasyka"
     },
-    ank: {
-      count: 5,
-      pack: "rodzinna"
-    },
+      ank: {
+        count: 5, pack: "rodzinna", seconds: 30, buzz: true, doubleLast: true
+      },
     quiz: {
       time: 20,
       count: 10,
@@ -8161,6 +8213,7 @@ Impreza | drętwa | legendarna`
     var dc = defaultContent();
     for (var k in dc) if (!Array.isArray(C[k]) || !C[k].length) C[k] = dc[k];
     try {
+      expandAnk(C.ank);
       dc.quiz.forEach(d => {
         if (!Array.isArray(C.quiz)) return;
         var c = C.quiz.find(x => x && x.id === d.id);
@@ -8541,6 +8594,7 @@ Impreza | drętwa | legendarna`
     }
   }
   function phoneAction(idx, a) {if(a.k==="fam"&&_S.app==="fam")return familyAction(idx,a);
+    if(a.k==="ankBuzz" && _S.app==="ank") return ankClaim(idx, String(a.q));
     var _a$v, _S$kal$turns, _a$v2;
     if (a.k === "ans" && _S.app === "quiz") quizAnswer(idx, String(a.q), a.v);else if (a.k === "qv" && _S.app === "quiz") quizVote(idx, String(a.q), int(a.v, -1));else if (a.k === "cuB" && _S.app === "cu") cuBuzz(idx, String(a.q));else if (a.k === "cuA" && _S.app === "cu") cuAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "cuH" && _S.app === "cu") cuHostAct(idx, String(a.q), a.v);else if (a.k === "vote" && _S.app === "kzn") kznVote(idx, String(a.q), int(a.v, -1));else if (a.k === "mysH" && _S.app === "mys") mysHint(idx, String(a.q), String((_a$v = a.v) !== null && _a$v !== void 0 ? _a$v : ""));else if (a.k === "mysG" && _S.app === "mys") mysGuess(idx, String(a.q), int(a.v, -1));else if ((a.k === "pmA" || a.k === "pmS") && _S.app === "pm") pmAnswers(idx, String(a.q), a.v, a.k === "pmS");else if (a.k === "pmV" && _S.app === "pm") pmVote(idx, String(a.q), a.v);else if (a.k === "pmAI" && _S.app === "pm") pmAiAsk(idx, String(a.q), a.v);else if (a.k === "kal" && _S.app === "kal" && String(a.q) === String((_S$kal$turns = _S.kal.turns) !== null && _S$kal$turns !== void 0 ? _S$kal$turns : 0) && idx === kalPerf()) {
       if (a.v === "ok") kalHit();else if (a.v === "skip") kalSkip();else if (a.v === "start" && _S.kal.phase === "turn") kalGo();
@@ -8749,16 +8803,17 @@ Impreza | drętwa | legendarna`
       });
     } else if (app === "ank") {
       var a = _S.ank;
-      if (a.phase === "q" && !a.done) {
-        var mine = bots.filter(i => (_S.teams[a.ctrl] || {
-          m: []
-        }).m.includes(i));
-        if (mine.length) {
-          var _q = ankQ(),
-            key = "a" + ankKey() + ":" + a.x + ":" + a.rev.filter(Boolean).length + ":" + a.ctrl;
-          plan(key, rnd(3500, 6500), () => {
-            var free = _q.a.map((x, k) => a.rev[k] ? null : x[0]).filter(Boolean);
-            act(pick(mine), "ank", ankKey(), free.length && Math.random() < .55 ? pick(free) : pick(BOT_WRONG));
+      if (a.phase === "q" && !a.done && autoMode()) {
+        const key = ankKey();
+        if (a.buzz) {
+          plan("buzz" + key, rnd(1800, 4200), () => act(pick(bots), "ankBuzz", key, 1));
+        } else {
+          const mine = bots.filter(i => _S.teams[a.ctrl].m.includes(i));
+          const rev = a.rev.filter(Boolean).length;
+          if (mine.length) plan("a" + key + ":" + rev, rnd(3500, 6500), () => {
+            if (_S.app !== "ank" || a !== _S.ank || a.phase !== "q" || a.done || key !== ankKey() || a.rev.filter(Boolean).length !== rev) return;
+            const free = ankQ().a.filter((x,k) => !a.rev[k]);
+            act(pick(mine), "ank", key, free.length && Math.random() < .55 ? pick(free)[0].split("/")[0] : pick(BOT_WRONG));
           });
         }
       }
@@ -9749,7 +9804,7 @@ Impreza | drętwa | legendarna`
     var c = _S.cfg[id];
     if (id === "floor") return [`${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
-    if (id === "ank") return [`pakiet: ${packName(C.ank, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`];
+    if (id === "ank") return [`pakiet: ${packName(C.ank, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, ...(autoMode() ? [c.buzz ? "na refleks" : "na zmianę", c.seconds ? c.seconds + " s na odpowiedź" : "bez limitu"] : []), ...(c.doubleLast ? ["finał ×2"] : [])];
     if (id === "quiz") return [c.mode === "solo" ? "każdy na siebie" : "drużynowo", c.cat !== "pack" && autoMode() ? "kategorie: głosowanie" : `pakiet: ${packName(C.quiz, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, `${c.time} s na pytanie`];
     if (id === "kzn") return [`pakiet: ${packName(C.kzn, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`];
     if (id === "mys") return [`karty: ${c.pack === "all" ? "mieszane" : packName(C.mys, c.pack).split(" (")[0].toLowerCase()}`, `każdy telepatą ${c.mult}×`, `podpowiedź: ${c.ht ? c.ht + " s" : "bez limitu"}`, `odpowiedź: ${c.gt ? c.gt + " s" : "bez limitu"}`];
@@ -10262,7 +10317,20 @@ Impreza | drętwa | legendarna`
       groups.push(sgroup(null, null, srow("Pakiet haseł", packPicker(id, C.kal)), srow("Czas na turę", stepper("kTime", cfg.time, 20, 180, 10, " s", v => cfg.time = v)), srow("Tury na drużynę", stepper("kRounds", cfg.rounds, 1, 10, 1, "", v => cfg.rounds = v))));
       team = true;
     } else if (id === "ank") {
-      groups.push(sgroup(null, null, srow("Pakiet pytań", packPicker(id, C.ank)), srow("Liczba pytań", stepper("aCount", cfg.count, 1, 30, 1, "", v => cfg.count = v))));
+      const packs = packPicker(id, C.ank);
+      const available = parseAnk(packText(C.ank, cfg.pack)).length;
+      packs.onchange = () => { cfg.pack = packs.value; changed(); };
+      if (!available) err = "Wybierz pakiet z pytaniami.";
+      cfg.count = Math.min(cfg.count, Math.max(1, available));
+      groups.push(sgroup(null, null, srow("Pakiet pytań", packs, "Punkty są umowne. Dostępnych pytań: " + available),
+        srow("Liczba pytań", stepper("aCount", cfg.count, 1, Math.min(30, available), 1, "", v => cfg.count = v))));
+      const rules = [];
+      if (autoMode()) {
+        rules.push(srow("Kto pierwszy?", toggleSw("aBuzz", cfg.buzz, v => cfg.buzz = v), "Przez 8 sekund obie drużyny mogą się zgłosić. Pierwsza zaczyna rundę."),
+          srow("Czas na odpowiedź", optSeg("aSeconds", "Sekundy na odpowiedź", ["Bez", 15, 30, 45], cfg.seconds || "Bez", "", v => cfg.seconds = Number(v) || 0), "Czas w sekundach. Po upływie limitu drużyna traci próbę."));
+      }
+      rules.push(srow("Finał za podwójne punkty", toggleSw("aDouble", cfg.doubleLast, v => cfg.doubleLast = v), "W ostatnim pytaniu cała pula liczy się podwójnie."));
+      groups.push(sgroup(null, null, ...rules));
       team = true;
     } else if (id === "quiz") {
       var seg = h("div", {
@@ -12221,6 +12289,51 @@ Impreza | drętwa | legendarna`
       })));
     }
   }
+  // Accepted forms stay separate from the labels shown on the board.
+  const ankForms = new Map();
+  for (const group of [
+    "pies|psa|psy|piesek","rybki|ryby|rybka|ryba","śpi|śpię|spanie|spać|śpimy|śpią",
+    "pająków|pająki|pająk","burzy|burza","ciemności|ciemność","potworów|potwory|potwór","dentysty|dentysta",
+    "je śniadanie|śniadanie|jem śniadanie","idzie do kościoła|kościół|msza|idę do kościoła",
+    "pije kawę|kawa|piję kawę","ogląda telewizję|telewizja|oglądam telewizję|tv",
+    "liczę owce|owce|liczenie owiec","siedzę w telefonie|telefon|przeglądam telefon",
+    "czytam|czytanie|czytam książkę|książka","piję herbatę|herbata","narciarstwo|narty","łyżwiarstwo|łyżwy",
+    "krem z filtrem|krem|krem do opalania","okulary przeciwsłoneczne|okulary|okulary słoneczne",
+    "samochód|auto|samochody","pieniądze|kasa|gotówka|pieniądze w gotówce","karta|karta płatnicza|karta kredytowa",
+    "korek|korki","pizzę|pizza","taksówkę|taxi|taksówka","kebab|kebaba","tańczy|tańczę|tańczyć|taniec|tańczą",
+    "śpiewa|śpiewam|śpiewają|śpiewać|śpiew","je|jem|jedzą|jedzenie|jeść","pije|piją|picie|pić",
+    "biega|bieganie|biegać","macha ogonem|merda ogonem|merdanie ogonem","skacze|skakanie",
+    "zjeżdżalnia|ślizgawka","helikopter|śmigłowiec","gwiazdy|gwiazda","kurtka|kurtkę","buty|but",
+    "bułki|bułka","klucze|klucz","jajka|jajko","bombki|bombka","ładowarka|ładowarkę","skarpetki|skarpetka",
+    "rozmowy|rozmawiają|rozmawiam|rozmawiać|rozmowa|gadanie","czekają|czekam|czekanie",
+    "piec kiełbaski|kiełbasa|kiełbaski|pieczenie kiełbasek","grać na gitarze|gitara|granie na gitarze",
+    "dowód osobisty|dowód","restartuję router|restart routera|reset routera","komputer|laptop",
+    "słucham muzyki|muzyka","uśmiecham się|uśmiech","patrzę przez okno|oglądam widoki",
+    "rozdaje prezenty|prezenty|daje prezenty","mówi ho ho ho|ho ho ho","jeździ saniami|sanie",
+    "wchodzi przez komin|komin","je ciasteczka|ciastka","czyta listy|listy"
+  ]) {
+    const forms = group.split("|").map(normTxt);
+    forms.forEach(form => ankForms.set(form, forms));
+  }
+  function ankMatch(guess, answers) {
+    const g = normTxt(guess);
+    if (!g || /^(nie|bez) /.test(g)) return -1;
+    const names = answers.map(x => x[0].split("/").map(normTxt));
+    const exact = names.findIndex(row => row.includes(g));
+    if (exact >= 0) return exact;
+    const forms = ankForms.get(g) || [];
+    const alias = names.findIndex(row => row.some(name => forms.includes(name)));
+    if (alias >= 0) return alias;
+    const hits = [];
+    names.forEach((row,i) => {
+      if (row.some(name => {
+        if (g.length >= 5 && name.split(" ").includes(g)) return true;
+        const min = Math.min(g.length, name.length);
+        return min >= 5 && Math.abs(g.length-name.length) <= 2 && lev(g,name) <= (min >= 10 ? 2 : 1);
+      })) hits.push(i);
+    });
+    return hits.length === 1 ? hits[0] : -1;
+  }
   var afid = 0;
   function ankStart() {
     var cfg = _S.cfg.ank,
@@ -12242,7 +12355,32 @@ Impreza | drętwa | legendarna`
       lg: null,
       allRev: false
     };
+    ankOpenRound();
     cue("gamestart");
+    changed();
+  }
+  function ankOpenRound() {
+    const a = _S.ank, cfg = _S.cfg.ank;
+    a.ctrl = a.qi % 2;
+    a.mult = cfg.doubleLast && a.qi === a.list.length - 1 ? 2 : 1;
+    a.buzz = !!(autoMode() && cfg.buzz);
+    a.won = 0;
+    a.turn = 0;
+    ankResetTime();
+  }
+  function ankResetTime() {
+    const a = _S.ank;
+    a.ms = autoMode() ? (a.buzz ? 8 : Number(_S.cfg.ank.seconds) || 0) * 1000 : 0;
+  }
+  function ankClaim(idx, key) {
+    const a = _S.ank;
+    if (!autoMode() || a.phase !== "q" || !a.buzz || a.done || key !== ankKey() || !_S.roster[idx]) return;
+    const t = _S.teams.findIndex(tm => tm.m.includes(idx));
+    if (t < 0) return;
+    a.ctrl = t;
+    a.buzz = false;
+    a.turn++;
+    ankResetTime();
     changed();
   }
   var ankQ = () => _S.ank.list[_S.ank.qi];
@@ -12251,7 +12389,7 @@ Impreza | drętwa | legendarna`
       q = ankQ();
     if (a.rev[i]) return;
     a.rev[i] = true;
-    if (!a.done) a.pot += q.a[i][1];
+    if (!a.done) a.pot += q.a[i][1] * (a.mult || 1);
     a.fl = {
       t: "rev",
       i,
@@ -12275,6 +12413,7 @@ Impreza | drętwa | legendarna`
   function ankAward(t) {
     var a = _S.ank;
     if (a.done) return;
+    a.won = a.pot;
     a.score[t] += a.pot;
     a.pot = 0;
     a.done = true;
@@ -12298,17 +12437,18 @@ Impreza | drętwa | legendarna`
     cue("join");
     changed();
   }
-  var ankKey = () => _S.ank.key + ":" + _S.ank.qi;
+  var ankKey = () => _S.ank.key + ":" + _S.ank.qi + ":" + (_S.ank.turn || 0);
   function ankGuess(idx, qk, text) {
     var a = _S.ank;
-    if (!autoMode() || a.phase !== "q" || a.done || qk !== ankKey() || !_S.roster[idx]) return;
+    if (!autoMode() || a.phase !== "q" || a.done || a.buzz || qk !== ankKey() || !_S.roster[idx]) return;
     var t = _S.teams.findIndex(tm => tm.m.includes(idx));
     if (t !== a.ctrl) return;
     text = clamp(String(text).trim(), 40);
     if (!text) return;
     var q = ankQ();
-    var i = q.a.findIndex((x, k) => !a.rev[k] && fuzzyEq(text, x[0]));
-    var dup = i < 0 && q.a.some((x, k) => a.rev[k] && fuzzyEq(text, x[0]));
+    const match = ankMatch(text, q.a);
+    const dup = match >= 0 && !!a.rev[match];
+    const i = dup ? -1 : match;
     a.lg = {
       n: _S.roster[idx].name,
       g: text,
@@ -12318,7 +12458,8 @@ Impreza | drętwa | legendarna`
     };
     if (i >= 0) {
       a.rev[i] = true;
-      a.pot += q.a[i][1];
+      a.pot += q.a[i][1] * (a.mult || 1);
+      ankResetTime();
       a.fl = {
         t: "rev",
         i,
@@ -12332,6 +12473,12 @@ Impreza | drętwa | legendarna`
       cue("pass");
       return changed();
     }
+    ankMiss();
+  }
+  function ankMiss() {
+    const a = _S.ank;
+    a.turn = (a.turn || 0) + 1;
+    ankResetTime();
     if (a.steal) {
       a.fl = {
         t: "x",
@@ -12358,6 +12505,18 @@ Impreza | drętwa | legendarna`
   function ankTick(dt) {
     var a = _S.ank;
     if (!autoMode() || a.phase !== "q") return false;
+    if (!a.done && a.ms > 0 && (a.ms -= Math.max(0, dt)) <= 0) {
+      if (a.buzz) {
+        a.buzz = false;
+        a.turn++;
+        ankResetTime();
+        changed();
+      } else {
+        a.lg = {n:teamName(a.ctrl), g:"Czas minął", ok:false, id:++afid};
+        ankMiss();
+      }
+      return false;
+    }
     autoKey(a, a.qi + ":" + (a.done ? 1 : 0) + ":" + (a.allRev ? 1 : 0));
     if (a.done && !a.aAct) autoSet(a, a.allRev ? "next" : "rev", a.allRev ? 6000 : 2500);
     var x = autoStep(a, dt);
@@ -12375,7 +12534,7 @@ Impreza | drętwa | legendarna`
       a.x = 0;
       a.pot = 0;
       a.done = false;
-      a.ctrl = 1 - a.ctrl;
+      ankOpenRound();
       a.fl = null;
       a.steal = false;
       a.lg = null;
@@ -12395,10 +12554,12 @@ Impreza | drętwa | legendarna`
       ph: "q",
       q: clamp(q.q, 160),
       n: q.a.length,
-      rv: q.a.map((x, i) => a.rev[i] ? [i, clamp(x[0], 40), x[1]] : null).filter(Boolean),
+      rv: q.a.map((x, i) => a.rev[i] ? [i, clamp(x[0].split("/")[0], 40), x[1]] : null).filter(Boolean),
       x: a.x,
       ctrl: a.ctrl,
-      pot: a.pot,
+      pot: a.done ? a.won || 0 : a.pot,
+      buzz: !!a.buzz, mult: a.mult || 1,
+      run: !!(autoMode() && !a.done && a.ms > 0), t: a.ms || 0,
       done: a.done,
       sc: a.score,
       f: a.fl,
@@ -12461,7 +12622,7 @@ Impreza | drętwa | legendarna`
     root.append(r);
     r.append(h("div", {
       class: "eyebrow",
-      text: `Pytanie ${a.qi + 1} z ${a.list.length}`
+      text: a.mult === 2 ? "Finał · podwójne punkty" : `Pytanie ${a.qi + 1} z ${a.list.length}`
     }), teamScoreLine(a.score), h("div", {
       class: "qbox"
     }, h("div", {
@@ -12470,7 +12631,7 @@ Impreza | drętwa | legendarna`
       text: q.q
     }), h("div", {
       class: "a",
-      text: `Pula: ${a.pot}${a.done ? " (przyznana)" : ""}`
+      text: `Pula: ${a.done ? a.won : a.pot}${a.done ? " (przyznana)" : ""}`
     })), h("div", {
       class: "row"
     }, h("span", {
@@ -12497,7 +12658,7 @@ Impreza | drętwa | legendarna`
       text: `${i + 1}. ${x[0]}`
     }), h("b", {
       class: "num",
-      text: String(x[1])
+      text: String(x[1] * (a.mult || 1))
     })))), h("div", {
       class: "row"
     }, h("button", {
@@ -12529,9 +12690,11 @@ Impreza | drętwa | legendarna`
     }, h("button", {
       class: "btn",
       text: "Odkryj resztę odpowiedzi",
+      disabled: !a.done,
       onclick: ankRevealAll
     }), h("button", {
       class: "btn primary",
+      disabled: !a.done && a.pot > 0,
       text: a.qi + 1 >= a.list.length ? "Pokaż wyniki" : "Następne pytanie",
       onclick: ankNext
     })));
@@ -20890,7 +21053,7 @@ Impreza | drętwa | legendarna`
         text: String(x[1])
       }), h("span", {
         class: "pt num",
-        text: String(int(x[2], 0))
+        text: String(int(x[2], 0) * (g.mult || 1))
       })) : h("div", {
         class: "slot hidden"
       }, h("span", {
@@ -20911,11 +21074,12 @@ Impreza | drętwa | legendarna`
     var ctrl = int(g.ctrl, 0) ? 1 : 0,
       steal = g.steal && !g.done;
     var main = tvGame(st, {
-      info: `Pytanie ${int(g.qi, 1)} / ${int(g.qn, 1)}`,
-      sub: g.done ? "pula przyznana" : `przy głosie: ${T.tm[ctrl][0]}`,
-      status: steal ? `Kradzież · ${T.tm[ctrl][0]}` : `Błędy ${Math.min(3, int(g.x, 0))}/3`,
+      info: g.mult === 2 ? "Finał · punkty ×2" : "Pytanie " + g.qi + " / " + g.qn,
+      sub: g.done ? "Pula przyznana" : g.buzz ? "Zgłoście się na telefonie" : (steal ? "Przejęcie · " : "Odpowiada · ") + T.tm[ctrl][0],
+      clock: g.run ? {get: liveMs, run:true, label:g.buzz ? "Start" : "Czas"} : null,
+      status: steal ? "Ostatnia szansa" : "Błędy " + g.x + "/3",
       statusCls: steal ? "bad" : "",
-      side: tvTeamPanel(g.sc, g.done ? null : ctrl)
+      side: tvTeamPanel(g.sc, g.done || g.buzz ? null : ctrl)
     });
     main.append(h("div", {
       class: "ank"
@@ -20927,7 +21091,7 @@ Impreza | drętwa | legendarna`
     }, h("div", {
       class: "pot"
     }, h("small", {
-      text: g.done ? "PULA PRZYZNANA" : "PULA"
+      text: g.done ? "PRZYZNANO" : g.mult === 2 ? "PULA ×2" : "PULA"
     }), h("b", {
       class: "num",
       text: String(int(g.pot, 0))
@@ -20944,7 +21108,7 @@ Impreza | drętwa | legendarna`
         setTimeout(() => el.remove(), 900);
       }
     }
-    if (g.f && g.f.t === "award") showFlash(st, "ankAw", g.f, "ok", `+ pula dla: ${T.tm[int(g.f.team, 0) ? 1 : 0][0]}`, 1600);
+    if (g.f && g.f.t === "award") showFlash(st, "ankAw", g.f, "ok", `+${g.pot} pkt · ${T.tm[int(g.f.team, 0) ? 1 : 0][0]}`, 1600);
     if (g.lg && typeof g.lg === "object") showFlash(st, "ankLg", {
       id: int(g.lg.id, 0)
     }, g.lg.ok ? "ok" : "bad", `${String(g.lg.n)}: ${String(g.lg.g)}${g.lg.dup ? " (już jest)" : ""}`, 1500);
@@ -22120,15 +22284,19 @@ Impreza | drętwa | legendarna`
   function phoneAnk(root, g, me) {
     var ph = g.ph;
     if (ph === "setup") return phoneWait(root, "Za chwilę: Ankieta", "Drużyna przy głosie wpisuje odpowiedzi tutaj.");
-    if (ph === "final") return phoneWait(root, "Koniec ankiety!", "Wyniki na telewizorze.");
+    const scores = PT.tm.map((team,i) => team[0] + " " + g.sc[i]).join("  ·  ");
+    if (ph === "final") {
+      const title = g.sc[0] === g.sc[1] ? "Remis!" : "Wygrywa " + PT.tm[g.sc[0] > g.sc[1] ? 0 : 1][0] + "!";
+      return phoneWait(root, title, scores);
+    }
     var t = myTeam(me),
       ctrl = int(g.ctrl, 0) ? 1 : 0;
     var card = h("div", {
-      class: "pcard"
-    }, h("div", {
+      class: "pcard ank-phone"
+    }, h("div",{class:"ank-head"}, h("div", {
       class: "eyebrow",
-      text: `Pytanie ${int(g.qi, 1)}/${int(g.qn, 1)} · pula ${int(g.pot, 0)} · błędy ${int(g.x, 0)}/3`
-    }), h("div", {
+      text: (g.mult === 2 ? "Finał ×2" : "Pytanie " + g.qi + "/" + g.qn) + " · pula " + g.pot + " · błędy " + g.x + "/3"
+    }), g.run ? phoneTimer(g) : null), h("div", {
       class: "pbig",
       text: String(g.q || "")
     }));
@@ -22137,16 +22305,21 @@ Impreza | drętwa | legendarna`
       class: "pstatus " + (lg.ok ? "ok" : "bad"),
       text: `${String(lg.n)}: ${String(lg.g)} ${lg.ok ? "✓" : lg.dup ? "(już odkryte)" : "✗"}`
     }));
-    if (!g.auto) card.append(h("p", {
+    if (g.buzz && g.auto && t >= 0) card.append(h("button", {
+      type:"button", class:"btn primary big ank-buzz", text:"Zgłaszam drużynę!",
+      onclick:e => { e.currentTarget.disabled = true; phoneDo("ankBuzz", g.qk, 1); }
+    }), h("p", {class:"hint",text:"Kto pierwszy się zgłosi, ten zaczyna."}));
+    else if (!g.auto) card.append(h("p", {
       class: "hint",
       text: "Odpowiadajcie na głos · prowadzący odkrywa odpowiedzi."
     }));else if (g.done) card.append(h("div", {
       class: "pstatus",
-      text: "Pula przyznana · zaraz następne pytanie"
+      text: g.qi === g.qn ? "Za chwilę wyniki" : "Pula przyznana – zaraz następne pytanie"
     }));else if (t === ctrl) {
       var inp = h("input", {
         type: "text",
         id: "ankIn",
+        "aria-label":"Odpowiedź drużyny",
         maxlength: 40,
         placeholder: "Wpisz odpowiedź",
         autocomplete: "off"
@@ -22175,6 +22348,10 @@ Impreza | drętwa | legendarna`
       class: "pstatus",
       text: `${g.steal ? "Kradzież · odpowiada" : "Odpowiada"} drużyna ${PT.tm[ctrl][0]}`
     }));
+    card.append(h("div",{class:"ank-score",text:scores}));
+    if (g.rv && g.rv.length) card.append(h("div",{class:"ank-found"},
+      g.rv.map(row => h("div",{class:"ank-result"},
+        h("span",{text:(row[0]+1)+". "+row[1]}), h("b",{text:row[2]*(g.mult || 1)+" pkt"})))));
     root.append(card);
   }
   function tvTargBoard(g, opts) {
