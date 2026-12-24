@@ -7841,10 +7841,6 @@ Impreza | drętwa | legendarna`
     } catch (e) {}
   }
 
-
-
-
-
   var roomP = null;
   function getRoom() {
     if (!roomP) roomP = _asyncToGenerator(_regenerator().m(function _callee() {
@@ -8144,33 +8140,33 @@ Impreza | drętwa | legendarna`
     _S.cues = [];
     _S.code = PH.code;
     if (!backup || !backup.state) {
-    var f = _S.floor;
-    if (f.duel) {
-      f.duel.run = false;
-      if (f.phase === "countdown") f.phase = "ready";
-    }
-    if (f.phase === "intro") {
-      f.phase = "board";
-      f.intro = null;
-    }
-    if (_S.kal.phase === "count") _S.kal.phase = "turn";
-    _S.kal.run = false;
-    _S.quiz.run = false;
-    if (_S.kzn.phase === "count") _S.kzn.phase = "q";
-    if (!_S.targ) _S.targ = {
-      phase: "setup"
-    };
-    if (_S.targ.phase === "offers") _S.targ.run = false;
-    if (!_S.mys) _S.mys = {
-      phase: "setup"
-    };
-    if (!_S.pm) _S.pm = {
-      phase: "setup"
-    };
-    if (!_S.cu) _S.cu = {
-      phase: "setup"
-    };
-    _S.cu.run = false;
+      var f = _S.floor;
+      if (f.duel) {
+        f.duel.run = false;
+        if (f.phase === "countdown") f.phase = "ready";
+      }
+      if (f.phase === "intro") {
+        f.phase = "board";
+        f.intro = null;
+      }
+      if (_S.kal.phase === "count") _S.kal.phase = "turn";
+      _S.kal.run = false;
+      _S.quiz.run = false;
+      if (_S.kzn.phase === "count") _S.kzn.phase = "q";
+      if (!_S.targ) _S.targ = {
+        phase: "setup"
+      };
+      if (_S.targ.phase === "offers") _S.targ.run = false;
+      if (!_S.mys) _S.mys = {
+        phase: "setup"
+      };
+      if (!_S.pm) _S.pm = {
+        phase: "setup"
+      };
+      if (!_S.cu) _S.cu = {
+        phase: "setup"
+      };
+      _S.cu.run = false;
     }
     if (_S.app === "pm" && _S.pm.phase === "collect" && !_S.pm.vReady)
       setTimeout(pmVerifyAll, Math.max(200, _S.pm.t - 400));
@@ -8383,7 +8379,6 @@ Impreza | drętwa | legendarna`
     netState = "connecting",
     lastTvBc = 0,
     tvPeers = 0,
-    tvOther = [],
     sendQueued = false;
   var phonesRoom = {},
     phonesBc = {},
@@ -8814,7 +8809,7 @@ Impreza | drętwa | legendarna`
             });
             room.onPeers(ch => {
               tvPeers = ch.peers.filter(p => p.presence && p.presence.role === "tv" && p.presence.code === _S.code).length;
-              tvOther = ch.peers.filter(p => p.presence && p.presence.role === "tv" && p.presence.code !== _S.code).map(p => String(p.presence.code || ""));
+
               var seen = new Set();
               ch.peers.forEach(p => {
                 if (p.presence && (p.presence.role === "player" || p.presence.role === "left")) {
@@ -8876,9 +8871,6 @@ Impreza | drętwa | legendarna`
     }
     if(_S.app==="fam")msg.g=_S.fam.g;
 
-
-
-
     return msg;
   }
   function sendState() {
@@ -8887,19 +8879,11 @@ Impreza | drętwa | legendarna`
     if (bc) try {
       bc.postMessage(msg);
     } catch (e) {}
-    if (room && netState !== "denied") {
+    if (room) {
       try {
         if (room.connected()) room.emit("state", msg).then(() => {
           if (netState !== "on" && room.connected()) { netState = "on"; renderChips(); }
         }).catch(netError);
-
-
-
-
-
-
-
-
 
       } catch (e) {}
     }
@@ -8952,7 +8936,7 @@ Impreza | drętwa | legendarna`
     n.className = _ref4[1];
     var local = Date.now() - lastTvBc < 8000;
     var tvOn = tvPeers > 0 || local;
-    t.textContent = tvOn ? `TV: połączony${tvPeers ? ` (${tvPeers} w sieci)` : ""}${local ? " · to samo urządzenie" : ""}` : tvOther.length ? `TV ma inny kod (${tvOther.join(", ")}) – zaraz się przełączy` : "TV: brak ekranu";
+    t.textContent = tvOn ? `TV: połączony${tvPeers ? ` (${tvPeers} w sieci)` : ""}${local ? " · to samo urządzenie" : ""}` : "TV: brak ekranu";
     t.className = tvOn ? "chip on" : "chip";
   }
   setInterval(() => {
@@ -13498,7 +13482,7 @@ Impreza | drętwa | legendarna`
         priv: msg
       });
     } catch (e) {}
-    if (room && netState !== "denied") try {
+    if (room) try {
       if (room.connected()) room.emit("priv", msg).catch(() => {});
     } catch (e) {}
   }
@@ -17539,7 +17523,7 @@ Impreza | drętwa | legendarna`
           priv: msg
         });
       } catch (e) {}
-      if (room && netState !== "denied") try {
+      if (room) try {
         if (room.connected()) room.emit("priv", msg).catch(() => {});
       } catch (e) {}
     });
@@ -17796,31 +17780,7 @@ Impreza | drętwa | legendarna`
     return c;
   })();
   var tvRoom = null,
-    tvNet = "connecting",
-    tvAt = Date.now();
-  var foreign = {};
-  function tvSetCode(c) {
-    TVCODE = c;
-    LS.set("wmg.tvcode", c);
-    lastE = null;
-    lastS = -1;
-    if (tvRoom) try {
-      tvRoom.presence({
-        role: "tv",
-        code: TVCODE
-      }).catch(() => {});
-    } catch (e) {}
-    delete foreign[c];
-    tvAt = Date.now();
-    if (!started) renderTvWait();
-  }
-  function maybeAdopt() {
-    if (T && Date.now() - recvAt < 6000) return;
-    if (Date.now() - tvAt < 4000) return;
-    var now = Date.now(),
-      codes = Object.keys(foreign).filter(c => c !== TVCODE && now - foreign[c] < 5000);
-    if (codes.length === 1) tvSetCode(codes[0]);
-  }
+    tvNet = "connecting";
   function initTv() {
     localChannel(TVCODE);
     renderTvWait();
@@ -17843,7 +17803,7 @@ Impreza | drętwa | legendarna`
         tvStatus();
         return;
       }
-      setInterval(fmTVWatch,180);room.on("priv", m=>fmReceive(m.data,T),()=>{});room.on("state", m => accept(m.data), e => {
+      setInterval(fmTVWatch,180);room.on("priv", m=>fmReceive(m.data,T),()=>{});room.on("state", m => accept(m.data, m.age), e => {
         tvNet = "denied:" + (e && e.code);
         tvStatus();
       });
@@ -17876,9 +17836,8 @@ Impreza | drętwa | legendarna`
     var c = $("#tvChip");
     var live = T && Date.now() - recvAt < 7000;
     var net = tvNet === "on" ? "" : tvNet === "none" ? " · brak połączenia z serwerem gry (sprawdź internet)" : tvNet.startsWith("denied") ? " · brak dostępu do sieci gry" : " · łączenie z siecią…";
-    var other = Object.keys(foreign).filter(k => Date.now() - foreign[k] < 5000 && k !== TVCODE);
-    c.textContent = (live ? "Połączono z grą" : T ? "Brak sygnału od gospodarza…" : "Czekam na graczy") + " · kod " + TVCODE + net + (!live && other.length > 1 ? ` · widzę inne gry: ${other.join(", ")}` : "") + (TEST && T && T.iw ? ` · INTRO: ${String(T.iw).slice(0, 40)}` : "") + (TEST && started ? ` · AUDIO sfx ${auDiag.n}/${SFX_NAMES.length} ${auDiag.t} ${auDiag.e} muz ${JSON.stringify(auDiag.m)} ctx ${audio ? audio.state : "-"}` : "");
-    if (!live) maybeAdopt();
+    c.textContent = (live ? "Połączono z grą" : T ? "Brak sygnału od gospodarza…" : "Czekam na graczy") + " · kod " + TVCODE + net + (TEST && T && T.iw ? ` · INTRO: ${String(T.iw).slice(0, 40)}` : "") + (TEST && started ? ` · AUDIO sfx ${auDiag.n}/${SFX_NAMES.length} ${auDiag.t} ${auDiag.e} muz ${JSON.stringify(auDiag.m)} ctx ${audio ? audio.state : "-"}` : "");
+
     c.className = live ? "chip on" : "chip warn";
   }
   var SFX_NAMES = ["ok", "join", "pass", "clock", "start", "choose", "ready", "duelwin", "champion", "gamestart", "timeout", "pmtype", "pmbell", "pmpage", "pmstamp"];
@@ -18220,19 +18179,15 @@ Impreza | drętwa | legendarna`
     });
     return JSON.stringify(c);
   }
-  function accept(raw) {
+  function accept(raw, age) {
     if (!raw || typeof raw !== "object" || typeof raw.s !== "number") return;
-    if (String(raw.code || "") !== TVCODE) {
-      var fc = String(raw.code || "").replace(/[^A-Z0-9]/g, "").slice(0, 8);
-      if (fc) foreign[fc] = Date.now();
-      return;
-    }
+    if (String(raw.code || "") !== TVCODE) return;
     if (raw.e === lastE && raw.s <= lastS) return;
     var d = sanitize(raw);
     if (!d) return;
     lastE = d.e;
     lastS = d.s;
-    recvAt = Date.now();
+    recvAt = Date.now() - (age || 0);
     var prev = T;
     T = d;
     syncSfxVol();
@@ -21339,7 +21294,7 @@ Impreza | drętwa | legendarna`
       if (!r) return;
       r.onLost = () => location.reload();
       r.on("state", m => {
-        if (isEngine) engineSeesState(m.data);else phoneAccept(m.data);
+        if (isEngine) engineSeesState(m.data);else phoneAccept(m.data, m.age);
       }, () => {});
       r.on("priv", m => {
         if(isEngine&&_S.app==="fam"&&m.data&&m.data.code===_S.code&&m.data.fmShown)return fmPresented(m.data.fmShown,m.data.i);if(m.data&&m.data.fmPhoto)return fmReceive(m.data,PT);if (!isEngine) privAccept(m.data);
@@ -21425,7 +21380,8 @@ Impreza | drętwa | legendarna`
     if (now - clientAt < 3000) return;
     var mine = myRank();
     var better = Object.entries(cPeers).some(([dev, p]) => dev !== DEV && (p.room || now - p.seen < 6000) && p.code === PH.code && (p.role === "host" || p.role === "player") && !p.nh && cmpRank([p.role === "host" ? 0 : 1, p.ja, dev], mine) < 0);
-    if (better || claiming) return;
+    // A suspended tab can retain its presence after the lease expires.
+    if (claiming || (better && (!phoneRoom || now - (lastEng ? lastEng.at : clientAt) < 16000))) return;
     if (!phoneRoom) {
       if (!window.__wmgNet || !window.__wmgNet.ok) becomeEngine(null);
       return;
@@ -21504,7 +21460,7 @@ Impreza | drętwa | legendarna`
   function savePH() {
     LS.set("wmg.phone", PH);
   }
-  function phoneAccept(raw) {
+  function phoneAccept(raw, age) {
     if (!raw || typeof raw !== "object" || typeof raw.s !== "number") return;
     if (!PH || !PH.joined || String(raw.code || "") !== PH.code) return;
     if (raw.e === pLastE && raw.s <= pLastS) return;
@@ -21515,7 +21471,7 @@ Impreza | drętwa | legendarna`
     if (pLastE !== d.e) { PP = null; privLast = ""; }
     pLastE = d.e;
     pLastS = d.s;
-    pRecv = Date.now();
+    pRecv = Date.now() - (age || 0);
     PT = d;
     lastEng = {
       eng,
