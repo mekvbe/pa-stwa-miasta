@@ -1706,7 +1706,10 @@ body[data-acc="pm"] .pcard.pm-note.pm-pr2{background:#f7f0dc;padding:14px 14px 0
 .pm-list{--rh:min(10vh,calc(50vh / var(--rows)))}
 .pm-row{padding:.5vh 1vw;min-height:var(--rh);row-gap:0}
 .pm-ans{gap:.1vh}
-.pm-ans > b{font-size:max(3vh, min(calc(var(--rh) * .5), 4.6vh));font-size:clamp(3vh,calc(var(--rh) * .5),4.6vh);line-height:1.05}
+.pm-ans > b{font-size:max(2.8vh, min(calc(var(--rh) * .46), 4.3vh));font-size:clamp(2.8vh,calc(var(--rh) * .46),4.3vh);line-height:1.2;padding-bottom:.15vh}
+.pm-ans > b.lng,.pm-list.two .pm-ans > b.lng{line-height:1.18}
+.pm-ans > small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pm-ans > small > *{display:inline;margin-right:1vw}
 .pm-ans > small{font-size:max(1.5vh, min(calc(var(--rh) * .2), 2vh));font-size:clamp(1.5vh,calc(var(--rh) * .2),2vh);line-height:1.2}
 
 /* długie hasła: mniejsza czcionka i do dwóch linii zamiast ucinania */
@@ -14666,7 +14669,7 @@ Impreza | drętwa | legendarna`
         text: PMT("stop")
       }), h("span", {
         text: tvName(stop)
-      })) : null, ph === "collect" ? h("div", {
+      })) : null, ph === "collect" && stop < 0 ? h("div", {
         class: "pm-stopstamp still"
       }, h("b", {
         text: "KONIEC CZASU"
