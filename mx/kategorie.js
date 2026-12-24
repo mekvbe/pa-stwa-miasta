@@ -391,10 +391,10 @@ window.WMG_DATA = {"mix": [
 ["mx/filmiki/12.jpg", "Gracjan Roztocki", 0],
 ["mx/filmiki/13.jpg", "Andrzeju, nie denerwuj się", 0],
 ["mx/filmiki/14.jpg", "Parabole tańczą", 0],
-["mx/filmiki/15.jpg", "Waszka G – młoda foka", 0],
+["mx/filmiki/15.jpg", "Waszka G - młoda foka", 0],
 ["mx/filmiki/16.jpg", "Mol książkowy", 0],
 ["mx/filmiki/17.jpg", "Turystyczna piosenka", 0],
-["mx/filmiki/18.jpg", "Widzew – Brøndby", 0]
+["mx/filmiki/18.jpg", "Widzew - Brøndby", 0]
 ]},
 {"id": "mx-nostalgia", "name": "Polska nostalgia", "img": true, "src": [
 ["mx/nostalgia/01.jpg", "Frugo", 0],
@@ -624,7 +624,7 @@ window.WMG_DATA = {"mix": [
 ["mx/pojazdy/02.jpg", "Mroczny Rycerz", 0],
 ["mx/pojazdy/03.jpg", "Pogromcy duchów", 0],
 ["mx/pojazdy/04.jpg", "Scooby-Doo", 0],
-["mx/pojazdy/05.jpg", "Garbi – super bryka", 0],
+["mx/pojazdy/05.jpg", "Garbi - super bryka", 0],
 ["mx/pojazdy/06.jpg", "Nieustraszony", 0],
 ["mx/pojazdy/07.jpg", "Drużyna A", 0],
 ["mx/pojazdy/08.jpg", "Jurassic Park", 0],
@@ -658,7 +658,7 @@ window.WMG_DATA = {"mix": [
 ["mx/rekwizyty/04.jpg", "Avengers: Wojna bez granic", 0],
 ["mx/rekwizyty/05.jpg", "Charlie i fabryka czekolady", 0],
 ["mx/rekwizyty/06.jpg", "Matrix", 0],
-["mx/rekwizyty/07.jpg", "Cast Away – poza światem", 0],
+["mx/rekwizyty/07.jpg", "Cast Away - poza światem", 0],
 ["mx/rekwizyty/08.jpg", "Jumanji", 0],
 ["mx/rekwizyty/09.jpg", "Pulp Fiction", 0],
 ["mx/rekwizyty/10.jpg", "Faceci w czerni", 0],

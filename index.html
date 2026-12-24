@@ -626,7 +626,7 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .gm-main .overlay{border-radius:var(--r-l)}
 .gm-main .overlay .win b{font-size:11vh}
 .gm-main .overlay .win .av{width:24vh;height:24vh}
-/* panele: ranking i drużyny – ten sam wygląd */
+/* panele: ranking i drużyny · ten sam wygląd */
 .qlb div{border-radius:var(--r-s)}
 .tpanel{display:grid;grid-gap:var(--sp-2);gap:var(--sp-2);align-content:start}
 .tp-team{display:grid;grid-gap:var(--sp-1);gap:var(--sp-1);padding:var(--sp-2) 1.4vw;border-radius:var(--r-m);background:rgba(16,21,38,.88);border:.4vh solid color-mix(in srgb,var(--tc) 45%,transparent);transition:opacity .3s, box-shadow .3s}
@@ -676,7 +676,7 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .kalbig b{font-family:var(--display);font-weight:900;font-size:30vh;line-height:.85;color:#fff;text-shadow:0 0 6vh color-mix(in srgb,var(--g1) 60%,transparent)}
 .kalbig.wait b{font-size:13vh;color:var(--muted);text-shadow:none}
 .ankpot{display:flex;align-items:center;justify-content:center;gap:3vw}
-/* przejście między rundami – wspólne dla wszystkich gier */
+/* przejście między rundami · wspólne dla wszystkich gier */
 .rtrans{position:absolute;top:0;right:0;bottom:0;left:0;z-index:6;pointer-events:none;display:grid;place-items:center;overflow:hidden}
 .rtrans::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(6,8,15,.72);animation:rtBg 1.5s both;animation-delay:var(--t0,0ms)}
 .rt-band{position:relative;display:grid;justify-items:center;grid-gap:1vh;gap:1vh;width:100%;padding:4vh 0;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 0 10vh color-mix(in srgb,var(--g1) 50%,transparent);animation:rtBand 1.5s cubic-bezier(.7,0,.3,1) both;animation-delay:var(--t0,0ms)}
@@ -1649,7 +1649,7 @@ body[data-acc="pm"] .pcard.pm-note::before{content:"";position:absolute;left:0;r
 .pm-cta .b1{background:var(--np-red);color:#fff;border-color:var(--np-red)}
 .pm-col:not(.on) .pm-by .lab{display:none}
 .pm-cta small{font-style:italic;font-weight:700;font-size:1.6vh;max-width:14vw}
-/* ===== v3: ekran sprawdzania – jedna kategoria, pasek stacji, centralna lista ===== */
+/* ===== v3: ekran sprawdzania · jedna kategoria, pasek stacji, centralna lista ===== */
 .pm-line{position:relative;width:min(100%,86vw);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding-top:.4vh;overflow-x:auto}
 .pm-rail{position:absolute;top:calc(.4vh + 1.7vh);left:calc(50% / var(--n));right:calc(50% / var(--n));height:.3vh;background:rgba(29,23,17,.18);transform:translateY(-50%)}
 .pm-lfill{position:absolute;left:0;top:0;bottom:0;background:var(--np-ink);transition:width .42s cubic-bezier(.4,0,.2,1)}
@@ -1665,7 +1665,7 @@ body[data-acc="pm"] .pcard.pm-note::before{content:"";position:absolute;left:0;r
 @keyframes pmRowIn{from{opacity:0;transform:translateY(.6vh)}}
 @keyframes pmScore{from{opacity:.2;transform:translateY(-.6vh)}}
 @media (prefers-reduced-motion:reduce){.pm-lfill,.pm-stn .dot,.pm-row{transition:none}.pm-list.in .pm-row,.pm-qhead.in h2,.pm-qhead.in .full,.pm-score.chg > b{animation:none}.pm-list.scroll{animation-duration:60s}}
-/* ===== v4: telefon – sprawdzanie (kompaktowe wiersze, małe przyciski, dolny pasek akcji) ===== */
+/* ===== v4: telefon · sprawdzanie (kompaktowe wiersze, małe przyciski, dolny pasek akcji) ===== */
 body[data-acc="pm"] .pcard.pm-note.pm-pr2{background:#f7f0dc;padding:14px 14px 0;gap:12px}
 .pm-note::before{pointer-events:none}
 .pm-pr2 .pm-ndz b{font-size:24px}
@@ -2095,7 +2095,19 @@ body[data-bg=fam]:has(.family-lobby)::after{filter:brightness(.46) saturate(.78)
 .family-lobby .iconbtn{background:#071922b3;border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px}
 .family-lobby .info-art{position:relative;cursor:default;--cw:clamp(72px,min(33vw,20dvh),154px);transform:rotate(-5deg);margin:auto 0;box-shadow:0 12px 25px #0005,inset 0 0 0 1px #ffffff42}
 .family-lobby .gc-bg{color:#ffdc91;font-size:calc(var(--cw)*.26)}
-.family-seats{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,1.5vw,8px);width:100%;margin-top:12px}
+.family-seats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:306px;margin:12px auto 0}
+.family-seats>span{width:min(44px,calc((100% - 30px)/6))}
+.training-modal{width:100%;height:100%;max-width:none;max-height:none;background:#0c1421;color:white;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;margin:0}
+.training-modal[open]{display:flex;flex-direction:column;align-items:center}
+.training-modal .linkbtn{width:min(100%,480px);padding:0 16px;text-align:left;min-height:44px;color:#ffca70}
+.training-modal iframe{width:100%;flex:1;min-height:0;border:none}
+.fmTV.large-family{gap:1.2vh}
+.large-family .fmRoster{grid-template-columns:repeat(6,minmax(0,1fr));width:82vw}
+.large-family .fmRows:not(.few):not(.solo){grid-template-columns:repeat(3,minmax(0,1fr));width:88vw}
+.large-family .fmRows:not(.solo)>div{font-size:2.1vh;min-height:7vh;padding:.9vh 1vw}
+.large-family .fmOpts span{font-size:2vh;padding:.55vh .7vw}
+.large-family .fmRoster>div{font-size:2vh;padding:.6vh}
+.large-family .fmRoster .av{width:7vh;height:7vh}
 .family-seats>span{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px dashed #c9e8e56b;background:#08192399;border-radius:50%;color:#d7eae6aa;font-size:18px}
 .family-seats>span.filled{background:#c9fff51c;border:1px solid #a7f3d9}
 .family-seats .av{width:92%;height:92%}
@@ -2111,6 +2123,40 @@ body[data-bg=fam]:has(.family-lobby)::after{filter:brightness(.46) saturate(.78)
 .family-note p{font-size:15px;line-height:1.5;color:#dbebee;margin:12px 0 20px}
 .family-note .btn{width:100%}
 @media(max-height:610px){.family-lobby{gap:9px}.family-lobby .info-art{--cw:76px}.family-lobby footer{gap:3px}}
+/* Game settings */
+body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
+.game-setup{max-width:480px;gap:10px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.setup-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:6px}
+.setup-nav h2{margin:0;font:900 clamp(22px,6.6vw,32px)/1.05 var(--display);text-wrap:balance}
+.setup-nav .iconbtn{background:#101622bf;border:1px solid #ffffff24;border-radius:50%}
+.setup-nav .setup-i{font:bold 23px Georgia,serif}
+.game-setup .s-body{display:flex;flex-direction:column;gap:0;overscroll-behavior:contain}
+.setup-art{flex:none;display:grid;place-items:center;min-height:0;padding:12px 0 20px;--cw:clamp(64px,14vh,117px);--cw:clamp(64px,14dvh,117px)}
+.setup-art .info-art{position:relative;cursor:default;transform:rotate(-5deg);box-shadow:0 10px 18px #0004,inset 0 0 0 1px #ffffff36}
+.setup-panel{flex:none;background:#0e1424ee;border:1px solid #ffffff12;border-radius:21px;padding:4px 14px;min-width:0}
+.game-setup .sgroup{gap:0;grid-template-columns:minmax(0,1fr)}
+.game-setup .sgroup-b{border:0;border-radius:0;background:none;overflow:visible}
+.game-setup .sgroup-h{padding:10px 0 0}
+.game-setup .sgroup-h h4,.game-setup .sgroup-pad>small.hint{font:700 14px/1.3 var(--body,system-ui);letter-spacing:0;text-transform:none;color:#dae2f2}
+.game-setup .sgroup-pad{padding:9px 0;gap:8px;grid-template-columns:minmax(0,1fr)}
+.game-setup .srow{padding:7px 0;min-height:53px;gap:6px}
+.game-setup .srow-l span{font-size:15px;white-space:normal;overflow:visible;line-height:1.2}
+.game-setup .srow-l small,.game-setup p.hint{color:#acb6cb}
+.game-setup .seg{background:#070b14c9;border-radius:13px;padding:3px;gap:3px}
+.game-setup .seg button{border-radius:10px;padding:6px 9px;min-height:36px;font-size:14px;color:#b1bbd1}
+.game-setup .seg button[aria-pressed=true]{background:#2b3751;color:#fff}
+.game-setup #cuT{display:grid;width:100%;grid-template-columns:repeat(4,1fr)}
+.game-setup .stp{border-radius:50%;background:#243047;border:0}
+.game-setup .team{border:0;background:#ffffff06;padding:6px}
+.game-setup .team input{min-width:0;padding:8px}
+.game-setup .teams{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.game-setup .member{min-width:0;padding-right:6px}
+.game-setup .cta.sticky{gap:6px;padding:0}
+.game-setup .cta .btn:disabled{opacity:1;color:#b9c3d6;background:#232c40;border:1px solid #ffffff1a;box-shadow:none}
+.game-setup .why{font-size:13px;line-height:1.3}
+.setup-help{background:#11192b;max-height:85dvh;overflow:auto}
+@media(max-width:365px){.setup-panel{padding:3px 10px}.game-setup .seg button{font-size:13px;padding:5px}.game-setup .srow-l span{font-size:14px}}
+@media(max-height:510px){.game-setup .setup-art{display:none}.game-setup{gap:5px}.game-setup .cta .btn{min-height:42px;padding:8px}}
 </style>
 <script src="polyfills.js"></script>
 <script src="firebase/firebase-app.js"></script>
@@ -2172,7 +2218,7 @@ body[data-bg=fam]:has(.family-lobby)::after{filter:brightness(.46) saturate(.78)
   if (n && !n.ok) addEventListener("DOMContentLoaded", () => {
     var el = document.getElementById("netWarn");
     if (!el) return;
-    el.textContent = n.why === "sdk" ? "Nie wczytała się biblioteka sieci gry – odśwież stronę." : "Gra nie ma jeszcze ustawionego serwera (plik firebase-config.js). Działa tylko w oknach tej przeglądarki.";
+    el.textContent = n.why === "sdk" ? "Nie wczytała się biblioteka sieci gry · odśwież stronę." : "Gra nie ma jeszcze ustawionego serwera (plik firebase-config.js). Działa tylko w oknach tej przeglądarki.";
     el.hidden = false;
   });
 })();</script>
@@ -2626,9 +2672,9 @@ ${p.bl ? blush(B.fy) : ""}${EYES[p.e](B.fy)}${MOUTH[p.m](B.fy + 15)}${ACC[p.a](B
   }
 function fmPresented(key,i){
  const z=_S.fam,g=z&&z.g
- if(!g||g.r!==0||g.key!==key||!familyIds.includes(i)||g.got[g.seen]!==i)return
+ if(!g||g.r!==0||g.key!==key||!g.need.includes(i)||g.got[g.seen]!==i)return
  g.seen++
- if(g.seen===8){z.k=1;familyOpen(z)}
+ if(g.seen===z.names.length){z.k=1;familyOpen(z)}
  changed()
 }
 let fmShowing='',fmUntil=0,fmNextAck=0
@@ -2664,7 +2710,7 @@ let fmStarKey=""
 function fmIntroTV(box,g,N){
  const i=g.got[g.seen],session=fmSession(g),active=i!==undefined&&fmPhotos.has(session+'-'+i)
  const ready=g.got.slice(0,g.seen+(active?1:0))
- box.append(h('strong',{text:'Świąteczny album   •   '+ready.length+' / 8'}))
+ box.append(h('strong',{text:'Świąteczny album   •   '+ready.length+' / '+g.need.length}))
  if(active){
  const starKey=g.key+'-'+i
  box.append(h('div',{class:'fmPhotoStar'+(fmStarKey===starKey?'':' fmEnter')},fmFace(session,i,T.ros[i][1]),h('h1',{text:N(i)})))
@@ -2672,11 +2718,11 @@ function fmIntroTV(box,g,N){
  }else{
  box.append(h('h1',{text:g.seen?'Kto następny?':'Czas na selfie!'}),h('p',{text:i!==undefined?'Czekamy na zdjęcie gracza '+N(i)+'. Sprawdź połączenie z TV.':'Zrób selfie lub wybierz zdjęcie z galerii na telefonie.'}))
  }
- box.append(h('div',{class:'fmAlbum'},familyIds.map(j=>{
+ box.append(h('div',{class:'fmAlbum',style:'grid-template-columns:repeat('+g.need.length+',1fr)'},g.need.map(j=>{
  const idx=g.got[j],done=j<ready.length
  return h('div',{class:done?'inAlbum':''},done?fmFace(session,idx,T.ros[idx][1]):h('span',{text:'✧'}),h('b',{text:done?N(idx):String(j+1)}))
  })))
- if(!fmDemo&&g.got.length<8){
+ if(!fmDemo&&g.got.length<g.need.length){
  const qr=qrBox(T.code,'mid')
  if(qr)box.append(h('div',{class:'fmJoin'},qr,h('span',{text:'Dołącz przez QR'})))
  }
@@ -2694,7 +2740,7 @@ function fmIntroPhone(box,g,i){
  box.append(h('p',{text:done?'Po prezentacji całej ósemki zacznie się ankieta.':'Za chwilę zobaczysz swoje zdjęcie na dużym ekranie.'}))
  if(!done&&!fmDemo)box.append(familyButton('Wyślij zdjęcie ponownie',()=>fmEdit(g,PT.ros,i)))
  }
- box.append(h('small',{text:g.got.length+' / 8 zdjęć dodanych'}))
+ box.append(h('small',{text:g.got.length+' / '+g.need.length+' zdjęć dodanych'}))
 }
 
 const fmDemo=typeof SITE_ADDR==='undefined'
@@ -2756,7 +2802,7 @@ async function fmReceive(m,state){
  const aes=await crypto.subtle.importKey('raw',fmBytes(key),'AES-GCM',false,['decrypt'])
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:fmBytes(m.iv)},aes,fmBytes(m.body))
  const [session,i,t,src]=JSON.parse(new TextDecoder().decode(bytes))
- if(session!==fmSession(state.g)||!familyIds.includes(i)||!Number.isFinite(t)||typeof src!=='string'||(src&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(src)))return
+ if(session!==fmSession(state.g)||!Number.isInteger(i)||i<0||i>=state.ros.length||!Number.isFinite(t)||typeof src!=='string'||(src&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(src)))return
  const id=session+'-'+i
  if(t<=(fmRecent.get(id)||0))return
  const first=!fmPhotos.has(id)
@@ -2857,8 +2903,8 @@ const secretBank=[[["Jaki był Twój najbardziej niedorzeczny pomysł na dorosł
 const challenges=[[["wytrzymasz","wytrzyma","miesiąc bez telefonu",20000],["oddasz","odda","rodzinie wybór swojego zdjęcia profilowego na rok",2500],["pozwolisz","pozwoli","rodzinie zaprojektować tapetę na swoim komputerze na rok",300],["będziesz","będzie","przez tydzień odpowiadać na wiadomości tylko głosówkami",750],["przeprowadzisz","przeprowadzi","dla rodziny trzygodzinny kurs obsługi pilota",500],["ustawisz","ustawi","na miesiąc głos kogoś z rodziny jako dźwięk budzika",600],["wytrzymasz","wytrzyma","tydzień z internetem tylko przez godzinę dziennie",4000],["pozwolisz","pozwoli","rodzinie wybrać pseudonim do wszystkich gier na rok",1200],["będziesz","będzie","przez tydzień odbierać każdy telefon słowami „Biuro Świętego Mikołaja, słucham”",1500],["zmontujesz","zmontuje","z rodzinnych nagrań zwiastun filmu grozy na sylwestra",800]],[["założysz","założy","na sylwestra strój wybrany przez rodzinę",1500],["wytrzymasz","wytrzyma","pół roku bez zakupów przez internet",7000],["pójdziesz","pójdzie","na zakupy w piżamie i kapciach",800],["będziesz","będzie","przez miesiąc nosić sweter z własnym zdjęciem",3500],["oddasz","odda","rodzinie wybór fryzury na rodzinne zdjęcie",600],["założysz","założy","na każdą rodzinną imprezę przez rok tę samą cekinową marynarkę",3000],["pozwolisz","pozwoli","rodzinie wybrać wszystkie ubrania na weekendowy wyjazd",1300],["zrobisz","zrobi","wszystkie zakupy odzieżowe przez rok tylko w sklepach z drugiej ręki",2200],["będziesz","będzie","przez tydzień nosić dwie różne skarpetki i sandały w domu",250],["poprowadzisz","poprowadzi","pokaz mody z ubrań znalezionych na strychu",900]],[["będziesz","będzie","przez rok jeździć różową Multiplą",5000],["wytrzymasz","wytrzyma","cały sezon bez oglądania wyścigów",10000],["pozwolisz","pozwoli","rodzinie wybierać muzykę przez 1000 km podróży",300],["umyjesz","umyje","ręcznie wszystkie auta rodziny po zimie",1200],["skomentujesz","skomentuje","całą Wigilię jak wyścig Formuły 1",500],["będziesz","będzie","przez miesiąc myć rodzinne auta w stroju renifera",2500],["zamienisz","zamieni","na tydzień wszystkie rozmowy o autach na rozmowy o ogrodnictwie",700],["przejedziesz","przejedzie","cały urlop koleją zamiast samochodem",4000],["nauczysz","nauczy","całą rodzinę odgłosów dziesięciu różnych silników",600],["wystąpisz","wystąpi","w rodzinnej reklamie używanego malucha jako ekspert od luksusowych aut",1000]],[["zaśpiewasz","zaśpiewa","solo kolędę w środku galerii handlowej",3500],["poprowadzisz","poprowadzi","rodzinną galę w stroju pieroga",1000],["odtworzysz","odtworzy","przed rodziną taniec z dzieciństwa",400],["będziesz","będzie","przez całą kolację mówić rymami",650],["zagrasz","zagra","wszystkich domowników w jednym świątecznym skeczu",1500],["wygłosisz","wygłosi","trzyminutowy toast na cześć sałatki jarzynowej",450],["przeczytasz","przeczyta","listę zakupów głosem lektora zwiastuna filmowego przed całą rodziną",300],["będziesz","będzie","przez godzinę reagować na każdy żart owacją na stojąco",750],["nauczysz","nauczy","wszystkich przy stole własnego układu tanecznego w pięć minut",1200],["odegrasz","odegra","scenę romantycznego pożegnania z ostatnim kawałkiem sernika",550]],[["pozwolisz","pozwoli","rodzinie przemeblować garaż bez nadzoru",10000],["złożysz","złoży","szafę dokładnie według instrukcji pod okiem całej rodziny",500],["oddasz","odda","na rok wszystkie narzędzia pod opiekę rodziny",8000],["wyrzucisz","wyrzuci","wszystkie pudełka po sprzęcie trzymane na wszelki wypadek",2500],["wytrzymasz","wytrzyma","miesiąc bez poprawiania cudzych napraw",1200],["pozwolisz","pozwoli","rodzinie posegregować wszystkie śrubki według koloru",1600],["zbudujesz","zbuduje","z kartonów po prezentach naturalnej wielkości sanie",2200],["będziesz","będzie","przez miesiąc na każdą usterkę odpowiadać „zadzwońmy po fachowca”",3500],["oddasz","odda","na całe lato dowodzenie grillem najmniej doświadczonej osobie w rodzinie",2600],["poprowadzisz","poprowadzi","poważny wykład o montażu jednej półki z pokazem slajdów",850]],[["oddasz","odda","rodzinie całą organizację następnej Wigilii",3000],["pozwolisz","pozwoli","Tacie samodzielnie zaplanować wakacje w ciemno",6000],["zostawisz","zostawi","po Wigilii wszystkie naczynia do rana",350],["będziesz","będzie","przez tydzień odpowiadać „tak, kochanie” na każde pytanie o obiad",900],["pozwolisz","pozwoli","dzieciom udekorować całe mieszkanie bez żadnych poprawek",1500],["pozwolisz","pozwoli","rodzinie wybrać wszystkie obiady na miesiąc w drodze losowania",2800],["spędzisz","spędzi","całą niedzielę bez przypominania komukolwiek o obowiązkach",600],["oddasz","odda","na tydzień zarządzanie domową listą zakupów rodzinie",1250],["będziesz","będzie","przez cały wieczór zwracać się do rodziny wyłącznie per „szanowni goście”",350],["urządzisz","urządzi","uroczysty obiad złożony wyłącznie z dań na literę P",1100]],[["wytrzymasz","wytrzyma","całą Wigilię bez proponowania dokładki",500],["zdradzisz","zdradzi","rodzinie wszystkie sekrety swojej najlepszej potrawy",2500],["podasz","poda","na Wigilię wyłącznie sklepowe pierogi",5000],["wypuścisz","wypuści","wszystkich gości bez pudełek z jedzeniem",750],["pozwolisz","pozwoli","wnukom wymyślić nowy farsz do świątecznych uszek",300],["pozwolisz","pozwoli","rodzinie zrobić świąteczny sernik bez zaglądania do kuchni",1200],["przygotujesz","przygotuje","dla rodziny sto pierogów, każdy o innym kształcie",3000],["wystąpisz","wystąpi","w domowym programie kulinarnym z kimś z rodziny w roli surowego jurora",850],["będziesz","będzie","przez miesiąc odmierzać każdy składnik na wadze zamiast na oko",2400],["podasz","poda","na niedzielny obiad pizzę z ananasem zamiast rosołu",1600]],[["pozwolisz","pozwoli","wnukom zamienić ogród w pole do minigolfa na lato",4500],["postawisz","postawi","w ogrodzie dziesięć różowych flamingów na rok",1000],["oddasz","odda","pilot do telewizora na cały miesiąc",2000],["wytrzymasz","wytrzyma","całe święta bez drzemki w fotelu",550],["przebierzesz","przebierze","się za Mikołaja i rozdasz prezenty sąsiadom",400,"się za Mikołaja i rozda prezenty sąsiadom"],["nazwiesz","nazwie","każdą grządkę imieniem innego członka rodziny i zrobisz tabliczki",650,"każdą grządkę imieniem innego członka rodziny i zrobi tabliczki"],["pozwolisz","pozwoli","rodzinie zamienić ulubiony fotel na worek do siedzenia na miesiąc",3200],["będziesz","będzie","przez tydzień komentować pogodę jak prezenter telewizyjny przy śniadaniu",500],["zorganizujesz","zorganizuje","w ogrodzie uroczyste otwarcie sezonu z przecięciem wstęgi dla sąsiadów",1250],["oddasz","odda","wnukom wybór wszystkich sadzonek na jeden sezon",2300]]]
 function familyStart(){
  const names=_S.roster.map(p=>p.name)
- if(names.length!==8)return
- const seq=n=>Array.from({length:n},(_,i)=>i),ids=familyIds,portraits=familyPics
+ if(!familyReady())return
+ const seq=n=>Array.from({length:n},(_,i)=>i),ids=familyIds(names),portraits=familyPics
 let stages=['Poczekalnia','Tajna ankieta','1. Palec wskazujący','2. Czyj to sekret?','3. Ile kosztuje Twoja godność?','Wyzwanie bez instrukcji','4. Rodzinny casting','5. Kto zna mnie najlepiej?','6. Rodzinny sąd','7. Czy myślimy tak samo?','8. Rodzinny milion','Gala rodzinna','Pamiątka'],deck=[],add=(r,q,v=[],a={})=>deck.push({r,q,v,...a})
 add(0,'No przecież to Ty!')
 add(1,'Ciii… to zostaje między nami.')
@@ -2915,22 +2961,22 @@ function drawFinger(){
 }
 for(const id of drawFinger()){
  const [q,charge,joke,favorite]=fingerBank[id],order=mix(ids)
- const lead=Math.random()<.75?favorite:order[0]
+ const lead=ids.includes(favorite)&&Math.random()<.75?favorite:order[0]
  const ballot=mix(ids.map(i=>i<4?lead:order[i]))
  add(2,q,ballot,{charge,joke,id,tieOrder:mix(ids)})
 }
 
 const prompts=drawQuestions(secretBank,'noPrzeciez.secrets80.v1').sort((x,y)=>x.a-y.a)
-let secrets=prompts.map(t=>t.opts[0]),price=[],gift=[1,0,3,2,5,6,0,6]
+let secrets=prompts.map(t=>t.opts[0]),price=[],gift=ids.map(i=>(i+1)%ids.length)
 mix(ids).forEach(a=>{
- const other=mix(ids.filter(j=>j!==a)),picks=mix([a,a,other[0],other[0],other[1],other[2],other[3]])
+ const picks=mix(ids.filter(j=>j!==a));picks[0]=a
  add(3,prompts[a].q,ids.map(j=>j===a?-1:picks.pop()),{a})
 })
 const priceHistoryKey='noPrzeciez.price80.v1'
 let priceHistory=[]
 try{const saved=JSON.parse(localStorage.getItem(priceHistoryKey));if(Array.isArray(saved))priceHistory=saved}catch{}
 function drawPrice(a){
- const size=challenges[a].length
+ const size=challenges[a%challenges.length].length
  let state=priceHistory[a]
  if(!state||!Array.isArray(state.order)||state.order.length!==size||new Set(state.order).size!==size||!state.order.every(x=>Number.isInteger(x)&&x>=0&&x<size)||!Number.isInteger(state.pos)||state.pos<0||state.pos>size)state=null
  if(!state||state.pos===size){
@@ -2938,12 +2984,17 @@ function drawPrice(a){
  if(state&&order[0]===state.order[size-1])order.push(order.shift())
  state=priceHistory[a]={order,pos:0}
  }
+ const previous=a-challenges.length
+ if(previous>=0 && state.order[state.pos]===activeChallenge[previous]){
+  const j=(state.pos+1)%size
+  ;[state.order[j],state.order[state.pos]]=[state.order[state.pos],state.order[j]]
+ }
  const chosen=state.order[state.pos++]
  try{localStorage.setItem(priceHistoryKey,JSON.stringify(priceHistory))}catch{}
  return chosen
 }
-const activeChallenge=ids.map(drawPrice)
-function challenge(a){return challenges[a][activeChallenge[a]]}
+const activeChallenge=[];ids.forEach(i=>activeChallenge.push(drawPrice(i)))
+function challenge(a){return challenges[a%challenges.length][activeChallenge[a]]}
 function askPrice(a){const [verb,,tail]=challenge(a);return 'Za ile złotych '+verb+' '+tail+'?'}
 function priceCard(a){
  const [,verb,tail,base,other]=challenge(a)
@@ -3018,7 +3069,22 @@ function drawStory(){
  try{localStorage.setItem(key,JSON.stringify({bag:drawBag,last:lastStory}))}catch{}
  return scenarios[lastStory]
 }
-let story=drawStory(),roles=story.roles
+// A smaller cast doubles up. Larger casts get a short epilogue.
+const scenario=drawStory()
+const roles=ids.map(i=>scenario.roles.filter((_,k)=>k%ids.length===i).join(" / "))
+const extraParts=[
+ ["Operator kamery","nagrywa finał, trzymając telefon do góry nogami"],
+ ["Montażysta","wycina z filmu wszystko oprócz wpadek"],
+ ["Narrator","dodaje komentarz jak z filmu przyrodniczego"],
+ ["Producent","zapowiada drugą część na następne święta"]
+]
+let script=scenario.story.replace(/\{(\d+)\}/g,(_,i)=>"{"+(i%ids.length)+"}")
+for(let i=scenario.roles.length;i<ids.length;i++){
+ const [role,line]=extraParts[i-scenario.roles.length]
+ roles[i]=role
+ script+=" {"+i+"} "+line+"."
+}
+const story={title:scenario.title,roles,story:script}
 function storyBallots(){
  const preferred=mix(ids)
  return ids.map(j=>{
@@ -3035,22 +3101,23 @@ const quizBank=[[["Która potrawa musi zostać na Wigilii, gdy można wybrać ty
 const quizTopics=['Święta','Codzienne nawyki','Przy stole','Podróże','Pieniądze','Rodzinne imprezy','Co by było, gdyby…','Czas dla siebie']
 function drawFamilyQuiz(){return drawQuestions(quizBank,'noPrzeciez.quiz80.v1')}
 function drawQuestions(bank,key){
+ // The eight topic decks rotate independently of the size of the party.
  let state
  try{state=JSON.parse(localStorage.getItem(key))}catch{}
  const ok=(v,n)=>Array.isArray(v)&&v.length===n&&new Set(v).size===n&&v.every(x=>Number.isInteger(x)&&x>=0&&x<n)
  if(!state||!ok(state.players,8)||!Array.isArray(state.order)||state.order.length!==8||!state.order.every(v=>ok(v,10))||!Number.isInteger(state.turn)||state.turn<0||state.turn>10)state=null
  if(!state||state.turn===10){
  const last=state
- const order=ids.map(t=>{
+ const order=bank.map((_,t)=>{
  let bag=mix(seq(10))
  if(last&&bag[0]===last.order[t][9])bag.push(bag.shift())
  return bag
  })
- const players=last?last.players.slice(2).concat(last.players.slice(0,2)):mix(ids)
+ const players=last?last.players.slice(2).concat(last.players.slice(0,2)):mix(seq(bank.length))
  state={order,players,turn:0}
  }
  const result=ids.map(i=>{
- const topic=state.players[(i+state.turn)%8],index=state.order[topic][state.turn]
+ const topic=state.players[(i+state.turn)%bank.length],index=state.order[topic][(state.turn+Math.floor(i/bank.length)*5)%10]
  const [q,...choices]=bank[topic][index]
  return {a:i,topic,q,opts:mix(choices)}
  })
@@ -3064,14 +3131,16 @@ for(const {a,topic,q,opts} of drawFamilyQuiz()){
 }
 
 const courtDraw=mix(seq(8))
-;[0,1].forEach(i=>add(8,'',mix([0,0,0,0,1,1,1,1]),{opts:['Winny','Niewinny'],case:i}))
+;[0,1].forEach(i=>add(8,'',mix(ids.map(i=>i%2)),{opts:['Winny','Niewinny'],case:i}))
 const duoPool=[[["Kto z was dłużej szykuje się do wyjścia?"],["Kto pierwszy dałby się namówić na spontaniczny wyjazd?"],["Kto lepiej dochowa rodzinnego sekretu?"],["Kto z was ma większą szansę wygrać teleturniej?"],["Kto pierwszy zgubiłby się w hotelu?"],["Kto częściej mówi „zaraz”, a potem znika na godzinę?"],["Kto lepiej udawałby zachwyt nad nietrafionym prezentem?"],["Kto pierwszy zacząłby tańczyć na pustym parkiecie?"],["Kto dłużej wytrzyma bez zaglądania do telefonu?"],["Kto szybciej zaprzyjaźni się z obcym psem?"],["Kto z was pierwszy zaśnie podczas filmu?"],["Kto dłużej potrafi zachować powagę, gdy nie wolno się śmiać?"],["Kto lepiej poprowadziłby rodzinny zespół muzyczny?"],["Kto z was szybciej znajdzie zgubione klucze?"],["Kto z was częściej ma ostatnie słowo?"],["Kto zrobiłby lepszą niespodziankę urodzinową?"],["Kto pierwszy zapyta w drodze „daleko jeszcze”?"],["Kto lepiej wytłumaczyłby kosmicie, czym jest Wigilia?"],["Kto z was pierwszy wydałby całą wygraną?"],["Kto prędzej zabierze do domu coś, co „jeszcze się przyda”?"]],[["Kto z was lepiej poradziłby sobie na bezludnej wyspie?"],["Kto prędzej pomyli sól z cukrem?"],["Kto pierwszy sprawdzi, co jest w paczce pod choinką?"],["Kto lepiej wymyśli wymówkę na poczekaniu?"],["Kto szybciej rozkręci imprezę w windzie?"],["Kto wziąłby więcej bagażu na jedną noc?"],["Kto pierwszy się roześmie podczas robienia poważnego zdjęcia?"],["Kto lepiej poradzi sobie bez nawigacji?"],["Kto dłużej pamięta, że ktoś jest mu winien pięć złotych?"],["Kto prędzej zacznie śpiewać w samochodzie?"],["Kto z was bardziej przeżywa przegraną w planszówkę?"],["Kto kupiłby coś tylko dlatego, że było na promocji?"],["Kto lepiej odgadłby cenę pełnego koszyka zakupów?"],["Kto z was pierwszy wyjdzie sprawdzić dziwny hałas na strychu?"],["Kto szybciej rozpozna bliską osobę po samych krokach?"],["Kto lepiej nadaje się na tajnego agenta?"],["Kto z was miałby większe szanse w konkursie jedzenia pierogów?"],["Kto prędzej nauczy papugę czegoś, czego nie powinna mówić?"],["Kto długo opowiada dowcip, a potem zapomina puenty?"],["Kto z was lepiej ukryje prezent w domu?"]],[["Co powinno trafić na świąteczny stół?","Barszcz z uszkami","Grzybowa"],["Został ostatni kawałek sernika. Co robicie?","Dzielimy na pół","Zostawiamy dla gości"],["Jak wygląda idealna Wigilia?","W kapciach","W eleganckich strojach"],["Który zapach bardziej kojarzy się ze świętami?","Mandarynki","Świeża choinka"],["Jak otwieracie prezenty?","Wszyscy naraz","Po kolei"],["Czego nie może zabraknąć na choince?","Kolorowych lampek","Starych ozdób"],["Co wolicie robić razem w pierwszy dzień świąt?","Lepić bałwana","Oglądać filmy"],["Jaki prezent lepiej dostać?","Coś z listy życzeń","Pełną niespodziankę"],["Jakie pierogi wygrywają następnego dnia?","Odsmażane","Gotowane"],["Co lepiej pasuje do zimowego wieczoru?","Gorąca czekolada","Herbata z pomarańczą"],["Jak powinien wyglądać rodzinny portret?","Wszyscy elegancko","Każdy robi minę"],["Jakie święta wybieracie?","W domu","W górskiej chacie"],["Jak świętujecie sylwestra?","Bal do rana","Kanapa i przekąski"],["Co najlepiej smakuje na zimno prosto z lodówki?","Sałatka jarzynowa","Śledzie"],["Co robicie z papierem po prezentach?","Zachowujemy na później","Od razu do kosza"],["Jaki makowiec wybieracie?","Więcej maku","Więcej ciasta"],["Kiedy stroicie choinkę?","Na początku grudnia","Tuż przed Wigilią"],["Jakie kolędy wolicie?","Śpiewane przez rodzinę","Z nagrania"],["Co wybieracie po świątecznym obiedzie?","Spacer","Drzemkę"],["Jak robicie zakupy przed świętami?","Z listą w ręce","Na żywioł"]],[["Dokąd jedziecie jutro na wspólny urlop?","Nad morze","W góry"],["Gdzie najchętniej zamieszkacie na rok?","W centrum miasta","W domku w lesie"],["Co zamawiacie na wspólną kolację?","Pizzę","Kebab"],["Przycisk przenosi was w czasie. Dokąd lecicie?","W przeszłość","W przyszłość"],["Co wolicie wygrać jako duet?","Rok darmowych podróży","Rok wolnego od pracy"],["Na jaki kurs zapisujecie się razem?","Gotowania","Tańca"],["Wybieracie wspólną supermoc. Jaką?","Czytanie w myślach","Teleportację"],["Co zabieracie na całodniową wycieczkę?","Kanapki z domu","Pieniądze na obiad"],["Który los brzmi gorzej?","Rok bez słodyczy","Rok bez internetu"],["Co wolicie prowadzić razem?","Małą kawiarnię","Schronisko dla psów"],["Jak rozwiązujecie spór o pilota?","Rzut monetą","Dwa osobne ekrany"],["Dostajecie wolną sobotę. Co wybieracie?","Długie spanie","Wyjazd o świcie"],["Jaki film nakręcicie o swojej rodzinie?","Komedię","Kryminał"],["Czym ruszacie w podróż po Europie?","Kamperem","Pociągiem"],["Co robicie po zauważeniu pająka w pokoju?","Wynosimy go w szklance","Wołamy posiłki"],["Które miejsce wybieracie w kinie?","Ostatni rząd","Sam środek"],["Jak wykorzystacie dodatkowy pokój w domu?","Domowe kino","Siłownia"],["Macie wystąpić przed publicznością. Co wybieracie?","Duet na karaoke","Pokaz magii"],["Co robicie, gdy w restauracji przynoszą inne danie?","Prosimy o wymianę","Próbujemy nowości"],["Jak wolicie rozegrać ostatnią rundę?","Razem przeciw reszcie","Przeciwko sobie"]]]
 let duoMemory
 const duoKey=pair=>pair.slice().sort((x,y)=>x-y).join('-')
 function duoSeason(previous=[]){
  const circle=mix(ids),sets=[]
- for(let n=0;n<7;n++){
- sets.push(mix(seq(4).map(j=>mix([circle[j],circle[7-j]]))))
+ // A bye rotates with the other seats. That person still predicts the answers.
+ if(circle.length%2)circle.push(-1)
+ for(let n=0;n<circle.length-1;n++){
+ sets.push(mix(seq(circle.length/2).map(j=>mix([circle[j],circle[circle.length-1-j]])).filter(p=>!p.includes(-1))))
  circle.splice(1,0,circle.pop())
  }
  const shuffled=mix(sets)
@@ -3080,11 +3149,11 @@ function duoSeason(previous=[]){
  return shuffled
 }
 function drawDuos(){
- const key='noPrzeciez.duos.v1'
+ const key='noPrzeciez.duos.v1'+(ids.length===8?'':'.'+ids.length)
  let state=duoMemory
  try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
  const valid=(arr,len)=>Array.isArray(arr)&&arr.length===len&&new Set(arr).size===len&&arr.every(i=>Number.isInteger(i)&&i>=0&&i<len)
- if(!state||!Array.isArray(state.rounds)||!state.rounds.every(set=>Array.isArray(set)&&set.length===4&&set.every(p=>Array.isArray(p)&&p.length===2)&&valid(set.flat(),8))||!Array.isArray(state.previous)||!Array.isArray(state.order)||state.order.length!==4||!state.order.every(x=>valid(x,20))||!Number.isInteger(state.turn)||state.turn<0||state.turn>20)state={rounds:[],previous:[],turn:20,order:[]}
+ if(!state||!Array.isArray(state.rounds)||!state.rounds.every(set=>Array.isArray(set)&&set.length===Math.floor(ids.length/2)&&set.every(p=>Array.isArray(p)&&p.length===2)&&new Set(set.flat()).size===2*set.length&&set.flat().every(i=>ids.includes(i)))||!Array.isArray(state.previous)||!Array.isArray(state.order)||state.order.length!==4||!state.order.every(x=>valid(x,20))||!Number.isInteger(state.turn)||state.turn<0||state.turn>20)state={rounds:[],previous:[],turn:20,order:[]}
  if(!state.rounds.length)state.rounds=duoSeason(state.previous)
  if(state.turn===20){
  state.order=seq(4).map(i=>{
@@ -3096,7 +3165,7 @@ function drawDuos(){
  }
  const pairs=state.rounds.shift(),categories=mix(seq(4))
  const result=pairs.map(([a,b],j)=>{
- const cat=categories[j],row=duoPool[cat][state.order[cat][state.turn]]
+ const cat=categories[j%4],row=duoPool[cat][state.order[cat][(state.turn+(j>=4?10:0))%20]]
  const [q,...opts]=row
  return {a,b,q,opts:opts.length?mix(opts):[names[a],names[b]]}
  })
@@ -3117,9 +3186,9 @@ add(11,'Rodzinne podium')
  prompts:prompts.map((t,i)=>[secretBank.flat().findIndex(x=>x[0]===t.q),activeChallenge[i]]),price:[],secrets:[],answers:{},guesses:[],scores:ids.map(()=>0)}
  familyOpen(_S.fam); changed()
 }
-const familyIds=[0,1,2,3,4,5,6,7],familyMoney=n=>Number(n).toLocaleString('pl-PL')+' zł'
+const familyIds=list=>Array.from({length:list.length},(_,i)=>i),familyMoney=n=>Number(n).toLocaleString('pl-PL')+' zł'
 function familyRules(z){
- const {names,deck,price,story,answers,guesses,courtDraw}=z,roles=story.roles,characters=z.boardIDs.map(i=>familyPics[i]),ids=familyIds,money=familyMoney,shareValue=500000
+ const {names,deck,price,story,answers,guesses,courtDraw}=z,roles=story.roles,characters=z.boardIDs.map(i=>familyPics[i]),ids=familyIds(names),money=familyMoney,shareValue=500000
  let scores,cast,stats,practice=null,k=z.k
  const didWin=d=>d.result==null?d.demo:d.result
 function leaders(i){
@@ -3139,7 +3208,7 @@ function prepareHearings(){
  })
 }
 const fallback=(x,y)=>x==null?y:x,D=()=>deck[k],votes=i=>deck[i].v.map((v,j)=>deck[i].r===3&&j===deck[i].a?-1:(fallback((answers[i]||{})[j],v))),first=r=>deck.findIndex(d=>d.r===r),count=(v,x)=>v.filter(y=>y===x).length,rank=(v,ls=ids)=>ls.slice().sort((a,b)=>count(v,b)-count(v,a)),winner=i=>rank(votes(i))[0],target=d=>d.a,group=(v,x)=>v.map((y,i)=>y===x?names[i]:'').filter(Boolean).join(', '),pair=(d,v)=>+(v[d.a]!==v[d.b])
-function jury(d){if(d.r===8&&d.source===undefined)prepareHearings();let a=target(d);return [a,(a+6)%8,(a+2)%8]}
+function jury(d){if(d.r===8&&d.source===undefined)prepareHearings();let a=target(d);const step=ids.length===4?1:2;return [a,(a+ids.length-step)%ids.length,(a+step)%ids.length]}
 let castFrame=-1,castClock,castPaused=false,castCache,castKey
 const castStart=()=>first(6)
 function castBallots(){
@@ -3161,7 +3230,7 @@ function casting(){
  const totals=ids.map(t=>ids.map(i=>ballots.filter(b=>b[t]===i).length))
  const memo=new Map()
  function assign(t,mask){
- if(t===8)return {sum:0,team:[]}
+ if(t===ids.length)return {sum:0,team:[]}
  if(memo.has(mask))return memo.get(mask)
  let best=null
  for(let i of ids){
@@ -3180,7 +3249,7 @@ if(r===6){const t=i-castStart(),data=casting();cast.push(data.team[t]);v=data.ba
 let closest=ids.filter(x=>x!==a).sort((x,y)=>Math.abs(v[x]-price[a])-Math.abs(v[y]-price[a]))
 ids.forEach(j=>{let x=v[j],p=0
 if(r===2){p=count(v,x)===count(v,winner(i))?100:0;stats[j][0]+=count(v,j)}
-if(r===3){p=j===a?50*(7-count(v,a)):x===a?200:0;stats[j][1]+=+(x===a)}
+if(r===3){p=j===a?50*(ids.length-1-count(v,a)):x===a?200:0;stats[j][1]+=+(x===a)}
 if(r===4&&j!==a)p=[300,150][closest.filter(t=>Math.abs(v[t]-price[a])<Math.abs(x-price[a])).length]||0
 if(r===5)p=j===a?(didWin(d)?300:0):x===+(!didWin(d))?100:0
 if(r===6)p=x===cast[cast.length-1]?100:0
@@ -3198,7 +3267,7 @@ function awardsForFamily(){
  deck.forEach((d,j)=>{
  if(![3,4,5,9,9.5].includes(d.r))return
  const v=votes(j)
- if(d.r===3&&d.a===i)hidden=7-count(v,i)
+ if(d.r===3&&d.a===i)hidden=ids.length-1-count(v,i)
  if(d.r===4&&d.a!==i){
  const distance=Math.abs(v[i]-price[d.a])
  if(!distance)exact++
@@ -3211,19 +3280,19 @@ function awardsForFamily(){
  if(d.r===9&&![d.a,d.b].includes(i)&&v[i]===pair(d,v))duets++
  if(d.r===9.5&&d.a===i&&d.won)offer(92+d.won/100,'🎭 Tajna tożsamość','Trafny wybór w „Kim jestem?” — '+characters[d.secret]+'. Liczba pytań: '+d.history.length+'.')
  })
- if(found)offer(55+8*found,'🔎 Rodzinny detektyw','Rozpoznane sekrety: '+found+' z 7. Przy Tobie trudno zachować pokerową twarz.')
- if(hidden>=3)offer(51+6*hidden,'🤫 Mistrz kamuflażu','Twój sekret zmylił '+hidden+' z 7 osób. Rodzina nadal ma co odkrywać!')
- if(read)offer(52+8*read,'🔮 Czytasz w myślach','Trafne przewidywania odpowiedzi bliskich: '+read+' z 7.')
+ if(found)offer(55+8*found,'🔎 Rodzinny detektyw','Rozpoznane sekrety: '+found+' z '+(ids.length-1)+'. Przy Tobie trudno zachować pokerową twarz.')
+ if(hidden>=3)offer(51+6*hidden,'🤫 Mistrz kamuflażu','Twój sekret zmylił '+hidden+' z '+(ids.length-1)+' osób. Rodzina nadal ma co odkrywać!')
+ if(read)offer(52+8*read,'🔮 Czytasz w myślach','Trafne przewidywania odpowiedzi bliskich: '+read+' z '+(ids.length-1)+'.')
  if(popular)offer(48+popular*5,'🎬 Główna rola','W rundzie „Palec wskazujący” liczba głosów na Ciebie wyniosła '+popular+'.')
  if(cash)offer(50+cash*9,'💰 Magnes na miliony','W finale od rodziny trafiło do Ciebie '+money(cash*shareValue)+'.')
  if(guesses[i]===cash)offer(83,'💎 Złoty strzał','Idealna prognoza w finale! Twój typ i liczba wskazań to '+cash+'.')
  if(gifts[gifts[i]]===i)offer(68,'❤️ Bratnia dusza','Twój wybór w finale to '+names[gifts[i]]+'. Ta osoba też wybrała Ciebie!')
  if(exact)offer(82+exact*5,'🪙 Co do złotówki','W rundzie o cenach liczba idealnie trafionych kwot to '+exact+'.')
- if(accurate)offer(57+9*accurate,'💵 Łowca okazji','W tylu licytacjach nikt nie podał bliższej kwoty niż Ty: '+accurate+' z 7.')
+ if(accurate)offer(57+9*accurate,'💵 Łowca okazji','W tylu licytacjach nikt nie podał bliższej kwoty niż Ty: '+accurate+' z '+(ids.length-1)+'.')
  if(bets>=2)offer(57+9*bets,'📣 Nos do wyzwań','Trafne typy w „Wyzwaniu bez instrukcji”: '+bets+'.')
  if(duets>=2)offer(57+9*duets,'🤝 Ekspert od duetów','W rundzie „Czy myślimy tak samo?” liczba Twoich trafnych prognoz to '+duets+'.')
  const role=cast.indexOf(i)
- offer(1,'🎬 '+roles[role],'W scenariuszu „'+story.title+'” rodzina powierzyła Ci tę rolę. Głosy: '+casting().totals[role][i]+' z 8.')
+ offer(1,'🎬 '+roles[role],'W scenariuszu „'+story.title+'” rodzina powierzyła Ci tę rolę. Głosy: '+casting().totals[role][i]+' z '+ids.length+'.')
  }
  for(const a of candidates.sort((x,y)=>y.weight-x.weight)){
  if(!awards[a.i]&&!titles.has(a.title)){awards[a.i]=a;titles.add(a.title)}
@@ -3233,7 +3302,7 @@ function awardsForFamily(){
  return {jury,leaders,prepareHearings,casting,first,votes,score(end){points(end);return scores},awards(){points(first(11));return awardsForFamily()}}
 }
 function familyOpen(z){
- const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=familyIds
+ const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=familyIds(z.names)
  if(!fmDemo && (!z.k || (r!==11 && z.deck[z.k-1].r!==r))) cue(z.k?'start':'gamestart')
  z.turn++;z.frames=[];z.at=0;z.due=0;z.inbox={}
  const same=z.deck.filter(t=>t.r===r)
@@ -3274,8 +3343,8 @@ function familyTick(){
 }
 function familyNext(){
  const z=_S.fam,g=z.g
- if(g.waitCourt){delete g.waitCourt;g.need=familyIds.filter(i=>!familyRules(z).jury(z.deck[z.k]).includes(i))}
- else if(g.last){if(g.r===11){delete _S.fam;return toMenu()}z.k+=g.r===6?8:1;familyOpen(z)}
+ if(g.waitCourt){delete g.waitCourt;g.need=familyIds(z.names).filter(i=>!familyRules(z).jury(z.deck[z.k]).includes(i))}
+ else if(g.last){if(g.r===11){delete _S.fam;return toMenu()}z.k+=g.r===6?z.names.length:1;familyOpen(z)}
  else return
  changed()
 }
@@ -3286,12 +3355,12 @@ function familyAction(i,{q,v}){
  if(v!=='portrait')return
  got.push(i);changed();return
  }
- const num=(x,max=7)=>Number.isInteger(x)&&x>=0&&x<=max
+ const num=(x,max=z.names.length-1)=>Number.isInteger(x)&&x>=0&&x<=max
  if(r===1){
  if(!Array.isArray(v)||typeof v[0]!=='string'||!v[0].trim()||v[0].length>120||!num(v[1],99999999))return
  z.secrets[i]=v[0].trim();z.price[i]=v[1]
  }else if(r===6){
- if(!Array.isArray(v)||v.length!==8||new Set(v).size!==8||!v.every(x=>num(x)))return
+ if(!Array.isArray(v)||v.length!==z.names.length||new Set(v).size!==z.names.length||!v.every(x=>num(x)))return
  v.forEach((p,t)=>(z.answers[z.k+t]=z.answers[z.k+t]||{})[i]=p)
  }else if(r===9.5){
  const d=z.deck[z.k]
@@ -3313,7 +3382,7 @@ function familyAction(i,{q,v}){
  z.deck[z.k].result=!!v
  }else{
  if(r===10){if(!Array.isArray(v)||!num(v[0])||!num(v[1])||v[0]===i)return;z.guesses[i]=v[1];v=v[0]}
- if(!num(v,r===4?99999999:r===9&&![g.a,g.b].includes(i)?1:g.opts?g.opts.length-1:7))return
+ if(!num(v,r===4?99999999:r===9&&![g.a,g.b].includes(i)?1:g.opts?g.opts.length-1:z.names.length-1))return
  ;(z.answers[z.k]=z.answers[z.k]||{})[i]=v
  }
  got.push(i)
@@ -3325,24 +3394,24 @@ function familyAction(i,{q,v}){
  changed()
 }
 function familyFinish(z){
- const {k,g,names:N,price,guesses}=z,d=z.deck[k],{a,b,r,q,opts:o}=d,F=familyRules(z),I=familyIds,v=F.votes(k),M=familyMoney
+ const {k,g,names:N,price,guesses}=z,d=z.deck[k],{a,b,r,q,opts:o}=d,F=familyRules(z),I=familyIds(z.names),v=F.votes(k),M=familyMoney
  const count=i=>v.filter(x=>x===i).length,L=z.frames,rows=[],add=(title,i,text)=>{rows.push([i,text]);L.push([title,rows.slice()])}
- z.scores=F.score(k+(r===6?8:1))
+ z.scores=F.score(k+(r===6?I.length:1))
  const order=g.need.slice().sort(()=>Math.random()-.5)
  if(r===2||r===3){
  const totals=I.map(()=>0)
  for(let j of order)if(v[j]>=0){totals[v[j]]++;L.push([r===3?'Czyj to sekret?':q,I.map(i=>[i,String(totals[i])])])}
- L.push([r===3?'To '+N[a]+'!':F.leaders(k).map(i=>N[i]).join(' • '),L[L.length-1][1],r===3?'Trafne odpowiedzi • '+count(a)+' z 7':d.joke])
+ L.push([r===3?'To '+N[a]+'!':F.leaders(k).map(i=>N[i]).join(' • '),L[L.length-1][1],r===3?'Trafne odpowiedzi • '+count(a)+' z '+(I.length-1):d.joke])
  }
  if(r===4){order.forEach(i=>add('Wasze typy',i,M(v[i])));const dist=i=>Math.abs(v[i]-price[a]),best=Math.min(...order.map(dist));L.push([N[a]+' • '+M(price[a]),order.filter(i=>dist(i)===best).map(i=>[i,M(v[i])]),'Najbliżej'])}
  if(r===5)L.push([d.result?'Udało się!':'Tym razem się nie udało',I.filter(i=>i!==a).map(i=>[i,o[v[i]]]),N[a]+' • '+d.title])
  if(r===6){
  const {team,totals}=F.casting()
- team.forEach((i,j)=>L.push([z.story.roles[j],[[i,totals[j][i]+' / 8 głosów']],z.story.title]))
+ team.forEach((i,j)=>L.push([z.story.roles[j],[[i,totals[j][i]+' / '+I.length+' głosów']],z.story.title]))
  L.push([z.story.title,[],z.story.story.replace(/\{(\d)\}/g,(_,j)=>N[team[j]])])
  }
  if(r===7){order.filter(i=>i!==a).forEach(i=>add(q,i,o[v[i]]));L.push([N[a]+' • '+o[v[a]],rows.filter(x=>v[x[0]]===v[a]),'Trafne odpowiedzi'])}
- if(r===8){order.forEach(i=>add('Głosowanie ławy',-1,o[v[i]]));let n=order.filter(i=>v[i]===0).length;L.push([o[n>=3?0:1]+'!',[[a,n+' za skazaniem • '+(5-n)+' za uniewinnieniem']]])}
+ if(r===8){order.forEach(i=>add('Głosowanie ławy',-1,o[v[i]]));let n=order.filter(i=>v[i]===0).length;L.push([o[n>order.length/2?0:1]+'!',[[a,n+' za skazaniem • '+(order.length-n)+' za uniewinnieniem']]])}
  if(r===9){order.filter(i=>i!==a&&i!==b).forEach(i=>add('Czy będą zgodni?',i,v[i]?'Nie':'Tak'));add('Pierwsza odpowiedź',a,o[v[a]]);add(v[a]===v[b]?'Pełna zgodność!':'Dwa różne zdania!',b,o[v[b]])}
  if(r===10){order.forEach(i=>L.push(['Pół miliona trafia do…',[[i,'przekazuje'],[v[i],M(500000)]]]));L.push(['Rodzinny milion',I.map(i=>[i,M(count(i)*500000)+(guesses[i]===count(i)?' ✓':'')]),'✓ Trafna prognoza'])}
  familyReveal(z)
@@ -3366,7 +3435,7 @@ function familyTV(root){
  const g=T.g,N=i=>(T.ros[i]||[])[0]||'',A=i=>{
  const f=fmFace(fmSession(g),i,(T.ros[i]||[])[1])
  return fmDemo?h('button',{class:'fmClick',title:'Zmień zdjęcie • '+N(i),onclick:()=>fmEdit(g,T.ros,i)},f):f
- },box=h('div',{class:'fmTV'})
+ },box=h('div',{class:'fmTV'+(T.ros.length>8?' large-family':'')})
  root.append(box)
  if(g.r===0)return fmIntroTV(box,g,N)
  const title=g.q||''
@@ -3381,13 +3450,13 @@ function familyTV(root){
  }else{
  if(g.opts&&!g.play&&!g.waitCourt)box.append(h('div',{class:'fmOpts'},g.opts.map(t=>h('span',{text:t}))))
  if(g.roles)box.append(h('div',{class:'fmOpts'},g.roles.map(t=>h('span',{text:t}))))
- box.append(h('div',{class:'fmRoster'},familyIds.map(i=>h('div',{class:g.got.includes(i)?'answered':g.need.includes(i)?'':'rest'},A(i),h('b',{text:N(i)})))))
+ box.append(h('div',{class:'fmRoster'},familyIds(g.scores || T.ros).map(i=>h('div',{class:g.got.includes(i)?'answered':g.need.includes(i)?'':'rest'},A(i),h('b',{text:N(i)})))))
  if(g.need.length)box.append(h('small',{text:g.play?'Wyzwanie w toku':g.got.length+' / '+g.need.length+' odpowiedzi'}))
  }
 }
 let familyDraft={}
 function familyPhone(root,g,i){
- if(i<0||i>7)return phoneWait(root,'Kibicujesz rodzinie','Patrz na telewizor.')
+ if(i<0||i>=(g.scores || PT.ros).length)return phoneWait(root,'Kibicujesz rodzinie','Patrz na telewizor.')
  const r=g.r,N=j=>(PT.ros[j]||[])[0]||'',box=h('section',{class:'fmHand'})
  root.append(box)
  if(familyDraft.key!==g.key)familyDraft={key:g.key,picks:[],num:'',txt:''}
@@ -3425,7 +3494,7 @@ function familyPhone(root,g,i){
  }else if(g.got.includes(i)||!g.need.includes(i)){
  box.append(el('h2',g.got.includes(i)?'Zapisane!':g.waitCourt?'Czas na obronę':r===5?'Wyzwanie':r===4?'To Twoja cena':'Głosuje rodzina'),el('p',g.note||'Spójrz na telewizor.'))
  }else if(r===1){
- const [si,ci]=g.forms[i],question=secretBank.flat()[si][0],ch=challenges[i][ci],cost='Za ile złotych '+ch[0]+' '+ch[2]+'?'
+ const [si,ci]=g.forms[i],question=secretBank.flat()[si][0],ch=challenges[i%challenges.length][ci],cost='Za ile złotych '+ch[0]+' '+ch[2]+'?'
  const input=h('textarea',{maxlength:120,rows:3,placeholder:'Twoja odpowiedź bez imienia',oninput:()=>s.txt=input.value})
  input.value=s.txt
  box.append(el('h2',question),input,el('p',cost),field(99999999,'Kwota w zł'),el('small','Wybierz zabawną historię bez prywatnych danych. Odpowiedzi i głosy są przesyłane publicznie.'),btn('Gotowe',()=>s.txt.trim()&&valid(99999999)?send([s.txt,+s.num]):warn.textContent='Wpisz odpowiedź i pełną kwotę.',true))
@@ -3435,15 +3504,15 @@ function familyPhone(root,g,i){
  frame.addEventListener('load',()=>{frame.contentWindow.finishFamily=win=>{if(frame.isConnected)send(+!!win)}})
  }else if(r===6){
  box.append(el('p',g.q),el('h2',g.roles[s.picks.length]||'Obsada gotowa'))
- if(s.picks.length<8){const list=grid(familyIds.map(N),j=>{s.picks.push(j);redraw()},true);s.picks.forEach(j=>list.children[j].disabled=true);box.append(list)}
+ if(s.picks.length<g.roles.length){const list=grid(familyIds(g.scores || PT.ros).map(N),j=>{s.picks.push(j);redraw()},true);s.picks.forEach(j=>list.children[j].disabled=true);box.append(list)}
  else {g.roles.forEach((role,j)=>box.append(el('p',role+' • '+N(s.picks[j]))));box.append(btn('Zatwierdź obsadę',()=>send(s.picks),true))}
  if(s.picks.length)box.append(btn('Cofnij',()=>{s.picks.pop();redraw()}))
  }else{
  box.append(el('h2',g.q))
  if(g.note)box.append(el('p',g.note))
  if(r===4)box.append(field(99999999,'Kwota w zł'),btn('Obstawiam',()=>valid(99999999)?send(+s.num):warn.textContent='Podaj pełną kwotę.',true))
- else if(r===10){const list=grid(familyIds.map(N),j=>valid(7)?send([j,+s.num]):warn.textContent='Wpisz liczbę od 0 do 7.',true);list.children[i].disabled=true;box.append(field(7,'Ile osób wybierze Ciebie?'),list)}
- else if(r===2||r===3){box.append(el('p',r===3?'Kto to napisał? Autor też klika, jego głos pominiemy.':'Wskaż jedną osobę.'),grid(familyIds.map(N),send,true))}
+ else if(r===10){const list=grid(familyIds(g.scores || PT.ros).map(N),j=>valid((g.scores || PT.ros).length-1)?send([j,+s.num]):warn.textContent='Wpisz liczbę od 0 do '+((g.scores || PT.ros).length-1)+'.',true);list.children[i].disabled=true;box.append(field((g.scores || PT.ros).length-1,'Ile osób wybierze Ciebie?'),list)}
+ else if(r===2||r===3){box.append(el('p',r===3?'Kto to napisał? Autor też klika, jego głos pominiemy.':'Wskaż jedną osobę.'),grid(familyIds(g.scores || PT.ros).map(N),send,true))}
  else {const actor=i===g.a||i===g.b
  if(r===7||r===9)box.append(el('p',actor?'Wybierz swoją odpowiedź.':r===9?'Czy będą zgodni?':'Obstaw odpowiedź.'))
  box.append(grid(r===9&&!actor?['Tak','Nie']:g.opts,send))}
@@ -3457,10 +3526,10 @@ function familyPhone(root,g,i){
     name: "Plansza",
     av: 8,
     desc: "Wybierasz sąsiada na planszy i mierzysz się z nim w pojedynku na czas. Jeśli wygrasz, przejmujesz jego pola.",
-    meta: "4–16 graczy · 1 na 1",
+    meta: "4-16 graczy · 1 na 1",
     host: true,
     tag: "Pojedynki o terytorium",
-    badge: "4–16",
+    badge: "4-16",
     bg: "VS",
     min: 4,
     max: 16,
@@ -3470,10 +3539,10 @@ function familyPhone(root,g,i){
     name: "Czytanie w myślach",
     av: 9,
     desc: "Jedna osoba zna wylosowaną liczbę od 0 do 100 i podaje wskazówkę. Reszta próbuje zgadnąć, o jaką liczbę chodzi.",
-    meta: "3–12 graczy · każdy na siebie",
+    meta: "3-12 graczy · każdy na siebie",
     tag: "Jak blisko trafisz?",
-    badge: "3–12",
-    bg: "0–100",
+    badge: "3-12",
+    bg: "0-100",
     min: 3,
     max: SOLO_MAX,
     modes: ["Każdy na siebie"]
@@ -3494,7 +3563,7 @@ function familyPhone(root,g,i){
     id: "quiz",
     name: "Quiz",
     av: 1,
-    desc: "Gracie razem w drużynach albo każdy na siebie. Wybieracie odpowiedzi A–D, zgadujecie liczby i układacie odpowiedzi we właściwej kolejności.",
+    desc: "Gracie razem w drużynach albo każdy na siebie. Wybieracie odpowiedzi A-D, zgadujecie liczby i układacie odpowiedzi we właściwej kolejności.",
     meta: "drużyny do 16 · solo do 12",
     tag: "Pytania z różnych kategorii",
     badge: "solo · drużyny",
@@ -3508,24 +3577,24 @@ function familyPhone(root,g,i){
     name: "Państwa-Miasta Party",
     av: 11,
     desc: "Klasyczne państwa-miasta na telefonach. Losujecie literę, wpisujecie hasła z różnych kategorii, a potem wspólnie je sprawdzacie.",
-    meta: "3–10 graczy · każdy na siebie",
+    meta: "3-10 graczy · każdy na siebie",
     tag: "Wszystko na jedną literę",
-    badge: "3–10",
-    bg: "A–Z",
+    badge: "3-10",
+    bg: "A-Z",
     min: 3,
     max: 10,
     modes: ["Każdy na siebie"]
   }, {
-    id:"fam",name:"No przecież to Ty!",av:14,desc:"Odpowiadacie na pytania o sobie i zgadujecie, co na te same pytania odpowiedzieli pozostali.",meta:"8 graczy · każdy na siebie",host:true,beta:true,tag:"Jak dobrze się znacie?",badge:"8",bg:"✦",min:8,max:8,modes:["Rodzina"]
+    id:"fam",name:"No przecież to Ty!",av:14,desc:"Odpowiadacie na pytania o sobie i zgadujecie, co na te same pytania odpowiedzieli pozostali.",meta:"4-12 graczy · każdy na siebie",host:true,beta:true,tag:"Jak dobrze się znacie?",badge:"4-12",bg:"✦",min:4,max:12,modes:["Rodzina"]
   }, {
     id: "cu",
     name: "Czas ucieka",
     av: 6,
     desc: "Obrazek odsłania się kawałek po kawałku, a wy próbujecie jak najszybciej zgadnąć, co przedstawia.",
-    meta: "2–12 graczy · każdy na siebie",
+    meta: "2-12 graczy · każdy na siebie",
     host: true,
     tag: "Kto pierwszy zgadnie?",
-    badge: "2–12",
+    badge: "2-12",
     bg: "⏳",
     min: 2,
     max: SOLO_MAX,
@@ -3549,9 +3618,9 @@ function familyPhone(root,g,i){
     name: "Kto z nas?",
     av: 14,
     desc: "Kto z was najprędzej zgubiłby klucze? Po odliczaniu wszyscy naraz wskazujecie jedną osobę.",
-    meta: "3–12 graczy",
+    meta: "3-12 graczy",
     tag: "Wskaż winnego",
-    badge: "3–12",
+    badge: "3-12",
     bg: "KTO?",
     min: 3,
     max: SOLO_MAX,
@@ -3562,9 +3631,9 @@ function familyPhone(root,g,i){
     name: "Targ",
     av: 2,
     desc: "Ustalacie ceny owoców i próbujecie sprzedać je taniej niż inni. Jak nisko zejdą rywale?",
-    meta: "6–15 graczy · pakty i zdrady · beta",
+    meta: "6-15 graczy · pakty i zdrady · beta",
     tag: "Najtańszy wygrywa",
-    badge: "6–15",
+    badge: "6-15",
     bg: "zł",
     min: 6,
     max: 15,
@@ -3584,10 +3653,10 @@ function familyPhone(root,g,i){
     floor: ["Pretendent wyzywa sąsiada", "Kategoria broniącego się", "Dobrze = zegar przechodzi", "Kto straci czas, traci pola"],
     kal: ["Jedna osoba pokazuje, bez słów", "Drużyna zgaduje na czas", "Każde hasło = 1 punkt", "Pominięte hasło przepada"],
     ank: ["Zgadujcie najczęstsze odpowiedzi", "Trzy błędy = szansa rywali", "Kradzież zabiera całą pulę", "Wygrywa więcej punktów"],
-    quiz: ["Pytania A–D, prawda/fałsz, liczby i kolejność", "Co 3 pytania głosujecie na kategorię", "Drużyny się naradzają", "Dobra odpowiedź = 1 punkt"],
+    quiz: ["Pytania A-D, prawda/fałsz, liczby i kolejność", "Co 3 pytania głosujecie na kategorię", "Drużyny się naradzają", "Dobra odpowiedź = 1 punkt"],
     quizSolo: ["Każdy gra na siebie, odpowiada w telefonie", "Co 3 pytania głosujecie na kategorię", "Im szybciej, tym więcej punktów", "Przy liczbach wygrywa najbliższy"],
     kzn: ["Czytamy pytanie", "Odliczanie 3, 2, 1", "Wszyscy naraz wskazują palcem", "Zbieramy tytuły"],
-    mys: ["Telepata widzi ukrytą liczbę", "Daje przykład pasujący do skali", "Reszta celuje na tarczy 0–100", "Odległość = punkty, najmniej wygrywa"],
+    mys: ["Telepata widzi ukrytą liczbę", "Daje przykład pasujący do skali", "Reszta celuje na tarczy 0-100", "Odległość = punkty, najmniej wygrywa"],
     pm: ["Litera i kategorie losowane razem", "Wpisujesz hasła w telefonie", "Gra sprawdza, Wy rozstrzygacie", "Unikat 10 · powtórka 5 · jedyny 15"],
     cu: ["Obrazek odsłania się z każdą sekundą", "Znasz? Wciśnij ZNAM! w telefonie", "Prowadzący zalicza i daje punkty", "Co rundę może wpaść plot twist"],
     targ: ["Każdy sprzedaje 2 owoce", "Najniższa cena wygrywa rynek", "Pakty można zdradzić", "Najwięcej pieniędzy wygrywa"]
@@ -3872,7 +3941,7 @@ Długa biała łodyga, warzywo do zupy = por`
 🏰👠🎃 = Kopciuszek`
   }, {
     id: "polska",
-    name: "Polska – gdzie to jest?",
+    name: "Polska · gdzie to jest?",
     text: `Smok Wawelski = Kraków
 Spodek = Katowice
 Krasnale = Wrocław
@@ -3913,13 +3982,13 @@ Opera Leśna = Sopot
 Jarmark Dominikański = Gdańsk
 Rogale świętomarcińskie = Poznań
 Fontanna Neptuna = Gdańsk
-Stadion Śląski – „Kocioł Czarownic” = Chorzów
-Bazylika – największy kościół w Polsce = Licheń Stary
+Stadion Śląski · „Kocioł Czarownic” = Chorzów
+Bazylika · największy kościół w Polsce = Licheń Stary
 Fort Gerharda = Świnoujście
 Browar z góralem w logo = Żywiec
 Dom urodzenia Chopina = Żelazowa Wola
 Zamek Królewski i Starówka z listy UNESCO = Warszawa
-Morskie Oko – najbliższe miasto = Zakopane
+Morskie Oko · najbliższe miasto = Zakopane
 Fontanna multimedialna przy Hali Stulecia = Wrocław
 Kościół Mariacki z hejnałem = Kraków
 Brama Floriańska = Kraków
@@ -3927,12 +3996,12 @@ Most Tumski z kłódkami zakochanych = Wrocław
 Centrum Nauki Kopernik = Warszawa
 Europejskie Centrum Solidarności = Gdańsk
 Kopalnia Guido = Zabrze
-Pałac Branickich – „Wersal Podlasia” = Białystok
+Pałac Branickich · „Wersal Podlasia” = Białystok
 Twierdza Boyen = Giżycko
 Krzywy Las = Gryfino`
   }, {
     id: "tory",
-    name: "Tory wyścigowe – kraj",
+    name: "Tory wyścigowe · kraj",
     text: `Monza = Włochy
 Silverstone = Wielka Brytania
 Spa-Francorchamps = Belgia
@@ -3988,7 +4057,7 @@ Misano = Włochy
 Buddh International Circuit = Indie`
   }, {
     id: "auta",
-    name: "Marki aut – kraj",
+    name: "Marki aut · kraj",
     text: `Škoda = Czechy
 Volvo = Szwecja
 Fiat = Włochy
@@ -4122,7 +4191,7 @@ Nasi goreng = Indonezja
 Syrop klonowy na naleśnikach = Kanada`
   }, {
     id: "pierwiastki",
-    name: "Pierwiastki – symbol",
+    name: "Pierwiastki · symbol",
     text: `Fe = żelazo
 Au = złoto
 Ag = srebro
@@ -4190,7 +4259,7 @@ Cm = kiur
 Es = einstein`
   }, {
     id: "sport",
-    name: "Sport – jaka dyscyplina?",
+    name: "Sport · jaka dyscyplina?",
     text: `Rakieta i lotka = badminton
 Kij i krążek = hokej na lodzie
 Siatka i libero = siatkówka
@@ -4302,7 +4371,7 @@ Mołdawia = lej
 Macedonia Północna = denar`
   }, {
     id: "przyslowia",
-    name: "Przysłowia – dokończ",
+    name: "Przysłowia · dokończ",
     text: `Gdzie kucharek sześć = tam nie ma co jeść
 Kto rano wstaje = temu Pan Bóg daje
 Nie chwal dnia = przed zachodem słońca
@@ -4523,7 +4592,7 @@ Wózek z napojami w samolocie = steward
 Lupa i małe zębatki = zegarmistrz`
   }, {
     id: "piosenki",
-    name: "Piosenki – kto śpiewa?",
+    name: "Piosenki · kto śpiewa?",
     text: `Bohemian Rhapsody = Queen
 We Will Rock You = Queen
 Thriller = Michael Jackson
@@ -4725,7 +4794,7 @@ Lat w tysiącleciu = 1000
 Minut w meczu piłki nożnej (bez doliczonego) = 90
 Pionków jednego koloru w szachach = 8
 Oczek na kostce do gry (suma) = 21
-Nut w gamie (do–si) = 7
+Nut w gamie (do-si) = 7
 Zawodników w drużynie rugby union = 15
 Nóg ma krab = 10
 Hokeistów jednej drużyny na lodzie = 6
@@ -4740,7 +4809,7 @@ Zębów mlecznych u dziecka = 20
 Pól w grze w kółko i krzyżyk = 9`
   }, {
     id: "kontynenty",
-    name: "Kraj – jaki kontynent?",
+    name: "Kraj · jaki kontynent?",
     text: `Kenia = Afryka
 Egipt = Afryka
 Nigeria = Afryka
@@ -4795,7 +4864,7 @@ Tonga = Australia i Oceania
 Luksemburg = Europa`
   }, {
     id: "superbohaterowie",
-    name: "Superbohaterowie – kto to?",
+    name: "Superbohaterowie · kto to?",
     text: `Bruce Wayne = Batman
 Clark Kent = Superman
 Tony Stark = Iron Man
@@ -4850,7 +4919,7 @@ Pietro Maximoff = Quicksilver
 Jean Grey = X-Men`
   }, {
     id: "gry",
-    name: "Gry wideo – skąd ta postać?",
+    name: "Gry wideo · skąd ta postać?",
     text: `Mario = Super Mario
 Luigi = Super Mario
 Bowser = Super Mario
@@ -4905,7 +4974,7 @@ Mewtwo = Pokémon
 Yennefer = Wiedźmin`
   }, {
     id: "kierowcy",
-    name: "Kierowcy F1 – jaki kraj?",
+    name: "Kierowcy F1 · jaki kraj?",
     text: `Lewis Hamilton = Wielka Brytania
 Max Verstappen = Holandia
 Charles Leclerc = Monako
@@ -4960,7 +5029,7 @@ Pastor Maldonado = Wenezuela
 Juan Pablo Montoya = Kolumbia`
   }, {
     id: "pilkarze",
-    name: "Piłkarze – jaki kraj?",
+    name: "Piłkarze · jaki kraj?",
     text: `Robert Lewandowski = Polska
 Lionel Messi = Argentyna
 Cristiano Ronaldo = Portugalia
@@ -5018,7 +5087,7 @@ Sergio Ramos = Hiszpania
 Andrij Szewczenko = Ukraina`
   }, {
     id: "wojewodztwa",
-    name: "Województwa – stolice i miasta",
+    name: "Województwa · stolice i miasta",
     text: `Dolnośląskie = Wrocław
 Kujawsko-pomorskie = Bydgoszcz i Toruń
 Lubelskie = Lublin
@@ -5317,11 +5386,11 @@ Expecto patronum! = Harry Potter
 Witaj w Jurassic Park = Park Jurajski`
   }, {
     id: "glupie",
-    name: "Głupie pytania – szybka odpowiedź",
+    name: "Głupie pytania · szybka odpowiedź",
     text: `Ile nóg ma kura? = 2
 Jakiego koloru był biały koń Napoleona? = biały
 Który miesiąc ma 28 dni? = każdy
-Ile jajek zjesz na pusty żołądek? = jedno – potem już nie jest pusty
+Ile jajek zjesz na pusty żołądek? = jedno · potem już nie jest pusty
 Co jest cięższe: kilogram pierza czy kilogram żelaza? = tyle samo
 Ilu Polaków chodziło po Księżycu? = żaden
 Ile końców ma kij? = dwa
@@ -5329,8 +5398,8 @@ Ile trwała wojna stuletnia? = 116 lat
 Skąd pochodzą kapelusze panama? = z Ekwadoru
 W którym miesiącu wybuchła rewolucja październikowa (wg naszego kalendarza)? = w listopadzie
 Od jakich zwierząt nazwano Wyspy Kanaryjskie? = od psów
-Ile zwierząt każdego gatunku zabrał do arki Mojżesz? = żadnych – to był Noe
-Pociąg elektryczny jedzie na wschód. W którą stronę leci dym? = żadną – elektryczny nie dymi
+Ile zwierząt każdego gatunku zabrał do arki Mojżesz? = żadnych · to był Noe
+Pociąg elektryczny jedzie na wschód. W którą stronę leci dym? = żadną · elektryczny nie dymi
 Kogut zniósł jajko na szczycie dachu. W którą stronę się stoczy? = koguty nie znoszą jaj
 Co ma szyję, a nie ma głowy? = butelka
 Ojciec Marysi ma pięć córek: Lala, Lele, Lili, Lolo. Jak ma na imię piąta? = Marysia
@@ -5352,13 +5421,13 @@ Jutro jest środa. Jaki dzień był wczoraj? = poniedziałek
 Ile to jest 2 + 2 × 2? = 6
 Ile wody jest w pustej szklance? = nic
 Jakiego koloru jest śnieg pod czerwoną latarnią? = biały
-Ile nóg ma pies, jeśli ogon nazwiemy nogą? = 4 – ogon dalej nie jest nogą
+Ile nóg ma pies, jeśli ogon nazwiemy nogą? = 4 · ogon dalej nie jest nogą
 Ile wynosi połowa z dwóch plus dwa? = 3
 Czego jest więcej w Polsce: województw czy dni w lutym? = dni w lutym
 Co stoi na środku Paryża? = litera „r”
 Co ma jedno oko i nie widzi? = igła
 Ile kółek ma rower? = dwa
-Gdzie jest stolica Australii – w Sydney? = nie, w Canberze
+Gdzie jest stolica Australii · w Sydney? = nie, w Canberze
 Jak nazywa się samica jelenia? = łania
 Ile minut ma pół godziny? = 30
 Ile palców mają dwie ręce? = 10
@@ -5367,7 +5436,7 @@ Co ma nogi, ale nie chodzi? = stół
 Ilu jest chłopców w rodzinie, w której każda z trzech sióstr ma jednego brata? = jeden`
   }, {
     id: "wynalazki",
-    name: "Wynalazki i odkrycia – kto?",
+    name: "Wynalazki i odkrycia · kto?",
     text: `Telefon = Alexander Graham Bell
 Dynamit = Alfred Nobel
 Żarówka (praktyczna) = Thomas Edison
@@ -5413,14 +5482,14 @@ iPhone (pokazał w 2007) = Steve Jobs
 Mechaniczny kalkulator = Blaise Pascal
 Wulkanizacja gumy = Charles Goodyear
 Kamizelka kuloodporna = Kazimierz Żegleń i Jan Szczepanik
-Prawo powszechnego ciążenia – jabłko = Isaac Newton
+Prawo powszechnego ciążenia · jabłko = Isaac Newton
 Szczepionka przeciw tyfusowi plamistemu = Rudolf Weigl
 Dynamo (prądnica) = Michael Faraday
 Sejsmograf w starożytnych Chinach = Zhang Heng
 Pierwszy program komputerowy = Ada Lovelace`
   }, {
     id: "malarze",
-    name: "Malarze – kto namalował?",
+    name: "Malarze · kto namalował?",
     text: `Mona Lisa = Leonardo da Vinci
 Ostatnia Wieczerza = Leonardo da Vinci
 Dama z gronostajem = Leonardo da Vinci
@@ -5473,7 +5542,7 @@ Tańcząca baletnica (Lekcja tańca) = Edgar Degas
 Taras kawiarni w nocy = Vincent van Gogh`
   }, {
     id: "pisarze",
-    name: "Pisarze – kto napisał?",
+    name: "Pisarze · kto napisał?",
     text: `Lalka = Bolesław Prus
 Faraon = Bolesław Prus
 Quo vadis = Henryk Sienkiewicz
@@ -5530,7 +5599,7 @@ Pippi Pończoszanka = Astrid Lindgren
 Gra o tron = George R.R. Martin`
   }, {
     id: "kompozytorzy",
-    name: "Kompozytorzy – kto skomponował?",
+    name: "Kompozytorzy · kto skomponował?",
     text: `Cztery pory roku = Antonio Vivaldi
 Dla Elizy = Ludwig van Beethoven
 Oda do radości = Ludwig van Beethoven
@@ -5634,7 +5703,7 @@ Katastrofa smoleńska = 2010
 Euro 2012 w Polsce i na Ukrainie = 2012`
   }, {
     id: "krolowie",
-    name: "Królowie Polski – kto to?",
+    name: "Królowie Polski · kto to?",
     text: `Chrobry = Bolesław I
 Śmiały = Bolesław II
 Krzywousty = Bolesław III
@@ -5682,7 +5751,7 @@ Michał Korybut = Wiśniowiecki
 Stanisław (dwa razy królem) = Leszczyński`
   }, {
     id: "rzeki",
-    name: "Rzeki świata – gdzie płyną?",
+    name: "Rzeki świata · gdzie płyną?",
     text: `Nil = Afryka
 Amazonka = Ameryka Południowa
 Missisipi = USA
@@ -5733,7 +5802,7 @@ Menam (Chao Phraya) = Tajlandia (Bangkok)
 Rio Grande = USA i Meksyk`
   }, {
     id: "skroty",
-    name: "Skróty – co znaczą?",
+    name: "Skróty · co znaczą?",
     text: `NATO = Organizacja Traktatu Północnoatlantyckiego
 ONZ = Organizacja Narodów Zjednoczonych
 UE = Unia Europejska
@@ -5786,7 +5855,7 @@ UNESCO = organizacja ONZ do spraw oświaty, nauki i kultury
 PIT = podatek dochodowy od osób fizycznych`
   }, {
     id: "jednostki",
-    name: "Jednostki – czego?",
+    name: "Jednostki · czego?",
     text: `Amper = natężenie prądu
 Wolt = napięcie
 Om = opór elektryczny
@@ -5808,7 +5877,7 @@ Bekerel = promieniotwórczość
 Siwert = dawka promieniowania
 Decybel = głośność
 Rok świetlny = odległość
-Jednostka astronomiczna = odległość Ziemia–Słońce
+Jednostka astronomiczna = odległość Ziemia-Słońce
 Węzeł = prędkość statku
 Mila morska = 1852 metry
 Cal = 2,54 cm
@@ -5892,7 +5961,7 @@ Najsłynniejsza wyrocznia = Delfy
 Miejsce igrzysk na cześć Zeusa = Olimpia`
   }, {
     id: "mieszkancy",
-    name: "Mieszkańcy miast – jak się mówi?",
+    name: "Mieszkańcy miast · jak się mówi?",
     text: `Warszawa = warszawianin
 Kraków = krakowianin
 Wrocław = wrocławianin
@@ -5950,7 +6019,7 @@ Praga = prażanin
 Nowy Jork = nowojorczyk`
   }, {
     id: "marki",
-    name: "Polskie marki – co robią?",
+    name: "Polskie marki · co robią?",
     text: `Wedel = czekolada
 Wawel = cukierki i czekolada
 Krakus = wędliny i przetwory
@@ -6007,7 +6076,7 @@ Mokate = kawa i cappuccino
 Łowicz = dżemy i przetwory`
   }, {
     id: "sportowcy",
-    name: "Polscy sportowcy – co uprawiają?",
+    name: "Polscy sportowcy · co uprawiają?",
     text: `Iga Świątek = tenis
 Hubert Hurkacz = tenis
 Agnieszka Radwańska = tenis
@@ -6060,7 +6129,7 @@ Robert Lewandowski = piłka nożna
 Wojciech Szczęsny = piłka nożna (bramkarz)`
   }, {
     id: "regionalne",
-    name: "Polskie potrawy regionalne – skąd?",
+    name: "Polskie potrawy regionalne · skąd?",
     text: `Kluski śląskie = Śląsk
 Rolada z modrą kapustą = Śląsk
 Krupnioki = Śląsk
@@ -6103,11 +6172,11 @@ Zalewajka = ziemia łódzka
 Maczanka po krakowsku = Kraków
 Żurek śląski z kiełbasą = Śląsk
 Pstrąg z Bieszczad = Bieszczady
-Fasolka po bretońsku – czy jest z Bretanii? = nie, to polskie danie
-Ryba po grecku – czy jest z Grecji? = nie, to polskie danie`
+Fasolka po bretońsku · czy jest z Bretanii? = nie, to polskie danie
+Ryba po grecku · czy jest z Grecji? = nie, to polskie danie`
   }, {
     id: "tablice",
-    name: "Tablice rejestracyjne – jakie miasto?",
+    name: "Tablice rejestracyjne · jakie miasto?",
     text: `DW = Wrocław
 DBL = Bolesławiec
 DJ = Jelenia Góra
@@ -6166,7 +6235,7 @@ RK = Krosno
 RP = Przemyśl`
   }, {
     id: "muzycy",
-    name: "Polscy muzycy – jaki zespół?",
+    name: "Polscy muzycy · jaki zespół?",
     text: `Kazik Staszewski = Kult
 Grzegorz Markowski = Perfect
 Zbigniew Hołdys = Perfect
@@ -6376,7 +6445,7 @@ Rysy to najwyższy szczyt Polski = prawda
 Mount Everest leży w Alpach = fałsz (w Himalajach)`
   }, {
     id: "seriale",
-    name: "Postać z serialu – jaki serial?",
+    name: "Postać z serialu · jaki serial?",
     text: `Walter White = Breaking Bad
 Jesse Pinkman = Breaking Bad
 Saul Goodman = Zadzwoń do Saula
@@ -6428,7 +6497,7 @@ Geralt, Yennefer i Ciri = Wiedźmin
 Janosik = Janosik`
   }, {
     id: "aktorzy",
-    name: "Postać z serialu – kto grał?",
+    name: "Postać z serialu · kto grał?",
     text: `Walter White = Bryan Cranston
 Jesse Pinkman = Aaron Paul
 Saul Goodman = Bob Odenkirk
@@ -6451,7 +6520,7 @@ Meredith Grey = Ellen Pompeo
 Dexter Morgan = Michael C. Hall
 Thomas Shelby = Cillian Murphy
 Wednesday Addams (Netflix) = Jenna Ortega
-Geralt (Netflix, 1–3 sezon) = Henry Cavill
+Geralt (Netflix, 1-3 sezon) = Henry Cavill
 Rick Grimes = Andrew Lincoln
 Barney Stinson = Neil Patrick Harris
 Carrie Bradshaw = Sarah Jessica Parker
@@ -6478,10 +6547,10 @@ Janosik = Marek Perepeczko
 Hans Kloss = Stanisław Mikulski
 Ojciec Mateusz = Artur Żmijewski
 Hanka Mostowiak = Małgorzata Kożuchowska
-Elżbieta II (The Crown, sezony 1–2) = Claire Foy`
+Elżbieta II (The Crown, sezony 1-2) = Claire Foy`
   }, {
     id: "rap",
-    name: "Polski rap – kto to rapuje?",
+    name: "Polski rap · kto to rapuje?",
     text: `Jestem Bogiem = Paktofonika
 Chwile ulotne = Paktofonika
 Na mocy paktu = Paktofonika
@@ -6513,7 +6582,7 @@ Scyzoryk = Liroy
 Jak zapomnieć = Jeden Osiem L`
   }, {
     id: "pop",
-    name: "Polskie hity – kto śpiewa?",
+    name: "Polskie hity · kto śpiewa?",
     text: `Szampan = sanah
 Melodia = sanah
 No sory = sanah
@@ -6561,7 +6630,7 @@ Biała armia = Bajm
 Józek, nie daruję ci tej nocy = Bajm`
   }, {
     id: "hity2000",
-    name: "Hity lat 2000 – kto śpiewa?",
+    name: "Hity lat 2000 · kto śpiewa?",
     text: `Crazy in Love = Beyoncé
 Single Ladies = Beyoncé
 Hey Ya! = OutKast
@@ -6614,7 +6683,7 @@ Lady Marmalade = Christina Aguilera, Lil’ Kim, Mýa i Pink
 Toxic = Britney Spears`
   }, {
     id: "ubrania",
-    name: "Marka ubrań – jaki kraj?",
+    name: "Marka ubrań · jaki kraj?",
     text: `Zara = Hiszpania
 Mango = Hiszpania
 Pull&Bear = Hiszpania
@@ -6676,7 +6745,7 @@ Cropp = Polska
 Mohito = Polska`
   }, {
     id: "matma",
-    name: "Matematyka – ile to jest?",
+    name: "Matematyka · ile to jest?",
     text: `7 × 8 = 56
 12 × 12 = 144
 9 × 7 = 63
@@ -6732,7 +6801,7 @@ Ile zer ma miliard? = 9
 Ile to 1 km w metrach? = 1000`
   }, {
     id: "zabytki",
-    name: "Zabytek – jaki kraj?",
+    name: "Zabytek · jaki kraj?",
     text: `Wieża Eiffla = Francja
 Luwr = Francja
 Mont Saint-Michel = Francja
@@ -6787,7 +6856,7 @@ Kaplica Sykstyńska = Watykan
 Bazylika św. Piotra = Watykan`
   }, {
     id: "usa",
-    name: "Miejsce w USA – jakie miasto?",
+    name: "Miejsce w USA · jakie miasto?",
     text: `Statua Wolności = Nowy Jork
 Central Park = Nowy Jork
 Times Square = Nowy Jork
@@ -6811,7 +6880,7 @@ Willis Tower (dawna Sears Tower) = Chicago
 Rzeźba „Fasola” (Cloud Gate) = Chicago
 Dzielnica Francuska = Nowy Orlean
 Bourbon Street = Nowy Orlean
-Graceland – dom Elvisa = Memphis
+Graceland · dom Elvisa = Memphis
 Walt Disney World = Orlando
 Disneyland (pierwszy) = Anaheim
 South Beach = Miami
@@ -6825,7 +6894,7 @@ Uniwersytet Harvarda = Cambridge (pod Bostonem)
 Waikiki = Honolulu
 Centrum NASA kontroli lotów = Houston
 Przylądek z kosmodromem = Cape Canaveral
-Grand Ole Opry – stolica country = Nashville
+Grand Ole Opry · stolica country = Nashville
 Pentagon = Arlington (pod Waszyngtonem)
 Rock and Roll Hall of Fame = Cleveland
 Świątynia mormonów = Salt Lake City
@@ -6835,7 +6904,7 @@ Kampus Google = Mountain View
 Siedziba Apple = Cupertino`
   }, {
     id: "gadzety",
-    name: "Gadżet albo marka – jaki kraj?",
+    name: "Gadżet albo marka · jaki kraj?",
     text: `LEGO = Dania
 Playmobil = Niemcy
 Barbie = USA
@@ -6897,7 +6966,7 @@ Chupa Chups = Hiszpania
 Red Bull = Austria`
   }, {
     id: "twierdzenia",
-    name: "Twierdzenia i prawa – czyje?",
+    name: "Twierdzenia i prawa · czyje?",
     text: `Twierdzenie o trójkącie prostokątnym (a² + b² = c²) = Pitagoras
 Twierdzenie o odcinkach na ramionach kąta = Tales
 Prawo wyporu w cieczy = Archimedes
@@ -6918,8 +6987,8 @@ Liczb pierwszych jest nieskończenie wiele = Euklides
 Ciąg 1, 1, 2, 3, 5, 8… = Fibonacci
 Wzór na pole trójkąta z trzech boków = Heron
 Twierdzenie o prawdopodobieństwie warunkowym = Thomas Bayes
-Kot w pudełku – żywy i martwy naraz = Erwin Schrödinger
-Brzytwa – nie mnóż bytów ponad potrzebę = William Ockham
+Kot w pudełku · żywy i martwy naraz = Erwin Schrödinger
+Brzytwa · nie mnóż bytów ponad potrzebę = William Ockham
 Jeśli coś może pójść źle, to pójdzie = Edward Murphy (prawo Murphy’ego)
 Liczba tranzystorów podwaja się co dwa lata = Gordon Moore
 Model atomu z orbitami elektronów = Niels Bohr
@@ -6927,9 +6996,9 @@ Prawo zachowania masy = Antoine Lavoisier
 Gorszy pieniądz wypiera lepszy = Mikołaj Kopernik i Thomas Gresham
 Wzory na sumę i iloczyn pierwiastków równania = François Viète
 Twierdzenie o niezupełności = Kurt Gödel
-Maszyna z taśmą – model obliczeń = Alan Turing
+Maszyna z taśmą · model obliczeń = Alan Turing
 Przestrzeń z normą, nazwana jego imieniem = Stefan Banach
-Paradoks – kulę da się rozłożyć i złożyć w dwie takie same = Banach i Tarski
+Paradoks · kulę da się rozłożyć i złożyć w dwie takie same = Banach i Tarski
 Fraktalny trójkąt z dziurami = Wacław Sierpiński
 Achilles nigdy nie dogoni żółwia = Zenon z Elei
 Prawo o ciśnieniu w płynącym płynie = Daniel Bernoulli
@@ -6950,7 +7019,7 @@ Teoria doboru naturalnego = Karol Darwin
 Heliocentryzm = Mikołaj Kopernik`
   }, {
     id: "kluby",
-    name: "Klub piłkarski – jaki kraj?",
+    name: "Klub piłkarski · jaki kraj?",
     text: `Real Madryt = Hiszpania
 FC Barcelona = Hiszpania
 Atlético Madryt = Hiszpania
@@ -7171,7 +7240,7 @@ Co robi Święty Mikołaj? | Rozdaje prezenty 40 | Mówi ho ho ho 20 | Jeździ s
 Wymówka, żeby nie iść do pracy | Choroba 40 | Korek 15 | Awaria auta 14 | Pies zjadł klucze 10 | Pogrzeb cioci 8 | Zaspałem 8
 Co zamawia się o 3 w nocy? | Kebab 45 | Pizzę 30 | Frytki 10 | Hot doga 8 | Taksówkę 5
 Co ginie na imprezie? | Telefon 35 | Klucze 20 | Kurtka 15 | Portfel 12 | Buty 10 | Godność 5
-Piosenka, przy której wszyscy tańczą na weselu – jaki gatunek? | Disco polo 50 | Pop 20 | Rock 12 | Biesiadne 10 | Techno 5
+Piosenka, przy której wszyscy tańczą na weselu · jaki gatunek? | Disco polo 50 | Pop 20 | Rock 12 | Biesiadne 10 | Techno 5
 Gdzie się szuka zgubionego pilota? | Kanapa 45 | Pod poduszką 20 | Lodówka 10 | Pod stołem 10 | Kosz 8 | Łazienka 4
 Co się mówi, gdy ktoś się spóźnia? | Korki 35 | Już jadę 30 | Zaraz będę 15 | Zaspałem 10 | Pociąg 6
 Co robisz w poniedziałek rano? | Piję kawę 40 | Narzekam 25 | Śpię dalej 15 | Idę do pracy 12 | Ćwiczę 3`
@@ -7274,13 +7343,13 @@ Jakiego koloru jest krew ośmiornicy? | *Niebieska | Zielona | Czerwona | Przezr
 Które zwierzę ma odciski palców bardzo podobne do ludzkich? | *Koala | Leniwiec | Szop pracz | Kangur
 Jak nazywa się lęk przed długimi słowami? | *Hipopotomonstroseskwipedaliofobia | Arachnofobia | Klaustrofobia | Akrofobia
 Który z tych owoców jest botanicznie jagodą? | *Banan | Truskawka | Malina | Wiśnia
-Ile trwała najkrótsza wojna w historii (Wielka Brytania – Zanzibar, 1896)? | *Około 40 minut | 3 dni | 2 tygodnie | 6 godzin
+Ile trwała najkrótsza wojna w historii (Wielka Brytania · Zanzibar, 1896)? | *Około 40 minut | 3 dni | 2 tygodnie | 6 godzin
 Który kraj ma najwięcej stref czasowych (z terytoriami zamorskimi)? | *Francja | Rosja | USA | Chiny
 Który z tych ssaków naprawdę lata, a nie tylko szybuje? | *Nietoperz | Lotopałanka | Polatucha | Kolugo
 Ile mniej więcej kości ma noworodek? | *Około 300 | 206 | 150 | 500
 Co jest cięższe: kilogram pierza czy kilogram żelaza? | *Ważą tyle samo | Żelazo | Pierze | Zależy od pogody
 Jaki pierwiastek ma symbol W? | *Wolfram | Wanad | Wapń | Wodór
-Ile wynosi suma wszystkich liczb na kole ruletki (0–36)? | *666 | 360 | 700 | 555
+Ile wynosi suma wszystkich liczb na kole ruletki (0-36)? | *666 | 360 | 700 | 555
 Które państwo nie ma czworokątnej flagi? | *Nepal | Szwajcaria | Watykan | Bhutan
 Jakie jest narodowe zwierzę Szkocji? | *Jednorożec | Lew | Jeleń | Orzeł
 Co na Wenus trwa dłużej? | *Doba niż rok | Rok niż doba | Godzina niż doba | Tydzień niż rok
@@ -7298,7 +7367,7 @@ Ile punktów ma idealna gra w kręgle? | *300 | 200 | 250 | 400
 Który szczyt jest najdalej od środka Ziemi? | *Chimborazo | Mount Everest | K2 | Kilimandżaro
 Ile oczu ma pszczoła? | *5 | 2 | 4 | 8
 Które z tych zwierząt nie potrafi skakać? | *Słoń | Kangur | Kot | Koń
-W jakim mieście działa Piwnica Świdnicka – jedna z najstarszych restauracji w Europie? | *Wrocław | Kraków | Gdańsk | Poznań
+W jakim mieście działa Piwnica Świdnicka · jedna z najstarszych restauracji w Europie? | *Wrocław | Kraków | Gdańsk | Poznań
 Przy jakiej temperaturze skale Celsjusza i Fahrenheita pokazują to samo? | *−40 | 0 | 32 | −32
 Który kraj jako pierwszy dał kobietom prawo głosu w wyborach parlamentarnych? | *Nowa Zelandia | Finlandia | USA | Wielka Brytania
 Które zwierzę robi kupę w kształcie kostek? | *Wombat | Królik | Koala | Kangur
@@ -7307,7 +7376,7 @@ Ile trwał pierwszy lot samolotem braci Wright w 1903 roku? | *12 sekund | 12 mi
 Który pies ma niebiesko-fioletowy język? | *Chow chow | Labrador | Jamnik | Pudel
 Skąd pochodzi owoc kiwi? | *Z Chin | Z Nowej Zelandii | Z Australii | Z Brazylii
 Jak nazywał się pierwszy pies, który okrążył Ziemię w kosmosie? | *Łajka | Biełka | Strełka | Szarik
-Ile procent DNA dzielimy z szympansem (w przybliżeniu)? | *98–99% | 50% | 75% | 90%
+Ile procent DNA dzielimy z szympansem (w przybliżeniu)? | *98-99% | 50% | 75% | 90%
 Najmniejsze państwo świata to? | *Watykan | Monako | San Marino | Liechtenstein
 Który z tych krajów nie graniczy z Polską? | *Węgry | Litwa | Słowacja | Białoruś
 Ile sekund ma godzina? | *3600 | 360 | 6000 | 1440
@@ -7638,14 +7707,14 @@ Impreza | drętwa | legendarna`
     },
     half: {
       n: "Pół czasu",
-      d: "Zegar dostał zadyszki – macie połowę czasu. 4 pkt.",
+      d: "Zegar dostał zadyszki · macie połowę czasu. 4 pkt.",
       p: 4,
       tm: .5,
       ic: "⚡"
     },
     speed: {
       n: "Wyścig z mnożnikiem",
-      d: "Start od 10 pkt – z każdą sekundą mniej. Nie zwlekaj!",
+      d: "Start od 10 pkt · z każdą sekundą mniej. Nie zwlekaj!",
       p: 10,
       ic: "🏎️"
     },
@@ -7682,7 +7751,7 @@ Impreza | drętwa | legendarna`
     },
     blink: {
       n: "Migawka",
-      d: "Obrazek miga – łap go wzrokiem. 4 pkt.",
+      d: "Obrazek miga · łap go wzrokiem. 4 pkt.",
       p: 4,
       ic: "💡"
     },
@@ -7700,7 +7769,7 @@ Impreza | drętwa | legendarna`
     },
     gold: {
       n: "Złota runda",
-      d: "Wielki finał – 9 pkt za trafienie!",
+      d: "Wielki finał · 9 pkt za trafienie!",
       p: 9,
       ic: "🏆"
     }
@@ -7720,7 +7789,7 @@ Impreza | drętwa | legendarna`
   var cuShow = ans => String(ans).split("/").map(s => s.trim()).filter(Boolean)[0] || String(ans);
   var DEF_CU = [{
     id: "demo",
-    name: "Demo – emoji",
+    name: "Demo · emoji",
     text: `🦒 = żyrafa
 🐘 = słoń
 🦁 = lew
@@ -7939,7 +8008,7 @@ Impreza | drętwa | legendarna`
       class: "gov-list"
     }, ready.map(g => {
       var details = g.meta.split(" · ");
-      if (g.id === "ank" || g.id === "quiz") details.unshift(g.min + "–" + g.max + " graczy");
+      if (g.id === "ank" || g.id === "quiz") details.unshift(g.min + "-" + g.max + " graczy");
       return h("article", {class: "gov-item"},
         avEl(g.av),
         h("div", {},
@@ -8088,6 +8157,7 @@ Impreza | drętwa | legendarna`
   }
   function initHost(backup) {
     C = LS.get("wmg.content", null) || defaultContent();
+    C = JSON.parse(JSON.stringify(C).replace(/\u2013/g, "-"));
     var dc = defaultContent();
     for (var k in dc) if (!Array.isArray(C[k]) || !C[k].length) C[k] = dc[k];
     try {
@@ -8924,7 +8994,7 @@ Impreza | drętwa | legendarna`
       on: ["Sieć: połączona", "chip on"],
       connecting: ["Sieć: łączenie…", "chip warn"],
       off: ["Sieć: niedostępna (tylko okna w tej przeglądarce)", "chip warn"],
-      denied: ["Brak uprawnień do prowadzenia – oddaję prowadzenie…", "chip warn"]
+      denied: ["Brak uprawnień do prowadzenia · oddaję prowadzenie…", "chip warn"]
     };
     var _ref3 = map[netState] || map.off;
     var _ref4 = _slicedToArray(_ref3, 2);
@@ -9453,7 +9523,7 @@ Impreza | drętwa | legendarna`
       text: "Dołączył prowadzący."
     }), h("span", {
       class: "hint",
-      text: "Możesz oddać mu prowadzenie – gracze zostają, wyniki bieżącej gry przepadną."
+      text: "Możesz oddać mu prowadzenie · gracze zostają, wyniki bieżącej gry przepadną."
     }), twoStep("Oddaj prowadzenie", "Na pewno?", handOver, "primary"))));
   }
   var lastMenuSig = "";
@@ -9478,14 +9548,18 @@ Impreza | drętwa | legendarna`
       renderPhone(true);
       hostBanner(root);
     } else {
+      var previous = root.querySelector(".game-setup");
+      var scroll = previous && previous.dataset.game === _S.browse ? previous.querySelector(".s-body").scrollTop : 0;
       root.textContent = "";
       if (_S.app === "menu") renderPicker(root);else renderGame(root);
+      var body = root.querySelector(".game-setup .s-body");
+      if (body && scroll) body.scrollTop = scroll;
       hostBanner(root);
     }
     if (menuOpen) renderMenuSheet();
   }
   function startGame(id) {
-    if (gameLocked(id)) return;
+    if (gameLocked(id) || id === "fam" && !familyReady()) return;
     var gm = gameById(id),
       mx = id === "quiz" && _S.cfg.quiz.mode === "solo" ? gm.soloMax : gm.max;
     if (_S.roster.length > mx) return;
@@ -9540,7 +9614,7 @@ Impreza | drętwa | legendarna`
       class: "gc-pills"
     }, h("span", {
       class: "gc-badge",
-      text:id==="fam"?"8 graczy":`${g.min}–${g.max} graczy${g.soloMax ? ` · solo do ${g.soloMax}` : ""}`
+      text:`${g.min}-${g.max} graczy${g.soloMax ? ` · solo do ${g.soloMax}` : ""}`
     }), g.modes.map(m => h("span", {
       class: "gc-badge alt",
       text: m
@@ -9671,7 +9745,7 @@ Impreza | drętwa | legendarna`
   }
   var packName = (list, id) => id === "all" ? "wszystkie" : (list.find(p => p.id === id) || list[0] || {}).name || "";
   var isTeamGame = id => id === "kal" || id === "ank" || id === "quiz" && _S.cfg.quiz.mode !== "solo";
-  function settingsSummary(id) {if(id==="fam")return ["8 telefonów","4 wyzwania","Rodzinna gala"];
+  function settingsSummary(id) {if(id==="fam")return ["4-12 graczy",Math.ceil(_S.roster.length/2)+" "+plural(Math.ceil(_S.roster.length/2),"wyzwanie","wyzwania","wyzwań"),"Rodzinna gala"];
     var c = _S.cfg[id];
     if (id === "floor") return [`${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
@@ -9731,7 +9805,7 @@ Impreza | drętwa | legendarna`
   }
   function gameInfoCopy(game) {
     return h("div", {class: "info-copy"},
-      h("span", {class: "info-meta", text: game.id === "quiz" ? "2–16 graczy" : game.meta.split(" · ")[0]}),
+      h("span", {class: "info-meta", text: game.id === "quiz" ? "2-16 graczy" : game.meta.split(" · ")[0]}),
       h("h3", {id: "pickInfoTitle", tabindex: "-1", text: game.name}),
       h("p", {id: "pickInfoDesc", text: game.desc}));
   }
@@ -9980,11 +10054,11 @@ Impreza | drętwa | legendarna`
   }) : null), control);
   var sgroup = (title, action, ...rows) => h("section", {
     class: "sgroup"
-  }, h("div", {
+  }, title ? h("div", {
     class: "sgroup-h"
   }, h("h4", {
     text: title
-  }), action || null), h("div", {
+  }), action || null) : null, h("div", {
     class: "sgroup-b"
   }, ...rows));
   function packPicker(id, list) {
@@ -10053,7 +10127,7 @@ Impreza | drętwa | legendarna`
       class: "sgroup-pad"
     }, cols, h("p", {
       class: "hint",
-      text: "Dotknij osoby, żeby przenieść ją do drugiej drużyny."
+      text: "Dotknij gracza, by zmienić drużynę."
     })));
   }
   function openFloorCats() {
@@ -10110,13 +10184,24 @@ Impreza | drętwa | legendarna`
     }))), list));
     document.body.append(box);
   }
+  function familyReady() {
+    var n = _S.roster.length;
+    return n >= 4 && n <= 12 && !_S.roster.some(p => p.bot) && phoneIdxSet().size === n;
+  }
+  function showTraining() {
+    var dialog = h("dialog", {class:"training-modal", "aria-label":"Trening", onclose:()=>dialog.remove()},
+      h("button",{type:"button",class:"linkbtn",text:"‹  Wróć",onclick:()=>dialog.close()}),
+      h("iframe",{title:"Trening",src:"rodzina/proba.html"}));
+    document.body.append(dialog);
+    dialog.showModal();
+  }
   function familyLobby(root) {
     var players = _S.roster, connected = phoneIdxSet();
     var online = players.filter((p, i) => connected.has(i) && !p.bot);
-    var ready = players.length === 8 && online.length === 8;
-    var problem = players.length > 8 ? "W grze jest miejsce dla 8 osób." :
-      players.some(p => p.bot) ? "Usuń boty, aby zacząć grę." : "";
-    var slots = Array.from({length:8}, (_, i) => {
+    var ready = familyReady();
+    var problem = players.length > 12 ? "Maksymalnie 12 graczy." :
+      players.some(p => p.bot) ? "Usuń boty, aby zacząć grę." : online.length < players.length ? "Czekamy na połączenie graczy." : "";
+    var slots = Array.from({length:Math.min(12, Math.max(4, players.length))}, (_, i) => {
       var p = online[i];
       return h("span", {class:p ? "filled" : "", title:p && p.name, "aria-label":p ? p.name : "Wolne miejsce"},
         p ? avEl(avIdx(p.av)) : "+");
@@ -10132,13 +10217,13 @@ Impreza | drętwa | legendarna`
       document.body.append(dialog);
       dialog.showModal();
     }
-    var train = h("a", {class:"training-link", href:"rodzina/proba.html", target:"_blank", rel:"noopener"});
+    var train = h("button", {type:"button",class:"training-link","aria-haspopup":"dialog",onclick:showTraining});
     train.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffca70" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 5l1 7q-1 5-6-1H8q-5 6-6 1l1-7q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>Trening';
     root.append(h("section",{class:"family-lobby"},
       h("header",{},h("button",{class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings}),
         h("h2",{text:gameById("fam").name})),
       gameInfoArt(gameById("fam")),
-      h("div",{class:"players"},h("b",{text:online.length+" / 8"})," graczy",
+      h("div",{class:"players"},h("b",{text:online.length+" "+plural(online.length,"gracz","graczy","graczy")})," · 4-12 osób",
         h("div",{class:"family-seats"},slots)),
       train,
       h("footer",{},
@@ -10147,32 +10232,37 @@ Impreza | drętwa | legendarna`
         problem ? h("p",{class:"why",text:problem}) : null,
         h("button",{type:"button",class:"btn primary big start",disabled:!ready,text:"Zacznij grę",onclick:()=>startGame("fam")}))));
   }
+  function setupHelp(game, notes) {
+    var dialog = h("dialog", {class:"family-note setup-help", "aria-labelledby":"setup-help-title",
+      onkeydown:e=>e.stopPropagation(), onclose:()=>dialog.remove()},
+      h("h2",{id:"setup-help-title",text:game.name}),
+      h("p",{text:game.desc}),
+      notes.map(note=>h("p",{text:note})),
+      h("button",{type:"button",class:"btn primary",text:"Wróć",onclick:()=>dialog.close()}));
+    document.body.append(dialog);
+    dialog.showModal();
+  }
   function renderSetup(root, id) {
     if (id === "fam") return familyLobby(root);
     var g = gameById(id),
       cfg = _S.cfg[id],
       n = _S.roster.length;
-    var groups = [];
+    var groups = [], notes = [];
     var team = false,
       err = "";
     if (id === "floor") {
-      groups.push(sgroup("Zasady", null, srow("Czas na gracza", optSeg("fTime", "Czas na gracza", FLOOR_TIMES, snapTo(cfg.time, FLOOR_TIMES), " s", v => cfg.time = v)), srow("Kara za pas", optSeg("fPen", "Kara za pas", FLOOR_PENS, snapTo(cfg.pen, FLOOR_PENS), " s", v => cfg.pen = v)), srow("Losowe miejsca", toggleSw("shufIn", cfg.shuffle, v => cfg.shuffle = v), "rozstawienie na planszy")));
-      groups.push(sgroup("Kategorie", null, srow("Treści 18+", toggleSw("adultIn", cfg.adult, v => {
-        cfg.adult = v;
-        changed();
-      }), "pikantne obrazki i parodie logo"), h("div", {
-        class: "sgroup-pad"
-      }, h("p", {
-        class: "hint",
-        style: "margin:0",
-        text: `${floorCatList().length} kategorii: zdjęcia, parodie, emoji i hasła. Rozdajemy je losowo w chwili startu, więc nikt nie wie wcześniej, co dostanie.`
-      }))));
-      if (n < MIN_FLOOR) err = `Potrzeba co najmniej ${MIN_FLOOR} graczy – jest ${n}.`;
+      notes.push("Kategorie losujemy na początku gry. Są wśród nich zdjęcia, parodie, emoji i hasła.");
+      groups.push(sgroup(null, null,
+        srow("Czas na gracza",optSeg("fTime","Czas na gracza",FLOOR_TIMES,snapTo(cfg.time,FLOOR_TIMES)," s",v=>cfg.time=v)),
+        srow("Kara za pas",optSeg("fPen","Kara za pas",FLOOR_PENS,snapTo(cfg.pen,FLOOR_PENS)," s",v=>cfg.pen=v)),
+        srow("Losowe miejsca",toggleSw("shufIn",cfg.shuffle,v=>cfg.shuffle=v)),
+        srow("Treści 18+",toggleSw("adultIn",cfg.adult,v=>{cfg.adult=v;changed()}),"Pikantne obrazki i parodie logo")));
+      if (n < MIN_FLOOR) err = `Minimum ${MIN_FLOOR} graczy.`;
     } else if (id === "kal") {
-      groups.push(sgroup("Hasła", null, srow("Pakiet", packPicker(id, C.kal))), sgroup("Rozgrywka", null, srow("Czas na turę", stepper("kTime", cfg.time, 20, 180, 10, " s", v => cfg.time = v)), srow("Tury na drużynę", stepper("kRounds", cfg.rounds, 1, 10, 1, "", v => cfg.rounds = v))));
+      groups.push(sgroup(null, null, srow("Pakiet haseł", packPicker(id, C.kal)), srow("Czas na turę", stepper("kTime", cfg.time, 20, 180, 10, " s", v => cfg.time = v)), srow("Tury na drużynę", stepper("kRounds", cfg.rounds, 1, 10, 1, "", v => cfg.rounds = v))));
       team = true;
     } else if (id === "ank") {
-      groups.push(sgroup("Pytania", null, srow("Pakiet", packPicker(id, C.ank)), srow("Liczba pytań", stepper("aCount", cfg.count, 1, 30, 1, "", v => cfg.count = v))));
+      groups.push(sgroup(null, null, srow("Pakiet pytań", packPicker(id, C.ank)), srow("Liczba pytań", stepper("aCount", cfg.count, 1, 30, 1, "", v => cfg.count = v))));
       team = true;
     } else if (id === "quiz") {
       var seg = h("div", {
@@ -10190,12 +10280,8 @@ Impreza | drętwa | legendarna`
           changed();
         }
       })));
-      groups.push(sgroup("Tryb", null, h("div", {
-        class: "sgroup-pad"
-      }, seg, h("p", {
-        class: "hint",
-        text: cfg.mode === "solo" ? "Każdy odpowiada w swoim telefonie. Szybsza dobra odpowiedź = więcej punktów." : "Drużyny się naradzają – liczy się pierwsza odpowiedź z drużyny."
-      }))));
+      notes.push(cfg.mode === "solo" ? "Odpowiadasz na telefonie. Im szybsza poprawna odpowiedź, tym więcej punktów." : "Liczy się pierwsza odpowiedź drużyny.");
+      groups.push(sgroup(null, null, h("div",{class:"sgroup-pad"},seg)));
       var voteOn = cfg.cat !== "pack" && autoMode();
       var segCat = h("div", {
         class: "seg wide",
@@ -10212,16 +10298,16 @@ Impreza | drętwa | legendarna`
           changed();
         }
       })));
-      groups.push(sgroup("Kategorie", null, h("div", {
-        class: "sgroup-pad"
-      }, segCat, h("p", {
-        class: "hint",
-        text: voteOn ? `Co ${QZ_PER} pytania telefony głosują na jedną z 3 kategorii (${quizCats().length} do wyboru). Pytania: zwykłe A–D, prawda/fałsz, liczba „kto bliżej”, kolejność i emoji.` : cfg.cat !== "pack" ? "Głosowanie działa, gdy gospodarz gra – teraz pytania lecą z wybranego pakietu." : "Wszystkie pytania z jednego pakietu."
-      }))), sgroup("Pytania", null, voteOn ? null : srow("Pakiet", packPicker(id, C.quiz)), srow("Liczba pytań", stepper("qCount", cfg.count, 1, 50, 1, "", v => cfg.count = v)), srow("Czas na pytanie", stepper("qTime", cfg.time, 5, 120, 5, " s", v => cfg.time = v))));
+      if (voteOn) notes.push(`Co ${QZ_PER} pytania wybieracie jedną z trzech kategorii. Pula obejmuje ${quizCats().length} kategorii.`);
+      groups.push(sgroup(null,null,h("div",{class:"sgroup-pad"},segCat,
+        !voteOn && cfg.cat !== "pack" ? h("p",{class:"hint",text:"Głosowanie wymaga grającego gospodarza. Teraz używasz pakietu."}) : null),
+        voteOn ? null : srow("Pakiet",packPicker(id,C.quiz)),
+        srow("Liczba pytań",stepper("qCount",cfg.count,1,50,1,"",v=>cfg.count=v)),
+        srow("Czas na pytanie",stepper("qTime",cfg.time,5,120,5," s",v=>cfg.time=v))));
       team = cfg.mode !== "solo";
       if (!team && n < 2) err = "Potrzeba co najmniej 2 graczy.";
     } else if (id === "kzn") {
-      groups.push(sgroup("Pytania", null, srow("Pakiet", packPicker(id, C.kzn)), srow("Liczba pytań", stepper("zCount", cfg.count, 1, 50, 1, "", v => cfg.count = v))));
+      groups.push(sgroup(null, null, srow("Pakiet pytań", packPicker(id, C.kzn)), srow("Liczba pytań", stepper("zCount", cfg.count, 1, 50, 1, "", v => cfg.count = v))));
       if (n < 3) err = "Potrzeba co najmniej 3 graczy.";
     } else if (id === "mys") {
       var segM = (key, opts) => h("div", {
@@ -10247,21 +10333,12 @@ Impreza | drętwa | legendarna`
         cfg.pack = sel.value;
         quiet();
       };
-      groups.push(sgroup("Karty", null, srow("Rodzaj kart", sel, "otwarte: tanie – drogie · tematyczne: klub, film, auto…")), sgroup("Rozgrywka", null, h("div", {
-        class: "sgroup-pad"
-      }, h("small", {
-        class: "hint",
-        text: "Ile razy każdy jest telepatą"
-      }), segM("mult", [[1, "1×"], [2, "2×"], [3, "3×"]]), h("small", {
-        class: "hint",
-        text: "Czas na podpowiedź telepaty"
-      }), segM("ht", [[30, "30 s"], [60, "60 s"], [90, "90 s"], [0, "∞"]]), h("small", {
-        class: "hint",
-        text: "Czas na odpowiedź"
-      }), segM("gt", [[20, "20 s"], [30, "30 s"], [60, "60 s"], [0, "∞"]]), h("p", {
-        class: "hint",
-        text: `${n >= 3 ? `${n * cfg.mult} ${plural(n * cfg.mult, "runda", "rundy", "rund")} · ` : ""}punkty = odległość od liczby (±2 to trafienie w punkt = 0) · brak odpowiedzi = ${MYS_MISS} pkt · telepata dostaje średnią tych, którzy odpowiedzieli · najmniej punktów wygrywa`
-      }))));
+      notes.push("Karty otwarte zawierają skale, np. tanie · drogie. Karty tematyczne podają też temat.",
+        `Punkty to odległość od celu. Trafienie z dokładnością do 2 daje 0 pkt, brak odpowiedzi ${MYS_MISS} pkt. Telepata dostaje średnią z oddanych odpowiedzi. Wygrywa najniższy wynik.`);
+      groups.push(sgroup(null,null,srow("Karty",sel),h("div",{class:"sgroup-pad"},
+        h("small",{class:"hint",text:"Tury telepaty na osobę"}),segM("mult",[[1,"1×"],[2,"2×"],[3,"3×"]]),
+        h("small",{class:"hint",text:"Czas na wskazówkę"}),segM("ht",[[30,"30 s"],[60,"60 s"],[90,"90 s"],[0,"∞"]]),
+        h("small",{class:"hint",text:"Czas na odpowiedź"}),segM("gt",[[20,"20 s"],[30,"30 s"],[60,"60 s"],[0,"∞"]]))));
       if (n < 3) err = "Potrzeba co najmniej 3 graczy.";
     } else if (id === "pm") {
       var segP = (key, opts) => h("div", {
@@ -10283,7 +10360,7 @@ Impreza | drętwa | legendarna`
       if (cfg.n > nMax) cfg.n = nMax;
       if (cfg.n < 3) cfg.n = 3;
       var MODE_HINT = {
-        klas: "Tylko 8 klasycznych kategorii – tradycyjna wersja gry.",
+        klas: "Tylko 8 klasycznych kategorii · tradycyjna wersja gry.",
         roz: "Klasyczne i rozszerzone, mniej więcej pół na pół.",
         eks: "Wszystkie 70 kategorii: ok. 20% klasycznych, 30% rozszerzonych, 50% eksperckich.",
         wl: "Sam wybierasz kategorie z listy poniżej."
@@ -10292,18 +10369,18 @@ Impreza | drętwa | legendarna`
       var VER_HINT = {
         man: "Gracze sami oceniają wszystkie odpowiedzi.",
         auto: "Gra sprawdza odpowiedzi w bazie, a gracze rozstrzygają wątpliwości i mogą zakwestionować wynik.",
-        ai: PMC.ai.adres ? "Jak „Automat + głosy”, a przy wątpliwej odpowiedzi gracz może nacisnąć „Sprawdź AI”. AI tylko podpowiada – decydują gracze." : "AI nie jest skonfigurowane (brak adresu serwera w pm/panstwa-miasta.json) – działa jak „Automat + głosy”."
+        ai: PMC.ai.adres ? "Jak „Automat + głosy”, a przy wątpliwej odpowiedzi gracz może nacisnąć „Sprawdź AI”. AI tylko podpowiada · decydują gracze." : "AI nie jest skonfigurowane (brak adresu serwera w pm/panstwa-miasta.json) · działa jak „Automat + głosy”."
       };
       var kgroups = [];
+      notes.push(MODE_HINT[mode], VER_HINT[pmVer()],
+        "Litera jest losowana razem z kategoriami. Kolejna kategoria włącza się, gdy wszyscy oddadzą odpowiedzi.",
+        `Unikat to ${PMC.punkty.unikalna} pkt, powtórka ${PMC.punkty.powtorzona} pkt, jedyna odpowiedź ${PMC.punkty.jedyna_w_kategorii} pkt. Odrzucenie wymaga ponad ${Math.round(PMC.progi.odrzucenie * 100)}% głosów pozostałych graczy. Po STOP zostaje ${PMC.progi.sekundy_po_stop} s.`);
       kgroups.push(sgroup("Tryb gry", null, h("div", {
         class: "sgroup-pad"
-      }, (x => (x.style.gridTemplateColumns = "repeat(2,1fr)", x))(segP("mix", PM_MODES)), h("small", {
+      }, (x => (x.style.gridTemplateColumns = "repeat(2,1fr)", x))(segP("mix", PM_MODES)), mode !== "wl" ? h("small", {
         class: "hint",
-        text: MODE_HINT[mode]
-      }), mode !== "wl" ? h("small", {
-        class: "hint",
-        text: "Kategorie między rundami"
-      }) : null, mode !== "wl" ? segP("keep", [[false, "Nowe co rundę"], [true, "Te same, inne litery"]]) : null), !(mode === "wl" && cfg.fix) ? srow("Kategorii na rundę", stepper("pmN", cfg.n, 3, nMax, 1, "", v => cfg.n = v)) : null));
+        text: "Kategorie"
+      }) : null, mode !== "wl" ? segP("keep", [[false, "Nowe co rundę"], [true, "Stały zestaw"]]) : null), !(mode === "wl" && cfg.fix) ? srow("Kategorii na rundę", stepper("pmN", cfg.n, 3, nMax, 1, "", v => cfg.n = v)) : null));
       if (mode === "wl") {
         var sel = pmSel(),
           on = new Set(sel);
@@ -10372,7 +10449,7 @@ Impreza | drętwa | legendarna`
           class: "sgroup-pad"
         }, segP("fix", [[true, "Stały zestaw"], [false, "Losuj z wybranych"]]), h("small", {
           class: "hint",
-          text: cfg.fix ? "Wszystkie zaznaczone kategorie w każdej rundzie (3–10)." : `Co rundę ${cfg.n} kategorii losowanych z zaznaczonych.`
+          text: cfg.fix ? "Wszystkie zaznaczone kategorie w każdej rundzie (3-10)." : `Co rundę ${cfg.n} kategorii losowanych z zaznaczonych.`
         }), picker, !chk.ok ? h("p", {
           class: "pm-pick-err",
           text: chk.msg + (chk.bad && chk.bad.length ? " Problem sprawiają: " + chk.bad.map(pmCN).join(", ") + "." : "")
@@ -10384,25 +10461,21 @@ Impreza | drętwa | legendarna`
       }
       kgroups.push(sgroup("Sprawdzanie odpowiedzi", null, h("div", {
         class: "sgroup-pad"
-      }, segP("ver", VER), h("small", {
+      }, segP("ver", VER), pmVer() === "ai" && !PMC.ai.adres ? h("small", {
         class: "hint",
-        text: VER_HINT[pmVer()]
-      }))));
-      groups.push(...kgroups, sgroup("Rozgrywka", null, h("div", {
+        text: "AI niedostępne. Działa automat z głosowaniem."
+      }) : null)));
+      groups.push(...kgroups, sgroup(null, null, h("div", {
         class: "sgroup-pad"
       }, h("small", {
         class: "hint",
-        text: "Liczba rund (wydań)"
+        text: "Liczba rund"
       }), segP("rounds", [[2, "2"], [3, "3"], [4, "4"], [5, "5"], [7, "7"]]), h("small", {
         class: "hint",
         text: "Czas na pisanie"
-      }), segP("rt", [[60, "60 s"], [90, "90 s"], [120, "2 min"], [180, "3 min"]]), h("small", {
-        class: "hint",
-        text: "Litera jest losowana razem z kategoriami – zawsze istnieje poprawna odpowiedź. Kolejna kategoria włącza się sama, gdy wszyscy oddadzą do druku."
-      })), srow("Trudne litery", toggleSw("pmHard", cfg.hard, v => cfg.hard = v), PMC.litery.trudne.join(" ")), srow("Dźwięki redakcji", toggleSw("pmSnd", cfg.snd, v => cfg.snd = v), "maszyna, dzwonek, strona, pieczątka"), h("p", {
-        class: "hint sgroup-pad",
-        text: `Wyłączność ${PMC.punkty.unikalna} pkt · przedruk ${PMC.punkty.powtorzona} · jedyny reporter w dziale ${PMC.punkty.jedyna_w_kategorii} · FAKE NEWS, gdy odrzuci więcej niż ${Math.round(PMC.progi.odrzucenie * 100)}% pozostałych · po STOP zostaje ${PMC.progi.sekundy_po_stop} s`
-      })));
+      }), segP("rt", [[60,"60 s"],[90,"90 s"],[120,"2 min"],[180,"3 min"]])),
+      srow("Trudne litery",toggleSw("pmHard",cfg.hard,v=>cfg.hard=v),PMC.litery.trudne.join(" ")),
+      srow("Dźwięki redakcji",toggleSw("pmSnd",cfg.snd,v=>cfg.snd=v))));
       if (n < 3) err = "Potrzeba co najmniej 3 graczy.";
     } else if (id === "cu") {
       var items = parseCu(packText(C.cu, cfg.pack)).length;
@@ -10423,12 +10496,14 @@ Impreza | drętwa | legendarna`
         cfg.pack = pk.value;
         changed();
       };
-      groups.push(sgroup("Obrazki", null, srow("Pakiet", pk, `${items} ${plural(items, "obrazek", "obrazki", "obrazków")} · swoje dodasz w zakładce Treści`)), sgroup("Rozgrywka", null, srow("Liczba rund", stepper("cuR", cfg.rounds, 3, 20, 1, "", v => cfg.rounds = v)), srow("Czas na obrazek", optSeg("cuT", "Czas na obrazek", [20, 30, 45, 60], cfg.time, " s", v => cfg.time = v))), sgroup("Plot twisty", null, h("div", {
-        class: "sgroup-pad"
-      }, segC, h("p", {
-        class: "hint",
-        text: "Pół czasu, podwójne punkty, pojedynek 1 na 1, wyścig z malejącymi punktami, złodziej punktów, obrazek do góry nogami, migawka… Ostatnia runda jest złota."
-      }))));
+      notes.push("Prowadzący widzi odpowiedzi i zalicza je na telefonie. Nie bierze udziału w zgadywaniu.",
+        "Własne obrazki dodasz w zakładce Treści. Wśród niespodzianek są pojedynki, krótszy czas i podwójne punkty. Ostatnia runda jest złota.");
+      groups.push(sgroup(null,null,
+        srow("Pakiet",pk,`${items} ${plural(items,"obrazek","obrazki","obrazków")}`),
+        srow("Liczba rund",stepper("cuR",cfg.rounds,3,20,1,"",v=>cfg.rounds=v)),
+        h("div",{class:"sgroup-pad"},h("small",{class:"hint",text:"Czas na obrazek"}),
+          optSeg("cuT","Czas na obrazek",[20,30,45,60],cfg.time," s",v=>cfg.time=v),
+          h("small",{class:"hint",text:"Plot twisty"}),segC)));
       var hi = cuHostIdx(),
         cands = cuHostCands();
       var hsel = h("select", {
@@ -10445,14 +10520,12 @@ Impreza | drętwa | legendarna`
         cfg.host = hsel.value;
         changed();
       };
-      groups.splice(0, 0, sgroup("Prowadzący", h("button", {
-        class: "linkbtn",
-        type: "button",
-        disabled: !cands.length,
-        text: "Losuj prowadzącego",
-        onclick: cuDrawHost
-      }), srow("Kto prowadzi?", hsel, hi >= 0 ? `${_S.roster[hi].name} widzi odpowiedzi w telefonie, zalicza je i nie gra` : "jedna osoba widzi odpowiedzi i zalicza – nie gra w tej grze")));
-      if (hi < 0) err = "Wybierz prowadzącego albo kliknij „Losuj prowadzącego”.";else if (n - 1 < 2) err = "Potrzeba co najmniej 2 graczy oprócz prowadzącego.";else if (!items) err = "Ten pakiet jest pusty – dodaj obrazki w zakładce Treści albo wybierz „Demo – emoji”.";
+      groups.unshift(sgroup("Prowadzący", h("button", {
+        class:"linkbtn",type:"button",disabled:!cands.length,text:"Losuj",onclick:cuDrawHost
+      }),h("div",{class:"sgroup-pad"},hsel)));
+      if (hi < 0) err = "Wybierz prowadzącego.";
+      else if (n - 1 < 2) err = "Potrzeba prowadzącego i 2 graczy.";
+      else if (!items) err = "Pusty pakiet. Dodaj obrazki lub wybierz demo.";
     } else if (id === "targ") {
       var segOf = (key, opts) => h("div", {
         class: "seg wide",
@@ -10469,14 +10542,14 @@ Impreza | drętwa | legendarna`
       var maxB = Math.max(0, 15 - n);
       cfg.bots = Math.min(cfg.bots, maxB);
       var total = n + cfg.bots;
-      groups.push(sgroup("Rozgrywka", null, h("div", {
+      groups.push(sgroup(null, null, h("div", {
         class: "sgroup-pad"
       }, h("small", {
         class: "hint",
         text: "Liczba rund"
       }), segOf("rounds", [[4, "4"], [6, "6"], [8, "8"]]), h("small", {
         class: "hint",
-        text: "Czas na tajne oferty"
+        text: "Czas na oferty"
       }), segOf("limit", [[90, "90 s"], [180, "3 min"], [1800, "30 min"], [0, "∞"]]))), sgroup("Gracze", n < 6 ? h("button", {
         class: "linkbtn",
         type: "button",
@@ -10495,48 +10568,34 @@ Impreza | drętwa | legendarna`
       }), "nie zawierają paktów"), srow("Razem", h("b", {
         class: "num",
         style: `font-family:var(--display);font-size:24px;color:${total >= 6 && total <= 15 ? "var(--ok)" : "var(--bad)"}`,
-        text: `${total} / 6–15`
+        text: `${total} / 6-15`
       }))));
-      if (total < 6) err = `Potrzeba 6–15 uczestników – dodaj ${6 - total} ${plural(6 - total, "bota", "boty", "botów")} albo poczekaj na graczy.`;else if (total > 15) err = "Maksymalnie 15 uczestników.";
+      if (total < 6) err = `Potrzeba 6-15 uczestników · dodaj ${6 - total} ${plural(6 - total, "bota", "boty", "botów")} albo poczekaj na graczy.`;else if (total > 15) err = "Maksymalnie 15 uczestników.";
     }
  if (team) {
       groups.push(teamsGroup());
-      if (!err && !teamsOk()) err = "Każda drużyna potrzebuje co najmniej jednej osoby.";
+      if (!err && !teamsOk()) err = "Dodaj gracza do każdej drużyny.";
     }
     var mx = id === "quiz" && cfg.mode === "solo" ? g.soloMax : g.max;
-    if (!err && n > mx && id !== "targ") err = id === "quiz" ? `Quiz solo jest do ${mx} osób – jest was ${n}. Przełącz na „Drużynowo”.` : `${g.name} to gra do ${mx} osób – jest was ${n}. Przy takiej ekipie zagrajcie w Kalambury, Ankietę albo Quiz drużynowy.`;
-    root.append(h("div", {
-      class: "setupwrap"
-    }, h("header", {
-      class: "s-top"
-    }, PMONLY ? h("span") : h("button", {
-      class: "iconbtn",
-      type: "button",
-      "aria-label": "Wróć do wyboru gry",
-      text: "‹",
-      onclick: closeSettings
-    }), h("div", {
-      class: "s-title"
-    }, h("small", {
-      text: "Ustawienia"
-    }), h("h2", {
-      text: g.name
-    })), h("div", {
-      class: "s-mini"
-    }, gameCard(id))), h("div", {
-      class: "s-body"
-    }, ...groups), h("div", {
-      class: "cta sticky"
-    }, err ? h("p", {
-      class: "why",
-      text: err
-    }) : null, h("button", {
-      class: "btn primary big",
-      type: "button",
-      disabled: !!err,
-      text: "Zacznij grę",
-      onclick: () => startGame(id)
-    }))));
+    if (!err && n > mx && id !== "targ") err = id === "quiz" ? `Solo do ${mx} osób. Wybierz drużyny.` : `Maksymalnie ${mx} graczy.`;
+    var hero = h("div",{class:"setup-art"},gameInfoArt(g));
+    var panel = h("div",{class:"setup-panel"},groups);
+    panel.querySelectorAll(".srow").forEach(row=>{
+      var label=row.querySelector(".srow-l span").textContent;
+      var sw=row.querySelector(".switch");
+      if(sw) sw.setAttribute("aria-label",label);
+      row.querySelectorAll(".stp").forEach(b=>b.setAttribute("aria-label",label+" · "+b.getAttribute("aria-label")));
+    });
+    root.append(h("div",{class:"setupwrap game-setup","data-game":id},
+      h("header",{class:"setup-nav"},PMONLY?h("span"):h("button",{
+        class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings
+      }),h("h2",{text:g.name}),h("button",{
+        type:"button",class:"iconbtn setup-i","aria-haspopup":"dialog","aria-label":"Informacje o grze",
+        text:"i",onclick:()=>setupHelp(g,notes)
+      })),
+      h("div",{class:"s-body"},hero,panel),
+      h("div",{class:"cta sticky"},err?h("p",{class:"why",role:"status",text:err}):null,
+        h("button",{class:"btn primary big",type:"button",disabled:!!err,text:"Zacznij grę",onclick:()=>startGame(id)}))));
   }
   function resultCard(root, id) {
     var z = _S[id],
@@ -10718,7 +10777,7 @@ Impreza | drętwa | legendarna`
       text: `Gracze: ${_S.roster.length} · ${teamName(0)} ${_S.teams[0].m.length} vs ${teamName(1)} ${_S.teams[1].m.length}`
     }), _S.roster.length ? null : h("span", {
       class: "chip warn",
-      text: `Czekam na graczy – kod ${_S.code}`
+      text: `Czekam na graczy · kod ${_S.code}`
     })));
     root.append(h("div", {
       class: "games"
@@ -10734,7 +10793,7 @@ Impreza | drętwa | legendarna`
       text: "W trakcie tworzenia"
     }) : gameInProgress(g.id) ? h("small", {
       class: "live",
-      text: "● Gra w toku – wróć"
+      text: "● Gra w toku · wróć"
     }) : h("small", {
       text: g.meta + (vipMode() ? " · prowadzi aplikacja" : "")
     })))));
@@ -10749,7 +10808,7 @@ Impreza | drętwa | legendarna`
       text: "„Zresetuj gry” kasuje wyniki i postęp wszystkich gier, ekipa i drużyny zostają. „Reset całkowity” czyści też ekipę, drużyny i ustawienia gier. Twoje pakiety w zakładce Treści i ustawienia dźwięku zostają w obu przypadkach."
     }), h("div", {
       class: "row"
-    }, twoStep("Zresetuj gry", "Wyniki znikną – kliknij jeszcze raz", resetGames), twoStep("Reset całkowity", "Usunie też ekipę – kliknij jeszcze raz", resetAll, "bad"))));
+    }, twoStep("Zresetuj gry", "Wyniki znikną · kliknij jeszcze raz", resetGames), twoStep("Reset całkowity", "Usunie też ekipę · kliknij jeszcze raz", resetAll, "bad"))));
   }
   function stopTimers() {
     if (_S.floor.duel) _S.floor.duel.run = false;
@@ -10759,7 +10818,7 @@ Impreza | drętwa | legendarna`
   }
   function endGame(id) {
  if(id==="fam"){
- const z=_S.fam;z.due=0;z.g={r:11,tag:"No przecież to Ty!",q:"Wyniki",rows:familyIds.slice().sort((i,j)=>z.scores[j]-z.scores[i]).map(i=>[i,z.scores[i]+" pkt"]),scores:z.scores,need:[],got:[],result:true,last:true};changed();return
+ const z=_S.fam;z.due=0;z.g={r:11,tag:"No przecież to Ty!",q:"Wyniki",rows:familyIds(z.names).sort((i,j)=>z.scores[j]-z.scores[i]).map(i=>[i,z.scores[i]+" pkt"]),scores:z.scores,need:[],got:[],result:true,last:true};changed();return
  }
     stopTimers();
     if (id === "floor") {
@@ -10876,7 +10935,7 @@ Impreza | drętwa | legendarna`
   function avButton(p, after) {
     return h("button", {
       class: "avbtn",
-      title: AV[avIdx(p.av)].n + " – zmień",
+      title: AV[avIdx(p.av)].n + " · zmień",
       "aria-label": "Zmień awatar",
       onclick: () => openPicker(avIdx(p.av), i => {
         p.av = i;
@@ -10906,7 +10965,7 @@ Impreza | drętwa | legendarna`
         text: p.name
       }), h("small", {
         class: "hint",
-        text: on ? "połączony" : _S.app === "menu" ? "rozłączony – zniknie za chwilę" : "rozłączony"
+        text: on ? "połączony" : _S.app === "menu" ? "rozłączony · zniknie za chwilę" : "rozłączony"
       })), h("button", {
         class: "xbtn",
         "aria-label": "Usuń " + p.name,
@@ -10940,7 +10999,7 @@ Impreza | drętwa | legendarna`
     }), h("p", {
       class: "hint",
       style: "max-width:40ch",
-      text: "Kod z telewizora. Gracze dołączają telefonami i pojawiają się tutaj i na TV sami – imię i awatar wybierają u siebie."
+      text: "Kod z telewizora. Gracze dołączają telefonami i pojawiają się tutaj i na TV sami · imię i awatar wybierają u siebie."
     })), h("div", {
       class: "count num"
     }, String(n), h("small", {
@@ -11156,7 +11215,7 @@ Impreza | drętwa | legendarna`
       f.intro.tv = true;
       if (Number(ix[2]) > 0) f.intro.dur = Number(ix[2]);
     }
-    if (ix[1] === "done" && !(f.intro.tv && !(Number(ix[2]) > 0))) fIntroEnd(Number(ix[2]) > 0 ? "TV: koniec intra" : "TV bez dźwięku – pominięte");
+    if (ix[1] === "done" && !(f.intro.tv && !(Number(ix[2]) > 0))) fIntroEnd(Number(ix[2]) > 0 ? "TV: koniec intra" : "TV bez dźwięku · pominięte");
   }
   function floorPayload() {
     var _f$sel, _f$champ, _f$sel2, _d$w;
@@ -11440,7 +11499,7 @@ Impreza | drętwa | legendarna`
         text: "Intro z Panem Błyskiem"
       }), h("p", {
         class: "hint",
-        text: "Na telewizorze leci intro. Plansza ruszy sama, gdy się skończy – gracze, pola i ustawienia zostają bez zmian."
+        text: "Na telewizorze leci intro. Plansza ruszy sama, gdy się skończy · gracze, pola i ustawienia zostają bez zmian."
       }), introSkipBtn()));
       return;
     }
@@ -11571,7 +11630,7 @@ Impreza | drętwa | legendarna`
         text: "Koniec gry"
       }), h("h2", {}, plabel(f.champ, 64)), h("p", {
         class: "hint",
-        text: f.early ? `Gra zakończona wcześniej – najwięcej pól: ${fTiles(f.champ).length}.` : "Mistrz planszy zajął wszystkie pola."
+        text: f.early ? `Gra zakończona wcześniej · najwięcej pól: ${fTiles(f.champ).length}.` : "Mistrz planszy zajął wszystkie pola."
       }), h("div", {
         class: "row"
       }, h("button", {
@@ -11665,7 +11724,7 @@ Impreza | drętwa | legendarna`
         class: "qbox" + (d.pen > 0 ? " pen" : "")
       }, h("div", {
         class: "eyebrow",
-        text: d.pen > 0 ? "Pas – kara, za chwilę kolejne hasło" : "Na ekranie"
+        text: d.pen > 0 ? "Pas · kara, za chwilę kolejne hasło" : "Na ekranie"
       }), isImgClue(d.q) ? h("img", {
         class: "hostimg",
         src: clueImgSrc(d.q),
@@ -11675,7 +11734,7 @@ Impreza | drętwa | legendarna`
         text: d.q
       }), h("div", {
         class: "a",
-        text: vipMode() ? "Odpowiedź ukryta – grasz. Gracze wybierają ją na telefonach." : "Odpowiedź: " + d.ans
+        text: vipMode() ? "Odpowiedź ukryta · grasz. Gracze wybierają ją na telefonach." : "Odpowiedź: " + d.ans
       })), h("div", {
         class: "row"
       }, h("button", {
@@ -11781,7 +11840,7 @@ Impreza | drętwa | legendarna`
       text: "Losowe dla każdego"
     }), h("p", {
       class: "hint",
-      text: "Kategorie rozdajemy losowo w chwili startu – nikt nie wybiera swojej. Pojedynek toczy się w kategorii osoby, która broni pola."
+      text: "Kategorie rozdajemy losowo w chwili startu · nikt nie wybiera swojej. Pojedynek toczy się w kategorii osoby, która broni pola."
     }), n ? h("div", {
       class: "flist"
     }, R.map(p => h("div", {
@@ -11793,7 +11852,7 @@ Impreza | drętwa | legendarna`
       text: "?"
     })))) : h("div", {
       class: "empty",
-      text: "Brak graczy – poczekaj, aż dołączą telefonami."
+      text: "Brak graczy · poczekaj, aż dołączą telefonami."
     })), h("div", {
       class: "rail"
     }, h("div", {
@@ -12039,7 +12098,7 @@ Impreza | drętwa | legendarna`
         text: "Jak grać"
       }), h("p", {
         class: "hint",
-        text: "Drużyny na zmianę. Jedna osoba pokazuje hasła bez słów, reszta jej drużyny zgaduje. Hasło widzi tylko pokazujący – podaj mu to urządzenie albo czytaj mu na ucho. Każde zgadnięte hasło to punkt."
+        text: "Drużyny na zmianę. Jedna osoba pokazuje hasła bez słów, reszta jej drużyny zgaduje. Hasło widzi tylko pokazujący · podaj mu to urządzenie albo czytaj mu na ucho. Każde zgadnięte hasło to punkt."
       }))));
       return;
     }
@@ -12391,7 +12450,7 @@ Impreza | drętwa | legendarna`
         text: "Jak grać"
       }), h("p", {
         class: "hint",
-        text: "Drużyna przy głosie zgaduje odpowiedzi z ankiety. Trafione odkrywasz na TV, a punkty wpadają do puli. Po trzech błędach rywale mają jedną szansę: trafią – zabierają pulę. Pulę przyznajesz przyciskiem. Punkty w ankiecie są umowne, wymyślone do zabawy."
+        text: "Drużyna przy głosie zgaduje odpowiedzi z ankiety. Trafione odkrywasz na TV, a punkty wpadają do puli. Po trzech błędach rywale mają jedną szansę: trafią · zabierają pulę. Pulę przyznajesz przyciskiem. Punkty w ankiecie są umowne, wymyślone do zabawy."
       }))));
       return;
     }
@@ -12427,7 +12486,7 @@ Impreza | drętwa | legendarna`
       }
     }))), vipMode() ? h("p", {
       class: "hint",
-      text: `Odkryte: ${q.a.filter((_, i) => a.rev[i]).length}/${q.a.length}. Odpowiedzi są ukryte, bo grasz – drużyna przy głosie wpisuje je w telefonach.${a.steal && !a.done ? " Teraz kradzież!" : ""}`
+      text: `Odkryte: ${q.a.filter((_, i) => a.rev[i]).length}/${q.a.length}. Odpowiedzi są ukryte, bo grasz · drużyna przy głosie wpisuje je w telefonach.${a.steal && !a.done ? " Teraz kradzież!" : ""}`
     }) : h("div", {
       class: "ans-list"
     }, q.a.map((x, i) => h("button", {
@@ -12456,7 +12515,7 @@ Impreza | drętwa | legendarna`
       }
     })), a.x >= 3 && !a.done ? h("p", {
       class: "why",
-      text: `Trzy błędy – teraz jedna szansa dla drużyny ${teamName(1 - a.ctrl)} na kradzież puli.`
+      text: `Trzy błędy · teraz jedna szansa dla drużyny ${teamName(1 - a.ctrl)} na kradzież puli.`
     }) : "", h("div", {
       class: "row"
     }, [0, 1].map(t => h("button", {
@@ -12478,11 +12537,11 @@ Impreza | drętwa | legendarna`
     })));
   }
   var qfid = 0;
-  // Quiz: typy pytań – zwykłe (A–D), prawda/fałsz, liczba (kto bliżej), kolejność, obrazek
+  // Quiz: typy pytań · zwykłe (A-D), prawda/fałsz, liczba (kto bliżej), kolejność, obrazek
   var QZ_TYPES = {
     mc: "Pytanie",
     pf: "Prawda czy fałsz?",
-    num: "Podaj liczbę – kto bliżej?",
+    num: "Podaj liczbę · kto bliżej?",
     ord: "Ułóż w kolejności",
     img: "Co to jest?"
   };
@@ -13007,7 +13066,7 @@ Impreza | drętwa | legendarna`
         class: "seg",
         role: "group",
         "aria-label": "Tryb gry"
-      }, [["team", "Drużynowo"], ["solo", "Solo – kto pierwszy"]].map(([v, l]) => h("button", {
+      }, [["team", "Drużynowo"], ["solo", "Solo · kto pierwszy"]].map(([v, l]) => h("button", {
         "aria-pressed": cfg.mode === v ? "true" : "false",
         text: l,
         onclick: () => {
@@ -13068,10 +13127,10 @@ Impreza | drętwa | legendarna`
         text: "Jak grać"
       }), _solo ? h("p", {
         class: "hint",
-        text: "Każdy gra na siebie. Z telefonami: odczytaj pytanie i włącz czas – każdy klika A–D u siebie. Dobra odpowiedź daje 50–100 pkt (im szybciej, tym więcej), najszybsza dobra +25. Gdy wszyscy odpowiedzą albo skończy się czas, wynik pokazuje się sam. Bez telefonów: kto pierwszy krzyknie, tego klikasz – zegar staje i ta osoba odpowiada."
+        text: "Każdy gra na siebie. Z telefonami: odczytaj pytanie i włącz czas · każdy klika A-D u siebie. Dobra odpowiedź daje 50-100 pkt (im szybciej, tym więcej), najszybsza dobra +25. Gdy wszyscy odpowiedzą albo skończy się czas, wynik pokazuje się sam. Bez telefonów: kto pierwszy krzyknie, tego klikasz · zegar staje i ta osoba odpowiada."
       }) : h("p", {
         class: "hint",
-        text: "Pytanie i cztery odpowiedzi pojawiają się na TV. Włącz czas, drużyny się naradzają. Z telefonami: liczy się pierwsza odpowiedź kogoś z drużyny. Bez telefonów: drużyna mówi literę, a ty ją zaznaczasz. Potem odkrywasz dobrą odpowiedź – każda trafiona to punkt."
+        text: "Pytanie i cztery odpowiedzi pojawiają się na TV. Włącz czas, drużyny się naradzają. Z telefonami: liczy się pierwsza odpowiedź kogoś z drużyny. Bez telefonów: drużyna mówi literę, a ty ją zaznaczasz. Potem odkrywasz dobrą odpowiedź · każda trafiona to punkt."
       }))));
       return;
     }
@@ -13211,14 +13270,14 @@ Impreza | drętwa | legendarna`
         class: "row"
       }, h("button", {
         class: "btn",
-        text: "Pomyłka – nikt nie odpowiada",
+        text: "Pomyłka · nikt nie odpowiada",
         onclick: quizCancelBuzz
       })));
       return;
     }
     r.append(h("p", {
       class: "hint",
-      text: "Kto zgłosił się pierwszy? Kliknij tę osobę – zegar stanie."
+      text: "Kto zgłosił się pierwszy? Kliknij tę osobę · zegar stanie."
     }), h("div", {
       class: "pgrid"
     }, _S.roster.map((p, i) => h("button", {
@@ -13242,7 +13301,7 @@ Impreza | drętwa | legendarna`
     })), h("button", {
       class: "btn",
       onclick: quizReveal,
-      text: "Nikt nie wie – odkryj"
+      text: "Nikt nie wie · odkryj"
     })));
   }
   var cufid = 0;
@@ -13769,14 +13828,14 @@ Impreza | drętwa | legendarna`
         class: "row"
       }, h("button", {
         class: "btn",
-        text: "Pomyłka – nikt nie odpowiada",
+        text: "Pomyłka · nikt nie odpowiada",
         onclick: cuCancel
       })));
       return;
     }
     r.append(h("p", {
       class: "hint",
-      text: "Gracze odpowiadają na głos. Kliknij osobę, która krzyknęła pierwsza – zegar stanie, a ty zaliczasz albo nie. Kto wciśnie „ZNAM!” w telefonie, zgłasza się sam."
+      text: "Gracze odpowiadają na głos. Kliknij osobę, która krzyknęła pierwsza · zegar stanie, a ty zaliczasz albo nie. Kto wciśnie „ZNAM!” w telefonie, zgłasza się sam."
     }), h("div", {
       class: "pgrid"
     }, _S.roster.map((p, i) => h("button", {
@@ -13800,7 +13859,7 @@ Impreza | drętwa | legendarna`
     })), h("button", {
       class: "btn",
       onclick: cuReveal,
-      text: z.tw === "all" && z.win.length ? "Koniec rundy – odsłoń" : "Nikt nie zgadł – odsłoń"
+      text: z.tw === "all" && z.win.length ? "Koniec rundy · odsłoń" : "Nikt nie zgadł · odsłoń"
     })));
   }
   function cuRng(seed) {
@@ -13872,7 +13931,7 @@ Impreza | drętwa | legendarna`
     var side = tvSideTable(rv ? "Tabela po rundzie" : "Tabela", lbAll.map(x => {
       var pi = int(x[0], 0),
         gv = gain[pi] || 0;
-      var tag = rv ? gv ? [(gv > 0 ? "+" : "") + gv, gv > 0 ? "up" : ""] : ["", ""] : lock.has(pi) ? ["✗", ""] : du && !du.includes(pi) ? ["–", ""] : an.has(pi) ? ["✓", "ok"] : un.has(pi) ? ["×2", "ok"] : ["", ""];
+      var tag = rv ? gv ? [(gv > 0 ? "+" : "") + gv, gv > 0 ? "up" : ""] : ["", ""] : lock.has(pi) ? ["✗", ""] : du && !du.includes(pi) ? ["-", ""] : an.has(pi) ? ["✓", "ok"] : un.has(pi) ? ["×2", "ok"] : ["", ""];
       return [pi, int(x[1], 0), tag[0], tag[1], rv && gv > 0];
     }));
     var nmL = a => a.map(i => tvName(i)).join(", ");
@@ -14141,7 +14200,7 @@ Impreza | drętwa | legendarna`
       }) : "", h("button", {
         class: "btn",
         type: "button",
-        text: "Pomyłka – nikt nie odpowiada",
+        text: "Pomyłka · nikt nie odpowiada",
         onclick: act("cancel")
       }));
       return;
@@ -14154,7 +14213,7 @@ Impreza | drętwa | legendarna`
     });
     card.append(h("p", {
       class: "hint",
-      text: "Kto krzyknął pierwszy? Dotknij tę osobę – zegar stanie."
+      text: "Kto krzyknął pierwszy? Dotknij tę osobę · zegar stanie."
     }), h("div", {
       class: "pgrid"
     }, PT.ros.map((p, i) => i === hs ? null : h("button", {
@@ -14178,17 +14237,17 @@ Impreza | drętwa | legendarna`
     }), h("button", {
       class: "btn",
       type: "button",
-      text: g.tw === "all" && wn.length ? "Koniec rundy" : "Nikt nie zgadł – odsłoń",
+      text: g.tw === "all" && wn.length ? "Koniec rundy" : "Nikt nie zgadł · odsłoń",
       onclick: act("reveal")
     })));
   }
   function phoneCu(root, g, me) {
     var ph = g.ph;
     if (me >= 0 && int(g.hs, -1) === me && ph !== "setup") {
-      if (ph === "final") return phoneWait(root, "Koniec gry!", "Dzięki za prowadzenie – wyniki na telewizorze.");
+      if (ph === "final") return phoneWait(root, "Koniec gry!", "Dzięki za prowadzenie · wyniki na telewizorze.");
       return phoneCuHost(root, g, me);
     }
-    if (ph === "setup") return phoneWait(root, "Za chwilę: Czas ucieka", "Patrz na telewizor – obrazek będzie się odsłaniał. Odpowiadasz na głos, prowadzący zalicza i daje punkty.");
+    if (ph === "setup") return phoneWait(root, "Za chwilę: Czas ucieka", "Patrz na telewizor · obrazek będzie się odsłaniał. Odpowiadasz na głos, prowadzący zalicza i daje punkty.");
     if (ph === "final") {
       var lb = Array.isArray(g.lb) ? g.lb : [],
         pos = lb.findIndex(x => Array.isArray(x) && int(x[0], -1) === me);
@@ -14217,7 +14276,7 @@ Impreza | drętwa | legendarna`
       text: tw.d
     }))));
     root.append(card);
-    var note = du && du.includes(me) ? "⚔️ Grasz w pojedynku!" : du ? "To pojedynek – tym razem kibicujesz." : un.includes(me) ? "🆙 Grasz za podwójne punkty!" : "";
+    var note = du && du.includes(me) ? "⚔️ Grasz w pojedynku!" : du ? "To pojedynek · tym razem kibicujesz." : un.includes(me) ? "🆙 Grasz za podwójne punkty!" : "";
     if (ph === "twist") {
       card.append(h("div", {
         class: "pstatus",
@@ -14240,7 +14299,7 @@ Impreza | drętwa | legendarna`
     if (me < 0) {
       card.append(h("div", {
         class: "pstatus",
-        text: "Nie widzę cię w ekipie – sprawdź imię."
+        text: "Nie widzę cię w ekipie · sprawdź imię."
       }));
       return;
     }
@@ -14254,7 +14313,7 @@ Impreza | drętwa | legendarna`
     if ((g.lock || []).includes(me)) {
       card.append(h("div", {
         class: "pstatus bad",
-        text: "W tej rundzie już odpadłeś – patrz na TV."
+        text: "W tej rundzie już odpadłeś · patrz na TV."
       }));
       return;
     }
@@ -14318,7 +14377,7 @@ Impreza | drętwa | legendarna`
     }, "ZNAM!"), h("p", {
       class: "hint",
       style: "text-align:center",
-      text: "Odpowiadasz na głos. Przycisk tylko zgłasza, że wiesz – zegar staje i mówisz odpowiedź. Możesz też po prostu krzyknąć."
+      text: "Odpowiadasz na głos. Przycisk tylko zgłasza, że wiesz · zegar staje i mówisz odpowiedź. Możesz też po prostu krzyknąć."
     }));
   }
   function kznStart() {
@@ -14538,7 +14597,7 @@ Impreza | drętwa | legendarna`
         np = phoneIdxSet().size;
       r.append(h("p", {
         class: "hint",
-        text: np ? `Głosy z telefonów: ${nv}/${np}. Wynik ogłosi się sam, gdy wszyscy zagłosują – albo kliknij osobę.` : "Na kogo wskazało najwięcej osób?"
+        text: np ? `Głosy z telefonów: ${nv}/${np}. Wynik ogłosi się sam, gdy wszyscy zagłosują · albo kliknij osobę.` : "Na kogo wskazało najwięcej osób?"
       }), h("div", {
         class: "pgrid"
       }, _S.roster.map((p, i) => h("button", {
@@ -14602,7 +14661,7 @@ Impreza | drętwa | legendarna`
   function mysHintErr(s, tg) {
     s = String(s || "").trim();
     if (!s) return "Wpisz przykład.";
-    if (!/(?:[A-Za-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16F1-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u1884\u1887-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2183\u2184\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2E2F\u3005\u3006\u3031-\u3035\u303B\u303C\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6E5\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF40\uDF42-\uDF49\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC80-\uDD43]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2\uDFF3]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(s)) return "Bez liczb – podaj przykład, nie wynik.";
+    if (!/(?:[A-Za-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16F1-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u1884\u1887-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2119-\u211D\u2124\u2126\u2128\u212A-\u212D\u212F-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2183\u2184\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2E2F\u3005\u3006\u3031-\u3035\u303B\u303C\u3041-\u3096\u309D-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6E5\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF40\uDF42-\uDF49\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC80-\uDD43]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2\uDFF3]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])/.test(s)) return "Bez liczb · podaj przykład, nie wynik.";
     if (new RegExp("(^|\\D)" + tg + "(\\D|$)").test(s)) return "Nie wpisuj ukrytej liczby.";
     return "";
   }
@@ -14853,7 +14912,7 @@ Impreza | drętwa | legendarna`
       return;
     }
     r.append(h("h3", {
-      text: z.sk ? `Brak podpowiedzi – ${nm(z.tp)} +${z.tpP}` : `Prawdziwa wartość: ${z.tg} · ${nm(z.tp)} (telepata) +${z.tpP}`
+      text: z.sk ? `Brak podpowiedzi · ${nm(z.tp)} +${z.tpP}` : `Prawdziwa wartość: ${z.tg} · ${nm(z.tp)} (telepata) +${z.tpP}`
     }), h("ol", {
       class: "rlist"
     }, (z.res || []).map(([i, g, p]) => h("li", {}, avEl((R[i] || {}).av), h("span", {
@@ -14985,7 +15044,7 @@ Impreza | drętwa | legendarna`
       zla_litera: "nie na temat",
       podpis: "— pisze",
       nastepny_dzial: "NASTĘPNY DZIAŁ",
-      gotowe: "Gotowe – oddaję do druku",
+      gotowe: "Gotowe, oddaję do druku",
       notowania: "NOTOWANIA GIEŁDOWE",
       news_dnia: "NEWS DNIA",
       zwyciezca: "ZWYCIĘZCA WYDANIA",
@@ -15119,7 +15178,7 @@ Impreza | drętwa | legendarna`
     var c = _S.cfg.pm;
     if (!PMS_OK()) return {
       ok: false,
-      msg: "Nie wczytał się plik pm/pm-silnik.js – odśwież stronę.",
+      msg: "Nie wczytał się plik pm/pm-silnik.js · odśwież stronę.",
       warn: [],
       bad: []
     };
@@ -15329,12 +15388,12 @@ Impreza | drętwa | legendarna`
       done = true;
       fill(dbs);
     });
-    /* baza nie odpowiada – gra idzie dalej, odpowiedzi do oceny przez graczy */
+    /* baza nie odpowiada · gra idzie dalej, odpowiedzi do oceny przez graczy */
     setTimeout(() => {
       if (!done) fill(null);
     }, 6000);
   }
-  /* opcjonalna weryfikacja AI (serwer z kluczem API – patrz tools/ai-weryfikacja) */
+  /* opcjonalna weryfikacja AI (serwer z kluczem API · patrz tools/ai-weryfikacja) */
   var PM_AIC = {};
   var pmAiOn = () => pmVer() === "ai" && !!(PMC.ai && PMC.ai.adres);
   /* „Sprawdź AI”: gracz prosi o sprawdzenie jednej odpowiedzi; wynik to tylko podpowiedź (nie zmienia punktów) */
@@ -15459,7 +15518,7 @@ Impreza | drętwa | legendarna`
     if (pmEval(z.c).filter(x => x.s === "x").length > outBefore) pmCue("pmstamp");
     changed();
   }
-  /* odpowiedź na złą literę – odrzucona automatycznie, bez głosowania */
+  /* odpowiedź na złą literę · odrzucona automatycznie, bez głosowania */
   function pmWrongL(i, c) {
     var z = _S.pm,
       tx = pmText(i, c),
@@ -15779,7 +15838,7 @@ Impreza | drętwa | legendarna`
           style: "align-items:baseline;gap:16px"
         }, clk, h("span", {
           class: "hint",
-          text: z.stop >= 0 ? `STOP – zgłosił(a) ${nm(z.stop)}` : "Gracze wpisują odpowiedzi w telefonach…"
+          text: z.stop >= 0 ? `STOP · zgłosił(a) ${nm(z.stop)}` : "Gracze wpisują odpowiedzi w telefonach…"
         })), h("ol", {
           class: "rlist"
         }, R.map((p, i) => h("li", {}, avEl(p.av), h("span", {
@@ -15980,7 +16039,7 @@ Impreza | drętwa | legendarna`
   function pmvRowCls(st, mine) {
     return "pmv-r" + (mine ? " mine" : "") + (st.empty ? " s-e" : st.wrong ? " s-l" : st.out ? " s-x" : "");
   }
-  /* dopasowanie: długie hasło zawija się do 2 linii, a gdy nadal się nie mieści – zmniejsza się tylko ono */
+  /* dopasowanie: długie hasło zawija się do 2 linii, a gdy nadal się nie mieści · zmniejsza się tylko ono */
   function pmvFit(list) {
     if (!list || !list.isConnected) return;
     list.querySelectorAll(".pmv-r").forEach(r => {
@@ -16491,11 +16550,11 @@ Impreza | drętwa | legendarna`
     }), lc.slice(0, 3).map(x => {
       var _x$5;
       return h("span", {
-        text: `„${String((_x$5 = x[1]) !== null && _x$5 !== void 0 ? _x$5 : "")}” – ${nm(x)} ✶${int(x[3], 0)}`
+        text: `„${String((_x$5 = x[1]) !== null && _x$5 !== void 0 ? _x$5 : "")}” · ${nm(x)} ✶${int(x[3], 0)}`
       });
     })) : h("span"), h("small", {
       class: "pm-hint",
-      text: "Rewanż lub nowa gra – na telefonie gospodarza"
+      text: "Rewanż lub nowa gra · na telefonie gospodarza"
     })), A.anim ? h("div", {
       class: "pm-press"
     }) : null));
@@ -16535,7 +16594,7 @@ Impreza | drętwa | legendarna`
       stop = int(g.stop, -1);
     if (u.ban) {
       u.ban.hidden = !(stop >= 0 && stop !== u.me);
-      if (stop >= 0) u.ban.textContent = `🛑 ${PMT("stop")} ${(PT.ros[stop] || ["Ktoś"])[0]} ma komplet – ostatnie sekundy!`;
+      if (stop >= 0) u.ban.textContent = `🛑 ${PMT("stop")} ${(PT.ros[stop] || ["Ktoś"])[0]} ma komplet · ostatnie sekundy!`;
     }
     var mine = int((g.pr || [])[u.me], 0),
       filled = u.vals.filter(x => x.trim()).length;
@@ -16664,7 +16723,7 @@ Impreza | drętwa | legendarna`
       class: "pm-pban",
       hidden: !(stop >= 0 && stop !== me)
     });
-    if (stop >= 0) ban.textContent = `🛑 ${PMT("stop")} ${(PT.ros[stop] || ["Ktoś"])[0]} ma komplet – ostatnie sekundy!`;
+    if (stop >= 0) ban.textContent = `🛑 ${PMT("stop")} ${(PT.ros[stop] || ["Ktoś"])[0]} ma komplet · ostatnie sekundy!`;
     var card = u.el = h("div", {
       class: "pcard pm-note pm-pw"
     }, head(phoneTimer(g)), h("div", {
@@ -16909,7 +16968,7 @@ Impreza | drętwa | legendarna`
       var t = st.empty ? "Brak odpowiedzi" : x.tx;
       if (it.t.textContent !== t) it.t.textContent = t;
       pmvPts(it.p, st);
-      /* licznik pod hasłem: przy własnym haśle i po ostatecznym odrzuceniu; u innych – w przycisku */
+      /* licznik pod hasłem: przy własnym haśle i po ostatecznym odrzuceniu; u innych · w przycisku */
       if (x.ai === "e") it.aiSent = 0;
       pmvMarks(it.m, st, it.mine || st.out, g.ai ? it.aiBtn : null);
       if (it.btn) {
@@ -16928,7 +16987,7 @@ Impreza | drętwa | legendarna`
     u.undo.hidden = !ready;
     var wt = (Array.isArray(g.wt) ? g.wt : []).filter(i => i !== u.me && PT.ros[i]);
     u.info.hidden = !ready;
-    u.info.textContent = !ready ? "" : wt.length ? wt.length <= 3 ? `Czekamy na: ${wt.map(i => PT.ros[i][0]).join(", ")}` : `Czekamy na ${wt.length} graczy` : "Wszyscy gotowi – następna kategoria";
+    u.info.textContent = !ready ? "" : wt.length ? wt.length <= 3 ? `Czekamy na: ${wt.map(i => PT.ros[i][0]).join(", ")}` : `Czekamy na ${wt.length} graczy` : "Wszyscy gotowi · następna kategoria";
   }
   pmLoadConf();
   var FRUITS = [["🍉", "Arbuzy"], ["🍓", "Truskawki"], ["🍊", "Pomarańcze"], ["🫐", "Borówki"], ["🍌", "Banany"], ["🍐", "Gruszki"]];
@@ -16959,7 +17018,7 @@ Impreza | drętwa | legendarna`
     tie: ["Przypadek? Nie sądzę. Prawdziwi przyjaciele czy telepatia?"],
     grosz: ["Jeden grosz różnicy. W biznesie nie ma sentymentów."],
     mono: ["{W} został sam na rynku. Konkurencja uciekła, ale fortuna ma limit 5 zł."],
-    plain: ["{W} zgarnia cały rynek!", "Najtańszy wygrywa – dziś to {W}.", "{W} wie, jak przyciągnąć klientów."]
+    plain: ["{W} zgarnia cały rynek!", "Najtańszy wygrywa · dziś to {W}.", "{W} wie, jak przyciągnąć klientów."]
   };
   var tPick = (k, m) => {
     var a = TC_[k];
@@ -17457,7 +17516,7 @@ Impreza | drętwa | legendarna`
         var _f3 = me.fr.find(x => tp.fr.includes(x));
         if (_f3 == null) return;
         var c = z.offers[t][tp.fr.indexOf(_f3)];
-        var txt = c >= 500 ? "5,00 zł" : c < 100 ? "0,10–0,99 zł" : `${Math.floor(c / 100)},00–${Math.floor(c / 100)},99 zł`;
+        var txt = c >= 500 ? "5,00 zł" : c < 100 ? "0,10-0,99 zł" : `${Math.floor(c / 100)},00-${Math.floor(c / 100)},99 zł`;
         z.infos[pi] = {
           t,
           f: _f3,
@@ -17504,7 +17563,7 @@ Impreza | drętwa | legendarna`
         hid: r.hid,
         mult: r.mult,
         rows: r.hid ? [] : r.rows.slice(0, shown).map(x => st === "sum" ? x : [x[0], x[1], -1, "", x[4]]),
-        cm: st === "sum" ? r.hid ? "Tajemnica handlowa – wyniki tego rynku zostają w ukryciu." : r.cm : ""
+        cm: st === "sum" ? r.hid ? "Tajemnica handlowa · wyniki tego rynku zostają w ukryciu." : r.cm : ""
       };
     }
     if (z.phase === "roundEnd" || z.phase === "final") g.lb = z.players.map((p, i) => [i, p.money, p.er]).sort((a, b) => b[1] - a[1]);
@@ -17592,7 +17651,7 @@ Impreza | drętwa | legendarna`
       roundEnd: z.r >= z.R ? "Pokaż finał" : `Runda ${z.r + 1}`
     }[z.phase];
     var b = [];
-    if (z.phase === "offers") b.push(twoStep("Zakończ zbieranie ofert", "Brakujący dostaną 5,00 zł – na pewno?", targCloseOffers));else if (nxt) b.push(h("button", {
+    if (z.phase === "offers") b.push(twoStep("Zakończ zbieranie ofert", "Brakujący dostaną 5,00 zł · na pewno?", targCloseOffers));else if (nxt) b.push(h("button", {
       class: "btn primary",
       type: "button",
       text: nxt,
@@ -17632,7 +17691,7 @@ Impreza | drętwa | legendarna`
       text: `Zatwierdzili: ${z.conf.length}/${z.players.length}`
     }) : null, targAdmin())), h("p", {
       class: "hint",
-      text: "Ceny graczy są tajne – nawet dla prowadzącego – aż do ujawnienia na TV."
+      text: "Ceny graczy są tajne, nawet dla prowadzącego, aż do ujawnienia na TV."
     })));
   }
   var contentGame = "floor";
@@ -18621,7 +18680,7 @@ Impreza | drętwa | legendarna`
     }), h("b", {
       text: T.code
     }), h("span", {
-      text: T.ros.length < 3 ? `Potrzeba co najmniej 3 graczy – jest ${T.ros.length}` : `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} · maks. ${MAX_PLAYERS}`
+      text: T.ros.length < 3 ? `Potrzeba co najmniej 3 graczy · jest ${T.ros.length}` : `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} · maks. ${MAX_PLAYERS}`
     })) : qrBox(T.code) ? h("div", {
       class: "pv-join"
     }, h("small", {
@@ -20890,7 +20949,7 @@ Impreza | drętwa | legendarna`
       id: int(g.lg.id, 0)
     }, g.lg.ok ? "ok" : "bad", `${String(g.lg.n)}: ${String(g.lg.g)}${g.lg.dup ? " (już jest)" : ""}`, 1500);
   }
-  // TV: Quiz – głosowanie na kategorię, typy pytań, pasek czasu, podium
+  // TV: Quiz · głosowanie na kategorię, typy pytań, pasek czasu, podium
   function tvQuizVote(st, g, solo) {
     var cats = (Array.isArray(g.cats) ? g.cats : []).slice(0, 3),
       vw = g.vw == null ? -1 : int(g.vw, -1),
@@ -20958,7 +21017,7 @@ Impreza | drętwa | legendarna`
     var body;
     if (ty === "num") {
       var u = String(g.u || "");
-      if (!rv) body = h("div", {class: "qnum"}, h("div", {class: "big"}, "?", u ? h("small", {text: u}) : null), h("p", {class: "qhint", text: solo ? "Wpiszcie liczbę w telefonach – wygrywa najbliższa" : "Drużyny wpisują liczbę – bliższa wygrywa"}));else {
+      if (!rv) body = h("div", {class: "qnum"}, h("div", {class: "big"}, "?", u ? h("small", {text: u}) : null), h("p", {class: "qhint", text: solo ? "Wpiszcie liczbę w telefonach · wygrywa najbliższa" : "Drużyny wpisują liczbę · bliższa wygrywa"}));else {
         var n = Number(g.n),
           pts = solo ? gn.map(x => ({v: Number(x[1]), who: int(x[0], 0), g: int(x[2], 0)})) : [0, 1].filter(t => pk[t] != null && pk[t] !== true).map(t => ({v: Number(pk[t]), team: t}));
         pts = pts.filter(p => isFinite(p.v));
@@ -21003,7 +21062,7 @@ Impreza | drętwa | legendarna`
       foot = tvSideTable(rv ? "Tabela po pytaniu" : "Tabela", _lb.map(x => {
         var pi = int(x[0], 0),
           pts = int(x[1], 0);
-        var tag = rv ? gain[pi] > 0 ? ["+" + gain[pi], "up"] : [gain[pi] === 0 ? "✗" : "–", ""] : an.has(pi) ? ["✓", "ok"] : ["", ""];
+        var tag = rv ? gain[pi] > 0 ? ["+" + gain[pi], "up"] : [gain[pi] === 0 ? "✗" : "-", ""] : an.has(pi) ? ["✓", "ok"] : ["", ""];
         return [pi, pts, tag[0], tag[1], rv && gain[pi] > 0];
       }));
     }
@@ -21651,7 +21710,7 @@ Impreza | drętwa | legendarna`
       return phoneWait(root, "Tryb prowadzącego", lastEng && live ? `Grę prowadzi teraz: ${lastEng.name || "ktoś inny"}. Przejmiesz prowadzenie, gdy zamknie aplikację.` : NOHOST ? "Nie udało się przejąć prowadzenia gry. Odśwież stronę." : `Łączę z grą ${PH.code}… Za chwilę otworzy się panel prowadzącego.`);
     }
     if (!live) {
-      return phoneWait(root, "Łączę z grą…", (NOHOST ? `Kod ${PH.code}. Czekam, aż ktoś zacznie prowadzić.` : `Kod ${PH.code}. Jeśli nikt jeszcze nie prowadzi, za chwilę zostaniesz gospodarzem tej gry.`) + " Sprawdź, czy kod jest taki sam jak na telewizorze – jeśli nie, kliknij „Zmień tryb”." + (phoneRoom ? "" : " Uwaga: brak połączenia z serwerem gry – sprawdź internet i odśwież stronę."));
+      return phoneWait(root, "Łączę z grą…", (NOHOST ? `Kod ${PH.code}. Czekam, aż ktoś zacznie prowadzić.` : `Kod ${PH.code}. Jeśli nikt jeszcze nie prowadzi, za chwilę zostaniesz gospodarzem tej gry.`) + " Sprawdź, czy kod jest taki sam jak na telewizorze · jeśli nie, kliknij „Zmień tryb”." + (phoneRoom ? "" : " Uwaga: brak połączenia z serwerem gry · sprawdź internet i odśwież stronę."));
     }
     if (PH.role === "player" && (PT.dd || []).includes(DEV.slice(0, 12))) {
       var leave = () => {
@@ -21673,7 +21732,7 @@ Impreza | drętwa | legendarna`
     }
     var g = PT.g || {},
       me = myIdx();
-    if (me < 0 && PH.role === "player" && (PT.ros || []).length >= MAX_PLAYERS) return phoneWait(root, "Komplet graczy", `W tej grze jest już ${MAX_PLAYERS} osób – to maksimum. Możesz kibicować przy telewizorze albo dołączyć, gdy ktoś wyjdzie.`);
+    if (me < 0 && PH.role === "player" && (PT.ros || []).length >= MAX_PLAYERS) return phoneWait(root, "Komplet graczy", `W tej grze jest już ${MAX_PLAYERS} osób · to maksimum. Możesz kibicować przy telewizorze albo dołączyć, gdy ktoś wyjdzie.`);
     if(PT.app==="fam")return familyPhone(root,g,me);if (PT.app === "quiz") return phoneQuiz(root, g, me);
     if (PT.app === "cu") return phoneCu(root, g, me);
     if (PT.app === "kzn") return phoneKzn(root, g, me);
@@ -21686,9 +21745,9 @@ Impreza | drętwa | legendarna`
     if (PMONLY && PT.app === "menu") {
       var n = (PT.ros || []).length,
         host = lastEng && lastEng.name && lastEng.name !== "prowadzący" ? lastEng.name : "Prowadzący";
-      return phoneWait(root, "Jesteś w redakcji!", `${host} ustawia grę i ją uruchomi. ${n} ${plural(n, "gracz", "graczy", "graczy")} w grze${n < 3 ? " – potrzeba co najmniej 3" : ""}. Pisanie haseł pojawi się tutaj.`);
+      return phoneWait(root, "Jesteś w redakcji!", `${host} ustawia grę i ją uruchomi. ${n} ${plural(n, "gracz", "graczy", "graczy")} w grze${n < 3 ? " · potrzeba co najmniej 3" : ""}. Pisanie haseł pojawi się tutaj.`);
     }
-    phoneWait(root, PT.app === "menu" ? "Jesteś w grze!" : "Teraz: " + gameById(PT.app).name, (isEngine ? "Jesteś gospodarzem – gry wybierasz w zakładce Gry. " : `Gospodarz: ${lastEng && lastEng.name || "?"}. `) + "Gdy gra będzie potrzebowała twojego telefonu, pojawi się tutaj.");
+    phoneWait(root, PT.app === "menu" ? "Jesteś w grze!" : "Teraz: " + gameById(PT.app).name, (isEngine ? "Jesteś gospodarzem · gry wybierasz w zakładce Gry. " : `Gospodarz: ${lastEng && lastEng.name || "?"}. `) + "Gdy gra będzie potrzebowała twojego telefonu, pojawi się tutaj.");
   }
   var pMenuOpen = false;
   function phoneHeader() {
@@ -21880,7 +21939,7 @@ Impreza | drętwa | legendarna`
         return;
       }
       if (PH.role === "player" && !n) {
-        why.textContent = "Wpisz imię – tak będziesz widoczny na TV.";
+        why.textContent = "Wpisz imię · tak będziesz widoczny na TV.";
         return;
       }
       if (c !== PH.code || !PH.ja) PH.ja = Date.now();
@@ -21962,7 +22021,7 @@ Impreza | drętwa | legendarna`
     var name = i => (PT.p[i] || ["?"])[0];
     if (ph === "setup") return phoneWait(root, "Za chwilę: Plansza", "W pojedynku wybierasz tutaj, co widać na TV.");
     if (ph === "intro") {
-      phoneWait(root, "Pan Błysk zaczyna show", "Patrz na telewizor – plansza ruszy po intrze.");
+      phoneWait(root, "Pan Błysk zaczyna show", "Patrz na telewizor · plansza ruszy po intrze.");
       if (isEngine) root.append(introSkipBtn());
       return;
     }
@@ -21990,7 +22049,7 @@ Impreza | drętwa | legendarna`
         }))))));
         return;
       }
-      return phoneWait(root, PT.sel != null ? `${name(PT.sel)} wybiera rywala` : "Plansza", me < 0 ? "Nie ma cię na tej planszy – kibicuj!" : "Patrz na telewizor.");
+      return phoneWait(root, PT.sel != null ? `${name(PT.sel)} wybiera rywala` : "Plansza", me < 0 ? "Nie ma cię na tej planszy · kibicuj!" : "Patrz na telewizor.");
     }
     if (!d) return phoneWait(root, "Plansza", "");
     var side = d.a === me ? 0 : d.b === me ? 1 : -1;
@@ -22027,7 +22086,7 @@ Impreza | drętwa | legendarna`
       text: "Teraz odpowiada rywal…"
     }));else if (d.pen > 0) card.append(h("div", {
       class: "pstatus bad",
-      text: "Kara – za chwilę następne hasło"
+      text: "Kara · za chwilę następne hasło"
     }));else if (!d.run) card.append(h("div", {
       class: "pstatus",
       text: "Pauza"
@@ -22035,7 +22094,7 @@ Impreza | drętwa | legendarna`
       var opts = Array.isArray(d.opt) ? d.opt : [];
       if (!PT.auto || !opts.length) card.append(h("div", {
         class: "pstatus",
-        text: "Twoja kolej – mów odpowiedź na głos!"
+        text: "Twoja kolej · mów odpowiedź na głos!"
       }));else card.append(h("div", {
         class: "pbig",
         text: "Co jest na TV?"
@@ -22080,10 +22139,10 @@ Impreza | drętwa | legendarna`
     }));
     if (!g.auto) card.append(h("p", {
       class: "hint",
-      text: "Odpowiadajcie na głos – prowadzący odkrywa odpowiedzi."
+      text: "Odpowiadajcie na głos · prowadzący odkrywa odpowiedzi."
     }));else if (g.done) card.append(h("div", {
       class: "pstatus",
-      text: "Pula przyznana – zaraz następne pytanie"
+      text: "Pula przyznana · zaraz następne pytanie"
     }));else if (t === ctrl) {
       var inp = h("input", {
         type: "text",
@@ -22100,7 +22159,7 @@ Impreza | drętwa | legendarna`
       };
       card.append(h("div", {
         class: "pstatus",
-        text: g.steal ? "KRADZIEŻ! Macie jedną szansę" : "Wasza kolej – zgadujcie!"
+        text: g.steal ? "KRADZIEŻ! Macie jedną szansę" : "Wasza kolej · zgadujcie!"
       }), h("form", {
         class: "addrow",
         onsubmit: e => {
@@ -22114,7 +22173,7 @@ Impreza | drętwa | legendarna`
       })));
     } else card.append(h("div", {
       class: "pstatus",
-      text: `${g.steal ? "Kradzież – odpowiada" : "Odpowiada"} drużyna ${PT.tm[ctrl][0]}`
+      text: `${g.steal ? "Kradzież · odpowiada" : "Odpowiada"} drużyna ${PT.tm[ctrl][0]}`
     }));
     root.append(card);
   }
@@ -22404,7 +22463,7 @@ Impreza | drętwa | legendarna`
     var nm = i => String((pl[i] || ["?"])[0]);
     var admin = isEngine ? targAdmin() : null;
     if (ph === "setup") {
-      phoneWait(root, "Za chwilę: Targ", "Każdy sprzedaje dwa owoce. Najniższa cena wygrywa rynek – ale pakty można zdradzić.");
+      phoneWait(root, "Za chwilę: Targ", "Każdy sprzedaje dwa owoce. Najniższa cena wygrywa rynek · ale pakty można zdradzić.");
       return;
     }
     if (!P) {
@@ -22482,7 +22541,7 @@ Impreza | drętwa | legendarna`
         text: "Pakty"
       }), h("p", {
         class: "hint",
-        text: "Umówcie wspólną cenę. Pakt nie blokuje zdrady – kto dotrzyma ceny, a przegra przez zdrajcę z paktu, dostaje 0 zł."
+        text: "Umówcie wspólną cenę. Pakt nie blokuje zdrady · kto dotrzyma ceny, a przegra przez zdrajcę z paktu, dostaje 0 zł."
       }), act.length ? h("div", {
         class: "tlist"
       }, act.map(p => h("div", {
@@ -22607,7 +22666,7 @@ Impreza | drętwa | legendarna`
         type: "button",
         text: "Umiejętność specjalna (1 na grę) ›",
         onclick: () => tSkillSheet(g, P)
-      }), twoStep("Zatwierdź ceny", `Na pewno? ${zl(d[0])} i ${zl(d[1])} – bez zmian`, () => phoneDo("targ", k, {
+      }), twoStep("Zatwierdź ceny", `Na pewno? ${zl(d[0])} i ${zl(d[1])} · bez zmian`, () => phoneDo("targ", k, {
         a: "offer",
         p: d
       }), "primary"));
@@ -22694,7 +22753,7 @@ Impreza | drętwa | legendarna`
         class: "sgroup-b sgroup-pad"
       }, h("small", {
         class: "hint",
-        text: "Zaproś 1–4 osoby sprzedające ten owoc (boty nie zawierają paktów)"
+        text: "Zaproś 1-4 osoby sprzedające ten owoc (boty nie zawierają paktów)"
       }), cands.length ? h("div", {
         class: "members"
       }, cands.map(i => h("button", {
@@ -22763,7 +22822,7 @@ Impreza | drętwa | legendarna`
       text: "🚚 Przeniesienie straganu"
     }), h("small", {
       class: "hint",
-      text: last ? "Niedostępne w ostatniej rundzie." : "Zamień jeden owoc na inny – działa od następnej rundy."
+      text: last ? "Niedostępne w ostatniej rundzie." : "Zamień jeden owoc na inny · działa od następnej rundy."
     }), last ? null : h("div", {
       class: "tlist"
     }, P.fr.flatMap(from => fruits.filter(to => !P.fr.includes(to)).map(to => h("button", {
@@ -22860,7 +22919,7 @@ Impreza | drętwa | legendarna`
   function phoneQuiz(root, g, me) {
     var ph = g.ph,
       solo = g.mode === "solo";
-    if (ph === "setup") return phoneWait(root, "Za chwilę: Quiz" + (solo ? " solo" : ""), solo ? "Każdy gra na siebie. Odpowiadasz tutaj – im szybciej dobrze, tym więcej punktów." : "Grasz w drużynie. Pierwsza odpowiedź kogoś z drużyny się liczy.");
+    if (ph === "setup") return phoneWait(root, "Za chwilę: Quiz" + (solo ? " solo" : ""), solo ? "Każdy gra na siebie. Odpowiadasz tutaj · im szybciej dobrze, tym więcej punktów." : "Grasz w drużynie. Pierwsza odpowiedź kogoś z drużyny się liczy.");
     if (ph === "final") {
       if (solo) {
         var lb = Array.isArray(g.lb) ? g.lb : [];
@@ -22924,13 +22983,13 @@ Impreza | drętwa | legendarna`
       sent = null;
     if (me < 0) {
       can = false;
-      msg = "Nie widzę cię w ekipie – sprawdź imię.";
+      msg = "Nie widzę cię w ekipie · sprawdź imię.";
     } else if (solo) {
       var locked = (g.lock || []).includes(me),
         answered = (g.an || []).includes(me) || chosen != null;
       if (answered) {
         can = false;
-        sent = "Spójrz na telewizor – poczekaj na odpowiedzi innych";
+        sent = "Spójrz na telewizor · poczekaj na odpowiedzi innych";
       } else if (locked) {
         can = false;
         msg = "W tym pytaniu już odpadłeś";
@@ -22946,7 +23005,7 @@ Impreza | drętwa | legendarna`
         msg = "Nie jesteś w żadnej drużynie.";
       } else if (chosen != null || done) {
         can = false;
-        sent = "Spójrz na telewizor – poczekaj na odpowiedź drugiej drużyny";
+        sent = "Spójrz na telewizor · poczekaj na odpowiedź drugiej drużyny";
       }
     }
     if (sent) {
@@ -22970,7 +23029,7 @@ Impreza | drętwa | legendarna`
     } else if (ty === "ord") {
       var sel = pOrd[qk] = pOrd[qk] || [];
       var full = sel.length === ans.length;
-      card.append(h("p", {class: "hint", text: "Stukaj po kolei – od pierwszego do ostatniego."}), h("div", {class: "pord"}, ans.map((a, i) => {
+      card.append(h("p", {class: "hint", text: "Stukaj po kolei · od pierwszego do ostatniego."}), h("div", {class: "pord"}, ans.map((a, i) => {
         var k = sel.indexOf(i);
         return h("button", {type: "button", disabled: !can, class: k >= 0 ? "on" : "", onclick: () => {
           if (k >= 0) sel.splice(k);else sel.push(i);
@@ -23013,7 +23072,7 @@ Impreza | drętwa | legendarna`
       var vk = String(g.vk || ""),
         chosen = pChosen[vk],
         voted = chosen != null || (g.vd || []).includes(me);
-      if (voted) card.append(sentBox(chosen != null && PT.ros[chosen] ? `Głos na: ${PT.ros[chosen][0]}` : "Głos oddany", "Spójrz na telewizor – czekamy na głosy innych"));else card.append(h("p", {
+      if (voted) card.append(sentBox(chosen != null && PT.ros[chosen] ? `Głos na: ${PT.ros[chosen][0]}` : "Głos oddany", "Spójrz na telewizor · czekamy na głosy innych"));else card.append(h("p", {
         class: "hint",
         text: "Na kogo głosujesz?"
       }), h("div", {
@@ -23087,7 +23146,7 @@ Impreza | drętwa | legendarna`
   function phoneMys(root, g, me) {
     var _mysDraft$k;
     var ph = g.ph;
-    if (ph === "setup") return phoneWait(root, "Za chwilę: Czytanie w myślach", "Jedna osoba zna ukrytą liczbę i daje przykład. Ty celujesz na tarczy – im bliżej, tym mniej punktów.");
+    if (ph === "setup") return phoneWait(root, "Za chwilę: Czytanie w myślach", "Jedna osoba zna ukrytą liczbę i daje przykład. Ty celujesz na tarczy · im bliżej, tym mniej punktów.");
     var lb = Array.isArray(g.lb) ? g.lb : [],
       pos = lb.findIndex(x => Array.isArray(x) && int(x[0], -1) === me),
       myTot = pos >= 0 ? int(lb[pos][1], 0) : 0;
@@ -23107,7 +23166,7 @@ Impreza | drętwa | legendarna`
       text: `Runda ${int(g.r, 1)}/${int(g.rn, 1)}${isTp ? " · jesteś telepatą" : ""}`
     }), (ph === "hint" || ph === "guess") && g.run ? phoneTimer(g) : null), h("div", {
       class: "pcat",
-      text: g.c ? "Kategoria: " + g.c : "Karta otwarta – pasuje wszystko"
+      text: g.c ? "Kategoria: " + g.c : "Karta otwarta · pasuje wszystko"
     }));
     var labs = h("div", {
       class: "plabs"
@@ -23204,7 +23263,7 @@ Impreza | drętwa | legendarna`
           text: `„${String(g.hint || pChosen["h" + k] || "")}”`
         }), h("div", {
           class: "pstatus",
-          text: ph === "guess" ? `Reszta celuje: ${(g.gd || []).length} / ${Math.max(1, PT.ros.length - 1)}` : "Wysłane – za chwilę zgadują"
+          text: ph === "guess" ? `Reszta celuje: ${(g.gd || []).length} / ${Math.max(1, PT.ros.length - 1)}` : "Wysłane · za chwilę zgadują"
         }));
       }
       root.append(card);
@@ -23233,7 +23292,7 @@ Impreza | drętwa | legendarna`
     if (pChosen[k] != null || (g.gd || []).includes(me)) {
       card.append(dialBox(mysPhoneSvg({
         needle: pChosen[k] != null ? pChosen[k] : null
-      })), labs, sentBox(pChosen[k] != null ? `Wysłano: ${pChosen[k]}` : "Wysłano", "Spójrz na telewizor – czekamy na odpowiedzi innych"));
+      })), labs, sentBox(pChosen[k] != null ? `Wysłano: ${pChosen[k]}` : "Wysłano", "Spójrz na telewizor · czekamy na odpowiedzi innych"));
       root.append(card);
       return;
     }
@@ -23334,7 +23393,7 @@ Impreza | drętwa | legendarna`
           style: "justify-content:space-between"
         }, h("div", {
           class: "eyebrow",
-          text: "Pokazujesz – bez słów!"
+          text: "Pokazujesz · bez słów!"
         }), phoneTimer(g)), h("div", {
           class: "pword",
           text: String(g.w || "")
@@ -23366,7 +23425,7 @@ Impreza | drętwa | legendarna`
           text: "Twoja kolej pokazywać!"
         }), h("p", {
           class: "hint",
-          text: "Hasła pojawią się tutaj – nie pokazuj ekranu innym. Gdy będziesz gotowy, startuj."
+          text: "Hasła pojawią się tutaj · nie pokazuj ekranu innym. Gdy będziesz gotowy, startuj."
         }), h("button", {
           class: "btn ok big",
           type: "button",

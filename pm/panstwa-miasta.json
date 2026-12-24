@@ -1,5 +1,5 @@
 {
-  "_opis": "Państwa-Miasta Party (motyw gazety) – konfiguracja. Kategorie (70, trzy poziomy) są w tools/pm-baza/kategorie.json, a odpowiedzi w pm/baza/*.txt – po zmianach uruchom tools/pm-baza (npm run build). Tutaj zmieniasz punkty, progi, litery, weryfikację AI i napisy redakcji bez ruszania kodu gry.",
+  "_opis": "Państwa-Miasta Party (motyw gazety) - konfiguracja. Kategorie (70, trzy poziomy) są w tools/pm-baza/kategorie.json, a odpowiedzi w pm/baza/*.txt - po zmianach uruchom tools/pm-baza (npm run build). Tutaj zmieniasz punkty, progi, litery, weryfikację AI i napisy redakcji bez ruszania kodu gry.",
   "punkty": {
     "unikalna": 10,
     "powtorzona": 5,
@@ -14,7 +14,7 @@
     "max_dlugosc_odpowiedzi": 32
   },
   "litery": {
-    "_opis": "aktywne = pula liter do losowania (polskie litery są osobne: Ł ≠ L). trudne = wyłączane przełącznikiem „Trudne litery”. Ć, Ń, Ó, Ź, Ą, Ę, Q, V, X, Y są domyślnie wyłączone – możesz je dopisać do aktywnych.",
+    "_opis": "aktywne = pula liter do losowania (polskie litery są osobne: Ł ≠ L). trudne = wyłączane przełącznikiem „Trudne litery”. Ć, Ń, Ó, Ź, Ą, Ę, Q, V, X, Y są domyślnie wyłączone - możesz je dopisać do aktywnych.",
     "aktywne": [
       "A",
       "B",
@@ -55,7 +55,7 @@
     ]
   },
   "weryfikacja_ai": {
-    "_opis": "Opcjonalne. Adres serwera (https://…) z tools/ai-weryfikacja – klucz API trzymasz tylko na serwerze. Puste = AI wyłączone, gra działa na bazie i głosach graczy.",
+    "_opis": "Opcjonalne. Adres serwera (https://…) z tools/ai-weryfikacja - klucz API trzymasz tylko na serwerze. Puste = AI wyłączone, gra działa na bazie i głosach graczy.",
     "adres": "",
     "limit_ms": 6000,
     "max_na_runde": 60
@@ -78,7 +78,7 @@
     "zla_litera": "nie na temat",
     "podpis": "— pisze",
     "nastepny_dzial": "NASTĘPNY DZIAŁ",
-    "gotowe": "Gotowe – oddaję do druku",
+    "gotowe": "Gotowe, oddaję do druku",
     "notowania": "NOTOWANIA GIEŁDOWE",
     "news_dnia": "NEWS DNIA",
     "zwyciezca": "ZWYCIĘZCA WYDANIA",

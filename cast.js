@@ -122,7 +122,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
             _context.n = 2;
             return cast.framework.CastContext.getInstance().requestSession();
           case 2:
-            say("Ekran gry otwiera się na Chromecaście. Za chwilę na telewizorze pojawi się kod gry – dołączcie telefonami.", true);
+            say("Ekran gry otwiera się na Chromecaście. Za chwilę na telewizorze pojawi się kod gry. Dołączcie telefonami.", true);
             _context.n = 4;
             break;
           case 3:
@@ -141,7 +141,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
             _context.n = 7;
             return req.start();
           case 7:
-            say("Ekran gry jest wysyłany na Chromecast. Za chwilę na telewizorze pojawi się kod gry – dołączcie telefonami.", true);
+            say("Ekran gry jest wysyłany na Chromecast. Za chwilę na telewizorze pojawi się kod gry. Dołączcie telefonami.", true);
             _context.n = 10;
             break;
           case 8:

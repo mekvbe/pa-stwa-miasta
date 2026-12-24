@@ -1,6 +1,6 @@
-/* Państwa-Miasta – silnik losowania i sprawdzania odpowiedzi (WIELKIMIXGIERPL).
+/* Państwa-Miasta - silnik losowania i sprawdzania odpowiedzi (WIELKIMIXGIERPL).
    Ten sam plik działa w przeglądarce (window.PMS) i w Node (skrypty bazy i testy).
-   Nie zawiera żadnych odpowiedzi – baza (pm/baza/*.txt) jest pobierana tylko przez telefon gospodarza
+   Nie zawiera żadnych odpowiedzi - baza (pm/baza/*.txt) jest pobierana tylko przez telefon gospodarza
    i dopiero po zakończeniu pisania. */
 (function (root) {
   "use strict";
@@ -20,7 +20,7 @@
   function norm(s) {
     return nfc(s).toLowerCase().replace(/&/g, " & ").replace(DASH, " ").replace(QUOTE, "").replace(PUNCT, " ").replace(/\s+/g, " ").trim();
   }
-  /* klucz bez polskich znaków – tylko do wykrywania braku ogonków i literówek */
+  /* klucz bez polskich znaków - tylko do wykrywania braku ogonków i literówek */
   function fold(s) {
     var k = norm(s).replace(/ł/g, "l");
     k = k.normalize ? k.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : k;
@@ -42,7 +42,7 @@
   function tokens(s) {
     return clean(s).replace(QUOTE, "").split(" ").filter(function (t) { return t && !SUFFIX[t.toLowerCase()]; });
   }
-  /* litera dla kategorii „osobowych”: nazwisko (ostatni człon), a przy jednym słowie – to słowo */
+  /* litera dla kategorii „osobowych”: nazwisko (ostatni człon), a przy jednym słowie - to słowo */
   function personLetter(s, pseudo) {
     var tk = tokens(s);
     if (!tk.length) return "";
@@ -302,7 +302,7 @@
     var mins = [];
     [top, pref, Math.ceil(pref / 2), 1].forEach(function (m) { if (mins.indexOf(m) < 0) mins.push(m); });
     var q0 = custom ? null : quotas(mode, n, o.round || 0);
-    /* etapy luzowania wymagań – od najostrzejszego */
+    /* etapy luzowania wymagań - od najostrzejszego */
     var stages = [];
     var keepSet = o.keep && o.keep.length ? o.keep.filter(function (id) { return kat[id]; }) : null;
     if (custom && o.fixed) keepSet = pool[0].slice();
@@ -390,7 +390,7 @@
         res.msg = "Ten zestaw nie ma żadnej litery, na którą każda kategoria ma odpowiedź.";
         return res;
       }
-      if (good.length < (o.rounds || 1)) res.warn.push(`Pasuje tylko ${good.length} ${good.length === 1 ? "litera" : "liter"} – litery będą się powtarzać.`);
+      if (good.length < (o.rounds || 1)) res.warn.push(`Pasuje tylko ${good.length} ${good.length === 1 ? "litera" : "liter"}. Litery będą się powtarzać.`);
     } else {
       if (sel.length < o.n) { res.ok = false; res.msg = `Zaznacz co najmniej ${o.n} kategorii (tyle jest na rundę).`; return res; }
       var test = draw({ kat: kat, avail: o.avail, mode: "wl", n: o.n, sel: sel, letters: letters, seed: 7 });
@@ -398,7 +398,7 @@
     }
     var pairs = [];
     for (var i = 0; i < sel.length; i++) for (var j = i + 1; j < sel.length; j++) if (conflict(kat, sel[i], sel[j])) pairs.push([sel[i], sel[j]]);
-    if (pairs.length) res.warn.push("Podobne kategorie: " + pairs.slice(0, 4).map(function (p) { return kat[p[0]].nazwa + " i " + kat[p[1]].nazwa; }).join(", ") + (pairs.length > 4 ? "…" : "") + " – ta sama odpowiedź może pasować do obu.");
+    if (pairs.length) res.warn.push("Podobne kategorie: " + pairs.slice(0, 4).map(function (p) { return kat[p[0]].nazwa + " i " + kat[p[1]].nazwa; }).join(", ") + (pairs.length > 4 ? "…" : "") + ". Ta sama odpowiedź może pasować do obu.");
     return res;
   }
 
