@@ -437,6 +437,84 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .bigx b{font-family:var(--display);font-weight:900;font-size:60vh;line-height:.8;color:var(--bad);text-shadow:0 0 80px var(--bad);animation:pop .2s ease-out}
 
 /* TV: quiz */
+#tv .gm.gq{--side:21vw}
+.gm.gq .qlb{--rh:min(6vh, calc(70vh / var(--n)))}
+.gm.gq .qlbh{font-size:2vh}
+.gm.gq .tp-top b{font-size:3.4vh}
+.gm.gq .tp-top i{font-size:6.6vh}
+.gm.gq .tp-team{padding:1.6vh 1.2vw}
+.gm.gq .tp-avs .av{width:4vh;height:4vh}
+.quiz.qz2{display:flex;flex-direction:column;justify-content:center;gap:2.2vh;height:100%}
+.quiz.qz2 .question{align-self:stretch;padding:0 1vw;max-width:100%}
+.quiz.qz2 .qa,.quiz.qz2 .qord,.quiz.qz2 .qnum,.quiz.qz2 .qbar{width:100%;max-width:100%}
+.quiz.qz2 .qa.pf{width:86%;align-self:center}
+.qtype{align-self:center;padding:.6vh 2vh;border-radius:99px;background:rgba(255,181,71,.14);border:.25vh solid rgba(255,181,71,.5);color:var(--amber);font-weight:900;font-size:2.4vh;letter-spacing:.18em;text-transform:uppercase;animation:qtIn .5s ease-out both}
+@keyframes qtIn{from{opacity:0;transform:translateY(-1.5vh)}}
+.qbar{flex:none;height:1.1vh;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;width:min(94vw,170vh);margin:0 auto}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--amber));border-radius:99px;transform-origin:left center}
+.qbar i.low{background:var(--bad)}
+.qimg{align-self:center;display:flex;align-items:center;justify-content:center;height:24vh;min-width:30vh;padding:1vh 4vh;border-radius:2.4vh;background:#fff6e0;box-shadow:0 2vh 5vh rgba(0,0,0,.4);animation:qimgIn .6s cubic-bezier(.2,1.4,.4,1) both}
+.qimg.em{font-size:15vh;line-height:1;color:#111;letter-spacing:.06em}
+.qimg img{max-height:22vh;max-width:60vw;object-fit:contain}
+@keyframes qimgIn{from{opacity:0;transform:scale(.6) rotate(-4deg)}}
+.quiz.rv .qa div.good{animation:qGood .7s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 4vh rgba(53,214,138,.35)}
+@keyframes qGood{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+.quiz.rv .qa div.dim{animation:qDim .5s ease-out both}
+@keyframes qDim{from{opacity:1}to{opacity:.55}}
+.qa.pf{width:min(80vw,140vh)}
+.qa.pf div{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:20vh;font-family:var(--display);font-size:8vh;text-transform:uppercase}
+.qa.pf div .l{display:none}
+.qa.pf div:first-child:not(.dim){border-color:rgba(53,214,138,.6)}
+.qa.pf div:last-child:not(.dim){border-color:rgba(255,92,108,.6)}
+.qa.pf div:last-child.good{border-color:var(--ok)}
+.qnum{display:flex;flex-direction:column;align-items:center;width:min(94vw,170vh);margin:0 auto}
+.qnum .big{font-family:var(--display);font-weight:900;font-size:18vh;line-height:.9;color:var(--amber)}
+.qnum .big.ok{color:var(--ok);font-size:11vh;animation:qimgIn .6s cubic-bezier(.2,1.4,.4,1) both}
+.qnum .big small{font-size:5vh;color:var(--muted);margin-left:1vw}
+.qnum .qhint{margin:1.4vh 0 0;font-size:3vh;font-weight:800;color:var(--muted)}
+.qline{position:relative;width:92%;height:17vh;margin-top:1vh}
+.qline:before{content:"";position:absolute;left:0;right:0;top:50%;height:.6vh;margin-top:-.3vh;border-radius:99px;background:rgba(255,255,255,.16)}
+.qline .okm{position:absolute;top:0;bottom:0;width:.7vh;margin-left:-.35vh;background:var(--ok);border-radius:99px;box-shadow:0 0 2.4vh var(--ok)}
+.qline .mk{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;animation:qmk .5s ease-out both}
+.qline .mk .avs{display:flex}
+.qline .mk .avs .av{width:6vh;height:6vh;margin:0 -.8vh}
+.qline .mk b{font-size:2.2vh;font-weight:900;white-space:nowrap;background:rgba(8,10,20,.8);padding:.1vh .8vh;border-radius:99px}
+.qline .mk.good b{color:var(--ok)}
+.qline .mk.tm{top:50%}
+.qline .mk.tm i{font-style:normal;font-weight:900;font-size:2.6vh;padding:.6vh 1.6vh;border-radius:99px;background:var(--tc);color:#08101c}
+@keyframes qmk{from{opacity:0;margin-top:-3vh}}
+.qord{display:grid;grid-template-columns:1fr 1fr;grid-gap:1.8vh 2vw;gap:1.8vh 2vw;width:min(94vw,170vh);margin:0 auto}
+.qord div{display:grid;grid-template-columns:8vh 1fr;align-items:center;gap:1.6vw;min-height:11vh;border-radius:1.8vh;border:2px solid var(--line);background:linear-gradient(180deg,#141d3a,#0c1226);padding:1vh 1.4vw;font-weight:800;font-size:4vh}
+.qord div .l{display:grid;place-items:center;width:7vh;height:7vh;border-radius:1.4vh;background:var(--panel-2);font-family:var(--display);font-weight:900;font-size:5vh;color:var(--amber)}
+.qord.rv div{border-color:var(--ok);animation:qordIn .5s ease-out both}
+.qord.rv div .l{background:var(--ok);color:#03200f}
+.qord.rv div:nth-child(2){animation-delay:.2s}.qord.rv div:nth-child(3){animation-delay:.4s}.qord.rv div:nth-child(4){animation-delay:.6s}
+@keyframes qordIn{from{opacity:0;transform:translateX(-4vw)}}
+.qvwrap{display:flex;flex-direction:column;justify-content:center;height:100%}
+.qvtitle{text-align:center;font-family:var(--display);font-weight:900;font-size:7vh;text-transform:uppercase;margin-bottom:3vh;animation:qtIn .5s ease-out both}
+.qvote{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4vw;width:100%}
+.qvote .vc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4vh;min-height:44vh;border-radius:3vh;background:linear-gradient(180deg,#1a2347,#0c1226);border:.4vh solid var(--line);padding:3vh 1.6vw;text-align:center;transition:transform .4s,border-color .4s,opacity .4s,box-shadow .4s;animation:qimgIn .6s cubic-bezier(.2,1.4,.4,1) both}
+.qvote .vc:nth-child(2){animation-delay:.12s}.qvote .vc:nth-child(3){animation-delay:.24s}
+.qvote .vc .ic{font-size:13vh;line-height:1}
+.qvote .vc b{font-family:var(--display);font-weight:900;font-size:5.4vh;text-transform:uppercase;line-height:1}
+.qvote .vc .n{font-size:2.6vh;font-weight:800;color:var(--muted)}
+.qvote .vc .vv{display:flex;flex-wrap:wrap;justify-content:center;gap:.5vw;min-height:6vh}
+.qvote .vc .vv .av{width:5.6vh;height:5.6vh}
+.qvote .vc.win{border-color:var(--amber);transform:scale(1.06);box-shadow:0 0 7vh rgba(255,181,71,.4)}
+.qvote .vc.lose{opacity:.25;transform:scale(.94)}
+.qpod{justify-content:center}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:2vw;width:min(90vw,150vh)}
+.podium .st{display:flex;flex-direction:column;align-items:center;gap:.8vh;width:24vw}
+.podium .st .av{width:13vh;height:13vh}
+.podium .st.p1 .av{width:17vh;height:17vh}
+.podium .st b{font-family:var(--display);font-weight:900;font-size:5vh;text-transform:uppercase;text-align:center;line-height:1}
+.podium .st .pts{font-size:3vh;font-weight:800;color:var(--amber)}
+.podium .st .blk{width:100%;border-radius:2vh 2vh 0 0;display:flex;justify-content:center;padding-top:1.6vh;font-family:var(--display);font-weight:900;font-size:9vh;color:#1b1226;transform-origin:bottom center;animation:podUp .8s cubic-bezier(.2,1.2,.4,1) both}
+.podium .st.p1 .blk{height:30vh;background:linear-gradient(180deg,#ffd166,#f5a524);animation-delay:.6s}
+.podium .st.p2 .blk{height:21vh;background:linear-gradient(180deg,#eef1fb,#9aa3c2);animation-delay:.3s}
+.podium .st.p3 .blk{height:15vh;background:linear-gradient(180deg,#f0a36b,#b5651d)}
+@keyframes podUp{from{transform:scaleY(0)}}
+.podrest{display:flex;flex-wrap:wrap;justify-content:center;gap:1vh 2.4vw;font-size:2.8vh;font-weight:800;color:var(--muted)}
 .quiz{display:grid;grid-template-rows:auto 1fr auto auto;grid-gap:2.6vh;gap:2.6vh;height:100%}
 .quiz .top{display:flex;justify-content:space-between;align-items:center;gap:2vw}
 .quiz .top .nr{font-size:3vh;font-weight:800;letter-spacing:.2em;color:var(--muted)}
@@ -808,6 +886,34 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-gap:14px;gap:14px;min-width:0}
 .pcard h2{margin:0;font-family:var(--display);font-size:34px;text-transform:uppercase;line-height:1}
 .pbig{font-size:22px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.pnum{display:grid;gap:10px}
+.pnum input{font-size:34px!important;text-align:center;font-family:var(--display);font-weight:900;padding:12px;border-radius:14px;background:var(--ink);border:2px solid var(--line);color:var(--text);width:100%}
+.pnumok{display:grid;justify-items:center;padding:10px;border-radius:14px;background:rgba(53,214,138,.12);border:2px solid var(--ok)}
+.pnumok small{color:var(--muted);font-weight:700}
+.pnumok b{font-family:var(--display);font-size:40px;color:var(--ok)}
+.pord{display:grid;gap:8px}
+.pord button{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--ink);color:var(--text);font:inherit;font-weight:800;font-size:18px;text-align:left}
+.pord button .l{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--panel-2);color:var(--amber);font-family:var(--display);font-size:22px}
+.pord button.on{border-color:var(--amber);background:rgba(255,181,71,.1)}
+.pord button.on .l{background:var(--amber);color:#1b1226}
+.pord button.good{border-color:var(--ok);background:rgba(53,214,138,.12)}
+.pord button.good .l{background:var(--ok);color:#03200f}
+.ppf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ppf button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:26vh;border-radius:20px;border:2px solid var(--line);background:var(--ink);color:var(--text);font:inherit}
+.ppf button span{font-size:46px;line-height:1}
+.ppf button b{font-family:var(--display);font-size:30px;font-weight:900;text-transform:uppercase}
+.ppf button.t{border-color:rgba(53,214,138,.6)}.ppf button.t span{color:var(--ok)}
+.ppf button.f{border-color:rgba(255,92,108,.6)}.ppf button.f span{color:var(--bad)}
+.ppf button[aria-pressed="true"]{background:rgba(255,181,71,.16);border-color:var(--amber)}
+.ppf button.good{background:rgba(53,214,138,.16);border-color:var(--ok)}
+.ppf button.dim{opacity:.35}
+.pimg{display:grid;place-items:center;font-size:60px;line-height:1.1;padding:8px;border-radius:14px;background:#fff6e0;color:#111;margin:4px 0}
+.pimg img{max-height:140px;max-width:100%}
+.pvote{display:grid;gap:10px}
+.pvote button{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--ink);color:var(--text);font:inherit;text-align:left}
+.pvote button .ic{font-size:40px;line-height:1}
+.pvote button b{display:block;font-family:var(--display);font-size:24px;text-transform:uppercase}
+.pvote button small{color:var(--muted);font-weight:700}
 .pans{display:grid;grid-gap:10px;gap:10px}
 .pans button{display:grid;grid-template-columns:48px 1fr;align-items:center;grid-gap:12px;gap:12px;text-align:left;min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--ink);font-size:18px;font-weight:800;padding:8px 12px}
 .pans button .l{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--panel-2);font-family:var(--display);font-size:28px;color:var(--amber)}
@@ -2511,8 +2617,8 @@ ${p.bl ? blush(B.fy) : ""}${EYES[p.e](B.fy)}${MOUTH[p.m](B.fy + 15)}${ACC[p.a](B
     floor: ["Pretendent wyzywa sąsiada", "Kategoria broniącego się", "Dobrze = zegar przechodzi", "Kto straci czas, traci pola"],
     kal: ["Jedna osoba pokazuje, bez słów", "Drużyna zgaduje na czas", "Każde hasło = 1 punkt", "Pominięte hasło przepada"],
     ank: ["Zgadujcie najczęstsze odpowiedzi", "Trzy błędy = szansa rywali", "Kradzież zabiera całą pulę", "Wygrywa więcej punktów"],
-    quiz: ["Pytanie i cztery odpowiedzi", "Drużyny się naradzają", "Dobra odpowiedź = 1 punkt", "Na końcu liczymy punkty"],
-    quizSolo: ["Każdy gra na siebie", "Kto pierwszy się zgłosi, ten odpowiada", "Im szybciej, tym więcej punktów (50–100)", "Zła odpowiedź = koniec szans w tym pytaniu"],
+    quiz: ["Pytania A–D, prawda/fałsz, liczby i kolejność", "Co 3 pytania głosujecie na kategorię", "Drużyny się naradzają", "Dobra odpowiedź = 1 punkt"],
+    quizSolo: ["Każdy gra na siebie, odpowiada w telefonie", "Co 3 pytania głosujecie na kategorię", "Im szybciej, tym więcej punktów", "Przy liczbach wygrywa najbliższy"],
     kzn: ["Czytamy pytanie", "Odliczanie 3, 2, 1", "Wszyscy naraz wskazują palcem", "Zbieramy tytuły"],
     mys: ["Telepata widzi ukrytą liczbę", "Daje przykład pasujący do skali", "Reszta celuje na tarczy 0–100", "Odległość = punkty, najmniej wygrywa"],
     pm: ["Losujemy literę", "Wpisujesz hasła w telefonie", "STOP = reszta ma 10 s", "Unikat 10 · powtórka 5 · jedyny 15"],
@@ -6240,6 +6346,179 @@ Który z tych krajów nie graniczy z Polską? | *Węgry | Litwa | Słowacja | Bi
 Ile sekund ma godzina? | *3600 | 360 | 6000 | 1440
 Jaki jest najtwardszy naturalny materiał? | *Diament | Kwarc | Granit | Szafir
 Ile mniej więcej waży chmura cumulus średniej wielkości? | *Około 500 ton | 5 kg | 50 kg | Nic nie waży`
+  }, {
+    id: "geo",
+    name: "Geografia",
+    text: `Jaka jest najdłuższa rzeka w Polsce? | *Wisła | Odra | Warta | Bug
+Które państwo ma najwięcej mieszkańców na świecie? | *Indie | Chiny | USA | Indonezja
+Jaka jest stolica Kanady? | *Ottawa | Toronto | Vancouver | Montreal
+Jak nazywa się najwyższy szczyt Polski? | *Rysy | Śnieżka | Babia Góra | Giewont
+Który ocean jest największy? | *Spokojny | Atlantycki | Indyjski | Arktyczny
+Jaka jest stolica Norwegii? | *Oslo | Bergen | Sztokholm | Kopenhaga
+W którym kraju leży Machu Picchu? | *Peru | Meksyk | Chile | Boliwia
+PF: Australia jest jednocześnie państwem i kontynentem | prawda
+PF: Morze Martwe leży w Europie | fałsz
+PF: Sahara to największa gorąca pustynia świata | prawda
+LICZBA: Ile województw ma Polska? | 16
+LICZBA: Ile metrów n.p.m. ma Mount Everest (w zaokrągleniu)? | 8849 | m
+LICZBA: Ile państw należy do Unii Europejskiej? | 27
+KOLEJNOŚĆ: Od największego państwa (powierzchnia) | Rosja | Kanada | Chiny | Polska
+KOLEJNOŚĆ: Od północy na południe | Gdańsk | Warszawa | Kraków | Zakopane`
+  }, {
+    id: "hist",
+    name: "Historia",
+    text: `W którym roku Polska wstąpiła do Unii Europejskiej? | *2004 | 1999 | 2007 | 2001
+Kto był pierwszym królem Polski? | *Bolesław Chrobry | Mieszko I | Kazimierz Wielki | Władysław Łokietek
+W którym roku zaczęła się II wojna światowa? | *1939 | 1914 | 1941 | 1945
+Kto dopłynął do Ameryki w 1492 roku? | *Krzysztof Kolumb | Vasco da Gama | Ferdynand Magellan | James Cook
+Kto jako pierwszy człowiek stanął na Księżycu? | *Neil Armstrong | Jurij Gagarin | Buzz Aldrin | Michael Collins
+Jak nazywał się ostatni król Polski? | *Stanisław August Poniatowski | Jan III Sobieski | Zygmunt III Waza | August II Mocny
+PF: Mur berliński upadł w 1989 roku | prawda
+PF: Mikołaj Kopernik był Włochem | fałsz
+PF: Bitwa pod Grunwaldem odbyła się w 1410 roku | prawda
+LICZBA: W którym roku Polska odzyskała niepodległość? | 1918
+LICZBA: W którym roku był chrzest Polski? | 966
+LICZBA: Ile lat trwała wojna stuletnia? | 116 | lat
+KOLEJNOŚĆ: Od najdawniejszego | Chrzest Polski | Bitwa pod Grunwaldem | Odsiecz wiedeńska | Odzyskanie niepodległości
+KOLEJNOŚĆ: Od najstarszego wynalazku | Druk Gutenberga | Telefon | Samolot braci Wright | Internet
+KOLEJNOŚĆ: Od urodzonego najwcześniej | Mikołaj Kopernik | Fryderyk Chopin | Maria Skłodowska-Curie | Jan Paweł II`
+  }, {
+    id: "nauka",
+    name: "Nauka i przyroda",
+    text: `Jaki pierwiastek ma symbol O? | *Tlen | Złoto | Osm | Ołów
+Która planeta jest największa w Układzie Słonecznym? | *Jowisz | Saturn | Neptun | Ziemia
+Jaki jest wzór chemiczny wody? | *H2O | CO2 | O2 | NaCl
+Które z tych zwierząt jest ssakiem? | *Delfin | Rekin | Pingwin | Krokodyl
+Który narząd pompuje krew? | *Serce | Wątroba | Płuca | Nerki
+Jak nazywa się najbliższa Ziemi gwiazda? | *Słońce | Syriusz | Proxima Centauri | Gwiazda Polarna
+PF: Pająki są owadami | fałsz
+PF: Dźwięk rozchodzi się szybciej niż światło | fałsz
+PF: Bambus to rodzaj trawy | prawda
+LICZBA: Ile kości ma dorosły człowiek? | 206
+LICZBA: W ilu stopniach Celsjusza wrze woda (na poziomie morza)? | 100 | °C
+LICZBA: Ile planet ma Układ Słoneczny? | 8
+LICZBA: Ile serc ma ośmiornica? | 3
+KOLEJNOŚĆ: Od najbliższej Słońcu | Merkury | Wenus | Ziemia | Mars
+KOLEJNOŚĆ: Od najmniejszego | Atom | Komórka | Mrówka | Słoń`
+  }, {
+    id: "film",
+    name: "Film i seriale",
+    text: `Jak ma na imię czarodziej z blizną w kształcie błyskawicy? | *Harry | Ron | Draco | Neville
+W którym filmie pada zdanie „Houston, mamy problem”? | *Apollo 13 | Grawitacja | Marsjanin | Interstellar
+Jak ma na imię lew, główny bohater „Króla Lwa”? | *Simba | Mufasa | Skaza | Nala
+Kto zagrał Jacka w „Titanicu”? | *Leonardo DiCaprio | Brad Pitt | Tom Cruise | Matt Damon
+W jakim serialu występuje Ferdynand Kiepski? | *Świat według Kiepskich | Ranczo | Miodowe lata | Rodzina zastępcza
+Kto wyreżyserował „Park Jurajski”? | *Steven Spielberg | James Cameron | George Lucas | Ridley Scott
+PF: „Kevin sam w domu” dzieje się w święta Bożego Narodzenia | prawda
+PF: Darth Vader jest ojcem Luke'a Skywalkera | prawda
+PF: Film „Miś” wyreżyserował Andrzej Wajda | fałsz
+LICZBA: Ile jest głównych filmów o Harrym Potterze? | 8
+LICZBA: W którym roku wszedł do kin „Titanic” Jamesa Camerona? | 1997
+KOLEJNOŚĆ: Od najstarszego filmu | Gwiezdne wojny: Nowa nadzieja | Park Jurajski | Shrek | Avatar
+OBRAZEK: 🦁👑 | Jaki to film? | *Król Lew | Madagaskar | Zwierzogród | Księga dżungli
+OBRAZEK: 🚢🧊💔 | Jaki to film? | *Titanic | Piraci z Karaibów | Szczęki | Życie Pi
+OBRAZEK: 🐼🥋 | Jaki to film? | *Kung Fu Panda | Karate Kid | Mulan | Ip Man`
+  }, {
+    id: "muzyka",
+    name: "Muzyka",
+    text: `Kto skomponował „Polonez As-dur” op. 53? | *Fryderyk Chopin | Stanisław Moniuszko | Karol Szymanowski | Henryk Wieniawski
+Z jakiego kraju pochodził zespół ABBA? | *Szwecja | Norwegia | Dania | Finlandia
+Kto był wokalistą zespołu Queen? | *Freddie Mercury | Mick Jagger | Elton John | David Bowie
+Kto śpiewa „Shape of You”? | *Ed Sheeran | Justin Bieber | Shawn Mendes | Harry Styles
+Z jakiego miasta pochodził zespół The Beatles? | *Liverpool | Londyn | Manchester | Birmingham
+PF: Wolfgang Amadeus Mozart urodził się w Salzburgu | prawda
+PF: Michaela Jacksona nazywano „Królem Popu” | prawda
+PF: Skrzypce mają sześć strun | fałsz
+LICZBA: Ile klawiszy ma standardowy fortepian? | 88
+LICZBA: W którym roku zmarł Fryderyk Chopin? | 1849
+LICZBA: Ile strun ma klasyczna gitara? | 6
+KOLEJNOŚĆ: Od najmniejszego instrumentu | Skrzypce | Altówka | Wiolonczela | Kontrabas
+KOLEJNOŚĆ: Od najniższego głosu | Bas | Baryton | Tenor | Sopran`
+  }, {
+    id: "jedzenie",
+    name: "Jedzenie",
+    text: `Z jakiego kraju pochodzi pizza? | *Włochy | Grecja | Hiszpania | Francja
+Co jest głównym składnikiem guacamole? | *Awokado | Pomidor | Ogórek | Groszek
+Z czego robi się tofu? | *Z soi | Z ryżu | Z mleka krowiego | Z kukurydzy
+Jak nazywa się japońskie danie z ryżu i surowej ryby? | *Sushi | Ramen | Tempura | Pad thai
+Z jakich owoców powstają rodzynki? | *Z winogron | Ze śliwek | Z moreli | Z fig
+Z czego głównie robi się bigos? | *Z kapusty | Z ziemniaków | Z fasoli | Z buraków
+PF: Pomidor to botanicznie owoc | prawda
+PF: Biała czekolada zawiera kakao w proszku | fałsz
+PF: Miód może przetrwać tysiące lat bez zepsucia | prawda
+LICZBA: Ile jajek jest w tuzinie? | 12
+LICZBA: Ile kilokalorii ma 1 gram tłuszczu? | 9 | kcal
+KOLEJNOŚĆ: Od najostrzejszej papryczki | Carolina Reaper | Habanero | Jalapeño | Papryka słodka
+OBRAZEK: 🥟 | Co to za danie? | *Pierogi | Kopytka | Kluski śląskie | Gołąbki
+OBRAZEK: 🍝🇮🇹 | Z jakiego kraju jest to danie? | *Włochy | Hiszpania | Grecja | Francja`
+  }, {
+    id: "polska",
+    name: "Polska",
+    text: `Jakie zwierzę jest w godle Polski? | *Orzeł | Lew | Niedźwiedź | Żubr
+W którym mieście stoi Pałac Kultury i Nauki? | *Warszawa | Kraków | Łódź | Katowice
+W którym mieście jest najdłuższe drewniane molo w Europie? | *Sopot | Kołobrzeg | Międzyzdroje | Gdynia
+Które miasto słynie z pierników? | *Toruń | Gniezno | Poznań | Lublin
+Kto napisał „Pana Tadeusza”? | *Adam Mickiewicz | Juliusz Słowacki | Henryk Sienkiewicz | Bolesław Prus
+PF: Polska graniczy z Węgrami | fałsz
+PF: Hel to półwysep | prawda
+PF: Kraków był kiedyś stolicą Polski | prawda
+LICZBA: Z iloma państwami graniczy Polska? | 7
+LICZBA: Ile metrów wysokości ma Pałac Kultury i Nauki (z iglicą)? | 237 | m
+KOLEJNOŚĆ: Od największego miasta (liczba mieszkańców) | Warszawa | Kraków | Wrocław | Poznań
+KOLEJNOŚĆ: Od zachodu na wschód | Szczecin | Poznań | Warszawa | Lublin
+OBRAZEK: 🐉🏰 | Z jakim miastem kojarzy się ta legenda? | *Kraków | Gdańsk | Warszawa | Poznań
+OBRAZEK: 🧜⚔️ | Syrenka z mieczem to symbol którego miasta? | *Warszawy | Gdańska | Krakowa | Szczecina`
+  }, {
+    id: "liczby",
+    name: "Liczby i rekordy",
+    text: `LICZBA: Ile sekund ma godzina? | 3600 | s
+LICZBA: Ile dni ma rok przestępny? | 366
+LICZBA: Ilu zawodników jednej drużyny jest na boisku w piłce nożnej? | 11
+LICZBA: Ile kilometrów ma maraton? | 42,195 | km
+LICZBA: Ile pól ma szachownica? | 64
+LICZBA: Ile nóg ma razem 10 pająków? | 80
+LICZBA: Ile to jest 15 × 15? | 225
+LICZBA: Ile zębów ma dorosły człowiek (z ósemkami)? | 32
+LICZBA: Ile godzin ma tydzień? | 168
+Ile mniej więcej trwa milion sekund? | *Około 11,5 dnia | Około 2 godzin | Około roku | Około 3 miesięcy
+PF: Miliard to tysiąc milionów | prawda
+KOLEJNOŚĆ: Od najmniejszej liczby | Tuzin | Kopa | Gros | Tysiąc
+KOLEJNOŚĆ: Od najszybszego zwierzęcia | Gepard | Koń | Człowiek | Żółw`
+  }, {
+    id: "emoji",
+    name: "Emoji zagadki",
+    text: `OBRAZEK: 🕷️👦 | Kto to? | *Spider-Man | Batman | Ant-Man | Iron Man
+OBRAZEK: ⭐⚔️🚀 | Jaki to film? | *Gwiezdne wojny | Star Trek | Diuna | Avatar
+OBRAZEK: 👸❄️⛄ | Jaki to film? | *Kraina lodu | Królewna Śnieżka | Śpiąca królewna | Zaplątani
+OBRAZEK: 🍎📱 | Jaka to firma? | *Apple | Samsung | Xiaomi | Nokia
+OBRAZEK: 🧙💍🌋 | Jaki to film? | *Władca Pierścieni | Harry Potter | Opowieści z Narnii | Gra o tron
+OBRAZEK: 🦇🌃 | Kto to? | *Batman | Spider-Man | Superman | Flash
+OBRAZEK: 🐭🏰 | Jaka to firma? | *Disney | Pixar | Netflix | Nickelodeon
+OBRAZEK: 🐟🔍 | Jaki to film? | *Gdzie jest Nemo? | Szczęki | Mała syrenka | Rekiny wojny
+OBRAZEK: 🎃👻 | Jakie to święto? | *Halloween | Wszystkich Świętych | Andrzejki | Prima aprilis
+OBRAZEK: 🐰🥚 | Jakie to święto? | *Wielkanoc | Boże Narodzenie | Tłusty czwartek | Dzień Dziecka
+OBRAZEK: ⚡👓🧙 | Kto to? | *Harry Potter | Gandalf | Merlin | Dumbledore
+OBRAZEK: 🚗⚡ | Jaka to marka samochodów? | *Tesla | Toyota | BMW | Fiat
+OBRAZEK: 🍔👑 | Jaka to sieć? | *Burger King | McDonald's | KFC | Subway
+OBRAZEK: 🧽🍍 | Kto mieszka w ananasie na dnie oceanu? | *SpongeBob | Patryk | Skalmar | Nemo`
+  }, {
+    id: "pf",
+    name: "Prawda czy fałsz",
+    text: `PF: Wielki Mur Chiński widać gołym okiem z Księżyca | fałsz
+PF: Struś potrafi latać | fałsz
+PF: Banany rosną na drzewach | fałsz
+PF: Krew w żyłach jest niebieska | fałsz
+PF: Złota rybka pamięta tylko 3 sekundy | fałsz
+PF: Wieża Eiffla latem jest wyższa niż zimą | prawda
+PF: Człowiek wykorzystuje tylko 10% mózgu | fałsz
+PF: Pingwiny żyją na biegunie północnym | fałsz
+PF: Krowy mają żołądek podzielony na cztery komory | prawda
+PF: Grzmot słychać, zanim zobaczymy błyskawicę | fałsz
+PF: Niemowlę ma więcej kości niż dorosły człowiek | prawda
+PF: Wenus obraca się w przeciwną stronę niż Ziemia | prawda
+PF: Marchewka zawsze była pomarańczowa | fałsz
+PF: Ośmiornica ma niebieską krew | prawda
+PF: Piorun nigdy nie uderza dwa razy w to samo miejsce | fałsz`
   }];
   var DEF_KZN = [{
     id: "rodzinny",
@@ -6375,18 +6654,6 @@ Impreza | drętwa | legendarna`
     return {
       q: parts[0],
       a: a.sort((x, y) => y[1] - x[1])
-    };
-  }).filter(Boolean);
-  var parseQuiz = text => parseLines(text).map(l => {
-    var parts = l.split("|").map(s => s.trim()).filter(Boolean);
-    if (parts.length < 3) return null;
-    var ans = parts.slice(1, 5);
-    var ok = ans.findIndex(a => a.startsWith("*"));
-    if (ok < 0) return null;
-    return {
-      q: parts[0],
-      a: ans.map(a => a.replace(/^\*\s*/, "")),
-      ok
     };
   }).filter(Boolean);
   var CU_TW = {
@@ -7034,6 +7301,7 @@ Impreza | drętwa | legendarna`
       var q = _S.quiz,
         _ph2 = q.phase;
       if (_ph2 === "q") return [B, q.run ? .8 : .35];
+      if (_ph2 === "vote" || _ph2 === "voted") return [B, .55];
       if (_ph2 === "reveal") return [B, .3];
       if (_ph2 === "final") return ["theme", .45];
       return ["theme", 1];
@@ -7086,6 +7354,7 @@ Impreza | drętwa | legendarna`
     if (_S.app === "kal" && _S.kal.phase === "run") return [Math.round(_S.kal.t), !!_S.kal.run, "k" + _S.kal.turns];
     if (_S.app === "targ" && _S.targ.phase === "offers" && _S.targ.limit) return [Math.round(_S.targ.t), !!_S.targ.run, "t" + _S.targ.r];
     if (_S.app === "quiz" && _S.quiz.phase === "q") return [Math.round(_S.quiz.t), !!_S.quiz.run, "q" + _S.quiz.qi];
+    if (_S.app === "quiz" && _S.quiz.phase === "vote") return [Math.round(Math.max(0, _S.quiz.vt)), true, "v" + _S.quiz.rd];
     if (_S.app === "cu" && _S.cu.phase === "run") return [Math.round(_S.cu.t), !!_S.cu.run, "c" + _S.cu.ri];
     if (_S.app === "pm" && (_S.pm.phase === "write" && _S.pm.run || _S.pm.phase === "review" && _S.pm.vt && _S.pm.run)) return [Math.round(_S.pm.t), true, "p" + _S.pm.r + _S.pm.phase + (_S.pm.c || 0)];
     if (_S.app === "mys" && (_S.mys.phase === "hint" || _S.mys.phase === "guess") && _S.mys.run) return [Math.round(_S.mys.t), true, "m" + _S.mys.r + _S.mys.phase];
@@ -7197,7 +7466,7 @@ Impreza | drętwa | legendarna`
   }
   function phoneAction(idx, a) {
     var _a$v, _S$kal$turns, _a$v2;
-    if (a.k === "ans" && _S.app === "quiz") quizAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "cuB" && _S.app === "cu") cuBuzz(idx, String(a.q));else if (a.k === "cuA" && _S.app === "cu") cuAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "cuH" && _S.app === "cu") cuHostAct(idx, String(a.q), a.v);else if (a.k === "vote" && _S.app === "kzn") kznVote(idx, String(a.q), int(a.v, -1));else if (a.k === "mysH" && _S.app === "mys") mysHint(idx, String(a.q), String((_a$v = a.v) !== null && _a$v !== void 0 ? _a$v : ""));else if (a.k === "mysG" && _S.app === "mys") mysGuess(idx, String(a.q), int(a.v, -1));else if ((a.k === "pmA" || a.k === "pmS") && _S.app === "pm") pmAnswers(idx, String(a.q), a.v, a.k === "pmS");else if (a.k === "pmV" && _S.app === "pm") pmVote(idx, String(a.q), a.v);else if (a.k === "kal" && _S.app === "kal" && String(a.q) === String((_S$kal$turns = _S.kal.turns) !== null && _S$kal$turns !== void 0 ? _S$kal$turns : 0) && idx === kalPerf()) {
+    if (a.k === "ans" && _S.app === "quiz") quizAnswer(idx, String(a.q), a.v);else if (a.k === "qv" && _S.app === "quiz") quizVote(idx, String(a.q), int(a.v, -1));else if (a.k === "cuB" && _S.app === "cu") cuBuzz(idx, String(a.q));else if (a.k === "cuA" && _S.app === "cu") cuAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "cuH" && _S.app === "cu") cuHostAct(idx, String(a.q), a.v);else if (a.k === "vote" && _S.app === "kzn") kznVote(idx, String(a.q), int(a.v, -1));else if (a.k === "mysH" && _S.app === "mys") mysHint(idx, String(a.q), String((_a$v = a.v) !== null && _a$v !== void 0 ? _a$v : ""));else if (a.k === "mysG" && _S.app === "mys") mysGuess(idx, String(a.q), int(a.v, -1));else if ((a.k === "pmA" || a.k === "pmS") && _S.app === "pm") pmAnswers(idx, String(a.q), a.v, a.k === "pmS");else if (a.k === "pmV" && _S.app === "pm") pmVote(idx, String(a.q), a.v);else if (a.k === "kal" && _S.app === "kal" && String(a.q) === String((_S$kal$turns = _S.kal.turns) !== null && _S$kal$turns !== void 0 ? _S$kal$turns : 0) && idx === kalPerf()) {
       if (a.v === "ok") kalHit();else if (a.v === "skip") kalSkip();else if (a.v === "start" && _S.kal.phase === "turn") kalGo();
     } else if (a.k === "floor" && _S.app === "floor" && autoMode()) floorPhone(idx, String(a.q), int(a.v, -99));else if (a.k === "ank" && _S.app === "ank") ankGuess(idx, String(a.q), String((_a$v2 = a.v) !== null && _a$v2 !== void 0 ? _a$v2 : ""));else if (a.k === "targ" && _S.app === "targ" && _S.targ.players) targAction(tByName(_S.roster[idx].name), String(a.q), a.v);
   }
@@ -7364,7 +7633,11 @@ Impreza | drętwa | legendarna`
         var q = quizQ(),
           qk = quizKey(),
           _T = _S.cfg.quiz.time * 1000;
-        bots.forEach(i => plan("q" + qk + ":" + i, rnd(1500, Math.max(2500, _T * .85)), () => act(i, "ans", qk, Math.random() < .6 ? q.ok : Math.floor(Math.random() * q.a.length))));
+        bots.forEach(i => plan("q" + qk + ":" + i, rnd(1500, Math.max(2500, _T * .85)), () => act(i, "ans", qk, q.ty === "num" ? Math.round(q.n * (.6 + Math.random() * .8)) : q.ty === "ord" ? Math.random() < .4 ? q.sol.slice() : shuffle(q.a.map((_, k) => k)) : Math.random() < .6 ? q.ok : Math.floor(Math.random() * q.a.length))));
+      }
+      if (z.phase === "vote") {
+        var vk = quizVKey();
+        bots.forEach(i => plan("qv" + vk + ":" + i, rnd(1500, 6000), () => act(i, "qv", vk, Math.floor(Math.random() * z.cats.length))));
       }
     } else if (app === "cu") {
       var _z = _S.cu;
@@ -8401,7 +8674,7 @@ Impreza | drętwa | legendarna`
     if (id === "floor") return [c.style === "mixpl" ? "MIXPL" + (c.adult ? " 18+" : "") : "Normalny", `${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
     if (id === "ank") return [`pakiet: ${packName(C.ank, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`];
-    if (id === "quiz") return [c.mode === "solo" ? "każdy na siebie" : "drużynowo", `pakiet: ${packName(C.quiz, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, `${c.time} s na pytanie`];
+    if (id === "quiz") return [c.mode === "solo" ? "każdy na siebie" : "drużynowo", c.cat !== "pack" && autoMode() ? "kategorie: głosowanie" : `pakiet: ${packName(C.quiz, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, `${c.time} s na pytanie`];
     if (id === "kzn") return [`pakiet: ${packName(C.kzn, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`];
     if (id === "mys") return [`karty: ${c.pack === "all" ? "mieszane" : packName(C.mys, c.pack).split(" (")[0].toLowerCase()}`, `każdy telepatą ${c.mult}×`, `podpowiedź: ${c.ht ? c.ht + " s" : "bez limitu"}`, `odpowiedź: ${c.gt ? c.gt + " s" : "bez limitu"}`];
     if (id === "pm") return [{
@@ -8851,7 +9124,29 @@ Impreza | drętwa | legendarna`
       }, seg, h("p", {
         class: "hint",
         text: cfg.mode === "solo" ? "Każdy odpowiada w swoim telefonie. Szybsza dobra odpowiedź = więcej punktów." : "Drużyny się naradzają – liczy się pierwsza odpowiedź z drużyny."
-      }))), sgroup("Pytania", null, srow("Pakiet", packPicker(id, C.quiz)), srow("Liczba pytań", stepper("qCount", cfg.count, 1, 50, 1, "", v => cfg.count = v)), srow("Czas na pytanie", stepper("qTime", cfg.time, 5, 120, 5, " s", v => cfg.time = v))));
+      }))));
+      var voteOn = cfg.cat !== "pack" && autoMode();
+      var segCat = h("div", {
+        class: "seg wide",
+        role: "radiogroup",
+        "aria-label": "Kategorie"
+      }, [["vote", "Gracze głosują"], ["pack", "Jeden pakiet"]].map(([v, l]) => h("button", {
+        type: "button",
+        role: "radio",
+        "aria-checked": String((cfg.cat !== "pack") === (v === "vote")),
+        "aria-pressed": (cfg.cat !== "pack") === (v === "vote") ? "true" : "false",
+        text: l,
+        onclick: () => {
+          cfg.cat = v;
+          changed();
+        }
+      })));
+      groups.push(sgroup("Kategorie", null, h("div", {
+        class: "sgroup-pad"
+      }, segCat, h("p", {
+        class: "hint",
+        text: voteOn ? `Co ${QZ_PER} pytania telefony głosują na jedną z 3 kategorii (${quizCats().length} do wyboru). Pytania: zwykłe A–D, prawda/fałsz, liczba „kto bliżej”, kolejność i emoji.` : cfg.cat !== "pack" ? "Głosowanie działa, gdy gospodarz gra – teraz pytania lecą z wybranego pakietu." : "Wszystkie pytania z jednego pakietu."
+      }))), sgroup("Pytania", null, voteOn ? null : srow("Pakiet", packPicker(id, C.quiz)), srow("Liczba pytań", stepper("qCount", cfg.count, 1, 50, 1, "", v => cfg.count = v)), srow("Czas na pytanie", stepper("qTime", cfg.time, 5, 120, 5, " s", v => cfg.time = v))));
       team = cfg.mode !== "solo";
       if (!team && n < 2) err = "Potrzeba co najmniej 2 graczy.";
     } else if (id === "kzn") {
@@ -11006,44 +11301,197 @@ Impreza | drętwa | legendarna`
     })));
   }
   var qfid = 0;
+  // Quiz: typy pytań – zwykłe (A–D), prawda/fałsz, liczba (kto bliżej), kolejność, obrazek
+  var QZ_TYPES = {
+    mc: "Pytanie",
+    pf: "Prawda czy fałsz?",
+    num: "Podaj liczbę – kto bliżej?",
+    ord: "Ułóż w kolejności",
+    img: "Co to jest?"
+  };
+  var QZ_IC = {ogolny: "🧠", swieta: "🎄", moto: "🏎️", dziwne: "🤯", geo: "🌍", hist: "🏰", nauka: "🔬", film: "🎬", muzyka: "🎵", jedzenie: "🍕", polska: "🇵🇱", liczby: "🔢", emoji: "😎", pf: "✅"};
+  var QZ_PER = 3;
+  var parseQuiz = text => parseLines(text).map(l => {
+    var m = l.match(/^(PF|LICZBA|KOLEJNOŚĆ|KOLEJNOSC|OBRAZEK)\s*:\s*(.*)$/i);
+    var kind = m ? m[1].toUpperCase().replace(/Ś/g, "S").replace(/Ć/g, "C") : "";
+    var parts = (m ? m[2] : l).split("|").map(s => s.trim()).filter(Boolean);
+    if (kind === "PF") {
+      if (parts.length < 2) return null;
+      var v = normTxt(parts[1]);
+      var yes = /^(prawda|tak|p|true)$/.test(v),
+        no = /^(falsz|nie|f|false)$/.test(v);
+      if (!yes && !no) return null;
+      return {ty: "pf", q: parts[0], a: ["Prawda", "Fałsz"], ok: yes ? 0 : 1};
+    }
+    if (kind === "LICZBA") {
+      if (parts.length < 2) return null;
+      var n = Number(String(parts[1]).replace(/\s/g, "").replace(",", "."));
+      if (!isFinite(n)) return null;
+      return {ty: "num", q: parts[0], a: [], ok: -1, n: n, u: parts[2] || ""};
+    }
+    if (kind === "KOLEJNOSC") {
+      var it = parts.slice(1, 5);
+      if (it.length < 3 || new Set(it.map(x => x.toLowerCase())).size !== it.length) return null;
+      return {ty: "ord", q: parts[0], a: it.slice(), ok: -1, ord: it.slice()};
+    }
+    var img = "";
+    if (kind === "OBRAZEK") {
+      img = parts.shift() || "";
+      if (!img) return null;
+    }
+    if (parts.length < 3) return null;
+    var ans = parts.slice(1, 5);
+    var ok = ans.findIndex(a => a.startsWith("*"));
+    if (ok < 0) return null;
+    var o = {ty: img ? "img" : "mc", q: parts[0], a: ans.map(a => a.replace(/^\*\s*/, "")), ok: ok};
+    if (img) o.img = img;
+    return o;
+  }).filter(Boolean);
+  var qzIcon = p => QZ_IC[p && p.id] || (p && p.ic) || "❓";
+  var qzAuto = q => autoMode() || q.ty === "mc" || q.ty === "pf" || q.ty === "img";
+  function quizCats() {
+    return (Array.isArray(C.quiz) ? C.quiz : []).filter(p => p && p.id).map(p => ({id: p.id, name: String(p.name || p.id), ic: qzIcon(p), items: parseQuiz(String(p.text || "")).filter(qzAuto)})).filter(c => c.items.length > 0);
+  }
+  function quizLeft(c) {
+    var u = (_S.quiz.used || {})[c.id] || [];
+    return c.items.filter(q => !u.includes(q.q));
+  }
+  function quizPrep(q) {
+    var o = Object.assign({}, q, {a: q.a.slice()});
+    if (q.ty === "pf" || q.ty === "num") return o;
+    if (q.ty === "ord") {
+      var ix = shuffle(q.ord.map((_, i) => i));
+      o.a = ix.map(i => q.ord[i]);
+      o.sol = q.ord.map(x => o.a.indexOf(x));
+      return o;
+    }
+    var order = shuffle(q.a.map((_, i) => i));
+    o.a = order.map(i => q.a[i]);
+    o.ok = order.indexOf(q.ok);
+    return o;
+  }
+  function quizResetQ() {
+    var z = _S.quiz;
+    z.pick = [null, null];
+    z.t = _S.cfg.quiz.time * 1000;
+    z.run = false;
+    z.lock = [];
+    z.buzz = null;
+    z.win = null;
+    z.gain = 0;
+    z.fl = null;
+    z.ans = {};
+    z.applied = false;
+    z.tres = null;
+  }
   function quizStart() {
     var cfg = _S.cfg.quiz,
-      all = parseQuiz(packText(C.quiz, cfg.pack));
-    var solo = cfg.mode === "solo";
-    if (!all.length || solo && _S.roster.length < 2) return;
-    var list = shuffle(all).slice(0, cfg.count).map(q => {
-      var order = shuffle(q.a.map((_, i) => i));
-      return {
-        q: q.q,
-        a: order.map(i => q.a[i]),
-        ok: order.indexOf(q.ok)
-      };
-    });
+      solo = cfg.mode === "solo",
+      vote = cfg.cat !== "pack" && autoMode();
+    if (solo && _S.roster.length < 2) return;
+    var list = [];
+    if (vote) {
+      if (!quizCats().length) return;
+    } else {
+      var all = parseQuiz(packText(C.quiz, cfg.pack)).filter(qzAuto);
+      if (!all.length) return;
+      list = shuffle(all).slice(0, cfg.count).map(q => {
+        var o = quizPrep(q);
+        o.cat = packName(C.quiz, cfg.pack);
+        return o;
+      });
+    }
     _S.quiz = {
       phase: "q",
       mode: solo ? "solo" : "team",
       list,
+      total: vote ? cfg.count : list.length,
+      vote,
+      used: {},
+      cats: [],
+      votes: {},
+      vt: 0,
+      vwin: null,
+      rd: 0,
       qi: 0,
-      pick: [null, null],
-      t: cfg.time * 1000,
-      run: false,
       score: [0, 0],
       pts: {},
-      lock: [],
-      buzz: null,
-      win: null,
-      gain: 0,
-      fl: null,
       wasRun: false,
-      key: Math.random().toString(36).slice(2, 7),
-      ans: {},
-      applied: false
+      key: Math.random().toString(36).slice(2, 7)
     };
+    quizResetQ();
+    if (vote) quizVoteOpen();
     newBattle();
     cue("gamestart");
     changed();
   }
   var quizQ = () => _S.quiz.list[_S.quiz.qi];
+  var quizVKey = () => _S.quiz.key + ":v" + _S.quiz.rd;
+  function quizVoteOpen() {
+    var z = _S.quiz,
+      cats = quizCats().filter(c => quizLeft(c).length > 0);
+    if (!cats.length) {
+      z.phase = "final";
+      cue("champion");
+      return;
+    }
+    z.rd++;
+    z.cats = shuffle(cats).slice(0, 3).map(c => c.id);
+    z.votes = {};
+    z.vt = 12000;
+    z.vwin = null;
+    z.phase = "vote";
+    cue("choose");
+  }
+  function quizVote(idx, key, v) {
+    var z = _S.quiz;
+    if (z.phase !== "vote" || key !== quizVKey() || !_S.roster[idx] || v < 0 || v >= z.cats.length) return;
+    z.votes[idx] = v;
+    cue("join");
+    if (phonesAllDone(i => z.votes[i] != null)) {
+      quizVoteClose();
+      return;
+    }
+    changed();
+  }
+  function quizVoteClose() {
+    var z = _S.quiz;
+    if (z.phase !== "vote") return;
+    var cnt = z.cats.map((_, k) => Object.values(z.votes).filter(x => x === k).length),
+      mx = Math.max.apply(null, cnt),
+      best = cnt.map((c, k) => c === mx ? k : -1).filter(k => k >= 0);
+    z.vwin = best[Math.floor(Math.random() * best.length)];
+    z.phase = "voted";
+    z.vt = 3200;
+    cue("ok");
+    changed();
+  }
+  function quizVoteLoad() {
+    var z = _S.quiz,
+      cats = quizCats(),
+      c = cats.find(x => x.id === z.cats[z.vwin]) || cats[0],
+      need = Math.min(QZ_PER, z.total - z.list.length);
+    var take = (cat, n) => shuffle(quizLeft(cat)).slice(0, n).forEach(q => {
+      (z.used[cat.id] = z.used[cat.id] || []).push(q.q);
+      var o = quizPrep(q);
+      o.cat = cat.name;
+      o.cic = cat.ic;
+      z.list.push(o);
+    });
+    if (c) take(c, need);
+    shuffle(cats).forEach(x => {
+      var lack = z.qi + need - z.list.length;
+      if (lack > 0) take(x, lack);
+    });
+    quizResetQ();
+    if (z.qi >= z.list.length) {
+      z.phase = "final";
+      cue("champion");
+    } else {
+      z.phase = "q";
+      cue("choose");
+    }
+  }
   var quizSolo = () => _S.quiz.mode === "solo";
   function quizToggle() {
     var z = _S.quiz;
@@ -11060,13 +11508,32 @@ Impreza | drętwa | legendarna`
       if (a && a.g > 0) z.pts[i] = (z.pts[i] || 0) + a.g;
     });
   }
+  // liczba: punkty za miejsce w odległości od dobrej odpowiedzi (100/60/30, dokładnie +50)
+  function quizNumScore() {
+    var z = _S.quiz,
+      q = quizQ(),
+      es = Object.entries(z.ans || {});
+    var ds = [...new Set(es.map(([, a]) => Math.abs(a.v - q.n)))].sort((a, b) => a - b);
+    es.forEach(([, a]) => {
+      var d = Math.abs(a.v - q.n),
+        r = ds.indexOf(d);
+      a.g = (r === 0 ? 100 : r === 1 ? 60 : r === 2 ? 30 : 0) + (d === 0 ? 50 : 0);
+    });
+  }
+  var qzOrdHits = (q, v) => Array.isArray(v) ? q.sol.filter((x, k) => v[k] === x).length : 0;
   function quizReveal() {
     var z = _S.quiz;
     if (z.phase !== "q") return;
     z.run = false;
     z.buzz = null;
     z.phase = "reveal";
+    var q = quizQ();
     if (quizSolo()) {
+      if (q.ty === "num") quizNumScore();
+      if (q.ty === "ord") Object.values(z.ans || {}).forEach(a => {
+        var hit = qzOrdHits(q, a.v);
+        a.g = hit * 25 + (hit === q.sol.length ? 25 : 0);
+      });
       var best = Object.entries(z.ans || {}).filter(([, a]) => a.g > 0).sort((a, b) => b[1].g - a[1].g)[0];
       quizApply();
       z.win = best ? +best[0] : null;
@@ -11075,16 +11542,81 @@ Impreza | drętwa | legendarna`
       changed();
       return;
     }
-    var q = quizQ();
-    var any = false;
-    [0, 1].forEach(t => {
-      if (z.pick[t] === q.ok) {
-        z.score[t]++;
-        any = true;
-      }
+    var hit = [false, false];
+    if (q.ty === "num") {
+      var d = z.pick.map(p => p == null ? Infinity : Math.abs(p - q.n)),
+        m = Math.min(d[0], d[1]);
+      if (m < Infinity) hit = d.map(x => x === m);
+    } else if (q.ty === "ord") hit = z.pick.map(p => qzOrdHits(q, p) === q.sol.length);
+    else hit = z.pick.map(p => p === q.ok);
+    hit.forEach((h0, t) => {
+      if (h0) z.score[t]++;
     });
-    cue(any ? "ok" : "pass");
+    z.tres = hit;
+    cue(hit[0] || hit[1] ? "ok" : "pass");
     changed();
+  }
+  function quizNext() {
+    var z = _S.quiz;
+    if (z.phase === "vote") {
+      quizVoteClose();
+      return;
+    }
+    if (z.phase !== "reveal") return;
+    z.qi++;
+    if (z.qi >= z.total) {
+      z.phase = "final";
+      cue("champion");
+    } else if (z.vote && z.qi >= z.list.length) quizVoteOpen();
+    else {
+      z.phase = "q";
+      quizResetQ();
+      cue("choose");
+    }
+    changed();
+  }
+  function quizTick(dt) {
+    var z = _S.quiz;
+    if (z.phase === "vote") {
+      z.vt -= dt;
+      if (z.vt <= 0) quizVoteClose();
+      return false;
+    }
+    if (z.phase === "voted") {
+      z.vt -= dt;
+      if (z.vt <= 0) {
+        quizVoteLoad();
+        changed();
+      }
+      return false;
+    }
+    if (autoMode() && z.list) {
+      autoKey(z, z.phase + ":" + z.qi);
+      if (!z.aAct) {
+        if (z.phase === "q" && !z.run && z.buzz == null && z.t === _S.cfg.quiz.time * 1000) autoSet(z, "start", 3000);else if (z.phase === "reveal") autoSet(z, "next", quizQ() && (quizQ().ty === "num" || quizQ().ty === "ord") ? 8000 : 6000);
+      }
+      var a = autoStep(z, dt);
+      if (a === "start" && z.phase === "q" && !z.run && z.buzz == null) {
+        z.run = true;
+        cue("start");
+        return true;
+      }
+      if (a === "next" && z.phase === "reveal") {
+        quizNext();
+        return false;
+      }
+    }
+    if (z.phase === "q" && z.run) {
+      z.t -= dt;
+      if (z.t <= 0) {
+        z.t = 0;
+        z.run = false;
+        cue("timeout");
+        if (z.mode === "solo" || autoMode()) quizReveal();
+        return true;
+      }
+    }
+    return false;
   }
   function quizBuzz(i) {
     var z = _S.quiz;
@@ -11145,74 +11677,34 @@ Impreza | drętwa | legendarna`
     if (z.wasRun && z.t > 0) z.run = true;
     changed();
   }
-  function quizNext() {
-    var z = _S.quiz;
-    z.qi++;
-    if (z.qi >= z.list.length) {
-      z.phase = "final";
-      cue("champion");
-    } else {
-      z.phase = "q";
-      z.pick = [null, null];
-      z.t = _S.cfg.quiz.time * 1000;
-      z.run = false;
-      z.lock = [];
-      z.buzz = null;
-      z.win = null;
-      z.gain = 0;
-      z.fl = null;
-      z.ans = {};
-      z.applied = false;
-      cue("choose");
-    }
-    changed();
-  }
-  function quizTick(dt) {
-    var z = _S.quiz;
-    if (autoMode() && z.list) {
-      autoKey(z, z.phase + ":" + z.qi);
-      if (!z.aAct) {
-        if (z.phase === "q" && !z.run && z.buzz == null && z.t === _S.cfg.quiz.time * 1000) autoSet(z, "start", 3000);else if (z.phase === "reveal") autoSet(z, "next", 6000);
-      }
-      var a = autoStep(z, dt);
-      if (a === "start" && z.phase === "q" && !z.run && z.buzz == null) {
-        z.run = true;
-        cue("start");
-        return true;
-      }
-      if (a === "next" && z.phase === "reveal") {
-        quizNext();
-        return false;
-      }
-    }
-    if (z.phase === "q" && z.run) {
-      z.t -= dt;
-      if (z.t <= 0) {
-        z.t = 0;
-        z.run = false;
-        cue("timeout");
-        if (z.mode === "solo" || autoMode()) quizReveal();
-        return true;
-      }
-    }
-    return false;
-  }
   var quizKey = () => _S.quiz.key + ":" + _S.quiz.qi;
-  function quizAnswer(idx, qk, v) {
+  // jedna funkcja przyjmuje odpowiedzi wszystkich typów: v = numer odpowiedzi, liczba albo kolejność
+  function quizTake(idx, qk, v) {
     var z = _S.quiz;
-    if (z.phase !== "q" || qk !== quizKey() || v < 0 || v > 3 || !_S.roster[idx]) return;
+    if (z.phase !== "q" || qk !== quizKey() || !_S.roster[idx]) return;
     var q = quizQ();
+    if (q.ty === "num") {
+      v = Number(v);
+      if (!isFinite(v)) return;
+    } else if (q.ty === "ord") {
+      if (!Array.isArray(v) || v.length !== q.a.length) return;
+      v = v.map(x => int(x, -1));
+      if (new Set(v).size !== q.a.length || v.some(x => x < 0 || x >= q.a.length)) return;
+    } else {
+      v = int(v, -1);
+      if (v < 0 || v >= q.a.length) return;
+    }
     if (z.mode === "solo") {
       z.ans = z.ans || {};
       if (!z.run || z.ans[idx] || z.lock.includes(idx) || z.buzz != null) return;
-      var ok = v === q.ok,
+      var g = 0,
+        first = false;
+      if (q.ty !== "num" && q.ty !== "ord") {
+        var ok = v === q.ok;
         first = ok && !Object.values(z.ans).some(a => a.g > 0);
-      var g = ok ? quizSpeedPoints() + (first ? 25 : 0) : 0;
-      z.ans[idx] = {
-        v,
-        g,
-        first
-      };
+        g = ok ? quizSpeedPoints() + (first ? 25 : 0) : 0;
+      }
+      z.ans[idx] = {v, g, first};
       cue("join");
       if (phonesAllDone(i => z.ans[i] || z.lock.includes(i))) {
         quizReveal();
@@ -11230,6 +11722,9 @@ Impreza | drętwa | legendarna`
     }
     changed();
   }
+  function quizAnswer(idx, qk, v) {
+    quizTake(idx, qk, v);
+  }
   function quizBoard() {
     var p = _S.quiz.pts || {};
     return _S.roster.map((_, i) => [i, p[i] || 0]).sort((a, b) => b[1] - a[1]);
@@ -11237,24 +11732,53 @@ Impreza | drętwa | legendarna`
   function quizPayload() {
     var z = _S.quiz,
       mode = z.mode || _S.cfg.quiz.mode;
+    if (z.phase === "vote" || z.phase === "voted") {
+      var cats = quizCats();
+      return {
+        ph: z.phase,
+        mode,
+        rd: z.rd,
+        qi: z.qi + 1,
+        qn: z.total,
+        vk: quizVKey(),
+        t: Math.round(Math.max(0, z.vt)),
+        run: true,
+        cats: z.cats.map(id => {
+          var c = cats.find(x => x.id === id);
+          return c ? [clamp(c.name, 30), c.ic, quizLeft(c).length] : ["?", "❓", 0];
+        }),
+        vd: Object.entries(z.votes || {}).map(([i, v]) => [+i, v]),
+        vw: z.phase === "voted" ? z.vwin : null,
+        sc: z.score,
+        lb: mode === "solo" ? quizBoard().slice(0, 36) : null
+      };
+    }
     if (z.phase !== "q" && z.phase !== "reveal") return {
       ph: z.phase,
       mode,
       sc: z.score || [0, 0],
-      lb: mode === "solo" && z.phase === "final" ? quizBoard().slice(0, 8) : null
+      lb: mode === "solo" && z.phase === "final" ? quizBoard().slice(0, 12) : null
     };
     var q = quizQ(),
       rv = z.phase === "reveal";
     var base = {
       ph: z.phase,
       mode,
+      ty: q.ty || "mc",
       q: clamp(q.q, 200),
       a: q.a.map(x => clamp(x, 60)),
+      img: q.img ? clamp(q.img, 300) : "",
+      u: q.u ? clamp(q.u, 12) : "",
+      cat: q.cat ? clamp(q.cat, 30) : "",
+      cic: q.cic || "",
       t: Math.round(z.t),
+      tt: _S.cfg.quiz.time * 1000,
       run: !!z.run,
       ok: rv ? q.ok : null,
+      n: rv && q.ty === "num" ? q.n : null,
+      sol: rv && q.ty === "ord" ? q.sol : null,
       qi: z.qi + 1,
-      qn: z.list.length,
+      qn: z.total || z.list.length,
       qk: quizKey()
     };
     if (mode === "solo") return Object.assign(base, {
@@ -11269,6 +11793,7 @@ Impreza | drętwa | legendarna`
     });
     return Object.assign(base, {
       pk: rv ? z.pick : z.pick.map(p => p !== null),
+      tr: rv ? z.tres : null,
       sc: z.score
     });
   }
@@ -11279,7 +11804,7 @@ Impreza | drętwa | legendarna`
         if (z.mode === "solo") {
           if (z.buzz != null) quizJudge(true);
         } else quizReveal();
-      } else if (z.phase === "reveal") quizNext();
+      } else if (z.phase === "reveal" || z.phase === "vote") quizNext();
     },
     p: () => {
       if (_S.quiz.mode === "solo") quizJudge(false);
@@ -15663,7 +16188,7 @@ Impreza | drętwa | legendarna`
     var FMT = {
       kal: ["Jedno hasło w linii.", "rower"],
       ank: ["Jedno pytanie w linii: pytanie, potem odpowiedzi z punktami, oddzielone pionową kreską.", "Co jest zielone? | Trawa 40 | Żaba 25 | Ogórek 15"],
-      quiz: ["Jedno pytanie w linii: pytanie | odpowiedzi. Gwiazdka oznacza dobrą (max 4 odpowiedzi).", "Ile nóg ma pająk? | *8 | 6 | 10 | 12"],
+      quiz: ["Jedno pytanie w linii: pytanie | odpowiedzi, gwiazdka = dobra (max 4). Inne typy: „PF: zdanie | prawda”, „LICZBA: pytanie | 206 | jednostka”, „KOLEJNOŚĆ: polecenie | pierwszy | drugi | trzeci | czwarty” (w dobrej kolejności), „OBRAZEK: 🦁👑 | pytanie | *odp | odp…”.", "Ile nóg ma pająk? | *8 | 6 | 10 | 12"],
       kzn: ["Jedno pytanie w linii, bez początku „Kto z nas najpewniej”.", "zaśnie pierwszy na imprezie"],
       mys: ["Jedna karta w linii: kategoria | lewy koniec | prawy koniec. Same dwa końce = karta otwarta.", "Klub piłkarski | najsłabszy | najlepszy"],
       cu: ["Jeden obrazek w linii: emoji, plik albo link = odpowiedź. Pliki wrzuć do folderu cu/zdjecia/ na stronie gry. Kilka dobrych odpowiedzi oddziel ukośnikiem. Linie z # są pomijane.", "cu/zdjecia/wieza.jpg = Wieża Eiffla"]
@@ -16819,7 +17344,7 @@ Impreza | drętwa | legendarna`
       style: tr ? `--t0:${trCur.at - Date.now()}ms` : ""
     });
     st.append(h("div", {
-      class: "gm" + (o.side ? "" : " noside") + (o.noHud ? " nohud" : "")
+      class: "gm" + (o.side ? "" : " noside") + (o.noHud ? " nohud" : "") + (o.cls ? " " + o.cls : "")
     }, hud, h("div", {
       class: "gm-body"
     }, main, o.side || null)));
@@ -18835,6 +19360,43 @@ Impreza | drętwa | legendarna`
       id: int(g.lg.id, 0)
     }, g.lg.ok ? "ok" : "bad", `${String(g.lg.n)}: ${String(g.lg.g)}${g.lg.dup ? " (już jest)" : ""}`, 1500);
   }
+  // TV: Quiz – głosowanie na kategorię, typy pytań, pasek czasu, podium
+  function tvQuizVote(st, g, solo) {
+    var cats = (Array.isArray(g.cats) ? g.cats : []).slice(0, 3),
+      vw = g.vw == null ? -1 : int(g.vw, -1),
+      voted = g.ph === "voted";
+    var vd = (Array.isArray(g.vd) ? g.vd : []).filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]);
+    var main = tvGame(st, {
+      info: `Runda ${int(g.rd, 1)}`,
+      sub: voted ? "" : "Głosujcie w telefonach",
+      cls: "gq",
+      clock: voted ? null : {get: liveMs, run: true},
+      side: solo ? tvSideTable("Tabela", (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]).map(x => [int(x[0], 0), int(x[1], 0), "", "", false])) : tvTeamPanel(g.sc, null)
+    });
+    main.append(h("div", {class: "qvwrap"},
+      h("div", {class: "qvtitle", text: voted && vw >= 0 && cats[vw] ? `Gramy: ${cats[vw][1]} ${cats[vw][0]}` : "Wybierzcie kategorię!"}),
+      h("div", {class: "qvote"}, cats.map((c, k) => {
+        var who = vd.filter(x => int(x[1], -1) === k);
+        return h("div", {class: "vc" + (voted ? k === vw ? " win" : " lose" : "")},
+          h("div", {class: "ic", text: String(c[1] || "❓")}),
+          h("b", {text: String(c[0] || "")}),
+          h("div", {class: "n", text: `${who.length} ${plural(who.length, "głos", "głosy", "głosów")}`}),
+          h("div", {class: "vv"}, who.slice(0, 10).map(x => avEl(tvAv(int(x[0], 0))))));
+      }))));
+  }
+  function tvQuizPodium(st, lb) {
+    var top = lb.slice(0, 3),
+      order = [1, 0, 2].filter(i => top[i]);
+    st.append(h("div", {class: "kzn qpod", style: "gap:2vh"},
+      h("div", {class: "qvtitle", text: "Quiz wygrywa"}),
+      h("div", {class: "podium"}, order.map(i => {
+        var pi = int(top[i][0], 0);
+        var a = avEl(tvAv(pi));
+        if (i === 0) a.style.animation = "winjump .7s ease-in-out infinite alternate";
+        return h("div", {class: "st p" + (i + 1)}, a, h("b", {style: `color:${pcol(pi)}`, text: tvName(pi)}), h("span", {class: "pts num", text: `${int(top[i][1], 0)} pkt`}), h("div", {class: "blk", text: String(i + 1)}));
+      })),
+      lb.length > 3 ? h("div", {class: "podrest"}, lb.slice(3, 10).map((x, i) => h("span", {}, `${i + 4}. ${tvName(int(x[0], 0))} · ${int(x[1], 0)}`))) : null));
+  }
   function tvQuiz(st) {
     var g = T.g,
       ph = g.ph,
@@ -18843,88 +19405,65 @@ Impreza | drętwa | legendarna`
       st.append(intro("quiz", solo));
       return;
     }
+    if (ph === "vote" || ph === "voted") {
+      tvQuizVote(st, g, solo);
+      return;
+    }
     if (ph === "final") {
       if (solo) {
-        var lb = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && int(x[1], 0) > 0);
-        var w = lb.length ? int(lb[0][0], 0) : -1;
-        st.append(h("div", {
-          class: "kzn",
-          style: "gap:2.4vh"
-        }, w >= 0 ? h("div", {
-          class: "win",
-          style: "display:grid;gap:1vh;justify-items:center"
-        }, h("small", {
-          text: "Quiz wygrywa"
-        }), (() => {
-          var a = avEl(tvAv(w));
-          a.style.cssText = "width:20vh;height:20vh;animation:winjump .7s ease-in-out infinite alternate";
-          return a;
-        })(), h("div", {
-          class: "q",
-          style: `font-size:10vh;color:${pcol(w)}`,
-          text: tvName(w)
-        })) : null, lb.length ? h("div", {
-          class: "rank"
-        }, lb.slice(0, 6).map((x, i) => {
-          var pi = int(x[0], 0);
-          return h("div", {}, h("span", {
-            class: "p",
-            text: String(i + 1)
-          }), avEl(tvAv(pi)), h("b", {
-            style: `color:${pcol(pi)}`,
-            text: tvName(pi)
-          }), h("i", {
-            class: "num",
-            text: String(int(x[1], 0))
-          }));
-        })) : h("div", {
-          class: "q",
-          style: "font-size:7vh",
-          text: "Nikt nie zdobył punktów"
-        })));
+        var lb = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && int(x[1], 0) > 0 && T.ros[int(x[0], -1)]);
+        if (lb.length) tvQuizPodium(st, lb);else st.append(h("div", {class: "kzn"}, h("div", {class: "q", style: "font-size:7vh", text: "Nikt nie zdobył punktów"})));
         return;
       }
-      st.append(h("div", {
-        style: "margin:auto;width:90vw"
-      }, tvTeams(g.sc)));
+      st.append(h("div", {style: "margin:auto;width:90vw"}, tvTeams(g.sc)));
       st.append(teamWinner(g.sc || [0, 0], "Quiz wygrywa"));
       return;
     }
     var rv = ph === "reveal",
-      ok = rv ? int(g.ok, -1) : -1;
+      ok = rv ? int(g.ok, -1) : -1,
+      ty = String(g.ty || "mc");
     var ans = (Array.isArray(g.a) ? g.a : []).slice(0, 4);
     var pk = Array.isArray(g.pk) ? g.pk : [null, null];
     var gn = solo && rv && Array.isArray(g.gn) ? g.gn.filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]) : [];
-    var qa = h("div", {
-      class: "qa"
-    }, ans.map((a, i) => {
-      var tags = rv && !solo ? [0, 1].filter(t => pk[t] === i).map(t => h("span", {
-        style: `--tc:${TC[t]}`,
-        text: T.tm[t][0]
-      })) : [];
-      var who = gn.filter(x => int(x[1], -1) === i);
-      return h("div", {
-        class: rv ? i === ok ? "good" : "dim" : ""
-      }, h("span", {
-        class: "l",
-        text: "ABCD"[i]
-      }), h("span", {
-        text: String(a)
-      }), tags.length ? h("div", {
-        class: "tags"
-      }, tags) : null, who.length ? h("p", {
-        class: "voters"
-      }, who.length > 6 ? h("em", {
-        text: "+" + (who.length - 5)
-      }) : null, who.slice(0, who.length > 6 ? 5 : 6).reverse().map(x => {
-        var pi = int(x[0], 0);
-        return h("span", {
-          class: "vt",
-          title: tvName(pi),
-          "aria-label": tvName(pi)
-        }, avEl(tvAv(pi)));
-      })) : null);
-    }));
+    var body;
+    if (ty === "num") {
+      var u = String(g.u || "");
+      if (!rv) body = h("div", {class: "qnum"}, h("div", {class: "big"}, "?", u ? h("small", {text: u}) : null), h("p", {class: "qhint", text: solo ? "Wpiszcie liczbę w telefonach – wygrywa najbliższa" : "Drużyny wpisują liczbę – bliższa wygrywa"}));else {
+        var n = Number(g.n),
+          pts = solo ? gn.map(x => ({v: Number(x[1]), who: int(x[0], 0), g: int(x[2], 0)})) : [0, 1].filter(t => pk[t] != null && pk[t] !== true).map(t => ({v: Number(pk[t]), team: t}));
+        pts = pts.filter(p => isFinite(p.v));
+        var vals = pts.map(p => p.v).concat([n]),
+          lo = Math.min.apply(null, vals),
+          hi = Math.max.apply(null, vals),
+          pad = (hi - lo) * .12 || Math.max(1, Math.abs(n) * .2),
+          L = lo - pad,
+          R = hi + pad,
+          X = v => ((v - L) / (R - L) * 100).toFixed(2) + "%";
+        var lane = 0;
+        body = h("div", {class: "qnum"},
+          h("div", {class: "big ok"}, String(n).replace(".", ","), u ? h("small", {text: u}) : null),
+          h("div", {class: "qline"}, h("div", {class: "okm", style: `left:${X(n)}`}), (() => {
+            var grp = [];
+            pts.sort((a, b) => a.v - b.v).forEach(p => {
+              var last = grp[grp.length - 1];
+              if (last && last.v === p.v && p.team == null) last.list.push(p);else grp.push({v: p.v, team: p.team, list: [p]});
+            });
+            return grp.slice(0, 12).map(gp => gp.team != null ? h("div", {class: "mk tm", style: `left:${X(gp.v)};--tc:${TC[gp.team]}`}, h("i", {text: T.tm[gp.team][0]}), h("b", {text: String(gp.v).replace(".", ",")})) : h("div", {class: "mk" + (gp.list[0].g > 0 && gp.v === n ? " good" : ""), style: `left:${X(gp.v)};top:${lane++ % 2 ? 74 : 26}%`}, h("div", {class: "avs"}, gp.list.slice(0, 5).map(p => avEl(tvAv(p.who)))), h("b", {text: String(gp.v).replace(".", ",")})));
+          })()));
+      }
+    } else if (ty === "ord") {
+      var sol = Array.isArray(g.sol) ? g.sol.map(x => int(x, -1)) : null;
+      body = rv && sol ? h("div", {class: "qord rv"}, sol.map((ix, k) => h("div", {}, h("span", {class: "l", text: String(k + 1)}), h("span", {text: String(ans[ix] || "")})))) : h("div", {class: "qord"}, ans.map((a, i) => h("div", {}, h("span", {class: "l", text: "ABCD"[i]}), h("span", {text: String(a)}))));
+    } else {
+      body = h("div", {class: "qa" + (ty === "pf" ? " pf" : "")}, ans.map((a, i) => {
+        var tags = rv && !solo ? [0, 1].filter(t => pk[t] === i).map(t => h("span", {style: `--tc:${TC[t]}`, text: T.tm[t][0]})) : [];
+        var who = gn.filter(x => int(x[1], -1) === i);
+        return h("div", {class: rv ? i === ok ? "good" : "dim" : ""}, h("span", {class: "l", text: "ABCD"[i]}), h("span", {text: String(a)}), tags.length ? h("div", {class: "tags"}, tags) : null, who.length ? h("p", {class: "voters"}, who.length > 6 ? h("em", {text: "+" + (who.length - 5)}) : null, who.slice(0, who.length > 6 ? 5 : 6).reverse().map(x => {
+          var pi = int(x[0], 0);
+          return h("span", {class: "vt", title: tvName(pi), "aria-label": tvName(pi)}, avEl(tvAv(pi)));
+        })) : null);
+      }));
+    }
     var foot;
     if (solo) {
       var _lb = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]);
@@ -18939,42 +19478,43 @@ Impreza | drętwa | legendarna`
       }));
     }
     var winI = int(g.win, -1),
-      nAns = (g.an || []).length;
+      nAns = (g.an || []).length,
+      tr = Array.isArray(g.tr) ? g.tr : null;
+    var stTxt = !rv ? null : solo ? winI >= 0 ? `✓ ${tvName(winI)} +${int(g.gain, 0)}` : "Nikt nie trafił" : tr ? tr[0] && tr[1] ? "✓ Obie drużyny" : tr[0] || tr[1] ? `✓ ${T.tm[tr[0] ? 0 : 1][0]}` : "Nikt nie trafił" : "✓ Dobra odpowiedź";
     var main = tvGame(st, {
       info: `Pytanie ${int(g.qi, 1)} / ${int(g.qn, 1)}`,
-      sub: solo ? "Każdy na siebie" + (T.np && !rv ? ` · odpowiedzi ${nAns}/${T.np}` : "") : "Drużynowo",
-      clock: rv ? null : {
-        get: liveMs,
-        run: !!g.run
-      },
-      status: rv ? solo && winI >= 0 ? `✓ ${tvName(winI)} +${int(g.gain, 0)}` : "✓ Dobra odpowiedź" : null,
+      sub: g.cat ? `${g.cic ? g.cic + " " : ""}${g.cat}` : "",
+      cls: "gq",
+      clock: rv ? null : {get: liveMs, run: !!g.run},
+      status: stTxt,
       statusCls: "ok",
       side: solo ? foot : tvTeamPanel(g.sc, null)
     });
-    main.append(h("div", {
-      class: "quiz"
-    }, h("div", {
-      class: "question",
-      text: String(g.q || "")
-    }), qa, !solo && !rv ? h("div", {
-      class: "answered"
-    }, [0, 1].map(t => h("span", {
-      class: pk[t] ? "yes" : "",
-      style: `--tc:${TC[t]}`,
-      text: `${T.tm[t][0]}: ${pk[t] ? "mamy odpowiedź" : "myśli…"}`
-    }))) : null));
+    var img = String(g.img || ""),
+      pic = !img ? null : cuIsImg(img) ? h("div", {class: "qimg"}, h("img", {src: img, alt: ""})) : h("div", {class: "qimg em", text: img});
+    var bar = null;
+    if (!rv) {
+      var fill = h("i"),
+        tt = Math.max(1, Number(g.tt) || 20000);
+      bar = h("div", {class: "qbar"}, fill);
+      var paint = ms => {
+        fill.style.transform = `scaleX(${Math.max(0, Math.min(1, ms / tt)).toFixed(4)})`;
+        fill.className = ms < 5000 ? "low" : "";
+        return "";
+      };
+      paint(liveMs());
+      tvLive.push({el: h("span"), box: null, get: liveMs, fmt: paint});
+    }
+    main.append(h("div", {class: "quiz qz2 qt-" + ty + (rv ? " rv" : "")},
+      ty === "pf" || ty === "num" || ty === "ord" ? h("div", {class: "qtype", text: QZ_TYPES[ty]}) : null,
+      pic,
+      h("div", {class: "question", text: String(g.q || "")}),
+      body,
+      !solo && !rv ? h("div", {class: "answered"}, [0, 1].map(t => h("span", {class: pk[t] ? "yes" : "", style: `--tc:${TC[t]}`, text: `${T.tm[t][0]}: ${pk[t] ? "mamy odpowiedź" : "myśli…"}`}))) : null,
+      bar));
     var bz = int(g.buzz, -1);
     if (solo && ph === "q" && bz >= 0 && T.ros[bz]) {
-      st.append(h("div", {
-        class: "overlay soft"
-      }, h("div", {
-        class: "win"
-      }, h("small", {
-        text: "Odpowiada"
-      }), avEl(tvAv(bz)), h("b", {
-        style: `color:${pcol(bz)}`,
-        text: tvName(bz)
-      }))));
+      st.append(h("div", {class: "overlay soft"}, h("div", {class: "win"}, h("small", {text: "Odpowiada"}), avEl(tvAv(bz)), h("b", {style: `color:${pcol(bz)}`, text: tvName(bz)}))));
     }
     if (solo && g.f) {
       var fi = int(g.f.i, -1);
@@ -20756,6 +21296,7 @@ Impreza | drętwa | legendarna`
   }), h("span", {
     text: "📺 " + sub
   }));
+  var pOrd = {};
   function phoneQuiz(root, g, me) {
     var ph = g.ph,
       solo = g.mode === "solo";
@@ -20768,86 +21309,131 @@ Impreza | drętwa | legendarna`
       }
       return phoneWait(root, "Koniec quizu!", "Wyniki na telewizorze.");
     }
+    if (ph === "vote" || ph === "voted") {
+      var vk = String(g.vk || ""),
+        cats = (Array.isArray(g.cats) ? g.cats : []).slice(0, 3),
+        mineV = pChosen[vk] != null ? pChosen[vk] : ((g.vd || []).find(x => Array.isArray(x) && int(x[0], -1) === me) || [])[1];
+      var vcard = h("div", {class: "pcard"}, h("div", {class: "row", style: "justify-content:space-between"}, h("div", {class: "eyebrow", text: `Runda ${int(g.rd, 1)} · wybór kategorii`}), ph === "vote" ? phoneTimer(g) : null));
+      if (ph === "voted") {
+        var w = int(g.vw, -1);
+        vcard.append(h("div", {class: "pbig", text: w >= 0 && cats[w] ? `Gramy: ${cats[w][1]} ${cats[w][0]}` : "Losujemy kategorię…"}), h("div", {class: "pstatus", text: "📺 Za chwilę pierwsze pytanie"}));
+      } else if (mineV != null && cats[mineV]) vcard.append(sentBox(`Głos: ${cats[mineV][1]} ${cats[mineV][0]}`, "czekamy na głosy innych"));else vcard.append(h("div", {class: "pbig", text: "Na co gramy?"}), h("div", {class: "pvote"}, cats.map((c, k) => h("button", {type: "button", disabled: me < 0, onclick: () => {
+        pChosen[vk] = k;
+        phoneDo("qv", vk, k);
+        renderPhone(true);
+      }}, h("span", {class: "ic", text: String(c[1] || "❓")}), h("span", {}, h("b", {text: String(c[0] || "")}), h("small", {text: `${int(c[2], 0)} ${plural(int(c[2], 0), "pytanie", "pytania", "pytań")} w puli`}))))));
+      root.append(vcard);
+      return;
+    }
     var qk = String(g.qk || ""),
-      chosen = pChosen[qk];
-    var card = h("div", {
-      class: "pcard"
-    }, h("div", {
-      class: "row",
-      style: "justify-content:space-between"
-    }, h("div", {
-      class: "eyebrow",
-      text: `Pytanie ${int(g.qi, 1)}/${int(g.qn, 1)}`
-    }), ph === "q" ? phoneTimer(g) : null), h("div", {
-      class: "pbig",
-      text: String(g.q || "")
-    }));
+      chosen = pChosen[qk],
+      ty = String(g.ty || "mc");
+    var img = String(g.img || "");
+    var card = h("div", {class: "pcard"}, h("div", {class: "row", style: "justify-content:space-between"}, h("div", {class: "eyebrow", text: `Pytanie ${int(g.qi, 1)}/${int(g.qn, 1)}` + ({pf: " · prawda/fałsz", num: " · liczba", ord: " · kolejność", img: " · obrazek"}[ty] || "")}), ph === "q" ? phoneTimer(g) : null),
+      img ? cuIsImg(img) ? h("div", {class: "pimg"}, h("img", {src: img, alt: ""})) : h("div", {class: "pimg", text: img}) : null,
+      h("div", {class: "pbig", text: String(g.q || "")}));
+    var ans = Array.isArray(g.a) ? g.a : [];
+    var showMine = v => ty === "num" ? String(v).replace(".", ",") + (g.u ? " " + g.u : "") : ty === "ord" ? (Array.isArray(v) ? v.map(i => ans[int(i, 0)]).join(" → ") : "") : ans[v] != null ? `${"ABCD"[v]}. ${ans[v]}` : "";
     if (ph === "reveal") {
       var ok = int(g.ok, -1);
-      var st = ["", ""];
+      var st = ["", ""],
+        myV = chosen;
       if (solo) {
         var mine = (Array.isArray(g.gn) ? g.gn : []).find(x => Array.isArray(x) && int(x[0], -1) === me);
-        st = mine ? int(mine[2], 0) > 0 ? ["ok", `Dobrze! +${int(mine[2], 0)} pkt`] : ["bad", "Pudło"] : ["", "Bez odpowiedzi w tym pytaniu"];
+        if (mine) myV = mine[1];
+        st = mine ? int(mine[2], 0) > 0 ? ["ok", `Dobrze! +${int(mine[2], 0)} pkt`] : ["bad", ty === "num" || ty === "ord" ? "Tym razem bez punktów" : "Pudło"] : ["", "Bez odpowiedzi w tym pytaniu"];
         if (int(g.win, -1) === me && !mine) st = ["ok", `Dobrze! +${int(g.gain, 0)} pkt`];
       } else {
         var t = myTeam(me),
-          pk = Array.isArray(g.pk) ? g.pk[t] : null;
-        st = t < 0 ? ["", ""] : pk === ok ? ["ok", "Twoja drużyna trafiła!"] : ["bad", "Twoja drużyna nie trafiła"];
+          tr = Array.isArray(g.tr) ? g.tr : null,
+          hit = t >= 0 && (tr ? !!tr[t] : Array.isArray(g.pk) && g.pk[t] === ok);
+        if (t >= 0 && Array.isArray(g.pk)) myV = g.pk[t];
+        st = t < 0 ? ["", ""] : hit ? ["ok", "Twoja drużyna trafiła!"] : ["bad", "Twoja drużyna nie trafiła"];
       }
-      card.append(phoneAnswers(g, null, ok, chosen), h("div", {
-        class: "pstatus " + st[0],
-        text: st[1]
-      }));
-    } else {
-      var can = true,
-        msg = "",
-        sent = null;
-      if (me < 0) {
-        can = false;
-        msg = "Nie widzę cię w ekipie – sprawdź imię u prowadzącego.";
-      } else if (solo) {
-        var locked = (g.lock || []).includes(me),
-          answered = (g.an || []).includes(me) || chosen != null;
-        if (answered) {
-          can = false;
-          sent = "Spójrz na telewizor – poczekaj na odpowiedzi innych";
-        } else if (locked) {
-          can = false;
-          msg = "W tym pytaniu już odpadłeś";
-        } else if (!g.run) {
-          can = false;
-          msg = "Czekaj, aż prowadzący włączy czas…";
-        }
-      } else {
-        var _t3 = myTeam(me),
-          done = Array.isArray(g.pk) && g.pk[_t3];
-        if (_t3 < 0) {
-          can = false;
-          msg = "Nie jesteś w żadnej drużynie.";
-        } else if (chosen != null || done) {
-          can = false;
-          sent = "Spójrz na telewizor – poczekaj na odpowiedź drugiej drużyny";
-        }
-      }
-      if (sent) {
-        var ans = Array.isArray(g.a) ? g.a : [],
-          mineTxt = chosen != null && ans[chosen] != null ? `${"ABCD"[chosen]}. ${ans[chosen]}` : solo ? "wysłana" : "Twoja drużyna już odpowiedziała";
-        card.append(h("div", {
-          class: "pwaitans"
-        }, h("div", {
-          class: "tvhint",
-          text: "📺 " + sent
-        }), h("small", {
-          text: chosen != null ? solo ? "Twoja odpowiedź to:" : "Wasza odpowiedź to:" : "Odpowiedź"
-        }), h("b", {
-          text: mineTxt
-        })));
-      } else card.append(phoneAnswers(g, can ? qk : null, -1, chosen), msg ? h("div", {
-        class: "pstatus",
-        text: msg
-      }) : "");
+      if (ty === "num") card.append(h("div", {class: "pnumok"}, h("small", {text: "Dobra odpowiedź"}), h("b", {text: String(g.n).replace(".", ",") + (g.u ? " " + g.u : "")})), myV != null ? h("p", {class: "hint", text: "Twoja odpowiedź: " + showMine(myV)}) : "");
+      else if (ty === "ord") {
+        var sol = Array.isArray(g.sol) ? g.sol : [];
+        card.append(h("div", {class: "pord"}, sol.map((ix, k) => h("button", {type: "button", disabled: true, class: "on" + (Array.isArray(myV) && int(myV[k], -1) === int(ix, -2) ? " good" : "")}, h("span", {class: "l", text: String(k + 1)}), h("span", {text: String(ans[int(ix, 0)] || "")})))));
+      } else card.append(ty === "pf" ? phonePf(g, null, ok, myV) : phoneAnswers(g, null, ok, myV));
+      card.append(h("div", {class: "pstatus " + st[0], text: st[1]}));
+      root.append(card);
+      return;
     }
+    var can = true,
+      msg = "",
+      sent = null;
+    if (me < 0) {
+      can = false;
+      msg = "Nie widzę cię w ekipie – sprawdź imię.";
+    } else if (solo) {
+      var locked = (g.lock || []).includes(me),
+        answered = (g.an || []).includes(me) || chosen != null;
+      if (answered) {
+        can = false;
+        sent = "Spójrz na telewizor – poczekaj na odpowiedzi innych";
+      } else if (locked) {
+        can = false;
+        msg = "W tym pytaniu już odpadłeś";
+      } else if (!g.run) {
+        can = false;
+        msg = "Za chwilę start…";
+      }
+    } else {
+      var _t3 = myTeam(me),
+        done = Array.isArray(g.pk) && g.pk[_t3];
+      if (_t3 < 0) {
+        can = false;
+        msg = "Nie jesteś w żadnej drużynie.";
+      } else if (chosen != null || done) {
+        can = false;
+        sent = "Spójrz na telewizor – poczekaj na odpowiedź drugiej drużyny";
+      }
+    }
+    if (sent) {
+      card.append(h("div", {class: "pwaitans"}, h("div", {class: "tvhint", text: "📺 " + sent}), h("small", {text: chosen != null ? solo ? "Twoja odpowiedź to:" : "Wasza odpowiedź to:" : "Odpowiedź"}), h("b", {text: chosen != null ? showMine(chosen) : solo ? "wysłana" : "Twoja drużyna już odpowiedziała"})));
+    } else if (ty === "num") {
+      var inp = h("input", {type: "text", inputmode: "decimal", autocomplete: "off", placeholder: g.u ? "liczba (" + g.u + ")" : "wpisz liczbę", disabled: !can, "aria-label": "Twoja liczba"});
+      var send = () => {
+        var v = Number(String(inp.value).replace(/\s/g, "").replace(",", "."));
+        if (!can || String(inp.value).trim() === "" || !isFinite(v)) {
+          inp.focus();
+          return;
+        }
+        pChosen[qk] = v;
+        phoneDo("ans", qk, v);
+        renderPhone(true);
+      };
+      inp.onkeydown = e => {
+        if (e.key === "Enter") send();
+      };
+      card.append(h("div", {class: "pnum"}, inp, h("button", {class: "btn primary big", type: "button", disabled: !can, text: "Wyślij", onclick: send})), msg ? h("div", {class: "pstatus", text: msg}) : "");
+    } else if (ty === "ord") {
+      var sel = pOrd[qk] = pOrd[qk] || [];
+      var full = sel.length === ans.length;
+      card.append(h("p", {class: "hint", text: "Stukaj po kolei – od pierwszego do ostatniego."}), h("div", {class: "pord"}, ans.map((a, i) => {
+        var k = sel.indexOf(i);
+        return h("button", {type: "button", disabled: !can, class: k >= 0 ? "on" : "", onclick: () => {
+          if (k >= 0) sel.splice(k);else sel.push(i);
+          renderPhone(true);
+        }}, h("span", {class: "l", text: k >= 0 ? String(k + 1) : "·"}), h("span", {text: String(a)}));
+      })), h("div", {class: "row"}, h("button", {class: "btn", type: "button", disabled: !can || !sel.length, text: "Wyczyść", onclick: () => {
+        sel.length = 0;
+        renderPhone(true);
+      }}), h("button", {class: "btn primary big", type: "button", style: "flex:1", disabled: !can || !full, text: full ? "Wyślij kolejność" : `Wybrano ${sel.length}/${ans.length}`, onclick: () => {
+        pChosen[qk] = sel.slice();
+        phoneDo("ans", qk, sel.slice());
+        renderPhone(true);
+      }})), msg ? h("div", {class: "pstatus", text: msg}) : "");
+    } else card.append(ty === "pf" ? phonePf(g, can ? qk : null, -1, chosen) : phoneAnswers(g, can ? qk : null, -1, chosen), msg ? h("div", {class: "pstatus", text: msg}) : "");
     root.append(card);
+  }
+  function phonePf(g, qk, ok, chosen) {
+    return h("div", {class: "ppf"}, ["Prawda", "Fałsz"].map((a, i) => h("button", {type: "button", disabled: !qk, class: (i ? "f" : "t") + (ok >= 0 ? i === ok ? " good" : " dim" : ""), "aria-pressed": chosen === i ? "true" : "false", onclick: () => {
+      if (!qk) return;
+      pChosen[qk] = i;
+      phoneDo("ans", qk, i);
+      renderPhone(true);
+    }}, h("span", {text: i ? "✗" : "✓"}), h("b", {text: a}))));
   }
   function phoneKzn(root, g, me) {
     var ph = g.ph,
