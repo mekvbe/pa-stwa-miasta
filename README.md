@@ -55,14 +55,11 @@ W repo otwórz **Settings → Pages**. W polu **Source** wybierz **Deploy from a
 Po minucie lub dwóch gra będzie dostępna pod adresem `https://<login>.github.io/<nazwa-repo>/`.
 
 ## Chromecast
-Na ekranie startowym jest przycisk **Wyślij ekran TV na Chromecast**.
-- Działa w Chrome na komputerze i na telefonie z Androidem. Urządzenie i telewizor muszą być w tej samej sieci Wi-Fi.
-- iPhone nie potrafi wysłać strony na Chromecast. Zamiast tego otwórz link w przeglądarce telewizora albo wyślij go z komputera.
-- Lepsza wersja (opcjonalnie): ekran gry działa wtedy na samym Chromecaście, a nie jest przesyłany z komputera, więc nie miga i komputer można zamknąć.
-  1. Zarejestruj się na https://cast.google.com/publish (jednorazowa opłata 5 USD).
-  2. Wybierz **Add new application** → **Custom Receiver**. Jako adres podaj `https://mekvbe.github.io/?cast=1#tv`.
-  3. Kliknij **Publish**.
-  4. Wpisz otrzymany identyfikator aplikacji do pola `castAppId` w pliku `firebase-config.js`.
+W Chrome na komputerze otwórz https://www.wielkimixgier.pl/ i wybierz **Połącz z TV**. Wybierz urządzenie w tej samej sieci. Zeskanuj telefonem kod QR z telewizora. Przycisk **Zakończ Cast** kończy sesję odbiornika.
+
+Odbiornik Google Cast `14F39425` otwiera `https://www.wielkimixgier.pl/?cast=1` i sam uruchamia widok TV. Kod pokoju generuje odbiornik, który pobiera stan gry z Firebase. Do czasu publikacji w konsoli Cast działają tylko zarejestrowane urządzenia testowe.
+
+Przy ręcznym przesyłaniu karty lub AirPlay wybierz **Ekran TV**, a potem **Przesyłam przez Google Cast / AirPlay**.
 
 ## Limity darmowego planu Firebase
 - Jednocześnie może być połączonych do 100 urządzeń.

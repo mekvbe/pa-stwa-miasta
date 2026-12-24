@@ -294,6 +294,7 @@ code.fmt{background:var(--ink);border:1px solid var(--line);border-radius:6px;pa
 .tvwait{margin:auto;text-align:center;display:grid;grid-gap:18px;gap:18px;max-width:80vw}
 .tvwait .logo{font-size:13vh}
 .tvwait p{font-size:2.6vh;color:var(--muted);margin:0}
+.castrecv .tvback,.castrecv .tvstartbtn{display:none}
 .tvstartbtn{justify-self:center;background:var(--amber);color:#1a1206;border:0;border-radius:14px;padding:2.2vh 4vh;font-size:3vh;font-weight:800}
 .tvstartbtn.alt{background:transparent;color:var(--amber);border:2px solid var(--amber);font-size:2.4vh;padding:1.6vh 3vh}
 .tvcasthint{justify-self:center;max-width:60ch;text-align:center;opacity:.7;font-size:1.8vh}
@@ -2103,7 +2104,7 @@ body[data-bg]:has(.game-lobby)::after{filter:brightness(.63) saturate(.83)}
 body[data-bg=fam]:has(.game-lobby)::after{filter:brightness(.46) saturate(.78)}
 .game-lobby{margin:auto;max-width:460px;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
 .game-lobby header{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
-.game-lobby header h2{margin:0;text-wrap:balance;font-size:clamp(22px,6.6vw,32px);line-height:1.05}
+.game-lobby header h2,.setup-nav h2{font-family:var(--body);font-weight:700;margin:0;text-wrap:balance;font-size:clamp(22px,6.6vw,32px);line-height:1.05}
 .game-lobby .iconbtn{background:#071922b3;border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px}
 .game-lobby>*{flex:none}
 .game-lobby .info-art{position:relative;cursor:default;--cw:clamp(72px,min(33vw,20dvh),154px);transform:rotate(-5deg);margin:auto 0;box-shadow:0 12px 25px #0005,inset 0 0 0 1px #ffffff42}
@@ -2138,10 +2139,10 @@ body[data-bg=fam]:has(.game-lobby)::after{filter:brightness(.46) saturate(.78)}
 /* Game settings */
 body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 .game-setup{max-width:480px;gap:10px;padding-bottom:env(safe-area-inset-bottom,0px)}
-.setup-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:6px}
-.setup-nav h2{margin:0;font:900 clamp(22px,6.6vw,32px)/1.05 var(--display);text-wrap:balance}
+.setup-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;gap:0}
+.game-setup .stepper output,.setup-help h2,.setup-help h3{font-family:var(--body)}
 .setup-nav .iconbtn{background:#101622bf;border:1px solid #ffffff24;border-radius:50%}
-.setup-nav .setup-i{font:bold 23px Georgia,serif}
+.setup-nav .setup-i{font:bold 23px var(--body)}
 .game-setup .s-body{display:flex;flex-direction:column;gap:0;overscroll-behavior:contain}
 .setup-panel{flex:none;background:#0e1424ee;border:1px solid #ffffff12;border-radius:21px;padding:4px 14px;min-width:0}
 .game-setup .sgroup{gap:0;grid-template-columns:minmax(0,1fr)}
@@ -2176,10 +2177,10 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 <script src="touch-feedback.js"></script>
 <script src="firebase/firebase-app.js"></script>
 <script src="firebase/firebase-database.js"></script>
-<script src="firebase-config.js?v=2.0.1"></script>
+<script src="firebase-config.js?v=2.0.2"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="net-firebase.js?v=2.0.2"></script>
-<script src="cast.js"></script>
+<script src="cast.js?v=3"></script>
 <script src="qr.js"></script>
 <script src="mx/kategorie.js"></script>
 <script src="pm/pm-silnik.js"></script>
@@ -2360,8 +2361,8 @@ body[data-bg]::after{z-index:-2}
       <button class="choice" id="goTv"><b>Ekran TV</b></button>
       <button class="choice" id="goJoin"><b>Dołącz do gry</b></button>
     </div>
-    <button class="castbtn" id="goCast" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" fill="currentColor"/></svg><b>Wyślij ekran TV na Chromecast</b></button>
-    <div id="castMsg" class="castmsg" hidden></div>
+    <button class="castbtn" id="goCast" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3a3 3 0 0 0-3-3zm0-4v2a5 5 0 0 1 5 5h2a7 7 0 0 0-7-7zm0-4v2a9 9 0 0 1 9 9h2A11 11 0 0 0 1 10zm20-7H3a2 2 0 0 0-2 2v3h2V5h18v14h-7v2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" fill="currentColor"/></svg><b>Połącz z TV</b></button>
+    <div id="castMsg" role="status" class="castmsg" hidden></div>
     <div class="howto">
       <div id="netWarn" class="netwarn" hidden></div>
     </div>
@@ -18169,7 +18170,8 @@ Impreza | drętwa | legendarna`
     tvNet = "connecting";
   function initTv() {
     localChannel(TVCODE);
-    renderTvWait();
+    if (window.WMG_CAST_RECEIVER) enableScreen(false);
+    else renderTvWait();
     if (bc) {
       bc.onmessage = e => accept(e.data);
       var hello = () => {
@@ -18546,7 +18548,7 @@ Impreza | drętwa | legendarna`
     for (var k in music) {
       _loop6(k);
     }
-    if (!lite) try {
+    if (!lite && !window.WMG_CAST_RECEIVER) try {
       var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
       if (p && p.catch) p.catch(() => {});
     } catch (e) {}
