@@ -1,9 +1,22 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wyzwanie bez instrukcji</title><style>
+*{touch-action:manipulation}
 .minifield{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:5px;margin:12px auto;touch-action:manipulation}.minifield>*{display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:#fffdf1;color:#15473e;font-weight:800}.minifield>span.sel{background:#0b725c;color:white}.phone .minifield>*{padding:0;margin:0;font-size:21px;background-color:#e3ebe2}.phone .minifield>.sel{background:#106251;color:white}#miniTV .minifield{width:calc(var(--cols)*9cqw);font-size:4cqw;gap:.55cqw}#miniTV .minifield>*{border-radius:1.3cqw}.phone .minifield button:hover{transform:none}
 
 #miniTV .memory{width:30cqw;font-size:3.4cqw}.memory .missing{background:#ffcf53;color:#54360a}.memory .wrong{background:#be203a;color:white}.memory>*{min-width:0}.memory button{touch-action:manipulation}
 
-dialog{background:#152934;color:white;border:1px solid #58737b;border-radius:22px;width:min(94vw,630px);padding:22px}dialog::backdrop{background:#030e19b8}#trainList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#trainList button{text-align:left;background:#25414d}#trainList small{display:block;color:#a6e6ce;margin-top:5px}.rail{height:20px;position:relative;background:#b9c9c3;border-radius:20px;margin:36px 6%}.rail i{position:absolute;background:#118153;height:100%;border-radius:8px}.rail b{position:absolute;width:6px;top:-35%;height:170%;transform:translateX(-50%);background:#d21b36;border-radius:9px}#miniTV .rail{width:53cqw;margin:6cqw auto;height:3cqw}.maze{display:grid;grid-template-columns:repeat(5,1fr);margin:10px auto;width:90%;gap:3px}.maze span{display:grid;place-items:center;aspect-ratio:1;background:#e1eee7;border-radius:5px;font-size:21px}.maze span.wall{background:#175548}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#miniTV .maze{width:30cqw}#miniTV .maze span{font-size:3.4cqw}#miniTV .extra{width:calc(var(--cols)*7.4cqw);font-size:3.1cqw}.word{font-weight:900;font-size:1.28em;padding:12px;white-space:nowrap}.phone .extra button{touch-action:manipulation}.phone .extra{font-size:20px}.phone .extra button:hover{transform:none}.phone .extra button{font-size:23px}
+dialog{background:#152934;color:white;border:1px solid #58737b;border-radius:22px;width:min(94vw,630px);padding:22px}dialog::backdrop{background:#030e19b8}#trainList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#trainList button{text-align:left;background:#25414d}#trainList small{display:block;color:#a6e6ce;margin-top:5px}.rail{height:20px;position:relative;background:#b9c9c3;border-radius:20px;margin:36px 6%}.rail i{position:absolute;background:#118153;height:100%;border-radius:8px}.rail b{position:absolute;width:6px;top:-35%;height:170%;transform:translateX(-50%);background:#d21b36;border-radius:9px}#miniTV .rail{width:53cqw;margin:6cqw auto;height:3cqw}.maze{display:grid;grid-template-columns:repeat(5,1fr);margin:10px auto;width:90%;gap:3px}.maze span{display:grid;place-items:center;aspect-ratio:1;background:#e1eee7;border-radius:5px;font-size:21px}.maze span.wall{background:#175548}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:290px;margin:12px auto 0}
+.pad button{padding:0;margin:0;height:clamp(48px,9vh,64px);font-size:22px;line-height:1;background:#195d54;border:1px solid #478479;color:#f3fff9;user-select:none;-webkit-user-select:none}
+.pad button:before{content:"";display:inline-block;width:18px;height:15px;background:currentColor;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.pad button:first-child{grid-column:2}
+.pad button:nth-child(2):before{transform:rotate(-90deg)}
+.pad button:nth-child(3):before{transform:rotate(180deg)}
+.pad button:nth-child(4):before{transform:rotate(90deg)}
+.pad button:nth-child(2){grid-column:1}
+.pad button:active{background:#318575}
+#miniPhone:has(.pad) h2{margin:8px 0}
+#miniPhone:has(.pad) .maze{max-width:clamp(155px,calc(100dvh - 230px),330px)}
+#miniTV .maze{width:30cqw}#miniTV .maze span{font-size:3.4cqw}#miniTV .extra{width:calc(var(--cols)*7.4cqw);font-size:3.1cqw}.word{font-weight:900;font-size:1.28em;padding:12px;white-space:nowrap}.phone .extra button{touch-action:manipulation}.phone .extra{font-size:20px}.phone .extra button:hover{transform:none}.phone .extra button{font-size:23px}
 body{background:#0e1322;color:#edf1ff;font:16px system-ui;margin:0 auto;text-align:center;max-width:380px;padding:8px}button{background:#222a43;border:1px solid #364363;border-radius:12px;padding:14px;color:inherit;font:inherit;font-weight:700;width:100%;margin-bottom:6px;cursor:pointer}button:disabled{opacity:.5}.red{background:#ffb547;color:#140e12}.phone .minifield>*{background:#222a43;color:white}.phone .minifield .sel{background:#16ac7c}.phone .memory .wrong{background:#db2646}.phone .memory .missing{background:#ffb547;color:#141421}.maze span{background:#303652}.maze span.wall{background:#050915}.phone h2{margin:12px 0}.phone small{color:#ffb547}
 .training{max-width:440px;padding:0 16px 16px;background:radial-gradient(ellipse at 50% 0,#173634,transparent 58%),#0c1421}
 .training #miniPhone{max-width:380px;margin:auto}
@@ -21,7 +34,11 @@ body{background:#0e1322;color:#edf1ff;font:16px system-ui;margin:0 auto;text-ali
 .training .brief button{margin:0}
 .training .brief button:last-child{border:0;background:none;color:#ccd8e3}
 @media(max-height:640px){.training-grid{gap:7px}.training-grid button{font-size:14px;gap:3px}.catalog h2{margin:10px 0}.training svg{width:42px}}
-</style><body class=phone><div id=miniTV hidden></div><div id=miniPhone></div><script>
+</style><body class=phone><div id=miniTV hidden></div><div id=miniPhone></div><script src="../touch-feedback.js"></script><script>
+document.addEventListener("dblclick",function(e){
+  if(e.cancelable && !e.target.closest("input,textarea,select,[contenteditable]")) e.preventDefault();
+},{capture:true,passive:false});
+
 const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),ids=seq(8),join=a=>a.join(''),names=['Gracz'],face=()=>'',tag=x=>x,h=x=>'<h2>'+x+'</h2>',p=x=>'<p>'+x+'</p>',btn=(label,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'
 let shown=false,runClock,card
 const D=()=>card,stopAuto=()=>{},render=()=>{}
@@ -71,10 +88,29 @@ function nextTask(m){
  }
 }
 function needle(m,t){return 100-Math.abs(100-((t-m.origin)/[12,10,9][m.n])%200)}
+function miniFeedback(kind){
+ if(live && !live.bot && window.gameTouch) window.gameTouch.pulse(kind)
+}
 function extraGood(m){
  if(++m.n===goals[m.game-5])return endMini(true)
- nextTask(m);drawExtra(m)
+ miniFeedback("confirm");nextTask(m);drawExtra(m)
 }
+const arrows=[
+ ['ArrowUp',-5,'W górę'], ['ArrowLeft',-1,'W lewo'],
+ ['ArrowDown',5,'W dół'], ['ArrowRight',1,'W prawo']
+]
+function directionPad(){
+ return '<div class="pad" role="group" aria-label="Kierunek">'+arrows.map(([key,step,name])=>
+  '<button type="button" aria-label="'+name+'" aria-keyshortcuts="'+key+'" onclick="extraTap('+step+')"></button>'
+ ).join('')+'</div>'
+}
+document.addEventListener('keydown',e=>{
+ if(!live||live.game!==9||live.bot||e.altKey||e.ctrlKey||e.metaKey)return
+ const arrow=arrows.find(a=>a[0]===e.key)
+ if(!arrow)return
+ e.preventDefault()
+ if(!e.repeat){extraTap(arrow[1]);miniFeedback("tap")}
+})
 function extraTap(i,bot=false){
  const m=live,now=Date.now()
  if(!m||m.game<5||m.bot!==bot||now>=m.deadline||now<m.lock)return
@@ -107,6 +143,7 @@ function extraTap(i,bot=false){
  else m.err=true
  if(m.pos===24)return extraGood(m)
  }
+ if(m.err)miniFeedback("miss")
  drawExtra(m)
 }
 function extraTick(m,now){
@@ -137,11 +174,11 @@ function drawExtra(m){
  if(g===6)return '<div class="word">'+seq(m.word.length).map(j=>m.layout[m.open[j]]||'＿').join(' ')+'</div>'+grid(4,m.layout.map((x,i)=>cell(m.open.includes(i)?'·':x,i,m.open.includes(i)?'sel':'')))+(locked?'':'<div class=row>'+cell('Cofnij',-1)+cell('Wyczyść',-2)+'</div>')
  if(g===7)return h('Suma '+m.sum)+grid(3,m.layout.map((x,i)=>cell(x,i,m.open.includes(i)?'sel':'')))
  if(g===8)return grid(4,m.layout.map((x,i)=>cell(x,i)))
- return '<div class="maze">'+join(m.layout.map((x,i)=>'<span class="'+(x?'wall':'')+'">'+(i===m.pos?'🛷':i===24?'🏠':'')+'</span>'))+'</div>'+(locked?'':'<div class="pad">'+[[-5,'▲'],[-1,'◀'],[1,'▶'],[5,'▼']].map(([i,x])=>cell(x,i)).join('')+'</div>')
+ return '<div class="maze">'+join(m.layout.map((x,i)=>'<span class="'+(x?'wall':'')+'">'+(i===m.pos?'🛷':i===24?'🏠':'')+'</span>'))+'</div>'+(locked?'':directionPad())
  }
  let status=m.err?['Poza polem!','Spróbuj inaczej','Zła suma','To nie ten symbol','Tu jest zaspa'][g-5]:['Trafienia '+m.n+' / 3','Ułóż świąteczne słowo','Pary '+m.n+' / 4','Znalezione '+m.n+' / 5','Dotrzyj do domu'][g-5]
  $('miniTV').innerHTML=p(face(d.a,'4cqw')+' '+names[d.a]+' • '+d.title)+body(true)+tag(status+' • <span id=tvSecs>'+sec+' s</span>'+(m.bot?' • demo':''))
- $('miniPhone').innerHTML='<h2>'+status+'</h2><b id=phSecs>'+sec+' s</b>'+p(d.q)+body(false)
+ $('miniPhone').innerHTML='<h2>'+status+'</h2><b id=phSecs>'+sec+' s</b>'+(g===9?'':p(d.q))+body(false)
 }
 let live=null
 function flip(b,i){return b.map((x,j)=>Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1?1-x:x)}
@@ -167,6 +204,7 @@ function memoCheck(){
  let m=live
  if(!m||m.game!==4||m.phase!=='pick')return
  m.correct=m.selected.length===m.total&&m.selected.every(i=>m.pattern.includes(i))
+ miniFeedback(m.correct?"confirm":"miss")
  if(m.correct)m.n++
  m.phase='check';m.deadline=Date.now()+2100;drawMemo(m)
 }
@@ -270,6 +308,7 @@ function drawMini(){
 }
 const root=$('miniPhone'),training=!location.hash
 function endMini(win){
+ miniFeedback(win?"win":"miss")
  clearInterval(runClock);live=null;shown=true;root.innerHTML=h(win?'Udało się!':'Koniec próby')
  if(training)root.innerHTML+=btn('Jeszcze raz','choose('+card.game+')','red')+btn('Wybierz grę','list()')
  else if(window.finishFamily)window.finishFamily(win)

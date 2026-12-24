@@ -43,7 +43,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .start-wrap{width:min(860px,100%);display:grid;grid-gap:28px;gap:28px}
 #start .logo{font-size:max(52px, min(10vw, 112px));font-size:clamp(52px,10vw,112px)}
 /* telefon: bez powiększania strony podwójnym stuknięciem */
-html,body,button,a,input,select,textarea,label,.pcard{touch-action:manipulation}
+/* Disable double-tap zoom even inside nested scrolling panels. Keep both taps. */
+*{touch-action:manipulation}
 @media (max-width:600px){input,select,textarea{font-size:16px}}
 .jointop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-top:6px}
 .backbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--text);font:inherit;font-size:22px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -2017,16 +2018,9 @@ body[data-bg=fam]::after{z-index:-1}
 
 /* Państwa-Miasta: status sprawdzania odpowiedzi (ikona + tekst, nie tylko kolor) */
 .pm-f .pm-fd{display:block;font-style:normal;font-weight:600;font-size:12px;color:rgba(29,23,17,.55);letter-spacing:0;text-transform:none}
-.pm-pick{display:grid;gap:8px;margin-top:10px}
-.pm-pick-lvl{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;border-bottom:1px solid var(--line);padding-bottom:4px}
-.pm-pick-lvl b{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.pm-pick-grp{display:grid;gap:6px}
-.pm-pick-gh{justify-self:start;font:inherit;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:0;padding:2px 0;cursor:pointer}
-.pm-pick-gh.on{color:var(--amber)}
-.pm-pick-row{display:flex;flex-wrap:wrap;gap:6px}
-.pm-chip{font:inherit;font-size:13px;font-weight:700;padding:6px 10px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;min-height:34px}
-.pm-chip.on{background:var(--amber);border-color:var(--amber);color:#1d1711}
-.pm-pick-err{color:#ff8a7a;font-weight:700;margin:8px 0 0}
+.game-setup .pm-slots .srow{display:grid;grid-template-columns: auto minmax(0,1fr);gap:10px}
+.game-setup .pm-slots select{width:100%;max-width:100%;min-width:0;font-size:16px;min-height:44px;text-overflow:ellipsis}
+.pm-slots select:invalid{color:var(--muted)}
 .pm-pick-warn{color:var(--amber);font-size:13px;margin:6px 0 0}
 
 /* ===== Państwa-Miasta: ekran sprawdzania (TV + telefon) ===== */
@@ -2170,6 +2164,7 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 @media(max-height:510px){.game-setup .setup-art{display:none}.game-setup{gap:5px}.game-setup .cta .btn{min-height:42px;padding:8px}}
 </style>
 <script src="polyfills.js"></script>
+<script src="touch-feedback.js"></script>
 <script src="firebase/firebase-app.js"></script>
 <script src="firebase/firebase-database.js"></script>
 <script src="firebase-config.js?v=2.0.1"></script>
@@ -2179,6 +2174,140 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 <script src="qr.js"></script>
 <script src="mx/kategorie.js"></script>
 <script src="pm/pm-silnik.js"></script>
+<style>
+/* Rozgrywka: wspólne nagłówki i sterowanie */
+#phoneRoot>.phead{padding:0 4px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.phead .av{width:36px;height:36px}
+.phead b{font-size:21px;overflow-wrap:anywhere}
+.phead .menubtn,#host:has(.gamehead,.end-screen) #menuBtn{width:44px;height:44px;border-radius:50%}
+#phoneRoot>.pcard:not(.pm-note){gap:12px;padding:clamp(12px,4vw,20px);border:0;box-shadow:none}
+#phoneRoot>.pcard.pwait{background:transparent;backdrop-filter:none;align-content:safe center}
+#phoneRoot>.pwait h2{font-size:clamp(26px,7vw,34px);text-wrap:balance}
+#phoneRoot>.pwait .hint{font-size:16px;text-wrap:balance}
+#phoneRoot>.fmHand{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0;gap:12px;padding:16px}
+#phoneRoot>.fmHand>*{flex-shrink:0}
+.fmHand .fmProfile{font-size:13px;align-self:center;gap:8px}
+.fmHand .fmProfile .av{width:38px;height:38px}
+.fmHand p:empty,.cu-ptw small:empty{display:none}
+#phoneRoot>.pcard:not(.pm-note)>.btn:last-child{position:sticky;bottom:0;z-index:2;min-height:48px}
+#phoneRoot>.pcard:has(>.pguess){display:flex;flex-direction:column;gap:clamp(6px,1.3dvh,14px)}
+#phoneRoot>.pcard:has(>.pguess)>*{flex:none}
+#phoneRoot>.pcard:has(>.pguess)>.btn{margin-top:auto}
+.pcard .pval{font-size:clamp(30px,6dvh,46px)}
+.pcard .pdial{max-width:min(100%,52dvh)}
+.pcard .phint{font-size:clamp(20px,4dvh,30px);overflow-wrap:anywhere}
+.pcard .pguess .stp{width:44px;height:44px}
+.pcard .pgrid,.rail .pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pgrid button{min-width:0}
+.pcard .sentbox{display:grid;gap:8px;text-align:center;overflow-wrap:anywhere}
+.pcard.pm-pw .pm-plet{align-self:center;font-size:42px;border-width:2px;margin:0;padding:2px 12px}
+.pcard.pm-pw .pm-form{gap:7px}
+.pcard.pm-pw .pm-stop{position:sticky;bottom:0;z-index:1}
+.pcard.pm-pw input{scroll-margin-bottom:76px}
+.pcard.pm-pw .pm-fd{display:none}
+.pcard.pm-pw .pm-f:focus-within .pm-fd{display:block}
+#phoneRoot>.pcard:has(.tprice){gap:8px}
+.tme .money{margin-right:auto}
+.pcard .tprice{gap:4px}
+#host:has(.gamehead,.end-screen) .hbar{display:flex;padding-block:4px;justify-content:space-between}
+#host:has(.gamehead,.end-screen) .hbar .logo{font-size:19px}
+#host:has(.gamehead,.end-screen) #chipCode{display:none}
+#hostMain .gamehead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;margin-bottom:10px}
+#hostMain .gamehead h2{font-size:clamp(20px,5.6vw,28px);overflow-wrap:anywhere}
+.gamehead .iconbtn{border-radius:50%}
+#hostMain .rail{padding:14px;gap:10px;min-width:0;align-content:start}
+#hostMain .rail .qbox{padding:4px 0;background:none;border:none;box-shadow:none}
+#hostMain .rail .qbox .q{font-size:clamp(19px,5vw,26px)!important}
+#hostMain .rail .qbox .a{font-size:17px}
+#hostMain .rail p{margin:0}
+#hostMain .rail .scoreline,.end-panel .scoreline{display:flex;justify-content:space-between;gap:8px}
+#hostMain .scoreline span{display:flex;align-items:center;font-size:14px;border:none;padding:0;overflow-wrap:anywhere}
+#hostMain .scoreline span b{font-size:22px}
+#hostMain .rail .bigclock{font-size:40px}
+#hostMain .rail .btn{min-height:44px;padding:9px 12px;font-size:15px;white-space:normal}
+#hostMain .rail .btn.big{min-width:110px}
+#hostMain .rail .pickrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(36px,14%));gap:4px}
+#hostMain .rail .pickrow button{width:100%;height:44px}
+#hostMain .rail .pickrow .tn{min-width:0;overflow-wrap:anywhere;font-size:13px}
+#hostMain .rail .cu-hprev{width:56px;height:56px;font-size:38px}
+#hostMain .rail .pgrid button .av{width:36px;height:36px}
+#hostMain .ans-list{gap:0}
+#hostMain .ans-list button{border:none;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:6px 2px;min-height:44px;font-size:16px}
+#hostMain .award>.btn{flex:1;padding-inline:5px}
+.more-actions{min-width:0}
+.more-actions summary,.rest-results summary,.rail details summary{display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer;color:var(--muted);font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+.more-actions summary{letter-spacing:3px}
+.rest-results summary:after,.rail details:not(.more-actions) summary:after{content:"＋";margin-left:8px}
+.rest-results[open] summary:after,.rail details[open]:not(.more-actions) summary:after{content:"−"}
+.more-actions[open] summary{color:var(--amber)}
+.more-actions .history{width:100%}
+@media (max-width:760px),(pointer:coarse){#host .btn kbd{display:none}}
+@media(max-width:600px){
+  #hostMain .rail{gap:8px;padding:12px}
+  #hostMain .rail .row{gap:6px}
+  #hostMain .rail .eyebrow{font-size:12px}
+  #hostMain .gamehead .chip{font-size:11px;max-width:88px;white-space:normal}
+  #hostMain .rail .rlist{gap:4px}
+  #hostMain .rail .rlist .av{width:26px;height:26px}
+  #hostMain .rail .rlist li{gap:5px;font-size:14px}
+  #hostMain .rail .rlist b{font-size:18px}
+}
+/* TV */
+.tvtop.playing .logo{font-size:3vh!important;opacity:.76}
+.tvtop.playing .l-codewrap{visibility:hidden}
+.tvtop.playing .gchip{background:none;color:var(--muted);box-shadow:none;filter:none;font-size:2.6vh}
+#stage:has(.playing){background:rgba(5,7,18,.18)}
+#tv .gm.noside .mys-dial{width:min(48vw,66vh)}
+#tv .gm.noside .qa{max-width:84vw;margin-inline:auto}
+#tv .gm.noside .qa div{font-size:3.8vh}
+#tv .gm.noside .question{font-size:5.8vh}
+#tv .podrest{font-size:2.3vh;max-width:90vw}
+#tv .podium .st b{max-width:100%;overflow-wrap:anywhere;font-size:4.4vh}
+#tv .podium .st.p1 .blk{height:23vh}
+#tv .podium .st.p2 .blk{height:17vh}
+#tv .podium .st.p3 .blk{height:12vh}
+/* Koniec gry */
+.end-screen{max-width:530px;margin:auto;text-align:center}
+.end-screen .s-body{align-content:safe center}
+.end-panel{display:grid;gap:14px;padding:18px;background:var(--panel);border-radius:22px}
+.end-panel h3{margin:0;font:900 28px/1.1 var(--display);text-transform:uppercase;text-wrap:balance}
+.end-panel .rlist li{grid-template-columns:20px 34px minmax(0,1fr) auto;text-align:left;overflow-wrap:anywhere;min-height:44px}
+.end-panel .rlist li span{overflow-wrap:anywhere}
+.end-panel .rlist b{font-size:18px}
+.end-panel .leaders li:first-child{display:flex;flex-direction:column;gap:5px;text-align:center;margin-bottom:10px;font-size:24px}
+.end-panel .leaders li:first-child:before{display:none}
+.end-panel .leaders li:first-child .av{width:clamp(64px,14dvh,114px);height:clamp(64px,14dvh,114px)}
+.end-panel .leaders li:first-child b{font-size:26px}
+.end-screen .row{justify-content:center}
+.end-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.end-actions button{min-height:52px}
+#hostMain .rail .cu-hans{margin:0;padding:6px 0;border:none;background:none}
+#hostMain .rail .cu-hans b{font-size:24px;overflow-wrap:anywhere}
+#hostMain .gamehead[data-game=ank]+.rail .qbox{display:flex;align-items:center;justify-content:space-between}
+#hostMain .gamehead[data-game=ank]+.rail .qbox .a{flex:none;max-width:35%;font-size:15px}
+#hostMain .gamehead[data-game=ank]+.rail .row>.btn{padding-inline:7px;font-size:14px}
+#hostMain .gamehead[data-game=ank]+.rail{gap:6px;padding-block:10px}
+#hostMain .ank-control .btn{flex:1;overflow-wrap:anywhere}
+#hostMain .ank-control .btn[aria-pressed=true]{background:#ffffff10}
+@media(max-width:365px){#hostMain .ank-control .hint{display:none}}
+#phoneRoot>.fmHand>.btn{flex:0 0 auto}
+#phoneRoot>.fmHand .fmOwn .av{width:clamp(72px,15dvh,128px);height:clamp(72px,15dvh,128px)}
+.pcard.pm-pw .pm-stop:disabled{opacity:1;position:static}
+.pcard.pm-pw .pm-stop{margin-top:0}
+@media(min-height:440px){
+  #phoneRoot>.pcard.pm-pw:has(.pm-form){display:flex;flex-direction:column;overflow:hidden}
+  #phoneRoot>.pcard.pm-pw:has(.pm-form)>*{flex:none}
+  #phoneRoot>.pcard.pm-pw>.pm-form{flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start}
+  #phoneRoot>.pcard.pm-pw input{scroll-margin-bottom:10px}
+}
+#phoneRoot>.pcard.pm-pw{gap:7px}
+#phoneRoot>.pcard:has(>.btn:last-child):not(.pm-note):not(:has(.pguess)){display:flex;flex-direction:column}
+#phoneRoot>.pcard:not(.pm-note)>.btn:last-child{flex:0 0 auto;margin-top:auto}
+#phoneRoot>.pcard:not(.pm-note)>.btn:disabled:last-child{position:static}
+#phoneRoot>.pcard:not(.pm-note)>*{flex-shrink:0}
+
+</style>
 </head>
 <body>
 
@@ -2225,6 +2354,9 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 </section>
 
 <script>(() => {
+document.addEventListener("dblclick",function(e){
+  if(e.cancelable && !e.target.closest("input,textarea,select,[contenteditable]")) e.preventDefault();
+},{capture:true,passive:false});
   var n = window.__wmgNet;
   if (n && !n.ok) addEventListener("DOMContentLoaded", () => {
     var el = document.getElementById("netWarn");
@@ -2740,11 +2872,11 @@ function fmIntroTV(box,g,N){
 }
 function fmIntroPhone(box,g,i){
  const key=fmDemo||fmKey(PT.code),sent=g.got.includes(i),done=g.got.slice(0,g.seen).includes(i)
- box.append(h('small',{text:'Krok 1 z 2   •   Zdjęcie'}),h('h2',{text:done?'Jesteś w albumie!':sent?'Patrz na telewizor!':'Cześć, '+PT.ros[i][0]+'!'}),h('div',{class:'fmOwn'},fmFace(fmSession(g),i,PT.ros[i][1])))
+ box.append(h('small',{text:'Krok 1 z 2'}),h('h2',{text:done?'Jesteś w albumie!':sent?'Patrz na telewizor!':'Dodaj zdjęcie'}),h('div',{class:'fmOwn'},fmFace(fmSession(g),i,PT.ros[i][1])))
  if(!key){
  box.append(h('p',{text:'Zeskanuj kod QR z telewizora, aby udostępnić zdjęcie. Otwórz grę przez HTTPS w aktualnej przeglądarce.'}))
  }else if(!sent){
- box.append(h('p',{text:'Wybierz zdjęcie, które zobaczą wszyscy gracze. Bez niego nie zaczniemy ankiety.'}),
+ box.append(h('p',{text:'Zdjęcie zobaczą wszyscy gracze.'}),
  familyButton('Zrób selfie',()=>fmEdit(g,PT.ros,i,0),true),
  familyButton('Wybierz z galerii',()=>fmEdit(g,PT.ros,i,1)))
  }else{
@@ -3467,6 +3599,7 @@ function familyTV(root){
 }
 let familyDraft={}
 function familyPhone(root,g,i){
+ if(isEngine && g.r===11 && g.last && _S.fam) return resultCard(root,"fam")
  if(i<0||i>=(g.scores || PT.ros).length)return phoneWait(root,'Kibicujesz rodzinie','Patrz na telewizor.')
  const r=g.r,N=j=>(PT.ros[j]||[])[0]||'',box=h('section',{class:'fmHand'})
  root.append(box)
@@ -3523,7 +3656,7 @@ function familyPhone(root,g,i){
  if(g.note)box.append(el('p',g.note))
  if(r===4)box.append(field(99999999,'Kwota w zł'),btn('Obstawiam',()=>valid(99999999)?send(+s.num):warn.textContent='Podaj pełną kwotę.',true))
  else if(r===10){const list=grid(familyIds(g.scores || PT.ros).map(N),j=>valid((g.scores || PT.ros).length-1)?send([j,+s.num]):warn.textContent='Wpisz liczbę od 0 do '+((g.scores || PT.ros).length-1)+'.',true);list.children[i].disabled=true;box.append(field((g.scores || PT.ros).length-1,'Ile osób wybierze Ciebie?'),list)}
- else if(r===2||r===3){box.append(el('p',r===3?'Kto to napisał? Autor też klika, jego głos pominiemy.':'Wskaż jedną osobę.'),grid(familyIds(g.scores || PT.ros).map(N),send,true))}
+ else if(r===2||r===3){box.append(el('p',r===3?'Autor też głosuje, ale jego głos się nie liczy.':'Wskaż jedną osobę.'),grid(familyIds(g.scores || PT.ros).map(N),send,true))}
  else {const actor=i===g.a||i===g.b
  if(r===7||r===9)box.append(el('p',actor?'Wybierz swoją odpowiedź.':r===9?'Czy będą zgodni?':'Obstaw odpowiedź.'))
  box.append(grid(r===9&&!actor?['Tak','Nie']:g.opts,send))}
@@ -9354,6 +9487,19 @@ Impreza | drętwa | legendarna`
     $("#menuBtn").setAttribute("aria-expanded", String(menuOpen));
     if (menuOpen) renderMenuSheet();
   }
+  function hapticSetting() {
+    var feedback=window.gameTouch;
+    if(!feedback || !feedback.supported) return null;
+    return h("div",{class:"row",style:"justify-content:space-between;align-items:center"},
+      h("span",{text:"Wibracje"}),
+      h("button",{type:"button",class:"switch",role:"switch","aria-label":"Wibracje",
+        "data-haptic-toggle":true,"aria-checked":String(feedback.enabled),
+        onclick:e=>{
+          feedback.setEnabled(!feedback.enabled);
+          e.currentTarget.setAttribute("aria-checked",String(feedback.enabled));
+        }
+      },h("span")));
+  }
   function renderAudioBar(bar) {
     bar = bar || $("#audiobar");
     if (!bar) return;
@@ -9528,7 +9674,7 @@ Impreza | drętwa | legendarna`
     })) : "", sec("Dźwięk na TV", h("div", {
       id: "audiobar",
       class: "sheet-audio"
-    })), sec("Gracze", _S.roster.length ? h("div", {
+    })), window.gameTouch && window.gameTouch.supported ? sec("Ten telefon",hapticSetting()) : "", sec("Gracze", _S.roster.length ? h("div", {
       class: "mplayers"
     }, _S.roster.map((p, i) => h("div", {
       class: "mp"
@@ -9809,7 +9955,7 @@ Impreza | drętwa | legendarna`
     if (id === "kzn") return [`pakiet: ${packName(C.kzn, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`];
     if (id === "mys") return [`karty: ${c.pack === "all" ? "mieszane" : packName(C.mys, c.pack).split(" (")[0].toLowerCase()}`, `każdy telepatą ${c.mult}×`, `podpowiedź: ${c.ht ? c.ht + " s" : "bez limitu"}`, `odpowiedź: ${c.gt ? c.gt + " s" : "bez limitu"}`];
     if (id === "pm") {
-      var pmn = pmMode() === "wl" && c.fix ? pmSel().length : c.n;
+      var pmn = pmMode() === "wl" && c.fix ? ((c.sel || []).length || c.n) : c.n;
       return [`tryb: ${({
         klas: "klasyczny",
         roz: "rozszerzony",
@@ -10422,16 +10568,28 @@ Impreza | drętwa | legendarna`
         }
       })));
       if (cfg.mix === "mix" || cfg.mix === "imp") cfg.mix = "roz";
-      var mode = pmMode(),
-        pool = pmCatsPool(),
-        nMax = Math.min(pmNMax(), Math.max(3, pool));
-      if (cfg.n > nMax) cfg.n = nMax;
-      if (cfg.n < 3) cfg.n = 3;
+      var mode = pmMode();
+      var nMax = mode === "wl" ? pmNMax() : Math.min(pmNMax(), Math.max(3,pmCatsPool()));
+      cfg.n = Math.max(3, Math.min(nMax,int(cfg.n,6)));
+      if (mode === "wl") {
+        // Empty slots stay in place while the host selects categories out of order.
+        var slots = Array.isArray(cfg.sel) ? cfg.sel.slice() : [];
+        // Preserve older pools until the host explicitly reduces them.
+        var count = Math.max(3,slots.length || cfg.n);
+        var seen = new Set();
+        cfg.sel = Array.from({length:count}, (_,i)=>{
+          var key = slots[i];
+          if (!pmKat(key) || seen.has(key)) return "";
+          seen.add(key);
+          return key;
+        });
+        cfg.n = cfg.fix ? Math.min(nMax,count) : Math.min(cfg.n,count);
+      }
       var MODE_HINT = {
         klas: "Tylko 8 klasycznych kategorii · tradycyjna wersja gry.",
         roz: "Klasyczne i rozszerzone, mniej więcej pół na pół.",
         eks: "Wszystkie 70 kategorii: ok. 20% klasycznych, 30% rozszerzonych, 50% eksperckich.",
-        wl: "Sam wybierasz kategorie z listy poniżej."
+        wl: "Wybierz od 3 do 10 różnych kategorii. Możesz grać całym zestawem lub losować z niego część na każdą rundę."
       };
       var VER = [["man", "Ręczne"], ["auto", "Automat + głosy"], ["ai", "+ przycisk AI"]];
       var VER_HINT = {
@@ -10448,84 +10606,37 @@ Impreza | drętwa | legendarna`
       }, (x => (x.style.gridTemplateColumns = "repeat(2,1fr)", x))(segP("mix", PM_MODES)), mode !== "wl" ? h("small", {
         class: "hint",
         text: "Kategorie"
-      }) : null, mode !== "wl" ? segP("keep", [[false, "Nowe co rundę"], [true, "Stały zestaw"]]) : null), !(mode === "wl" && cfg.fix) ? srow("Kategorii na rundę", stepper("pmN", cfg.n, 3, nMax, 1, "", v => cfg.n = v)) : null));
+      }) : null, mode !== "wl" ? segP("keep", [[false, "Nowe co rundę"], [true, "Stały zestaw"]]) : null), mode !== "wl" ? srow("Kategorii na rundę", stepper("pmN", cfg.n, 3, nMax, 1, "", v => cfg.n = v)) : null));
       if (mode === "wl") {
-        var sel = pmSel(),
-          on = new Set(sel);
-        var setSel = list => {
-          cfg.sel = pmIds().filter(id => list.has(id));
+        var ids = pmIds(), levels = ["Klasyczne","Rozszerzone","Eksperckie"];
+        var resize = size => {
+          cfg.sel = Array.from({length:size}, (_,i)=>cfg.sel[i] || "");
+          cfg.n = cfg.fix ? size : Math.min(size,cfg.n);
           changed();
         };
-        var chk = pmCustomCheck();
-        var picker = h("div", {
-          class: "pm-pick"
-        });
-        [1, 2, 3].forEach(lvl => {
-          var ids = pmIds().filter(id => pmKat(id).poziom === lvl);
-          var all = ids.every(id => on.has(id));
-          picker.append(h("div", {
-            class: "pm-pick-lvl"
-          }, h("b", {
-            text: ["", "Klasyczne", "Rozszerzone", "Ekspert"][lvl]
-          }), h("button", {
-            type: "button",
-            class: "linkbtn",
-            text: all ? "odznacz poziom" : "zaznacz poziom",
-            onclick: () => {
-              var x = new Set(on);
-              ids.forEach(id => all ? x.delete(id) : x.add(id));
-              setSel(x);
-            }
-          })));
-          var groupsIn = [...new Set(ids.map(id => pmKat(id).grupa))];
-          groupsIn.forEach(gr => {
-            var gids = ids.filter(id => pmKat(id).grupa === gr),
-              gall = gids.every(id => on.has(id));
-            picker.append(h("div", {
-              class: "pm-pick-grp"
-            }, h("button", {
-              type: "button",
-              class: "pm-pick-gh" + (gall ? " on" : ""),
-              "aria-pressed": String(gall),
-              text: (PM_KAT.grupy || {})[gr] || gr,
-              onclick: () => {
-                var x = new Set(on);
-                gids.forEach(id => gall ? x.delete(id) : x.add(id));
-                setSel(x);
-              }
-            }), h("div", {
-              class: "pm-pick-row"
-            }, gids.map(id => h("button", {
-              type: "button",
-              class: "pm-chip" + (on.has(id) ? " on" : ""),
-              "aria-pressed": String(on.has(id)),
-              text: pmCN(id),
-              onclick: () => {
-                var x = new Set(on);
-                x.has(id) ? x.delete(id) : x.add(id);
-                setSel(x);
-              }
-            })))));
-          });
-        });
-        kgroups.push(sgroup(`Wybrane kategorie: ${sel.length}`, h("button", {
-          class: "linkbtn",
-          type: "button",
-          text: sel.length ? "wyczyść" : "klasyczne",
-          onclick: () => setSel(new Set(sel.length ? [] : pmIds().filter(id => pmKat(id).poziom === 1)))
-        }), h("div", {
-          class: "sgroup-pad"
-        }, segP("fix", [[true, "Stały zestaw"], [false, "Losuj z wybranych"]]), h("small", {
-          class: "hint",
-          text: cfg.fix ? "Wszystkie zaznaczone kategorie w każdej rundzie (3-10)." : `Co rundę ${cfg.n} kategorii losowanych z zaznaczonych.`
-        }), picker, !chk.ok ? h("p", {
-          class: "pm-pick-err",
-          text: chk.msg + (chk.bad && chk.bad.length ? " Problem sprawiają: " + chk.bad.map(pmCN).join(", ") + "." : "")
-        }) : null, ...(chk.warn || []).map(w => h("p", {
-          class: "pm-pick-warn",
-          text: "⚠ " + w
-        })))));
-        if (!chk.ok) err = chk.msg + (chk.bad && chk.bad.length ? " Sprawdź: " + chk.bad.map(pmCN).join(", ") + "." : "");
+        var picker = h("div",{class:"pm-slots"},cfg.sel.map((key,i)=>{
+          var label = (i+1)+". kategoria";
+          return srow(label,h("select",{
+            "aria-label":label,required:true,
+            onchange:e=>{cfg.sel[i]=e.target.value;changed()}
+          },h("option",{value:"",text:"Wybierz",selected:!key}),
+          levels.map((level,j)=>h("optgroup",{label:level},
+            ids.filter(k=>pmKat(k).poziom===j+1).map(k=>h("option",{
+              text:pmCN(k),value:k,selected:key===k,disabled:key!==k && seen.has(k)
+            }))))));
+        }));
+        var chk=pmCustomCheck();
+        kgroups.push(sgroup("Kategorie", h("button",{
+          class:"linkbtn",type:"button",text:seen.size?"Wyczyść":"Klasyczne",
+          onclick:()=>{
+            cfg.sel=seen.size ? cfg.sel.map(()=>"") : ids.filter(k=>pmKat(k).poziom===1).slice(0,nMax);
+            changed();
+          }
+        }), h("div",{class:"sgroup-pad"},segP("fix",[[true,"Stały zestaw"],[false,"Losuj z wybranych"]])),
+        srow(cfg.fix?"Kategorii na rundę":"Kategorii w puli",stepper(cfg.fix?"pmN":"pmPool",count,3,Math.max(nMax,count),1,"",resize)),
+        cfg.fix?null:srow("Kategorii na rundę",stepper("pmN",cfg.n,3,Math.min(nMax,count),1,"",v=>{cfg.n=v;changed()})),
+        picker, ...(chk.warn||[]).map(w=>h("p",{class:"pm-pick-warn",text:w}))));
+        if(!chk.ok) err=chk.msg+(chk.bad && chk.bad.length?" Sprawdź: "+chk.bad.map(pmCN).join(", ")+".":"");
       }
       kgroups.push(sgroup("Sprawdzanie odpowiedzi", null, h("div", {
         class: "sgroup-pad"
@@ -10679,14 +10790,19 @@ Impreza | drętwa | legendarna`
       text: String(v)
     }))));
     var body;
-    if (id === "floor") {
-      var counts = (z.players || []).map((_, i) => [i, fTiles(i).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    if (id === "fam") {
+      body = [h("h3",{text:"Gala rodzinna"}),list(z.g.rows)];
+
+    } else if (id === "floor") {
+      var counts = (z.players || []).map((_, i) => [i, fTiles(i).length]).filter(x => x[1] > 0);
+      // Keep the declared champion first when the host ends a tied board.
+      counts.sort((a,b)=>b[1]-a[1] || Number(b[0]===z.champ)-Number(a[0]===z.champ));
       var fp = i => z.players[i] || {};
       body = [h("h3", {
         text: `${z.early ? "Najwięcej pól" : "Mistrz planszy"}: ${fp(z.champ).name || "?"}`
       }), h("ol", {
         class: "rlist"
-      }, counts.slice(0, 8).map(([i, v]) => h("li", {}, avEl(fp(i).av), h("span", {
+      }, counts.map(([i, v]) => h("li", {}, avEl(fp(i).av), h("span", {
         text: fp(i).name || "?"
       }), h("b", {
         class: "num",
@@ -10696,7 +10812,7 @@ Impreza | drętwa | legendarna`
       var b = quizBoard().filter(x => x[1] > 0 && R[x[0]]);
       body = [h("h3", {
         text: b.length ? `Wygrywa ${nm(b[0][0])}` : "Nikt nie zdobył punktów"
-      }), b.length ? list(b.slice(0, 8)) : null];
+      }), b.length ? list(b) : null];
     } else if (id === "targ" && z.players) {
       var fin = z.fin || z.players.map((_, i) => i).sort((a, b) => z.players[b].money - z.players[a].money),
         tp = i => z.players[i];
@@ -10704,7 +10820,7 @@ Impreza | drętwa | legendarna`
         text: `Wygrywa ${tp(fin[0]).name}`
       }), h("ol", {
         class: "rlist"
-      }, fin.slice(0, 10).map(i => {
+      }, fin.map(i => {
         var _tp$pts;
         return h("li", {}, avEl(tp(i).av), h("span", {
           text: tp(i).name + (tp(i).bot ? " 🤖" : "") + (tp(i).md ? " · misja ✓" : "")
@@ -10742,48 +10858,34 @@ Impreza | drętwa | legendarna`
         text: sc[0] === sc[1] ? "Remis!" : `Wygrywa: ${teamName(sc[0] > sc[1] ? 0 : 1)}`
       }), teamScoreLine(sc)];
     }
-    root.append(h("div", {
-      class: "setupwrap"
-    }, h("header", {
-      class: "s-top"
-    }, h("div", {
-      class: "s-title"
-    }, h("small", {
-      text: "Koniec gry"
-    }), h("h2", {
-      text: g.name
-    })), h("div", {
-      class: "s-mini"
-    }, gameCard(id))), h("section", {
-      class: "sgroup"
-    }, h("div", {
-      class: "sgroup-b sgroup-pad"
-    }, ...body)), h("div", {
-      class: "cta"
-    }, h("button", {
-      class: "btn primary big",
-      type: "button",
-      text: id === "pm" ? "↻ Rewanż" : "Zagraj jeszcze raz",
-      onclick: () => startGame(id)
-    }), h("div", {
-      class: "row",
-      style: "justify-content:center"
-    }, h("button", {
-      class: "linkbtn",
-      type: "button",
-      text: "Zmień ustawienia",
-      onclick: () => openSettings(id)
-    }), id === "floor" && (z.hist || []).length ? h("button", {
-      class: "linkbtn",
-      type: "button",
-      text: "Cofnij ostatni pojedynek",
-      onclick: fUndo
-    }) : null, h("button", {
-      class: id === "pm" ? "btn big" : "linkbtn",
-      type: "button",
-      text: id === "pm" ? "Nowa gra" : "Inna gra",
-      onclick: toMenu
-    })))));
+    var ranking = body.find(el=>el && el.classList.contains("rlist"));
+    if(ranking && ranking.children.length){
+      var rows=Array.from(ranking.children);
+      if (id!=="cu" || _b[0][1]>0) ranking.classList.add("leaders");
+      if(rows.length>3) body.push(h("details",{class:"rest-results"},
+        h("summary",{text:"Pozostałe miejsca ("+(rows.length-3)+")"}),
+        h("ol",{class:"rlist",start:4,style:"counter-reset:r 3"},rows.slice(3))));
+      // The leading row already contains the winner's name.
+      if(id!=="cu" || _b[0][1]>0) body[0].textContent = id==="kzn" ? "Najwięcej tytułów" :
+        id==="floor" ? (z.early?"Najwięcej pól":"Mistrz planszy") :
+        id==="fam" ? "Gala rodzinna" : id==="pm" ? "Zwycięzca wydania" : "Podium";
+    }
+    var replay=()=>id==="fam" && !familyReady() ? openSettings(id) : startGame(id);
+    root.append(h("section",{class:"setupwrap end-screen"},
+      h("header",{},h("small",{class:"eyebrow",text:g.name})),
+      h("div",{class:"s-body"},h("section",{class:"end-panel"},...body)),
+      h("div",{class:"cta"},
+        h("div",{class:"row"},
+          h("button",{class:"linkbtn",type:"button",text:"Zmień ustawienia",onclick:()=>openSettings(id)}),
+          id==="floor" && (z.hist||[]).length ? h("button",{class:"linkbtn",type:"button",text:"Cofnij pojedynek",onclick:fUndo}) : null),
+        h("div",{class:"end-actions"},
+          h("button",{class:"btn primary",type:"button",text:"Rewanż",onclick:replay}),
+          h("button",{class:"btn",type:"button",text:PMONLY?"Nowa gra":"Inna gra",onclick:toMenu})))));
+  }
+  function otherActions(...items) {
+    return h("details",{class:"more-actions"},
+      h("summary",{"aria-label":"Więcej opcji",text:"•••"}),
+      h("div",{class:"row"},...items));
   }
   function renderGame(root) {
     var id = _S.app,
@@ -10797,10 +10899,11 @@ Impreza | drętwa | legendarna`
       queueSend();
       return renderPicker(root);
     }
-    if (ph === "final" || id === "floor" && ph === "champion") return resultCard(root, id);
+    if (ph === "final" || id === "floor" && ph === "champion" ||
+        id === "fam" && _S.fam.g.r === 11 && _S.fam.g.last) return resultCard(root,id);
     var g = gameById(id);
     root.append(h("div", {
-      class: "gamehead"
+      class: "gamehead","data-game":id
     }, h("button", {
       class: "iconbtn",
       type: "button",
@@ -11560,15 +11663,7 @@ Impreza | drętwa | legendarna`
       root.append(h("div", {
         class: "rail",
         style: "max-width:620px"
-      }, h("div", {
-        class: "eyebrow",
-        text: "Plansza"
-      }), h("h2", {
-        text: "Intro z Panem Błyskiem"
-      }), h("p", {
-        class: "hint",
-        text: "Na telewizorze leci intro. Plansza ruszy sama, gdy się skończy · gracze, pola i ustawienia zostają bez zmian."
-      }), introSkipBtn()));
+      }, h("h2", {text:"Pan Błysk rozpoczyna grę"}), introSkipBtn()));
       return;
     }
     var layout = h("div", {
@@ -11632,7 +11727,7 @@ Impreza | drętwa | legendarna`
           text: "Wybierz pretendenta"
         }), h("p", {
           class: "hint",
-          text: "Kliknij pole gracza albo wylosuj. Potem wybierz sąsiada. Gra się w kategorii broniącego się."
+          text: "Wskaż gracza, potem jego sąsiada."
         }), h("div", {
           class: "row"
         }, h("button", {
@@ -11667,29 +11762,10 @@ Impreza | drętwa | legendarna`
           text: "Odznacz"
         })));
       }
-      r.append(h("div", {
-        class: "sep"
-      }), h("div", {
-        class: "row"
-      }, h("button", {
-        class: "btn",
-        disabled: !f.hist.length,
-        onclick: fUndo,
-        text: "Cofnij ostatni pojedynek"
-      }), twoStep("Nowa gra", "Na pewno? Plansza się wyzeruje", () => {
-        _S.floor = {
-          phase: "setup"
-        };
-        changed();
-      })));
-      if (f.log.length) r.append(h("div", {
-        class: "eyebrow",
-        text: "Historia"
-      }), h("div", {
-        class: "history"
-      }, f.log.map(l => h("div", {
-        text: l
-      }))));
+      r.append(otherActions(
+        h("button",{class:"btn",disabled:!f.hist.length,onclick:fUndo,text:"Cofnij pojedynek"}),
+        twoStep("Nowa gra","Na pewno? Plansza się wyzeruje",()=>{_S.floor={phase:"setup"};changed()}),
+        f.log.length ? h("div",{class:"history"},f.log.map(l=>h("div",{text:l}))) : null));
       return;
     }
     if (f.phase === "champion") {
@@ -11770,7 +11846,7 @@ Impreza | drętwa | legendarna`
       }, h("button", {
         class: "btn ok big",
         onclick: fToggle
-      }, "Start (3, 2, 1…)", h("kbd", {
+      }, "Start", h("kbd", {
         text: "S"
       }))), h("div", {
         class: "row"
@@ -11824,7 +11900,7 @@ Impreza | drętwa | legendarna`
         onclick: fToggle
       }, d.run ? "Pauza" : "Wznów", h("kbd", {
         text: "S"
-      })), h("button", {
+      })), otherActions(h("button", {
         class: "btn",
         onclick: () => fForceWin(0),
         text: `Wygrywa ${f.players[d.a].name}`
@@ -11832,9 +11908,9 @@ Impreza | drętwa | legendarna`
         class: "btn",
         onclick: () => fForceWin(1),
         text: `Wygrywa ${f.players[d.b].name}`
-      })), d.recycled ? h("p", {
+      }))), d.recycled ? h("p", {
         class: "hint",
-        text: "Hasła w tej kategorii się skończyły i lecą od nowa. Dopisz więcej w zakładce Treści."
+        text: "Hasła zaczynają się powtarzać."
       }) : "");
     } else if (f.phase === "result") {
       var win = d.w === 0 ? d.a : d.b,
@@ -11847,7 +11923,7 @@ Impreza | drętwa | legendarna`
       }, h("button", {
         class: "btn primary big",
         onclick: fConfirm,
-        text: "Zatwierdź i wróć na planszę"
+        text: "Zatwierdź wynik"
       })), h("div", {
         class: "row"
       }, h("button", {
@@ -12186,13 +12262,13 @@ Impreza | drętwa | legendarna`
     if (k.phase === "turn") {
       r.append(h("p", {
         class: "hint",
-        text: "Podaj urządzenie pokazującemu albo czytaj mu hasła na ucho. Start uruchamia odliczanie na TV."
+        text: "Przekaż telefon osobie pokazującej."
       }), h("div", {
         class: "row"
       }, h("button", {
         class: "btn ok big",
         onclick: kalGo
-      }, "Start (3, 2, 1…)", h("kbd", {
+      }, "Start", h("kbd", {
         text: "Spacja"
       })), h("button", {
         class: "btn",
@@ -12221,7 +12297,7 @@ Impreza | drętwa | legendarna`
         class: "qbox" + (k.hide ? " secret" : "")
       }, h("div", {
         class: "eyebrow",
-        text: "Hasło (widzi tylko pokazujący)"
+        text: "Tajne hasło"
       }), h("div", {
         class: "q",
         text: k.word
@@ -12620,10 +12696,10 @@ Impreza | drętwa | legendarna`
       class: "rail"
     });
     root.append(r);
-    r.append(h("div", {
+    apn(r,h("div", {
       class: "eyebrow",
       text: a.mult === 2 ? "Finał · podwójne punkty" : `Pytanie ${a.qi + 1} z ${a.list.length}`
-    }), teamScoreLine(a.score), h("div", {
+    }), h("div", {
       class: "qbox"
     }, h("div", {
       class: "q",
@@ -12633,21 +12709,22 @@ Impreza | drętwa | legendarna`
       class: "a",
       text: `Pula: ${a.done ? a.won : a.pot}${a.done ? " (przyznana)" : ""}`
     })), h("div", {
-      class: "row"
+      class: "row ank-control",role:"group","aria-label":"Drużyna przy głosie"
     }, h("span", {
       class: "hint",
-      text: "Przy głosie:"
+      text: "Grają"
     }), [0, 1].map(t => h("button", {
       class: "btn" + (a.ctrl === t ? " on" : ""),
       style: a.ctrl === t ? `border-color:${TC[t]};color:${TC[t]}` : "",
-      text: teamName(t),
+      text: teamName(t)+" · "+a.score[t],
+      "aria-pressed":String(a.ctrl===t),
       onclick: () => {
         a.ctrl = t;
         changed();
       }
     }))), vipMode() ? h("p", {
       class: "hint",
-      text: `Odkryte: ${q.a.filter((_, i) => a.rev[i]).length}/${q.a.length}. Odpowiedzi są ukryte, bo grasz · drużyna przy głosie wpisuje je w telefonach.${a.steal && !a.done ? " Teraz kradzież!" : ""}`
+      text: `Odkryte: ${q.a.filter((_, i) => a.rev[i]).length}/${q.a.length}. Drużyna odpowiada na telefonach.${a.steal && !a.done ? " Teraz kradzież!" : ""}`
     }) : h("div", {
       class: "ans-list"
     }, q.a.map((x, i) => h("button", {
@@ -12662,11 +12739,11 @@ Impreza | drętwa | legendarna`
     })))), h("div", {
       class: "row"
     }, h("button", {
-      class: "btn bad big",
+      class: "btn bad big", "aria-label":`Błąd, ${a.x} z 3`,
       onclick: ankX
-    }, `✗ Błąd (${a.x}/3)`, h("kbd", {
+    }, "Błąd  " + "✕ ".repeat(Math.min(3,a.x)) + "○ ".repeat(Math.max(0,3-a.x)), h("kbd", {
       text: "X"
-    })), h("button", {
+    })), a.x > 0 && h("button", {
       class: "btn",
       text: "Cofnij błąd",
       disabled: !a.x,
@@ -12676,28 +12753,12 @@ Impreza | drętwa | legendarna`
       }
     })), a.x >= 3 && !a.done ? h("p", {
       class: "why",
-      text: `Trzy błędy · teraz jedna szansa dla drużyny ${teamName(1 - a.ctrl)} na kradzież puli.`
-    }) : "", h("div", {
-      class: "row"
-    }, [0, 1].map(t => h("button", {
-      class: "btn primary",
-      disabled: a.done,
-      style: `background:${TC[t]};border-color:${TC[t]};color:#08101c`,
-      text: `Pula → ${teamName(t)}`,
-      onclick: () => ankAward(t)
-    }))), h("div", {
-      class: "row"
-    }, h("button", {
-      class: "btn",
-      text: "Odkryj resztę odpowiedzi",
-      disabled: !a.done,
-      onclick: ankRevealAll
-    }), h("button", {
-      class: "btn primary",
-      disabled: !a.done && a.pot > 0,
-      text: a.qi + 1 >= a.list.length ? "Pokaż wyniki" : "Następne pytanie",
-      onclick: ankNext
-    })));
+      text: `Kradzież · ${teamName(1 - a.ctrl)} mają jedną szansę.`
+    }) : "", !a.done && h("div", {class:"row award"},
+      [0,1].map(t=>h("button",{class:"btn",style:`color:${TC[t]}`,text:`Pula → ${teamName(t)}`,onclick:()=>ankAward(t)}))),
+      a.done ? h("div",{class:"row"},h("button",{class:"btn",text:"Odkryj resztę",onclick:ankRevealAll}),
+        h("button",{class:"btn primary",text:a.qi+1>=a.list.length?"Pokaż wyniki":"Następne pytanie",onclick:ankNext}))
+      : a.pot===0 && otherActions(h("button",{class:"btn",text:a.qi+1>=a.list.length?"Pokaż wyniki":"Następne pytanie",onclick:ankNext})));
   }
   var qfid = 0;
   // Quiz: typy pytań · zwykłe (A-D), prawda/fałsz, liczba (kto bliżej), kolejność, obrazek
@@ -13328,14 +13389,15 @@ Impreza | drętwa | legendarna`
       text: `${"ABCD"[i]}. ${x}${i === q.ok && !hideOk ? "  ✓" : ""}`
     }))), hideOk ? h("p", {
       class: "hint",
-      text: "Grasz, więc dobra odpowiedź jest ukryta. Odpowiadaj w zakładce Grasz."
+      text: "Odpowiedz w zakładce Grasz."
     }) : null);
     r.append(h("div", {
       class: "eyebrow",
       text: `Pytanie ${z.qi + 1} z ${z.list.length}${solo ? " · solo" : ""}`
     }));
     if (!solo) {
-      r.append(teamScoreLine(z.score), clk, qbox, vipMode() && !rv ? h("p", {
+      r.append(teamScoreLine(z.score), rv ? "" : clk, qbox, rv ?
+        h("div",{class:"hint",text:[0,1].map(t=>teamName(t)+" · "+("ABCD"[z.pick[t]] || "brak")).join(" / ")}) : vipMode() ? h("p", {
         class: "hint",
         text: [0, 1].map(t => `${teamName(t)}: ${z.pick[t] != null ? "mają odpowiedź" : "myślą…"}`).join(" · ")
       }) : h("div", {
@@ -13433,7 +13495,7 @@ Impreza | drętwa | legendarna`
         class: "row"
       }, h("button", {
         class: "btn",
-        text: "Pomyłka · nikt nie odpowiada",
+        text: "Cofnij zgłoszenie",
         onclick: quizCancelBuzz
       })));
       return;
@@ -13895,7 +13957,7 @@ Impreza | drętwa | legendarna`
     r.append(h("div", {
       class: "eyebrow",
       text: `Runda ${z.ri + 1} z ${z.list.length} · ${tw.ic} ${tw.n}`
-    }), h("p", {
+    }), z.phase==="run" && !z.duel && !z.under ? "" : h("p", {
       class: "hint",
       text: tw.d + (z.duel ? ` Grają: ${nm(z.duel[0])} vs ${nm(z.duel[1])}.` : "") + (z.under ? ` Podwójnie: ${z.under.map(nm).join(", ")}.` : "")
     }));
@@ -13910,7 +13972,7 @@ Impreza | drętwa | legendarna`
     r.append(h("div", {
       class: "cu-hans"
     }, prev, h("div", {}, h("small", {
-      text: "Odpowiedź (widzisz tylko ty)"
+      text: "Tylko dla Ciebie"
     }), h("b", {
       text: String(q.ans).replace(/\//g, " / ")
     }))));
@@ -13963,7 +14025,7 @@ Impreza | drętwa | legendarna`
     }, clk, h("span", {
       class: "hint",
       text: z.tw === "speed" ? "punkty spadają z każdą sekundą" : `za trafienie: ${tw.p} pkt`
-    })), table);
+    })));
     if (z.pick != null) {
       var p = _S.roster[z.pick];
       r.append(h("h3", {}, h("span", {
@@ -13991,14 +14053,14 @@ Impreza | drętwa | legendarna`
         class: "row"
       }, h("button", {
         class: "btn",
-        text: "Pomyłka · nikt nie odpowiada",
+        text: "Cofnij zgłoszenie",
         onclick: cuCancel
       })));
       return;
     }
     r.append(h("p", {
       class: "hint",
-      text: "Gracze odpowiadają na głos. Kliknij osobę, która krzyknęła pierwsza · zegar stanie, a ty zaliczasz albo nie. Kto wciśnie „ZNAM!” w telefonie, zgłasza się sam."
+      text: "Wskaż, kto zgłosił się pierwszy."
     }), h("div", {
       class: "pgrid"
     }, _S.roster.map((p, i) => h("button", {
@@ -14022,7 +14084,7 @@ Impreza | drętwa | legendarna`
     })), h("button", {
       class: "btn",
       onclick: cuReveal,
-      text: z.tw === "all" && z.win.length ? "Koniec rundy · odsłoń" : "Nikt nie zgadł · odsłoń"
+      text: z.tw === "all" && z.win.length ? "Koniec rundy · odsłoń" : "Odsłoń odpowiedź"
     })));
   }
   function cuRng(seed) {
@@ -14041,43 +14103,8 @@ Impreza | drętwa | legendarna`
     }
     var lbAll = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]);
     if (ph === "final") {
-      var lb = lbAll,
-        w = lb.length && int(lb[0][1], 0) > 0 ? int(lb[0][0], 0) : -1;
-      st.append(h("div", {
-        class: "kzn",
-        style: "gap:2.4vh"
-      }, w >= 0 ? h("div", {
-        class: "win",
-        style: "display:grid;gap:1vh;justify-items:center"
-      }, h("small", {
-        text: "Czas ucieka wygrywa"
-      }), (() => {
-        var a = avEl(tvAv(w));
-        a.style.cssText = "width:20vh;height:20vh;animation:winjump .7s ease-in-out infinite alternate";
-        return a;
-      })(), h("div", {
-        class: "q",
-        style: `font-size:10vh;color:${pcol(w)}`,
-        text: tvName(w)
-      })) : null, lb.length ? h("div", {
-        class: "rank"
-      }, lb.slice(0, 6).map((x, i) => {
-        var pi = int(x[0], 0);
-        return h("div", {}, h("span", {
-          class: "p",
-          text: String(i + 1)
-        }), avEl(tvAv(pi)), h("b", {
-          style: `color:${pcol(pi)}`,
-          text: tvName(pi)
-        }), h("i", {
-          class: "num",
-          text: String(int(x[1], 0))
-        }));
-      })) : h("div", {
-        class: "q",
-        style: "font-size:7vh",
-        text: "Nikt nie zdobył punktów"
-      })));
+      if (lbAll.length && int(lbAll[0][1],0)>0) tvPodium(st,lbAll,"Czas ucieka wygrywa");
+      else st.append(h("div",{class:"kzn"},h("div",{class:"q",text:"Nikt nie zdobył punktów"})));
       return;
     }
     var tw = CU_TW[g.tw] || CU_TW.norm,
@@ -14117,8 +14144,7 @@ Impreza | drętwa | legendarna`
       var _main = tvGame(st, {
         info: `Runda ${int(g.ri, 1)} / ${int(g.R, 1)}`,
         sub: hs0 >= 0 && T.ros[hs0] ? `prowadzi ${tvName(hs0)}` : "Czas ucieka",
-        status: "Za chwilę start…",
-        side
+        status: "Za chwilę start…"
       });
       _main.append(h("div", {
         class: "cu-twist" + (g.tw === "norm" ? " calm" : "")
@@ -14146,7 +14172,7 @@ Impreza | drętwa | legendarna`
       } : null,
       status: rv ? win.length ? `✓ ${nmL(win.slice(0, 3))}` : "Nikt nie zgadł" : null,
       statusCls: win.length ? "ok" : "",
-      side
+      side: rv || lock.size || an.size ? side : null
     });
     var img = String(g.img || ""),
       isImg = cuIsImg(img);
@@ -14281,7 +14307,7 @@ Impreza | drętwa | legendarna`
     }, h("div", {
       class: "eyebrow",
       text: `Prowadzisz · runda ${int(g.ri, 1)}/${int(g.R, 1)}`
-    }), ph === "run" ? phoneTimer(g) : null), h("div", {
+    }), ph === "run" ? phoneTimer(g) : null), ph === "run" && g.tw === "norm" ? null : h("div", {
       class: "cu-ptw"
     }, h("span", {
       class: "ic",
@@ -14289,7 +14315,7 @@ Impreza | drętwa | legendarna`
     }), h("div", {}, h("b", {
       text: tw.n
     }), h("small", {
-      text: tw.d
+      text: ph === "run" ? "" : tw.d
     }))));
     root.append(card);
     var img = pv ? pv.img : "";
@@ -14303,7 +14329,7 @@ Impreza | drętwa | legendarna`
       class: "cu-hprev em",
       text: img || "…"
     }), h("div", {}, h("small", {
-      text: "Odpowiedź (widzisz tylko ty)"
+      text: "Tylko dla Ciebie"
     }), h("b", {
       text: pv ? pv.ans : "wczytuję…"
     }))));
@@ -14363,7 +14389,7 @@ Impreza | drętwa | legendarna`
       }) : "", h("button", {
         class: "btn",
         type: "button",
-        text: "Pomyłka · nikt nie odpowiada",
+        text: "Cofnij zgłoszenie",
         onclick: act("cancel")
       }));
       return;
@@ -14400,7 +14426,7 @@ Impreza | drętwa | legendarna`
     }), h("button", {
       class: "btn",
       type: "button",
-      text: g.tw === "all" && wn.length ? "Koniec rundy" : "Nikt nie zgadł · odsłoń",
+      text: g.tw === "all" && wn.length ? "Koniec rundy" : "Odsłoń odpowiedź",
       onclick: act("reveal")
     })));
   }
@@ -14428,7 +14454,7 @@ Impreza | drętwa | legendarna`
     }, h("div", {
       class: "eyebrow",
       text: `Runda ${int(g.ri, 1)}/${int(g.R, 1)}`
-    }), ph === "run" ? phoneTimer(g) : null), h("div", {
+    }), ph === "run" ? phoneTimer(g) : null), ph === "run" && g.tw === "norm" ? null : h("div", {
       class: "cu-ptw"
     }, h("span", {
       class: "ic",
@@ -14436,7 +14462,7 @@ Impreza | drętwa | legendarna`
     }), h("div", {}, h("b", {
       text: tw.n
     }), h("small", {
-      text: tw.d
+      text: ph === "run" ? "" : tw.d
     }))));
     root.append(card);
     var note = du && du.includes(me) ? "⚔️ Grasz w pojedynku!" : du ? "To pojedynek · tym razem kibicujesz." : un.includes(me) ? "🆙 Grasz za podwójne punkty!" : "";
@@ -14488,7 +14514,7 @@ Impreza | drętwa | legendarna`
       var ch = pChosen[key],
         opts = Array.isArray(g.op) ? g.op : [];
       if (ch != null || (g.an || []).includes(me)) {
-        card.append(sentBox("Odpowiedź wysłana", "wynik pokaże się na telewizorze"));
+        card.append(sentBox("Odpowiedź wysłana", ""));
         return;
       }
       card.append(h("div", {
@@ -14540,7 +14566,7 @@ Impreza | drętwa | legendarna`
     }, "ZNAM!"), h("p", {
       class: "hint",
       style: "text-align:center",
-      text: "Odpowiadasz na głos. Przycisk tylko zgłasza, że wiesz · zegar staje i mówisz odpowiedź. Możesz też po prostu krzyknąć."
+      text: "Po zgłoszeniu odpowiedz na głos."
     }));
   }
   function kznStart() {
@@ -14743,7 +14769,7 @@ Impreza | drętwa | legendarna`
     }, h("button", {
       class: "btn ok big",
       onclick: kznCount
-    }, "Odliczaj 3, 2, 1", h("kbd", {
+    }, "Odliczaj", h("kbd", {
       text: "Spacja"
     })), h("button", {
       class: "btn",
@@ -14760,7 +14786,7 @@ Impreza | drętwa | legendarna`
         np = phoneIdxSet().size;
       r.append(h("p", {
         class: "hint",
-        text: np ? `Głosy z telefonów: ${nv}/${np}. Wynik ogłosi się sam, gdy wszyscy zagłosują · albo kliknij osobę.` : "Na kogo wskazało najwięcej osób?"
+        text: np ? `Głosy ${nv}/${np} · czekaj lub wskaż osobę.` : "Na kogo wskazało najwięcej osób?"
       }), h("div", {
         class: "pgrid"
       }, _S.roster.map((p, i) => h("button", {
@@ -15345,6 +15371,10 @@ Impreza | drętwa | legendarna`
       warn: [],
       bad: []
     };
+    if (Array.isArray(c.sel) && c.sel.length>10)
+      return {ok:false,msg:"Zmniejsz zestaw do 10 kategorii."};
+    if (!Array.isArray(c.sel) || pmSel().length !== c.sel.length || new Set(c.sel).size !== c.sel.length)
+      return {ok:false,msg:"Wybierz różne kategorie we wszystkich polach."};
     return PMS.checkCustom({
       kat: PM_KAT.kat,
       avail: PM_DOST,
@@ -15356,6 +15386,7 @@ Impreza | drętwa | legendarna`
     });
   }
   function pmStart() {
+    if(pmMode()==="wl" && !pmCustomCheck().ok) return;
     var cfg = _S.cfg.pm,
       n = _S.roster.length;
     if (n < 3 || n > 10) return;
@@ -15976,15 +16007,8 @@ Impreza | drętwa | legendarna`
       text: `Runda ${z.r + 1} z ${z.R} · litera ${z.L}`
     }));
     if (z.phase === "draw" || z.phase === "write" || z.phase === "collect") {
-      r.append(h("div", {
-        class: "qbox"
-      }, h("div", {
-        class: "eyebrow",
-        text: "Kategorie"
-      }), h("div", {
-        class: "a",
-        text: z.cats.map(pmCN).join(" · ")
-      })));
+      var categories = h("p",{class:"hint",text:z.cats.map(pmCN).join(" · ")});
+      r.append(z.phase==="write" ? h("details",{},h("summary",{text:"Kategorie"}),categories) : categories);
       if (z.phase === "write") {
         var clk = h("div", {
           class: "bigclock num",
@@ -16001,7 +16025,7 @@ Impreza | drętwa | legendarna`
           style: "align-items:baseline;gap:16px"
         }, clk, h("span", {
           class: "hint",
-          text: z.stop >= 0 ? `STOP · zgłosił(a) ${nm(z.stop)}` : "Gracze wpisują odpowiedzi w telefonach…"
+          text: z.stop >= 0 ? `STOP · zgłosił(a) ${nm(z.stop)}` : "Trwa pisanie"
         })), h("ol", {
           class: "rlist"
         }, R.map((p, i) => h("li", {}, avEl(p.av), h("span", {
@@ -18986,7 +19010,7 @@ Impreza | drętwa | legendarna`
     setAcc(app === "menu" ? T.pv && T.pv.g : app);
     setBg(app === "menu" ? T.pv && T.pv.g : app);
     st.append(h("div", {
-      class: "l-top tvtop"
+      class: "l-top tvtop" + (app !== "menu" ? " playing" : "")
     }, h("div", {
       class: "logo",
       style: "font-size:4vh"
@@ -20958,7 +20982,7 @@ Impreza | drętwa | legendarna`
       } : null,
       status: ph === "turn" ? "Przygotowanie" : ph === "end" ? "Koniec czasu" : null,
       statusCls: ph === "end" ? "bad" : "",
-      side: tvTeamPanel(g.sc, team)
+      side: ph==="end" ? tvTeamPanel(g.sc, team) : null
     });
     var who = h("div", {
       class: "who",
@@ -21079,7 +21103,7 @@ Impreza | drętwa | legendarna`
       clock: g.run ? {get: liveMs, run:true, label:g.buzz ? "Start" : "Czas"} : null,
       status: steal ? "Ostatnia szansa" : "Błędy " + g.x + "/3",
       statusCls: steal ? "bad" : "",
-      side: tvTeamPanel(g.sc, g.done || g.buzz ? null : ctrl)
+      side: g.done ? tvTeamPanel(g.sc, null) : null
     });
     main.append(h("div", {
       class: "ank"
@@ -21137,18 +21161,18 @@ Impreza | drętwa | legendarna`
           h("div", {class: "vv"}, who.slice(0, 10).map(x => avEl(tvAv(int(x[0], 0))))));
       }))));
   }
-  function tvQuizPodium(st, lb) {
+  function tvPodium(st, lb, title, unit=" pkt") {
     var top = lb.slice(0, 3),
       order = [1, 0, 2].filter(i => top[i]);
     st.append(h("div", {class: "kzn qpod", style: "gap:2vh"},
-      h("div", {class: "qvtitle", text: "Quiz wygrywa"}),
+      h("div", {class: "qvtitle", text: title}),
       h("div", {class: "podium"}, order.map(i => {
         var pi = int(top[i][0], 0);
         var a = avEl(tvAv(pi));
         if (i === 0) a.style.animation = "winjump .7s ease-in-out infinite alternate";
-        return h("div", {class: "st p" + (i + 1)}, a, h("b", {style: `color:${pcol(pi)}`, text: tvName(pi)}), h("span", {class: "pts num", text: `${int(top[i][1], 0)} pkt`}), h("div", {class: "blk", text: String(i + 1)}));
+        return h("div", {class: "st p" + (i + 1)}, a, h("b", {style: `color:${pcol(pi)}`, text: tvName(pi)}), h("span", {class: "pts num", text: `${int(top[i][1], 0)}${unit}`}), h("div", {class: "blk", text: String(i + 1)}));
       })),
-      lb.length > 3 ? h("div", {class: "podrest"}, lb.slice(3, 10).map((x, i) => h("span", {}, `${i + 4}. ${tvName(int(x[0], 0))} · ${int(x[1], 0)}`))) : null));
+      lb.length > 3 ? h("div", {class: "podrest"}, lb.slice(3).map((x, i) => h("span", {}, `${i + 4}. ${tvName(int(x[0], 0))} · ${int(x[1], 0)}`))) : null));
   }
   function tvQuiz(st) {
     var g = T.g,
@@ -21165,7 +21189,7 @@ Impreza | drętwa | legendarna`
     if (ph === "final") {
       if (solo) {
         var lb = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && int(x[1], 0) > 0 && T.ros[int(x[0], -1)]);
-        if (lb.length) tvQuizPodium(st, lb);else st.append(h("div", {class: "kzn"}, h("div", {class: "q", style: "font-size:7vh", text: "Nikt nie zdobył punktów"})));
+        if (lb.length) tvPodium(st, lb,"Quiz wygrywa");else st.append(h("div", {class: "kzn"}, h("div", {class: "q", style: "font-size:7vh", text: "Nikt nie zdobył punktów"})));
         return;
       }
       st.append(h("div", {style: "margin:auto;width:90vw"}, tvTeams(g.sc)));
@@ -21236,12 +21260,12 @@ Impreza | drętwa | legendarna`
     var stTxt = !rv ? null : solo ? winI >= 0 ? `✓ ${tvName(winI)} +${int(g.gain, 0)}` : "Nikt nie trafił" : tr ? tr[0] && tr[1] ? "✓ Obie drużyny" : tr[0] || tr[1] ? `✓ ${T.tm[tr[0] ? 0 : 1][0]}` : "Nikt nie trafił" : "✓ Dobra odpowiedź";
     var main = tvGame(st, {
       info: `Pytanie ${int(g.qi, 1)} / ${int(g.qn, 1)}`,
-      sub: g.cat ? `${g.cic ? g.cic + " " : ""}${g.cat}` : "",
+      sub: [g.cat, !rv && solo ? `Odpowiedzi ${nAns}/${T.ros.length}` : ""].filter(Boolean).join(" · "),
       cls: "gq",
       clock: rv ? null : {get: liveMs, run: !!g.run},
       status: stTxt,
       statusCls: "ok",
-      side: solo ? foot : tvTeamPanel(g.sc, null)
+      side: rv ? (solo ? foot : tvTeamPanel(g.sc, null)) : null
     });
     var img = String(g.img || ""),
       pic = !img ? null : cuIsImg(img) ? h("div", {class: "qimg"}, h("img", {src: img, alt: ""})) : h("div", {class: "qimg em", text: img});
@@ -21316,30 +21340,8 @@ Impreza | drętwa | legendarna`
     }
     if (ph === "final") {
       var rank = Array.isArray(g.rank) ? g.rank : [];
-      st.append(h("div", {
-        class: "kzn"
-      }, h("small", {
-        text: "Ranking tytułów"
-      }), rank.length ? h("div", {
-        class: "rank"
-      }, rank.map((x, i) => {
-        var pi = int(x[0], 0),
-          n = int(x[1], 0);
-        return h("div", {}, h("span", {
-          class: "p",
-          text: String(i + 1)
-        }), avEl(tvAv(pi)), h("b", {
-          style: `color:${pcol(pi)}`,
-          text: tvName(pi)
-        }), h("i", {
-          class: "num",
-          text: String(n)
-        }));
-      })) : h("div", {
-        class: "q",
-        style: "font-size:7vh",
-        text: "Nikt nie zebrał tytułów"
-      })));
+      if(rank.length) tvPodium(st,rank,"Ranking tytułów","");
+      else st.append(h("div",{class:"kzn"},h("div",{class:"q",text:"Nikt nie zebrał tytułów"})));
       return;
     }
     var q = String(g.q || "");
@@ -21358,7 +21360,7 @@ Impreza | drętwa | legendarna`
         run: true
       } : null,
       status: ph === "award" ? pick >= 0 ? "Mamy zwycięzcę" : "Remis" : null,
-      side
+      side: ph==="award" ? side : null
     });
     if (ph === "q" || ph === "count") {
       main.append(h("div", {
@@ -21407,41 +21409,7 @@ Impreza | drętwa | legendarna`
     }
     var lbRaw = (Array.isArray(g.lb) ? g.lb : []).filter(x => Array.isArray(x) && T.ros[int(x[0], -1)]);
     if (ph === "final") {
-      var w = lbRaw.length ? int(lbRaw[0][0], 0) : -1;
-      st.append(h("div", {
-        class: "kzn",
-        style: "gap:2.4vh"
-      }, w >= 0 ? h("div", {
-        class: "win",
-        style: "display:grid;gap:1vh;justify-items:center"
-      }, h("small", {
-        text: "Najlepiej czyta w myślach"
-      }), (() => {
-        var a = avEl(tvAv(w));
-        a.style.cssText = "width:18vh;height:18vh;animation:winjump .7s ease-in-out infinite alternate";
-        return a;
-      })(), h("div", {
-        class: "q",
-        style: `font-size:9vh;color:${pcol(w)}`,
-        text: tvName(w)
-      })) : null, lbRaw.length ? h("div", {
-        class: "rank"
-      }, lbRaw.slice(0, 6).map((x, i) => {
-        var pi = int(x[0], 0);
-        return h("div", {}, h("span", {
-          class: "p",
-          text: String(i + 1)
-        }), avEl(tvAv(pi)), h("b", {
-          style: `color:${pcol(pi)}`,
-          text: tvName(pi)
-        }), h("i", {
-          class: "num",
-          text: `${int(x[1], 0)} pkt`
-        }));
-      })) : null, h("small", {
-        style: "font-size:2.6vh",
-        text: "Najmniej punktów wygrywa"
-      })));
+      tvPodium(st,lbRaw,"Najmniej punktów wygrywa");
       return;
     }
     var rv = ph === "reveal",
@@ -21533,7 +21501,7 @@ Impreza | drętwa | legendarna`
       status: rv ? sk ? "Bez podpowiedzi" : `Prawdziwa wartość: ${tg}` : ph === "hint" ? "Telepata myśli…" : `Celują: ${gdN}/${need}`,
       statusCls: rv && anim ? "late" : "",
       statusStyle: rv && anim ? `--dl:${Math.max(0, 1800 - elapsed)}ms` : "",
-      side: table
+      side: rv ? table : null
     });
     main.append(h("div", {
       class: "mys" + (anim ? " anim" : ""),
@@ -21794,6 +21762,7 @@ Impreza | drętwa | legendarna`
     } catch (e) {}
   }
   function phoneDo(k, q, v) {
+    if (window.gameTouch) window.gameTouch.pulse("confirm");
     phoneAct = {
       k,
       q,
@@ -21911,7 +21880,8 @@ Impreza | drętwa | legendarna`
         host = lastEng && lastEng.name && lastEng.name !== "prowadzący" ? lastEng.name : "Prowadzący";
       return phoneWait(root, "Jesteś w redakcji!", `${host} ustawia grę i ją uruchomi. ${n} ${plural(n, "gracz", "graczy", "graczy")} w grze${n < 3 ? " · potrzeba co najmniej 3" : ""}. Pisanie haseł pojawi się tutaj.`);
     }
-    phoneWait(root, PT.app === "menu" ? "Jesteś w grze!" : "Teraz: " + gameById(PT.app).name, (isEngine ? "Jesteś gospodarzem · gry wybierasz w zakładce Gry. " : `Gospodarz: ${lastEng && lastEng.name || "?"}. `) + "Gdy gra będzie potrzebowała twojego telefonu, pojawi się tutaj.");
+    phoneWait(root, PT.app === "menu" ? "Czekamy na start" : gameById(PT.app).name,
+      isEngine ? "Wybierz grę w zakładce Gry." : "");
   }
   var pMenuOpen = false;
   function phoneHeader() {
@@ -21927,8 +21897,9 @@ Impreza | drętwa | legendarna`
     }, avEl(PH.av), h("div", {}, h("b", {
       text: PH.role === "host" ? "Prowadzący" : PH.name
     }), h("small", {
+      hidden: !pMenuOpen && PT && PT.app !== "menu",
       style: "display:block",
-      text: `kod gry ${PH.code}`
+      text: `Kod ${PH.code}`
     })), h("button", {
       class: "menubtn",
       type: "button",
@@ -21951,7 +21922,7 @@ Impreza | drętwa | legendarna`
       type: "button",
       text: "Zmień kod, tryb, imię lub awatar",
       onclick: leave
-    }), twoStep("Wyjdź z gry", "Na pewno?", leave, "bad"), h("a", {
+    }), hapticSetting(), twoStep("Wyjdź z gry", "Na pewno?", leave, "bad"), h("a", {
       class: "btn",
       href: "https://buycoffee.to/wielkimixgierpl",
       target: "_blank",
@@ -21961,17 +21932,11 @@ Impreza | drętwa | legendarna`
     })));
   }
   function phoneWait(root, title, sub) {
-    var gid = PT && PT.app !== "menu" ? PT.app : null;
     var a = avEl(PH.av);
-    a.style.cssText = "width:120px;height:120px;margin:0 auto;animation:bob 2.4s ease-in-out infinite";
+    a.style.cssText = "width:88px;height:88px;margin:0 auto;animation:bob 3s ease-in-out infinite";
     root.append(h("div", {
-      class: "pcard pwait",
-      style: "text-align:center"
-    }, gid ? h("span", {
-      class: "gchip",
-      style: "justify-self:center",
-      text: gameById(gid).name
-    }) : null, a, h("h2", {
+      class: "pcard pwait",role:"status",style:"text-align:center"
+    }, a, h("h2", {
       text: title
     }), sub ? h("p", {
       class: "hint",
@@ -22185,7 +22150,7 @@ Impreza | drętwa | legendarna`
     var name = i => (PT.p[i] || ["?"])[0];
     if (ph === "setup") return phoneWait(root, "Za chwilę: Plansza", "W pojedynku wybierasz tutaj, co widać na TV.");
     if (ph === "intro") {
-      phoneWait(root, "Pan Błysk zaczyna show", "Patrz na telewizor · plansza ruszy po intrze.");
+      phoneWait(root, "Zaraz zaczynamy!");
       if (isEngine) root.append(introSkipBtn());
       return;
     }
@@ -22199,7 +22164,7 @@ Impreza | drętwa | legendarna`
           text: "Wybierz rywala"
         }), h("p", {
           class: "hint",
-          text: "Gracie w kategorii rywala. Masz 15 sekund, potem wybiorę za ciebie."
+          text: "15 s na wybór. Gracie w kategorii rywala."
         }), h("div", {
           class: "pans"
         }, nb.map(i => h("button", {
@@ -22213,7 +22178,7 @@ Impreza | drętwa | legendarna`
         }))))));
         return;
       }
-      return phoneWait(root, PT.sel != null ? `${name(PT.sel)} wybiera rywala` : "Plansza", me < 0 ? "Nie ma cię na tej planszy · kibicuj!" : "Patrz na telewizor.");
+      return phoneWait(root, PT.sel != null ? `${name(PT.sel)} wybiera rywala` : "Plansza", me < 0 ? "Kibicujesz" : "Patrz na telewizor.");
     }
     if (!d) return phoneWait(root, "Plansza", "");
     var side = d.a === me ? 0 : d.b === me ? 1 : -1;
@@ -22258,10 +22223,10 @@ Impreza | drętwa | legendarna`
       var opts = Array.isArray(d.opt) ? d.opt : [];
       if (!PT.auto || !opts.length) card.append(h("div", {
         class: "pstatus",
-        text: "Twoja kolej · mów odpowiedź na głos!"
+        text: "Odpowiedz na głos"
       }));else card.append(h("div", {
         class: "pbig",
-        text: "Co jest na TV?"
+        text: "Co widzisz?"
       }), h("div", {
         class: "pans"
       }, opts.map((o, i) => h("button", {
@@ -22311,10 +22276,10 @@ Impreza | drętwa | legendarna`
     }), h("p", {class:"hint",text:"Kto pierwszy się zgłosi, ten zaczyna."}));
     else if (!g.auto) card.append(h("p", {
       class: "hint",
-      text: "Odpowiadajcie na głos · prowadzący odkrywa odpowiedzi."
+      text: "Odpowiadajcie na głos."
     }));else if (g.done) card.append(h("div", {
       class: "pstatus",
-      text: g.qi === g.qn ? "Za chwilę wyniki" : "Pula przyznana – zaraz następne pytanie"
+      text: g.qi === g.qn ? "Za chwilę wyniki" : "Pula przyznana ✓"
     }));else if (t === ctrl) {
       var inp = h("input", {
         type: "text",
@@ -22464,8 +22429,7 @@ Impreza | drętwa | legendarna`
           get: liveMs,
           run: !!g.run
         } : null,
-        status: g.lim ? null : "Bez limitu czasu",
-        side: kasa()
+        status: g.lim ? null : "Bez limitu czasu"
       }).append(h("div", {
         class: "tscreen"
       }, head("", "Ustalcie ceny!", null), tvTargBoard(g, {
@@ -22651,7 +22615,7 @@ Impreza | drętwa | legendarna`
     var fr = Array.isArray(P.fr) ? P.fr : [];
     var top = h("div", {
       class: "tme"
-    }, fr.map(f => h("span", {
+    }, ph === "offers" || ph === "intro" ? null : fr.map(f => h("span", {
       class: "tchip",
       text: `${fEmo(f)} ${fName(f)}`
     })), h("span", {
@@ -22688,7 +22652,7 @@ Impreza | drętwa | legendarna`
         text: fr.map(fEmo).join(" ")
       }), h("p", {
         class: "hint",
-        text: `Sprzedajesz: ${fr.map(fName).join(" i ")}. Ustalasz dwie tajne ceny w każdej rundzie. Najtańszy na rynku zgarnia popyt.`
+        text: `${fr.map(fName).join(" i ")}. Ustal dwie tajne ceny. Najniższa wygrywa.`
       }));
       return;
     }
@@ -22804,7 +22768,7 @@ Impreza | drętwa | legendarna`
           text: `🕵️ ${nm(P.inf.t)} (${fName(P.inf.f)}): ${P.inf.txt}`
         }) : null, h("p", {
           class: "hint",
-          text: "Czekamy na resztę. Wyniki zobaczysz na TV."
+          text: "Czekamy na pozostałych."
         }));
         return;
       }
@@ -22841,7 +22805,7 @@ Impreza | drętwa | legendarna`
       }) : h("button", {
         class: "btn",
         type: "button",
-        text: "Umiejętność specjalna (1 na grę) ›",
+        text: "Umiejętność · 1 na grę ›",
         onclick: () => tSkillSheet(g, P)
       }), twoStep("Zatwierdź ceny", `Na pewno? ${zl(d[0])} i ${zl(d[1])} · bez zmian`, () => phoneDo("targ", k, {
         a: "offer",
@@ -22860,7 +22824,7 @@ Impreza | drętwa | legendarna`
         text: "Patrz na TV!"
       }), h("p", {
         class: "hint",
-        text: "Ceny są odkrywane po kolei."
+        text: "Odkrywamy ceny."
       }));
       return;
     }
@@ -23088,10 +23052,8 @@ Impreza | drętwa | legendarna`
   var sentBox = (top, sub) => h("div", {
     class: "pstatus ok sentbox"
   }, h("b", {
-    text: top
-  }), h("span", {
-    text: "📺 " + sub
-  }));
+    text: top + " ✓"
+  }), sub ? h("span",{text:sub}) : null);
   var pOrd = {};
   function phoneQuiz(root, g, me) {
     var ph = g.ph,
@@ -23113,7 +23075,7 @@ Impreza | drętwa | legendarna`
       if (ph === "voted") {
         var w = int(g.vw, -1);
         vcard.append(h("div", {class: "pbig", text: w >= 0 && cats[w] ? `Gramy: ${cats[w][1]} ${cats[w][0]}` : "Losujemy kategorię…"}), h("div", {class: "pstatus", text: "📺 Za chwilę pierwsze pytanie"}));
-      } else if (mineV != null && cats[mineV]) vcard.append(sentBox(`Głos: ${cats[mineV][1]} ${cats[mineV][0]}`, "czekamy na głosy innych"));else vcard.append(h("div", {class: "pbig", text: "Na co gramy?"}), h("div", {class: "pvote"}, cats.map((c, k) => h("button", {type: "button", disabled: me < 0, onclick: () => {
+      } else if (mineV != null && cats[mineV]) vcard.append(sentBox(`Głos: ${cats[mineV][1]} ${cats[mineV][0]}`, ""));else vcard.append(h("div", {class: "pbig", text: "Na co gramy?"}), h("div", {class: "pvote"}, cats.map((c, k) => h("button", {type: "button", disabled: me < 0, onclick: () => {
         pChosen[vk] = k;
         phoneDo("qv", vk, k);
         renderPhone(true);
@@ -23166,7 +23128,7 @@ Impreza | drętwa | legendarna`
         answered = (g.an || []).includes(me) || chosen != null;
       if (answered) {
         can = false;
-        sent = "Spójrz na telewizor · poczekaj na odpowiedzi innych";
+        sent = true;
       } else if (locked) {
         can = false;
         msg = "W tym pytaniu już odpadłeś";
@@ -23182,11 +23144,12 @@ Impreza | drętwa | legendarna`
         msg = "Nie jesteś w żadnej drużynie.";
       } else if (chosen != null || done) {
         can = false;
-        sent = "Spójrz na telewizor · poczekaj na odpowiedź drugiej drużyny";
+        sent = true;
       }
     }
     if (sent) {
-      card.append(h("div", {class: "pwaitans"}, h("div", {class: "tvhint", text: "📺 " + sent}), h("small", {text: chosen != null ? solo ? "Twoja odpowiedź to:" : "Wasza odpowiedź to:" : "Odpowiedź"}), h("b", {text: chosen != null ? showMine(chosen) : solo ? "wysłana" : "Twoja drużyna już odpowiedziała"})));
+      card.append(sentBox(!solo && chosen == null ? "Drużyna odpowiedziała" : "Odpowiedź wysłana",
+        chosen != null ? showMine(chosen) : ""));
     } else if (ty === "num") {
       var inp = h("input", {type: "text", inputmode: "decimal", autocomplete: "off", placeholder: g.u ? "liczba (" + g.u + ")" : "wpisz liczbę", disabled: !can, "aria-label": "Twoja liczba"});
       var send = () => {
@@ -23249,10 +23212,7 @@ Impreza | drętwa | legendarna`
       var vk = String(g.vk || ""),
         chosen = pChosen[vk],
         voted = chosen != null || (g.vd || []).includes(me);
-      if (voted) card.append(sentBox(chosen != null && PT.ros[chosen] ? `Głos na: ${PT.ros[chosen][0]}` : "Głos oddany", "Spójrz na telewizor · czekamy na głosy innych"));else card.append(h("p", {
-        class: "hint",
-        text: "Na kogo głosujesz?"
-      }), h("div", {
+      if (voted) card.append(sentBox(chosen != null && PT.ros[chosen] ? `Głos na: ${PT.ros[chosen][0]}` : "Głos oddany", ""));else card.append(h("div", {
         class: "pgrid"
       }, PT.ros.map((p, i) => h("button", {
         type: "button",
@@ -23343,7 +23303,7 @@ Impreza | drętwa | legendarna`
       text: `Runda ${int(g.r, 1)}/${int(g.rn, 1)}${isTp ? " · jesteś telepatą" : ""}`
     }), (ph === "hint" || ph === "guess") && g.run ? phoneTimer(g) : null), h("div", {
       class: "pcat",
-      text: g.c ? "Kategoria: " + g.c : "Karta otwarta · pasuje wszystko"
+      text: g.c ? g.c : "Karta otwarta · pasuje wszystko"
     }));
     var labs = h("div", {
       class: "plabs"
@@ -23422,7 +23382,7 @@ Impreza | drętwa | legendarna`
         card.append(h("p", {
           class: "hint",
           style: "margin:0;text-align:center",
-          text: "Podaj przykład, który według ciebie leży dokładnie w tym miejscu skali. Bez liczb!"
+          text: "Podaj przykład z tego miejsca na skali. Bez liczb!"
         }), h("form", {
           class: "addrow",
           onsubmit: e => {
@@ -23469,7 +23429,7 @@ Impreza | drętwa | legendarna`
     if (pChosen[k] != null || (g.gd || []).includes(me)) {
       card.append(dialBox(mysPhoneSvg({
         needle: pChosen[k] != null ? pChosen[k] : null
-      })), labs, sentBox(pChosen[k] != null ? `Wysłano: ${pChosen[k]}` : "Wysłano", "Spójrz na telewizor · czekamy na odpowiedzi innych"));
+      })), labs, sentBox(pChosen[k] != null ? `Wysłano: ${pChosen[k]}` : "Wysłano", ""));
       root.append(card);
       return;
     }
@@ -23543,7 +23503,7 @@ Impreza | drętwa | legendarna`
     })), h("button", {
       class: "btn primary big",
       type: "button",
-      text: "Wysyłam",
+      text: "Wyślij",
       onclick: () => {
         pChosen[k] = v;
         mysHold = false;
@@ -23599,10 +23559,10 @@ Impreza | drętwa | legendarna`
           class: "pcard",
           style: "text-align:center"
         }, h("h2", {
-          text: "Twoja kolej pokazywać!"
+          text: "Teraz pokazujesz!"
         }), h("p", {
           class: "hint",
-          text: "Hasła pojawią się tutaj · nie pokazuj ekranu innym. Gdy będziesz gotowy, startuj."
+          text: "Nie pokazuj ekranu innym."
         }), h("button", {
           class: "btn ok big",
           type: "button",
@@ -23611,11 +23571,11 @@ Impreza | drętwa | legendarna`
         })));
         return;
       }
-      return phoneWait(root, "Twoja kolej pokazywać!", "Za chwilę pierwsze hasło…");
+      return phoneWait(root, "Teraz pokazujesz!", "Za chwilę pierwsze hasło…");
     }
     var who = perf >= 0 && PT.ros[perf] ? PT.ros[perf][0] : "ktoś";
     var myT = myTeam(me);
-    phoneWait(root, ph === "run" ? myT === team ? "Zgadujcie!" : "Kibicuj (to nie twoja drużyna)" : "Zaraz pokazuje: " + who, `Pokazuje ${who} · drużyna ${PT.tm[team][0]}`);
+    phoneWait(root, ph === "run" ? myT === team ? "Zgadujcie!" : "Teraz grają " + PT.tm[team][0] : "Pokazuje " + who, ph === "run" ? "Pokazuje " + who : PT.tm[team][0]);
   }
   function phoneFrame() {
     requestAnimationFrame(phoneFrame);
