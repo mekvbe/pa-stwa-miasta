@@ -824,33 +824,59 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .pickwrap .cta{grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:12px}
 #pickInfo{width:52px;height:52px;border-radius:50%;font:italic 700 28px Georgia,serif}
 .pick-info{
-  --cw:clamp(86px,30vw,184px);
-  margin:auto;width:min(596px,calc(100% - 24px));max-width:none;max-height:92dvh;
-  padding:clamp(16px,5vw,36px);grid-template-columns:var(--cw) minmax(0,1fr);
-  gap:clamp(16px,5vw,36px);align-items:center;color:var(--text);text-align:left;
-  background-color:#101525;
-  background-image:radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--g2) 32%,transparent),transparent 65%);
-  border:1px solid #ffffff24;border-radius:24px;box-shadow:0 24px 80px #0009
+  margin:auto;align-items:center;color:var(--text);border:1px solid #ffffff24;
+  background-color:#101525;box-shadow:0 24px 80px #0009
 }
-.pick-info::backdrop{background:rgba(3,5,14,.77);backdrop-filter:blur(8px)}
+dialog.pick-info{
+  --cw:clamp(98px,min(40vw,24vh),182px);
+  --cw:clamp(98px,min(40vw,24dvh),182px);
+  width:min(390px,calc(100% - 32px));max-width:none;height:fit-content;min-height:0;
+  max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  padding:clamp(20px,3.8vh,32px) clamp(18px,6vw,28px) 20px;
+  grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;
+  gap:20px;text-align:center;border-radius:26px;
+  background-image:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--g2) 45%,transparent),transparent 61%)
+}
+dialog.pick-info:not([open]){display:none}
+.pick-info::backdrop,.tv-info-layer{background:rgba(3,5,14,.77);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tv-info-layer{position:absolute;inset:0;display:grid;place-items:center;z-index:25;pointer-events:none}
+.tv-info-layer .pick-info{
+  --cw:min(22vw,34vh);width:min(82vw,144vh);max-height:none;
+  grid-template-columns:var(--cw) minmax(0,1fr);gap:5vw;padding:7vh 5vw;
+  border-radius:4vh;text-align:left;
+  background-image:radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--g2) 40%,transparent),transparent 65%)
+}
 .pick-info .info-art{position:relative;cursor:default;transform:rotate(-5deg);filter:none;isolation:isolate;
   box-shadow:0 12px 24px #0005,inset 0 0 0 1px #ffffff42}
 .info-art.gc-pm .gc-bg{color:#543720}
 .info-art .gc-bg{top:8%;left:0;right:0;font-size:calc(var(--cw)*.32);opacity:.85;color:currentColor;letter-spacing:-.04em}
 .info-art .gc-av{bottom:calc(var(--cw)*-.025)}
-.info-copy{display:grid;gap:12px;min-width:0}
-.pick-info .info-copy h3{font-size:clamp(21px,6.6vw,36px);line-height:1.04;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:balance}
+.info-copy{display:grid;gap:8px;min-width:0;width:100%}
+.pick-info .info-copy h3{font-size:clamp(24px,7vw,34px);line-height:1.04;overflow-wrap:anywhere;letter-spacing:-.015em;text-wrap:balance}
 .pick-info .info-close:focus-visible{outline-offset:-5px}
 .pick-info #pickInfoTitle:focus{outline:none}
-.info-meta{margin-right:26px;color:var(--amber);font-size:12px;font-weight:800;line-height:1.4}
-.pick-info p{margin:0;color:#d0d5e6;font-size:clamp(14px,3.8vw,16px);line-height:1.48}
-.info-copy .btn{min-height:48px;font-size:17px;font-weight:800;border-radius:14px;margin-top:4px}
-.info-copy .btn:disabled{opacity:.85;font-size:14px}
+.info-meta{color:var(--amber);font-size:13px;font-weight:800;line-height:1.4}
+.pick-info p{margin:0;color:#d0d5e6;font-size:clamp(15px,4vw,17px);line-height:1.45;text-wrap:pretty}
+.pick-info .info-play{width:100%;min-height:52px;font-weight:800;border-radius:15px;font-size:18px}
+.pick-info .info-play:disabled{opacity:.85;font-size:15px}
+.tv-info-layer .info-copy{gap:2.4vh}
+.tv-info-layer .info-meta{font-size:min(2.7vh,2vw)}
+.tv-info-layer .info-copy h3{font-size:min(7.5vh,5vw)}
+.tv-info-layer p{font-size:min(3.55vh,2.4vw);line-height:1.4}
 .info-close{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:0;border:0;border-radius:50%;
   display:grid;place-items:center;background:radial-gradient(circle,#ffffff10 48%,transparent 50%);font:24px/1 system-ui;color:#e9edf8}
 .info-close:hover{background-color:#ffffff12}
-@media(max-width:365px){.pick-info{--cw:26vw;padding:15px;gap:15px}.info-copy{gap:9px}.info-meta{font-size:11px}}
-@media(prefers-reduced-motion:no-preference){.pick-info[open]{animation:info-in .2s ease-out}}
+@media(max-height:600px){
+  dialog.pick-info{--cw:min(34vw,21vh);gap:14px;padding-block:18px 14px}
+  dialog.pick-info .info-copy{gap:6px}
+  dialog.pick-info .info-play{min-height:46px}
+}
+@media(max-height:420px) and (orientation:landscape){
+  dialog.pick-info{width:min(540px,94vw);--cw:min(18vh,70px);gap:8px;padding:12px 24px}
+  dialog.pick-info .info-copy h3{font-size:23px}
+  dialog.pick-info p{font-size:15px;line-height:1.3}
+}
+@media(prefers-reduced-motion:no-preference){.pick-info[open],.tv-info-layer .pick-info{animation:info-in .2s ease-out}}
 @keyframes info-in{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
 /* ustawienia gry */
 .s-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;grid-gap:12px;gap:12px}
@@ -7955,9 +7981,9 @@ Impreza | drętwa | legendarna`
     },
     au: {
       m: true,
-      mv: 60,
+      mv: 35,
       s: true,
-      sv: 90,
+      sv: 50,
       bt: "rand"
     }
   };
@@ -9194,7 +9220,7 @@ Impreza | drętwa | legendarna`
     var bt = h("select", {
       id: "btSel",
       "aria-label": "Muzyka akcji"
-    }, [["rand", "losowo"], ["1", "utwór 1"], ["2", "utwór 2"]].map(([v, l]) => h("option", {
+    }, [["rand", "losowo"], ["1", "Ghosts"], ["2", "2 Hour Delay"]].map(([v, l]) => h("option", {
       value: v,
       selected: A.bt === v
     }, l)));
@@ -9653,6 +9679,17 @@ Impreza | drętwa | legendarna`
   }
   var pickGoText = id => gameLocked(id) ? "W trakcie tworzenia" : "Zagraj!";
   var gameInfoId = null;
+  function gameInfoArt(game) {
+    return h("div", {
+      class: "gcard info-art gc-" + game.id, "aria-hidden": "true"
+    }, h("div", {class: "gc-bg", text: game.bg}), avEl(game.av, "gc-av"));
+  }
+  function gameInfoCopy(game) {
+    return h("div", {class: "info-copy"},
+      h("span", {class: "info-meta", text: game.id === "quiz" ? "2–16 graczy" : game.meta.split(" · ")[0]}),
+      h("h3", {id: "pickInfoTitle", tabindex: "-1", text: game.name}),
+      h("p", {id: "pickInfoDesc", text: game.desc}));
+  }
   function showGameInfo() {
     var game = gameById(_S.browse);
     var info = h("dialog", {
@@ -9673,22 +9710,17 @@ Impreza | drętwa | legendarna`
     }, h("button", {
       type: "button", class: "info-close", "aria-label": "Zamknij",
       text: "×", onclick: () => info.close()
-    }), h("div", {
-      class: "gcard info-art gc-" + game.id, "aria-hidden": "true"
-    }, h("div", {class: "gc-bg", text: game.bg}), avEl(game.av, "gc-av")),
-    h("div", {class: "info-copy"},
-      h("span", {class: "info-meta", text: game.id === "quiz" ? "2–16 graczy" : game.meta.split(" · ")[0]}),
-      h("h3", {id: "pickInfoTitle", tabindex: "-1", autofocus: true, text: game.name}),
-      h("p", {id: "pickInfoDesc", text: game.desc}),
+    }), gameInfoArt(game), gameInfoCopy(game),
       h("button", {
-        type: "button", class: gameLocked(game.id) ? "btn" : "btn primary",
+        type: "button", class: "btn info-play" + (gameLocked(game.id) ? "" : " primary"),
         disabled: gameLocked(game.id), text: pickGoText(game.id),
         onclick: () => {
           info.close();
           openSettings(game.id);
         }
-      })));
+      }));
     document.body.append(info);
+    info.querySelector("h3").setAttribute("autofocus", "");
     info.showModal();
     gameInfoId = game.id;
     queueSend();
@@ -17708,7 +17740,6 @@ Impreza | drętwa | legendarna`
     lastE = null,
     lastS = -1,
     audio = null,
-    lastTickSec = {},
     started = false,
     lastCue = 0,
     lastSig = "";
@@ -17776,12 +17807,14 @@ Impreza | drętwa | legendarna`
   function tvStatus() {
     var c = $("#tvChip");
     var live = T && Date.now() - recvAt < 7000;
+    var infoLayer = $("#tvGameInfo");
+    if (infoLayer) infoLayer.hidden = !live;
     var net = tvNet === "on" ? "" : tvNet === "none" ? " · brak połączenia z serwerem gry (sprawdź internet)" : tvNet.startsWith("denied") ? " · brak dostępu do sieci gry" : " · łączenie z siecią…";
     c.textContent = (live ? "Połączono z grą" : T ? "Brak sygnału od gospodarza…" : "Czekam na graczy") + " · kod " + TVCODE + net + (TEST && T && T.iw ? ` · INTRO: ${String(T.iw).slice(0, 40)}` : "") + (TEST && started ? ` · AUDIO sfx ${auDiag.n}/${SFX_NAMES.length} ${auDiag.t} ${auDiag.e} muz ${JSON.stringify(auDiag.m)} ctx ${audio ? audio.state : "-"}` : "");
 
     c.className = live ? "chip on" : "chip warn";
   }
-  var SFX_NAMES = ["ok", "join", "pass", "clock", "start", "choose", "ready", "duelwin", "champion", "gamestart", "timeout", "pmtype", "pmbell", "pmpage", "pmstamp"];
+  var SFX_NAMES = ["ok", "join", "pass", "start", "choose", "ready", "duelwin", "champion", "gamestart", "timeout", "pmtype", "pmbell", "pmpage", "pmstamp"];
   var auDiag = {
     n: 0,
     e: "",
@@ -17790,9 +17823,12 @@ Impreza | drętwa | legendarna`
   };
   var sfxBuf = {};
   var sfxGain = null,
-    clockSrc = null,
-    clockKey = null,
-    lastMusR = null;
+    lastEffect = Object.create(null),
+    nextEffect = 0, duckUntil = 0;
+  var effectLevel = {
+    join: .34, choose: .4, ready: .5, ok: .65, pass: .48,
+    timeout: .45, pmtype: .35, pmbell: .35, pmpage: .45, pmstamp: .5
+  };
   var music = {},
     musicWant = {
       theme: 0,
@@ -17801,9 +17837,9 @@ Impreza | drętwa | legendarna`
     };
   var AUc = () => Object.assign({
     m: true,
-    mv: 60,
+    mv: 35,
     s: true,
-    sv: 90
+    sv: 50
   }, T && T.au || {});
   function loadSfx() {
     return _loadSfx.apply(this, arguments);
@@ -17867,12 +17903,20 @@ Impreza | drętwa | legendarna`
     return _loadSfx.apply(this, arguments);
   }
   function initMusic() {
-    [["theme", "audio/theme.mp3"], ["b1", "audio/battle1.mp3"], ["b2", "audio/battle2.mp3"]].forEach(([k, u]) => {
+    [["theme", "audio/ramen.mp3"], ["b1", "audio/ghosts.mp3"], ["b2", "audio/2-hour-delay.mp3"]].forEach(([k, u]) => {
       try {
         var a = new Audio(u);
         a.loop = true;
         a.preload = "auto";
         a.volume = 0;
+        if (audio && audio.createMediaElementSource) {
+          var bus = audio.createGain();
+          bus.gain.value = 0;
+          bus.connect(audio.destination);
+          audio.createMediaElementSource(a).connect(bus);
+          a.mixGain = bus.gain;
+          a.volume = 1;
+        }
         music[k] = a;
         a.addEventListener("error", () => {
           auDiag.m[k] = "err" + (a.error ? a.error.code : "?");
@@ -17885,38 +17929,30 @@ Impreza | drętwa | legendarna`
       }
     });
   }
-  var BEEP_FALLBACK = {
-    ok: "ok",
-    pass: "bad",
-    join: "ok",
-    choose: "cd",
-    ready: "cd",
-    start: "go",
-    duelwin: "end",
-    champion: "end",
-    gamestart: "go",
-    timeout: "end"
-  };
-  function sfx(name, loop) {
-    if (!audio || !AUc().s) return null;
-    var b = sfxBuf[name];
-    if (!b) {
-      if (!loop && BEEP_FALLBACK[name]) beep(BEEP_FALLBACK[name]);
-      return null;
-    }
+  function sfx(name) {
+    var b = sfxBuf[name], now = performance.now(), A = AUc();
+    if (!audio || !b || !A.s || !A.sv || document.hidden) return;
+    var gap = name === "join" ? 1400 : name === "choose" ? 650 : 320;
+    if (now - lastEffect[name] < gap || (now < nextEffect && effectLevel[name])) return;
     try {
-      var s = audio.createBufferSource();
-      s.buffer = b;
-      s.loop = !!loop;
-      s.connect(sfxGain);
-      s.start();
-      return s;
-    } catch (e) {
-      return null;
-    }
+      var src = audio.createBufferSource(), gain = audio.createGain();
+      src.buffer = b;
+      gain.gain.value = effectLevel[name] || .75;
+      src.connect(gain);
+      gain.connect(sfxGain);
+      src.start();
+      lastEffect[name] = now;
+      nextEffect = now + 150;
+      if (!effectLevel[name]) duckUntil = now + Math.min(2200, b.duration * 1000);
+    } catch (e) {}
   }
   function syncSfxVol() {
-    if (sfxGain) sfxGain.gain.value = AUc().sv / 100;
+    var A = AUc();
+    if (!sfxGain) return;
+    var level = A.s ? A.sv / 100 : 0;
+    sfxGain.gain.cancelScheduledValues(audio.currentTime);
+    if (!level) sfxGain.gain.value = 0;
+    else sfxGain.gain.setTargetAtTime(level, audio.currentTime, .02);
   }
   function setMusic() {
     var m = Array.isArray(T.mus) ? T.mus : ["theme", 1, 0];
@@ -17924,12 +17960,6 @@ Impreza | drętwa | legendarna`
       vol = Math.max(0, Math.min(1, Number(m[1]) || 0));
     musicWant.theme = musicWant.b1 = musicWant.b2 = 0;
     musicWant[name] = vol;
-    if (m[2] !== lastMusR) {
-      if (lastMusR !== null && name !== "theme" && music[name]) try {
-        music[name].currentTime = 0;
-      } catch (e) {}
-      lastMusR = m[2];
-    }
   }
   var lastFrameT = performance.now();
   function fadeMusic(now) {
@@ -17938,18 +17968,34 @@ Impreza | drętwa | legendarna`
     if (!started) return;
     var A = AUc();
     for (var k in music) {
-      var a = music[k],
-        tgt = A.m ? musicWant[k] * A.mv / 100 : 0;
-      var v = a.volume;
-      var step = dt / 1.2;
-      v = v < tgt ? Math.min(tgt, v + step) : Math.max(tgt, v - step);
-      try {
-        a.volume = Math.max(0, Math.min(1, v));
-      } catch (e) {}
-      if (tgt > 0 && a.paused) a.play().catch(() => {});
+      let a = music[k],
+        tgt = A.m && !document.hidden && Date.now() - recvAt < 8000 ?
+          musicWant[k] * A.mv / 100 * (now < duckUntil ? .45 : 1) : 0;
+      var v = a.mixLevel || 0;
+      v += (tgt - v) * (1 - Math.exp(-dt / (tgt > v ? .56 : tgt ? .12 : .19)));
+      if (Math.abs(tgt - v) < .001) v = tgt;
+      if (a.mixLevel !== v) {
+        a.mixLevel = v;
+        if (a.mixGain) a.mixGain.setTargetAtTime(v, audio.currentTime, .015);
+        else a.volume = v;
+      }
+      if (tgt > 0 && a.paused && !(now < a.retryAfter)) {
+        a.retryAfter = now + 5000;
+        a.play().then(() => { a.retryAfter = 0; }).catch(() => {});
+      }
       if (tgt === 0 && v === 0 && !a.paused) a.pause();
     }
   }
+  document.addEventListener("visibilitychange", () => {
+    if (started && document.hidden) Object.values(music).forEach(a => {
+      a.pause();
+      a.retryAfter = a.mixLevel = 0;
+      if (a.mixGain) {
+        a.mixGain.cancelScheduledValues(audio.currentTime);
+        a.mixGain.value = 0;
+      } else a.volume = 0;
+    });
+  });
   function playCues(prev, d) {
     var cues = Array.isArray(d.cues) ? d.cues : [];
     var maxId = cues.reduce((m, c) => Math.max(m, int(c && c.id, 0)), 0);
@@ -17962,29 +18008,10 @@ Impreza | drętwa | legendarna`
       if (!SFX_NAMES.includes(c.n)) return;
       var delay = Math.min(3000, Math.max(0, Number(c.d) || 0));
       if (started) {
-        if (delay) setTimeout(() => sfx(c.n), delay);else sfx(c.n);
+        if (delay) setTimeout(() => { if (T && T.e === d.e && T.app === d.app) sfx(c.n); }, delay);else sfx(c.n);
       }
     });
     lastCue = Math.max(lastCue, maxId);
-  }
-  function clockTick() {
-    var want = false,
-      key = null;
-    if (T && Array.isArray(T.tk)) {
-      var ms = (Number(T.tk[0]) || 0) - (T.tk[1] ? Date.now() - recvAt : 0);
-      want = !!T.tk[1] && ms > 0 && ms < 10000;
-      key = want ? String(T.tk[2]) : null;
-    }
-    if (key !== clockKey) {
-      if (clockSrc) {
-        try {
-          clockSrc.stop();
-        } catch (e) {}
-        clockSrc = null;
-      }
-      clockKey = key;
-      if (key) clockSrc = sfx("clock", true);
-    }
   }
   function enableScreen(lite) {
     started = true;
@@ -17993,7 +18020,17 @@ Impreza | drętwa | legendarna`
     try {
       audio = new (window.AudioContext || window.webkitAudioContext)();
       sfxGain = audio.createGain();
-      sfxGain.connect(audio.destination);
+      var eq = audio.createBiquadFilter(), compressor = audio.createDynamicsCompressor();
+      eq.type = "highshelf";
+      eq.frequency.value = 2800;
+      eq.gain.value = -6;
+      compressor.threshold.value = -19;
+      compressor.ratio.value = 4;
+      compressor.attack.value = .005;
+      compressor.release.value = .2;
+      sfxGain.connect(eq);
+      eq.connect(compressor);
+      compressor.connect(audio.destination);
       syncSfxVol();
       loadSfx();
     } catch (e) {
@@ -18018,31 +18055,6 @@ Impreza | drętwa | legendarna`
     renderTv();
     try {
       pbSync();
-    } catch (e) {}
-  }
-  function beep(kind) {
-    if (!audio || !AUc().s) return;
-    try {
-      var t0 = audio.currentTime,
-        o = audio.createOscillator(),
-        g = audio.createGain();
-      o.connect(g);
-      g.connect(sfxGain || audio.destination);
-      var spec = {
-        ok: [880, .18, "sine", 1320],
-        bad: [160, .45, "sawtooth", 120],
-        tick: [1000, .06, "square", 1000],
-        cd: [660, .15, "sine", 660],
-        go: [990, .4, "sine", 990],
-        end: [220, 1.1, "sawtooth", 110]
-      }[kind];
-      o.type = spec[2];
-      o.frequency.setValueAtTime(spec[0], t0);
-      o.frequency.linearRampToValueAtTime(spec[3], t0 + spec[1]);
-      g.gain.setValueAtTime(kind === "tick" ? .05 : .18, t0);
-      g.gain.exponentialRampToValueAtTime(.0001, t0 + spec[1]);
-      o.start(t0);
-      o.stop(t0 + spec[1] + .02);
     } catch (e) {}
   }
   function sanitize(d) {
@@ -18326,6 +18338,17 @@ Impreza | drętwa | legendarna`
       setAcc(GAMES[tvFanIdx].id);
     }, 3200);
   }
+  function tvGameInfo(game) {
+    var layer = $("#tvGameInfo");
+    if (layer && game && layer.dataset.game === game.id) return;
+    if (layer) layer.remove();
+    if (!game) return;
+    $("#stage").append(h("div", {
+      id: "tvGameInfo", class: "tv-info-layer", "data-game": game.id
+    }, h("div", {
+      class: "picker-box pick-info", role: "status", "aria-live": "polite"
+    }, gameInfoArt(game), gameInfoCopy(game))));
+  }
   function tvLobbyUpdate() {
     var browsing = T.pv && gameById(T.pv.g) && !T.pv.c,
       gn = String(T.gn || ""),
@@ -18343,8 +18366,8 @@ Impreza | drętwa | legendarna`
       $("#lEye").hidden = true;
       $("#lTitle").textContent = g.name;
       $("#lTitle").className = "";
-      $("#lSub").hidden = !T.pv.info;
-      $("#lSub").textContent = T.pv.info ? g.desc : "";
+      $("#lSub").hidden = true;
+      $("#lSub").textContent = "";
       tvFanIdx = GAMES.findIndex(x => x.id === g.id);
     } else {
       $("#lEye").hidden = true;
@@ -18354,6 +18377,7 @@ Impreza | drętwa | legendarna`
       $("#lSub").hidden = false;
       $("#lSub").textContent = n ? `${n} ${plural(n, "gracz", "graczy", "graczy")} w grze` : "Czekamy na pierwszych graczy…";
     }
+    tvGameInfo(browsing && T.pv.info ? gameById(T.pv.g) : null);
     fanLayout($("#tvFan"), GAMES[tvFanIdx].id);
     var pl = $("#lPlayers"),
       hostKey = gn && gn !== "prowadzący" ? gn.trim().toLowerCase() : "",
@@ -19524,7 +19548,7 @@ Impreza | drętwa | legendarna`
       m.currentTime = mt % 80;
     } catch (e) {}
     var A = AUc(),
-      base = A.m ? Math.max(.25, A.mv / 100) : 0;
+      base = A.m ? A.mv / 100 : 0;
     var v = .62 - .3 * pbC01(st.amp * 2);
     v *= 1 - .8 * pbSeg(t, C.jedno, C.po) * (1 - pbSeg(t, C.ale - .05, C.ale + .2));
     v *= pbSeg(t, C.yeah - .05, C.yeah + .25) * (1 - pbE.io(pbSeg(t, C.widowE, C.end + 2.9)));
@@ -21133,7 +21157,6 @@ Impreza | drętwa | legendarna`
     requestAnimationFrame(tvFrame);
     fadeMusic(now || performance.now());
     if (!T) return;
-    if (started) clockTick();
     tvLive.forEach(x => {
       var ms = x.get();
       x.el.textContent = x.fmt(ms);
@@ -21146,15 +21169,6 @@ Impreza | drętwa | legendarna`
       if (label !== lastCdNum) {
         lastCdNum = label;
         tvCd.el.textContent = label;
-        if (!sfxBuf.start) beep(n > 0 ? "cd" : "go");
-      }
-    }
-    if (!sfxBuf.clock && Array.isArray(T.tk) && T.tk[1]) {
-      var ms = (Number(T.tk[0]) || 0) - (Date.now() - recvAt),
-        sec = Math.ceil(ms / 1000);
-      if (sec <= 5 && sec > 0 && lastTickSec[T.tk[2]] !== sec) {
-        lastTickSec[T.tk[2]] = sec;
-        beep("tick");
       }
     }
   }
