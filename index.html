@@ -1128,7 +1128,14 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
 .pickwrap,.setupwrap{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
 .pickwrap > *,.setupwrap > *{flex:none}
 .pickwrap .fan{flex:1 1 auto;min-height:0}
-.phonefan{--cw:min(54vw,31dvh)}
+.pickwrap .phonefan{--cw:clamp(104px,min(50vw,calc((100dvh - 380px) * .6)),230px);min-height:calc(var(--cw) * 1.53)}
+.upcoming{border-top:1px solid var(--line);padding-top:10px;margin-top:3px}
+.upcoming h3{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:700}
+.upcoming-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.upcoming-list button{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;color:#c2c7d9;padding:3px 0;font-size:clamp(11px,3vw,14px);line-height:1.2;font-weight:600;text-wrap:balance;border-radius:10px}
+.upcoming-list button:is(:hover,:focus-visible){background:#ffffff0d;color:white}
+.upcoming-list .av{width:clamp(32px,5dvh,46px);height:auto;filter:saturate(.7)}
+@media(max-height:620px){.pickwrap{gap:7px}.upcoming{padding-top:6px}.upcoming h3{margin-bottom:4px}}
 .s-body{flex:1 1 auto !important;min-height:0;overflow-y:auto;display:grid;grid-gap:12px;gap:12px;align-content:start;padding-bottom:4px}
 .cta.sticky{position:static;padding-top:4px;padding-bottom:0;background:none;margin-top:0}
 #hostMain > #handBanner{margin-bottom:10px}
@@ -3812,7 +3819,8 @@ function familyPhone(root,g,i){
     modes: ["Każdy na siebie", "Pakty"],
     beta: true
   }];
-  var GAMES = PMONLY ? GAMES_ALL.filter(g => g.id === "pm") : GAMES_ALL.slice().sort((a, b) => Number(!!a.soon) - Number(!!b.soon));
+  var GAMES = PMONLY ? GAMES_ALL.filter(g => g.id === "pm") : GAMES_ALL;
+  var upcomingGames = GAMES.filter(g => g.soon);
   var playableGames = GAMES.filter(g => !g.soon);
   var FLOOR_TIMES = [25, 30],
     FLOOR_PENS = [3, 5];
@@ -9134,8 +9142,8 @@ Impreza | drętwa | legendarna`
       app: _S.app,
       code: _S.code,
       pv: _S.app === "menu" && (_S.browseOn || gameInfoId) && gameById(_S.browse) ? {
-        info: !_S.cfgOpen && gameInfoId === _S.browse,
-        g: _S.browse,
+        info: !_S.cfgOpen && !!gameInfoId,
+        g: (!_S.cfgOpen && gameInfoId) || _S.browse,
         s: _S.cfgOpen ? settingsSummary(_S.browse) : [],
         t: !!_S.cfgOpen && isTeamGame(_S.browse),
         c: !!_S.cfgOpen
@@ -9876,11 +9884,9 @@ Impreza | drętwa | legendarna`
     return `perspective(calc(var(--cw) * 4)) translateX(-50%) translateX(calc(var(--drag, 0px) + var(--cw) * ${(d * .74).toFixed(2)})) translateY(calc(var(--cw) * ${(ad * .1 + (ad > 1 ? .05 : 0) - (d === 0 ? .08 : 0)).toFixed(2)})) rotate(calc(${d * 8}deg + var(--dragn, 0) * 6deg)) rotateY(${-d * 9}deg) scale(${sc.toFixed(2)})`;
   };
   function fanLayout(fan, activeId) {
-    var a = Math.max(0, GAMES.findIndex(g => g.id === activeId));
-    if (fan.id === "phoneFan") {
-      $("#pickPrev").disabled = a === 0;
-      $("#pickNext").disabled = a === GAMES.length - 1;
-    }
+    var n = playableGames.length,
+      a = Math.max(0, playableGames.findIndex(g => g.id === activeId)),
+      half = Math.floor(n / 2);
     if (fan.dataset.g !== activeId) {
       fan.dataset.g = activeId;
       fan.classList.remove("glowpulse");
@@ -9888,12 +9894,12 @@ Impreza | drętwa | legendarna`
       fan.classList.add("glowpulse");
     }
     fan.querySelectorAll(".gcard").forEach(card => {
-      var i = GAMES.findIndex(g => g.id === card.dataset.g);
-      var d = i - a,
+      var i = playableGames.findIndex(g => g.id === card.dataset.g);
+      var d = ((i - a) % n + n + half) % n - half,
         ad = Math.abs(d),
         vis = ad <= 2;
       var px = card.dataset.x == null ? null : +card.dataset.x;
-      var x = vis ? d : Math.sign(d) * 3;
+      var x = vis ? d : (px != null && px !== 0 ? Math.sign(px) : Math.sign(d || 1)) * 3;
       if (px != null && Math.abs(x - px) > 3) {
         card.style.transition = "none";
         card.style.opacity = "0";
@@ -9916,7 +9922,7 @@ Impreza | drętwa | legendarna`
       "aria-hidden": "true"
     }, h("div", {
       class: "fan-glow"
-    }), GAMES.map(g => gameCard(g.id)));
+    }), playableGames.map(g => gameCard(g.id)));
   }
   function thumb(id) {
     var t = h("div", {
@@ -10024,11 +10030,13 @@ Impreza | drętwa | legendarna`
     return [];
   }
   function stepGame(delta) {
-    var next = GAMES[GAMES.findIndex(g => g.id === _S.browse) + delta];
+    var i = playableGames.findIndex(g => g.id === _S.browse);
+    var n = playableGames.length;
+    var next = playableGames[(i + delta + n) % n];
     if (next) selectGame(next.id);
   }
   function selectGame(id) {
-    if (!gameById(id)) return;
+    if (!gameById(id) || gameLocked(id)) return;
     if (_S.browse !== id) cue("choose");
     _S.browse = id;
     _S.browseOn = true;
@@ -10036,7 +10044,7 @@ Impreza | drętwa | legendarna`
     var fan = $("#phoneFan");
     if (fan) fanLayout(fan, id);
     var dots = $("#pickDots");
-    if (dots) dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", GAMES[k].id === id));
+    if (dots) dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", playableGames[k].id === id));
     var go = $("#pickGo");
     if (go) {
       go.textContent = pickGoText(id);
@@ -10057,8 +10065,7 @@ Impreza | drętwa | legendarna`
       h("h3", {id: "pickInfoTitle", tabindex: "-1", text: game.name}),
       h("p", {id: "pickInfoDesc", text: game.desc}));
   }
-  function showGameInfo() {
-    var game = gameById(_S.browse);
+  function showGameInfo(game = gameById(_S.browse)) {
     var info = h("dialog", {
       class: "picker-box pick-info",
       "aria-labelledby": "pickInfoTitle",
@@ -10125,7 +10132,7 @@ Impreza | drętwa | legendarna`
   }
   var pickHintText = () => "Przesuń, żeby wybrać";
   function renderPicker(root) {
-    if (!gameById(_S.browse)) _S.browse = GAMES[0].id;
+    if (!gameById(_S.browse) || gameLocked(_S.browse)) _S.browse = playableGames[0].id;
     if (PMONLY && (!_S.cfgOpen || !_S.browseOn || _S.browse !== "pm")) {
       _S.browse = "pm";
       _S.browseOn = true;
@@ -10200,7 +10207,7 @@ Impreza | drętwa | legendarna`
       class: "dots",
       id: "pickDots",
       "aria-hidden": "true"
-    }, GAMES.map(x => h("i", {
+    }, playableGames.map(x => h("i", {
       class: x.id === _S.browse ? "on" : ""
     }))), h("button", {
       class: "iconbtn",
@@ -10225,8 +10232,14 @@ Impreza | drętwa | legendarna`
       "aria-label": "Informacje o grze",
       "aria-haspopup": "dialog",
       text: "i",
-      onclick: showGameInfo
+      onclick: () => showGameInfo()
     }))));
+    if (upcomingGames.length) root.querySelector(".pickwrap").append(
+      h("section", {class:"upcoming", "aria-labelledby":"upcomingTitle"},
+        h("h3", {id:"upcomingTitle", text:"W trakcie tworzenia"}),
+        h("div", {class:"upcoming-list"}, upcomingGames.map(game =>
+          h("button", {type:"button", "aria-haspopup":"dialog", onclick:()=>showGameInfo(game)},
+            avEl(game.av), h("span",{text:game.name}))))));
     fanLayout(fan, _S.browse);
   }
   function stepper(id, val, min, max, step, unit, onset) {
@@ -18821,8 +18834,8 @@ Impreza | drętwa | legendarna`
       var f = $("#tvFan");
       if (!f || !T || T.app !== "menu" || T.pv && gameById(T.pv.g)) return;
       tvFanIdx = tvFanIdx + 1 < playableGames.length ? tvFanIdx + 1 : 0;
-      fanLayout(f, GAMES[tvFanIdx].id);
-      setAcc(GAMES[tvFanIdx].id);
+      fanLayout(f, playableGames[tvFanIdx].id);
+      setAcc(playableGames[tvFanIdx].id);
     }, 3200);
   }
   function tvGameInfo(game) {
@@ -18855,7 +18868,7 @@ Impreza | drętwa | legendarna`
       $("#lTitle").className = "";
       $("#lSub").hidden = true;
       $("#lSub").textContent = "";
-      tvFanIdx = GAMES.findIndex(x => x.id === g.id);
+      if (!g.soon) tvFanIdx = playableGames.findIndex(x => x.id === g.id);
     } else {
       $("#lEye").hidden = true;
       $("#lEye").textContent = "";
@@ -18865,7 +18878,7 @@ Impreza | drętwa | legendarna`
       $("#lSub").textContent = n ? `${n} ${plural(n, "gracz", "graczy", "graczy")} w grze` : "Czekamy na pierwszych graczy…";
     }
     tvGameInfo(browsing && T.pv.info ? gameById(T.pv.g) : null);
-    fanLayout($("#tvFan"), GAMES[tvFanIdx].id);
+    fanLayout($("#tvFan"), playableGames[tvFanIdx].id);
     var pl = $("#lPlayers"),
       hostKey = gn && gn !== "prowadzący" ? gn.trim().toLowerCase() : "",
       sig = JSON.stringify(T.ros) + "|" + hostKey;
@@ -19066,7 +19079,7 @@ Impreza | drętwa | legendarna`
     var st = $("#stage");
     var lobbyNow = T.app === "menu" && !(T.pv && gameById(T.pv.g) && T.pv.c);
     if (lobbyNow) {
-      setAcc(T.pv && !T.pv.c ? T.pv.g : GAMES[tvFanIdx].id);
+      setAcc(T.pv && !T.pv.c ? T.pv.g : playableGames[tvFanIdx].id);
       setBg("");
       tvRoundUpdate("menu");
       if (!st.querySelector(".lobby2")) {
