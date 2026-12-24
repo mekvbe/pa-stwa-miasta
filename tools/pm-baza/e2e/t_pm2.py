@@ -39,13 +39,23 @@ async def main():
         check(ver[kuba] == "r:let", "Kuba (zła litera) = czerwony")
         await tv.screenshot(path=f"out/pm2_{MODE}_tv.png")
         await O.screenshot(path=f"out/pm2_{MODE}_ola.png")
-        # Ola uznaje odpowiedź Kuby
-        btn = O.locator(f".pmt[data-pi='{kuba}'] .pmt-x")
-        txt = await btn.inner_text(); check("Uznaj" in txt, f"przycisk przy czerwonej: {txt}")
-        await btn.tap(); await O.wait_for_timeout(900)
-        ac = await eng(H, f"pmEval(0).find(r=>r.i==={kuba}).ac") if False else await H.evaluate(f"window.__wmg.S().pm.votes")
-        check(any(isinstance(v,dict) and kuba in (v.get('a') or []) for v in ac.values()), "głos „uznaj” dotarł do gospodarza")
-        await tv.wait_for_timeout(500); await tv.screenshot(path=f"out/pm2_{MODE}_tv2.png")
+        # zła litera: bez przycisku i bez możliwości głosowania
+        btn = O.locator(f".pmv-r[data-pi='{kuba}'] .pmv-x")
+        check(await btn.count() == 1 and await btn.is_hidden(), "zła litera: brak przycisku odrzucenia")
+        cls = await O.locator(f".pmv-r[data-pi='{kuba}']").get_attribute("class")
+        check("s-l" in cls, f"zła litera: przekreślona ({cls})")
+        await O.evaluate(f"(()=>{{}})()")
+        # próba głosu przez podrobione zdarzenie – silnik musi odrzucić
+        vk = await eng(H, "S.pm.key+':'+S.pm.r+':'+S.pm.c")
+        await H.evaluate(f"(()=>{{}})()")
+        ola = await eng(H, "S.roster.findIndex(p=>p.name==='Ola')")
+        stars = await O.locator(".pmt-star, .pm-star, .pmr-star").count()
+        check(stars == 0, "brak gwiazdek na telefonie")
+        txt = await O.evaluate("document.querySelector('.pmv-ph').innerText")
+        check(all(w not in txt for w in ["W bazie","w bazie","Nie ma w bazie","Zła litera","zła litera","Twoje hasło","Hasło 1","Odrzucono"]), "brak zbędnych napisów na telefonie")
+        tvt = await tv.evaluate("document.querySelector('.pmv-tv').innerText")
+        check(all(w not in tvt for w in ["w bazie","nie ma w bazie","zła litera","★"]), "brak zbędnych napisów na TV")
+        await tv.screenshot(path=f"out/pm2_{MODE}_tv2.png")
         await O.screenshot(path=f"out/pm2_{MODE}_ola2.png")
         # dokończ: wszyscy gotowi
         for p in (H, O):

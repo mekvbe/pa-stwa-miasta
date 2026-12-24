@@ -34,7 +34,7 @@ async def main():
             await wait_until(H, f"window.__wmg.S().pm.c === {c} && window.__wmg.S().pm.phase==='review'", 15000)
             row = await H.evaluate("""(()=>{const g=window.__wmg.S(); return null})()""")
             for p in (H, O):
-                await wait_until(p, f"(document.querySelector('.pm-ndz2 small')||{{}}).textContent && document.querySelector('.pm-ndz2 small').textContent.includes('kategoria {c+1}/')", 15000)
+                await wait_until(p, f"(document.querySelector('.pmv-ph .pmv-h small')||{{}}).textContent === '{c+1}/3'", 15000)
                 await p.wait_for_timeout(700)
                 await wait_until(p, "!!document.querySelector('.pmb-main') && !document.querySelector('.pmb-main').disabled", 15000)
                 await p.locator(".pmb-main").tap(); await p.wait_for_timeout(250)

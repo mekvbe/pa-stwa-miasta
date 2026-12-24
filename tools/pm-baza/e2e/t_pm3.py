@@ -43,7 +43,7 @@ async def run(variant):
         if await O.locator("#pCode").count():
             await O.fill("#pCode", code); await O.fill("#pName", "Ola"); await O.click("button[type=submit]")
         await O.wait_for_timeout(3500)
-        grid = await O.evaluate("document.querySelectorAll('.pmt').length")
+        grid = await O.evaluate("document.querySelectorAll('.pmv-ph .pmv-r').length")
         check(grid >= 3, f"po odświeżeniu telefon wraca do sprawdzania ({grid} kafelków)")
         print(variant, "errs", s.errs)
 for v in sys.argv[1:]: asyncio.run(run(v))
