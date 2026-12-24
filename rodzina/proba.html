@@ -3,7 +3,7 @@
 
 #miniTV .memory{width:30cqw;font-size:3.4cqw}.memory .missing{background:#ffcf53;color:#54360a}.memory .wrong{background:#be203a;color:white}.memory>*{min-width:0}.memory button{touch-action:manipulation}
 
-dialog{background:#152934;color:white;border:1px solid #58737b;border-radius:22px;width:min(94vw,630px);padding:22px}dialog::backdrop{background:#030e19b8}#trainList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#trainList button{text-align:left;background:#25414d}#trainList small{display:block;color:#a6e6ce;margin-top:5px}.rail{height:20px;position:relative;background:#b9c9c3;border-radius:20px;margin:36px 6%}.rail i{position:absolute;background:#118153;height:100%;border-radius:8px}.rail b{position:absolute;width:6px;top:-35%;height:170%;transform:translateX(-50%);background:#d21b36;border-radius:9px}#miniTV .rail{width:53cqw;margin:6cqw auto;height:3cqw}.maze{display:grid;grid-template-columns:repeat(5,1fr);margin:10px auto;width:90%;gap:3px}.maze span{display:grid;place-items:center;aspect-ratio:1;background:#e1eee7;border-radius:5px;font-size:21px}.maze span.wall{background:#175548}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#miniTV .maze{width:30cqw}#miniTV .maze span{font-size:3.4cqw}#miniTV .extra{width:calc(var(--cols)*7.4cqw);font-size:3.1cqw}.word{font-weight:900;font-size:1.28em;padding:12px;white-space:nowrap}.phone .extra button{touch-action:manipulation}.phone .extra{font-size:20px}.phone .extra button:hover{transform:none}.phone .extra button{font-size:23px}
+dialog{background:#152934;color:white;border:1px solid #58737b;border-radius:22px;width:min(94vw,630px);padding:22px}dialog::backdrop{background:#030e19b8}#trainList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#trainList button{text-align:left;background:#25414d}#trainList small{display:block;color:#a6e6ce;margin-top:5px}.rail{height:20px;position:relative;background:#b9c9c3;border-radius:20px;margin:36px 6%}.rail i{position:absolute;background:#118153;height:100%;border-radius:8px}.rail b{position:absolute;width:6px;top:-35%;height:170%;transform:translateX(-50%);background:#d21b36;border-radius:9px}#miniTV .rail{width:53cqw;margin:6cqw auto;height:3cqw}.maze{display:grid;grid-template-columns:repeat(9,1fr);margin:10px auto;width:90%;gap:3px}.maze span{display:grid;place-items:center;aspect-ratio:1;background:#e1eee7;border-radius:5px;font-size:21px}.maze span.wall{background:#175548}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#miniTV .maze{width:30cqw}#miniTV .maze span{font-size:3.4cqw}#miniTV .extra{width:calc(var(--cols)*7.4cqw);font-size:3.1cqw}.word{font-weight:900;font-size:1.28em;padding:12px;white-space:nowrap}.phone .extra button{touch-action:manipulation}.phone .extra{font-size:20px}.phone .extra button:hover{transform:none}.phone .extra button{font-size:23px}
 body{background:#0e1322;color:#edf1ff;font:16px system-ui;margin:0 auto;text-align:center;max-width:380px;padding:8px}button{background:#222a43;border:1px solid #364363;border-radius:12px;padding:14px;color:inherit;font:inherit;font-weight:700;width:100%;margin-bottom:6px;cursor:pointer}button:disabled{opacity:.5}.red{background:#ffb547;color:#140e12}.phone .minifield>*{background:#222a43;color:white}.phone .minifield .sel{background:#16ac7c}.phone .memory .wrong{background:#db2646}.phone .memory .missing{background:#ffb547;color:#141421}.maze span{background:#303652}.maze span.wall{background:#050915}.phone h2{margin:12px 0}.phone small{color:#ffb547}
 
 /* Wygląd zgodny z grą: ciemna zieleń, jasny tekst, duże przyciski */
@@ -14,7 +14,7 @@ button,.home{box-sizing:border-box;background:#1b5a4d;border:1px solid #6fae9b;b
 .phone .minifield>*,.maze span{background:#24695a;color:#fff}.phone .minifield .sel{background:#ffd05e;color:#2b1c02}.phone .memory .wrong{background:#d13947}.phone .memory .missing{background:#fff;color:#8a1b2d}.maze span.wall{background:#03100f}.word{color:#ffd05e;font-size:26px}.rail{background:#d8ece5}.rail i{background:#16a06f}
 #bar{display:flex}#bar:empty{display:none}#bar button,.home{display:inline-flex;align-items:center;width:auto;margin:0 0 6px;padding:10px 18px;text-decoration:none;font-size:17px;min-height:46px}
 .phone .minifield>*,.maze span{font-size:28px;min-width:0}.phone .minifield .coal{background:#d5e2de}.phone .extra button{font-size:28px}.row{display:flex;gap:8px}.row button{margin:0}
-.phone .extra{width:min(100%,46vh);margin:8px auto}.phone .memory{width:min(100%,50vh)}.maze{width:min(82%,38vh);margin:6px auto 10px}.pad{gap:8px}.pad button{margin:0;font-size:24px}.word{padding:4px;font-size:30px}
+.phone .extra{width:min(100%,46vh);margin:8px auto}.phone .minifield:not(.extra):not(.memory){width:min(100%,52vh)}.phone .memory{width:min(100%,50vh)}.maze{width:min(100%,49vh);margin:6px auto 10px;gap:2px}.phone .maze span{font-size:19px;line-height:1;border-radius:3px;overflow:hidden}.pad{gap:8px}.pad button{margin:0;font-size:24px}.word{padding:4px;font-size:30px}
 @media(max-height:640px){.phone h2{font-size:27px;margin:4px 0 6px}.phone p{font-size:15.5px;line-height:1.3;margin:6px 0 8px}#bar button{min-height:40px;padding:7px 14px;margin:0}body{padding-top:10px}.minifield{margin:8px auto}}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.games button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:116px;margin:0;padding:12px 8px;font-size:17px;line-height:1.18}.games span{font-size:34px;line-height:1.1}
 </style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Manrope:wght@600;800&display=swap"><body class=phone><nav id=bar></nav><div id=miniTV hidden></div><div id=miniPhone></div><script>
@@ -27,16 +27,16 @@ function mix(list){
  return a
 }
 const minis=[
- ['Świąteczne lampki','Zapal wszystkie lampki.',20],
- ['Zaginione prezenty','Znajdź pięć par pod choinką.',25],
- ['Odliczanie do świąt','Dotknij liczb od 1 do 12 po kolei.',15],
- ['Polowanie na pierniki','Złap 8 pierników. Uważaj na węgiel!',18],
+ ['Świąteczne lampki','Zapal wszystkie lampki. Każda przełącza też sąsiednie.',25],
+ ['Zaginione prezenty','Znajdź osiem par pod choinką.',28],
+ ['Odliczanie do świąt','Dotknij liczb od 1 do 16 po kolei. Pomyłka zabiera sekundę.',16],
+ ['Polowanie na pierniki','Złap 15 pierników. Węgiel zabiera dwa!',15],
  ['Zapamiętaj układ','Zapamiętaj gwiazdki i zaznacz te same pola. Odtwórz co najmniej 2 z 3 układów.',12],
- ['Zatrzymaj wskazówkę','Naciśnij STOP w zielonym polu trzy razy.',18],
- ['Rozsypanka','Ułóż świąteczne słowo z rozsypanych liter.',25],
- ['Świąteczne rachunki','Wybierz dwie liczby, które dają podaną sumę. Znajdź cztery pary.',22],
- ['Co tu nie pasuje?','Wskaż inny symbol na pięciu kolejnych planszach.',15],
- ['Sanie w labiryncie','Doprowadź sanie do domu, omijając zaspy.',20]
+ ['Zatrzymaj wskazówkę','Naciśnij STOP w zielonym polu cztery razy. Pudło zabiera jedno trafienie.',15],
+ ['Rozsypanka','Ułóż dwa świąteczne słowa z rozsypanych liter.',40],
+ ['Świąteczne rachunki','Wybierz dwie liczby, które dają podaną sumę. Pięć razy! Pomyłka zabiera 2 sekundy.',30],
+ ['Co tu nie pasuje?','Wskaż inny symbol na sześciu planszach. Pomyłka zabiera sekundę.',16],
+ ['Sanie w labiryncie','Doprowadź sanie do domu przez zaspy.',18]
 ]
 function drawChallenges(roster,pool){
  const count=Math.ceil(roster.length/2)
@@ -48,25 +48,38 @@ function miniCard(a,game){
  const [title,q,limit]=minis[game]
  return {r:5,q,v:ids.map(i=>i===a?-1:Math.random()<.58?0:1),a,game,title,limit,opts:['Uda się','Nie uda się'],demo:Math.random()<.65}
 }
-const goals=[3,1,4,5,1]
-const words=['CHOINKA','PIERNIK','PREZENT','WIGILIA','RENIFER','OPŁATEK','BOMBKA','GWIAZDA','BAŁWAN','ŁAŃCUCH']
-const oddPairs=[['❄️','☃️'],['🍊','🍑'],['🎄','🌲'],['🌟','⭐'],['🎁','🧧'],['🍪','🍩'],['🔔','🛎️']]
+const goals=[4,2,5,6,1],SIDE=9
+const fine=(m,ms)=>{m.err=true;m.deadline-=ms}
+const words=['CHOINKA','PIERNIK','PREZENT','WIGILIA','RENIFER','OPŁATEK','GWIAZDKA','MIKOŁAJ','BARSZCZ','ŚNIEŻYNKA','KOLĘDNIK','ŁAŃCUCH','MAKOWIEC','PASTERKA','KOMINEK','SKARPETA']
+const oddPairs=[['😄','😃'],['🍊','🍑'],['🎄','🌲'],['🌟','⭐'],['🎅','🤶'],['🕐','🕑'],['🔔','🛎️'],['🙂','😊']]
 function nextTask(m){
  m.open=[];m.err=false
- if(m.game===5){m.center=[50,68,31][m.n];m.width=[16,13,10][m.n];m.origin=Date.now();m.hitAt=0}
+ if(m.game===5){m.center=20+Math.random()*60;m.width=[10,8,6.5,5.5][m.n];m.origin=Date.now();m.hitAt=0}
  if(m.game===6){
- m.word=mix(words)[0]
+ m.word=mix(words.filter(w=>w!==m.word))[0]
  do{m.layout=mix([...m.word])}while(m.layout.join('')===m.word)
  }
- if(m.game===7){m.layout=mix(seq(9).map(i=>i+1)).slice(0,6);m.sum=m.layout[0]+m.layout[1];m.layout=mix(m.layout)}
- if(m.game===8){let [a,b]=oddPairs[m.order[m.n]];m.spot=mix(seq(16))[0];m.layout=seq(16).map(i=>i===m.spot?b:a)}
+ if(m.game===7){m.layout=mix(seq(22).map(i=>i+3)).slice(0,9);m.sum=m.layout[0]+m.layout[1];m.layout=mix(m.layout)}
+ if(m.game===8){let [a,b]=oddPairs[m.order[m.n]];m.spot=mix(seq(25))[0];m.layout=seq(25).map(i=>i===m.spot?b:a)}
  if(m.game===9){
- m.pos=0;m.layout=Array(25).fill(1);m.layout[0]=0;m.moves=mix([1,1,1,1,5,5,5,5])
- let z=0;for(let step of m.moves){z+=step;m.layout[z]=0}
- for(let i of mix(seq(25).filter(i=>m.layout[i])).slice(0,5))m.layout[i]=0
+ // Prawdziwy labirynt: korytarze drążone losowo, zawsze jest dokładnie jedna droga.
+ let wall,road=0
+ while(road<20||road>28){
+ const stack=[0]
+ wall=Array(SIDE*SIDE).fill(1);wall[0]=0;road=0
+ while(stack.length){
+ const at=stack[stack.length-1],x=at%SIDE,y=Math.floor(at/SIDE)
+ const go=mix([[2,0],[-2,0],[0,2],[0,-2]]).find(([a,b])=>x+a>=0&&x+a<SIDE&&y+b>=0&&y+b<SIDE&&wall[at+a+b*SIDE])
+ if(!go){stack.pop();continue}
+ const to=at+go[0]+go[1]*SIDE
+ wall[(at+to)/2]=0;wall[to]=0;stack.push(to)
+ if(to===SIDE*SIDE-1)road=2*(stack.length-1)
+ }
+ }
+ m.pos=0;m.moves=[];m.layout=wall
  }
 }
-function needle(m,t){return 100-Math.abs(100-((t-m.origin)/[12,10,9][m.n])%200)}
+function needle(m,t){return 100-Math.abs(100-((t-m.origin)/[10,9,8,8][m.n])%200)}
 function extraGood(m){
  if(++m.n===goals[m.game-5])return endMini(true)
  nextTask(m);drawExtra(m)
@@ -78,7 +91,7 @@ function extraTap(i,bot=false){
  switch(m.game){
  case 5:
  if(Math.abs(needle(m,now)-m.center)<=m.width)return extraGood(m)
- m.err=true;m.lock=now+450;break
+ m.err=true;m.n=Math.max(0,m.n-1);m.lock=now+350;m.width=[10,8,6.5,5.5][m.n];break
  case 6:
  if(i===-1)m.open.pop()
  else if(i===-2)m.open=[]
@@ -92,16 +105,16 @@ function extraTap(i,bot=false){
  else m.open.push(i)
  if(m.open.length===2){
  if(m.layout[m.open[0]]+m.layout[i]===m.sum)return extraGood(m)
- m.err=true;m.open=[]
+ fine(m,2000);m.open=[]
  }break
  case 8:
  if(m.spot===i)return extraGood(m)
- m.err=true;m.lock=now+450;break
+ fine(m,1000);m.lock=now+350;break
  case 9:
  let dest=m.pos+i
- if(m.layout[dest]===0&&Math.abs(dest%5-m.pos%5)<=1)m.pos=dest
+ if(m.layout[dest]===0&&Math.abs(dest%SIDE-m.pos%SIDE)<=1)m.pos=dest
  else m.err=true
- if(m.pos===24)return extraGood(m)
+ if(m.pos===SIDE*SIDE-1)return extraGood(m)
  }
  drawExtra(m)
 }
@@ -132,20 +145,20 @@ function drawExtra(m){
  if(g===5)return '<div class="rail"><i style="left:'+(m.center-m.width)+'%;width:'+m.width*2+'%"></i><b id="'+(tv?'tv':'ph')+'Pin" style="left:'+needle(m,Date.now())+'%"></b></div>'+(locked?'':btn('STOP','extraTap(0)','red'))
  if(g===6)return '<div class="word">'+seq(m.word.length).map(j=>m.layout[m.open[j]]||'＿').join(' ')+'</div>'+grid(4,m.layout.map((x,i)=>cell(m.open.includes(i)?'·':x,i,m.open.includes(i)?'sel':'')))+(locked?'':'<div class=row>'+cell('Cofnij',-1)+cell('Wyczyść',-2)+'</div>')
  if(g===7)return h('Suma '+m.sum)+grid(3,m.layout.map((x,i)=>cell(x,i,m.open.includes(i)?'sel':'')))
- if(g===8)return grid(4,m.layout.map((x,i)=>cell(x,i)))
- return '<div class="maze">'+join(m.layout.map((x,i)=>'<span class="'+(x?'wall':'')+'">'+(i===m.pos?'🛷':i===24?'🏠':'')+'</span>'))+'</div>'+(locked?'':'<div class="pad">'+[[-5,'▲'],[-1,'◀'],[1,'▶'],[5,'▼']].map(([i,x])=>cell(x,i)).join('')+'</div>')
+ if(g===8)return grid(5,m.layout.map((x,i)=>cell(x,i)))
+ return '<div class="maze">'+join(m.layout.map((x,i)=>'<span class="'+(x?'wall':'')+'">'+(i===m.pos?'🛷':i===SIDE*SIDE-1?'🏠':'')+'</span>'))+'</div>'+(locked?'':'<div class="pad">'+[[-SIDE,'▲'],[-1,'◀'],[1,'▶'],[SIDE,'▼']].map(([i,x])=>cell(x,i)).join('')+'</div>')
  }
- let status=m.err?['Poza polem!','Spróbuj inaczej','Zła suma','To nie ten symbol','Tu jest zaspa'][g-5]:['Trafienia '+m.n+' / 3','Ułóż świąteczne słowo','Pary '+m.n+' / 4','Znalezione '+m.n+' / 5','Dotrzyj do domu'][g-5]
+ let status=m.err?['Pudło! Minus trafienie','Spróbuj inaczej','Zła suma! −2 s','To nie ten! −1 s','Tu jest zaspa'][g-5]:['Trafienia '+m.n+' / 4','Słowo '+(m.n+1)+' z 2','Pary '+m.n+' / 5','Znalezione '+m.n+' / 6','Dotrzyj do domu'][g-5]
  $('miniTV').innerHTML=p(face(d.a,'4cqw')+' '+names[d.a]+' • '+d.title)+body(true)+tag(status+' • <span id=tvSecs>'+sec+' s</span>'+(m.bot?' • demo':''))
  $('miniPhone').innerHTML='<h2>'+status+'</h2><b id=phSecs>'+sec+' s</b>'+p(d.q)+body(false)
 }
 let live=null
 function flip(b,i){return b.map((x,j)=>Math.abs(i%3-j%3)+Math.abs(Math.floor(i/3)-Math.floor(j/3))<=1?1-x:x)}
 function cookie(m){
- let [spot,coal]=mix(seq(9).filter(i=>i!==m.spot))
- m.spot=spot;m.coal=coal;m.move=Date.now()+1150
+ const [spot,...coal]=mix(seq(9).filter(i=>i!==m.spot))
+ m.spot=spot;m.coal=coal.slice(0,3);m.move=Date.now()+720
 }
-const memoLevels=[[3,3,5],[4,5,4],[5,7,3]]
+const memoLevels=[[4,5,4],[5,7,4],[5,9,4]]
 function memoBegin(m,level){
  const [size,total,preview]=memoLevels[level]
  m.level=level;m.size=size;m.total=total;m.phase='see'
@@ -200,13 +213,13 @@ function startMini(bot){
  if(!bot)stopAuto()
  let d=D(),now=Date.now(),m=live={bot,game:d.game,deadline:now+d.limit*1000,next:now+600,n:0,open:[],found:[],layout:[],moves:[],last:0}
  if(m.game===0){
- m.moves=mix(seq(9)).slice(0,3)
+ m.moves=mix(seq(9)).slice(0,5)
  m.layout=m.moves.reduce(flip,Array(9).fill(1))
  }else if(m.game===1){
- m.layout=mix(Array.from('🎄🎁🔔⭐🍊🎄🎁🔔⭐🍊'))
+ m.layout=mix(Array.from('🎄🎁🔔⭐🍊🎅🦌🍪🎄🎁🔔⭐🍊🎅🦌🍪'))
  m.moves=mix([...new Set(m.layout)]).flatMap(x=>[m.layout.indexOf(x),m.layout.lastIndexOf(x)])
  }else if(m.game===2){
- m.layout=mix(seq(12).map(i=>i+1));m.moves=seq(12).map(i=>m.layout.indexOf(i+1))
+ m.layout=mix(seq(16).map(i=>i+1));m.moves=seq(16).map(i=>m.layout.indexOf(i+1))
  }else if(m.game===4)memoBegin(m,0);else if(m.game>=5){m.order=mix(seq(oddPairs.length));nextTask(m)}else cookie(m)
  if(bot&&m.game!==4)m.deadline=now+8000
  render();drawMini();runClock=setInterval(miniTick,m.game===5?16:80)
@@ -222,7 +235,7 @@ function miniTick(){
  if(m.bot&&now>=m.next){
  m.next=now+520
  let i=m.game===3?m.spot:m.moves.shift()
- if(!D().demo&&((m.game===3&&m.n===7)||(!m.moves.length&&m.game!==3))){drawMini();return}
+ if(!D().demo&&((m.game===3&&m.n===14)||(!m.moves.length&&m.game!==3))){drawMini();return}
  if(i!==undefined)return playMini(i)
  }
  const time=Math.ceil((m.deadline-now)/1000)
@@ -237,14 +250,15 @@ function playMini(i){
  if(m.found.includes(i)||m.open.includes(i))return
  m.open.push(i)
  if(m.open.length===2){
- if(m.layout[m.open[0]]===m.layout[i]){m.found.push(...m.open);m.open=[];if(++m.n===5)return endMini(true)}
+ if(m.layout[m.open[0]]===m.layout[i]){m.found.push(...m.open);m.open=[];if(++m.n===8)return endMini(true)}
  else m.hide=Date.now()+660
  }
  }else if(m.game===2){
- if(m.layout[i]===m.n+1&&++m.n===12)return endMini(true)
+ if(m.layout[i]===m.n+1){if(++m.n===16)return endMini(true)}
+ else if(m.layout[i]>m.n)m.deadline-=1000
  }else{
- if(i===m.spot){if(++m.n===8)return endMini(true);cookie(m)}
- else if(i===m.coal){m.n=Math.max(0,m.n-1);cookie(m)}
+ if(i===m.spot){if(++m.n===15)return endMini(true);cookie(m)}
+ else if(m.coal.includes(i)){m.n=Math.max(0,m.n-2);cookie(m)}
  }
  drawMini()
 }
@@ -253,13 +267,13 @@ function drawMini(){
  if(g===4)return drawMemo(m)
  if(g>=5)return drawExtra(m)
  let secs=m.last=Math.max(0,Math.ceil((m.deadline-Date.now())/1000))
- let status=[m.layout.filter(x=>x===1).length+' / 9 lampek',m.n+' / 5 par','Teraz '+(m.n+1),m.n+' / 8 pierników'][g]
- let cells=seq([9,10,12,9][g]).map(i=>{
+ let status=[m.layout.filter(x=>x===1).length+' / 9 lampek',m.n+' / 8 par','Teraz '+(m.n+1),m.n+' / 15 pierników'][g]
+ let cells=seq([9,16,16,9][g]).map(i=>{
  let x=m.layout[i],ok=[!!x,m.found.includes(i),x<=m.n,false][g]
- let label=[x?'💡':'○',ok||m.open.includes(i)?x:'?',ok?'✓':x,m.spot===i?'🍪':m.coal===i?'⚫':''][g]
- return [label,ok?'sel':g===3&&m.coal===i?'coal':'']
+ let label=[x?'💡':'○',ok||m.open.includes(i)?x:'?',ok?'✓':x,m.spot===i?'🍪':g===3&&m.coal.includes(i)?'⚫':''][g]
+ return [label,ok?'sel':g===3&&m.coal.includes(i)?'coal':'']
  })
- let grid=tv=>'<div class="minifield" style="--cols:'+ [3,5,4,3][g]+'">'+join(cells.map(([l,c],i)=>tv||m.bot?'<span class="'+c+'">'+l+'</span>':btn(l,'playMini('+i+')',c)))+'</div>'
+ let grid=tv=>'<div class="minifield" style="--cols:'+ [3,4,4,3][g]+'">'+join(cells.map(([l,c],i)=>tv||m.bot?'<span class="'+c+'">'+l+'</span>':btn(l,'playMini('+i+')',c)))+'</div>'
  $('miniTV').innerHTML=p(face(d.a,'5cqw')+' '+names[d.a]+' • '+d.title)+grid(true)+tag(status+' • '+secs+' s'+(m.bot?' • demo':''))
  $('miniPhone').innerHTML='<h2>'+status+'</h2><b class=secs>'+secs+' s</b>'+p(d.q)+grid(false)
 }

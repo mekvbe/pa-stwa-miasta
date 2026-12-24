@@ -2988,16 +2988,16 @@ function mix(list){
  return a
 }
 const minis=[
- ['Świąteczne lampki','Zapal wszystkie lampki.',20],
- ['Zaginione prezenty','Znajdź pięć par pod choinką.',25],
- ['Odliczanie do świąt','Dotknij liczb od 1 do 12 po kolei.',15],
- ['Polowanie na pierniki','Złap 8 pierników. Uważaj na węgiel!',18],
+ ['Świąteczne lampki','Zapal wszystkie lampki. Każda przełącza też sąsiednie.',25],
+ ['Zaginione prezenty','Znajdź osiem par pod choinką.',28],
+ ['Odliczanie do świąt','Dotknij liczb od 1 do 16 po kolei. Pomyłka zabiera sekundę.',16],
+ ['Polowanie na pierniki','Złap 15 pierników. Węgiel zabiera dwa!',15],
  ['Zapamiętaj układ','Zapamiętaj gwiazdki i zaznacz te same pola. Odtwórz co najmniej 2 z 3 układów.',12],
- ['Zatrzymaj wskazówkę','Naciśnij STOP w zielonym polu trzy razy.',18],
- ['Rozsypanka','Ułóż świąteczne słowo z rozsypanych liter.',25],
- ['Świąteczne rachunki','Wybierz dwie liczby, które dają podaną sumę. Znajdź cztery pary.',22],
- ['Co tu nie pasuje?','Wskaż inny symbol na pięciu kolejnych planszach.',15],
- ['Sanie w labiryncie','Doprowadź sanie do domu, omijając zaspy.',20]
+ ['Zatrzymaj wskazówkę','Naciśnij STOP w zielonym polu cztery razy. Pudło zabiera jedno trafienie.',15],
+ ['Rozsypanka','Ułóż dwa świąteczne słowa z rozsypanych liter.',40],
+ ['Świąteczne rachunki','Wybierz dwie liczby, które dają podaną sumę. Pięć razy! Pomyłka zabiera 2 sekundy.',30],
+ ['Co tu nie pasuje?','Wskaż inny symbol na sześciu planszach. Pomyłka zabiera sekundę.',16],
+ ['Sanie w labiryncie','Doprowadź sanie do domu przez zaspy.',18]
 ]
 function drawChallenges(roster,pool){
  const count=Math.max(4,Math.ceil(roster.length/2))
