@@ -7985,7 +7985,7 @@ Impreza | drętwa | legendarna`
       mv: 35,
       s: true,
       sv: 50,
-      bt: "rand"
+      bt: "auto"
     }
   };
   function withDefaults(o, d) {
@@ -9220,10 +9220,10 @@ Impreza | drętwa | legendarna`
     };
     var bt = h("select", {
       id: "btSel",
-      "aria-label": "Muzyka akcji"
-    }, [["rand", "losowo"], ["1", "Ghosts"], ["2", "2 Hour Delay"]].map(([v, l]) => h("option", {
+      "aria-label": "Podkład"
+    }, [["auto", "Według gry"], ["shuffle", "Losowo"], ["1", "Ghosts"], ["2", "2 Hour Delay"]].map(([v, l]) => h("option", {
       value: v,
-      selected: A.bt === v
+      selected: (A.bt === "rand" ? "auto" : A.bt) === v
     }, l)));
     bt.onchange = () => {
       A.bt = bt.value;
@@ -9237,7 +9237,7 @@ Impreza | drętwa | legendarna`
       for: "sfOn"
     }, chk("sfOn", "s"), "Efekty", rng("sfVol", "sv", "Głośność efektów")), h("div", {
       class: "grp"
-    }, "Muzyka akcji", bt, h("button", {
+    }, "Podkład", bt, h("button", {
       class: "btn",
       style: "margin-left:auto;padding:6px 10px;font-size:12px",
       text: "Test",
@@ -17830,12 +17830,20 @@ Impreza | drętwa | legendarna`
     join: .34, choose: .4, ready: .5, ok: .65, pass: .48,
     timeout: .45, pmtype: .35, pmbell: .35, pmpage: .45, pmstamp: .5
   };
-  var music = {},
-    musicWant = {
-      theme: 0,
-      b1: 0,
-      b2: 0
-    };
+  var gameTracks = {
+    floor: "jazzy-battle", mys: "ghosts", ank: "funky-disco",
+    quiz: "sci-fi-puzzle", pm: "2-hour-delay", fam: "cheerful-christmas",
+    cu: "tense-drive", kal: "electro-swing", kzn: "look-up", targ: "hidden-market"
+  };
+  var music = {}, musicWant = [0, 0], musicSlot = 0;
+  function trackForTV() {
+    var game = T && T.app, mode = AUc().bt;
+    if (!Object.prototype.hasOwnProperty.call(gameTracks, game)) return "ramen";
+    if (mode === "1") return "ghosts";
+    if (mode === "2") return "2-hour-delay";
+    if (mode === "shuffle") return T.mus && T.mus[0] === "b2" ? "2-hour-delay" : "ghosts";
+    return gameTracks[game];
+  }
   var AUc = () => Object.assign({
     m: true,
     mv: 35,
@@ -17904,9 +17912,12 @@ Impreza | drętwa | legendarna`
     return _loadSfx.apply(this, arguments);
   }
   function initMusic() {
-    [["theme", "audio/ramen.mp3"], ["b1", "audio/ghosts.mp3"], ["b2", "audio/2-hour-delay.mp3"]].forEach(([k, u]) => {
+    // Unlock both players in the TV start gesture. Reuse them for crossfades.
+    var first = trackForTV();
+    [0, 1].forEach(k => {
       try {
-        var a = new Audio(u);
+        var a = new Audio("audio/" + first + ".mp3");
+        a.track = first;
         a.loop = true;
         a.preload = "auto";
         a.volume = 0;
@@ -17956,11 +17967,24 @@ Impreza | drętwa | legendarna`
     else sfxGain.gain.setTargetAtTime(level, audio.currentTime, .02);
   }
   function setMusic() {
-    var m = Array.isArray(T.mus) ? T.mus : ["theme", 1, 0];
-    var name = ["theme", "b1", "b2"].includes(m[0]) ? m[0] : "theme",
-      vol = Math.max(0, Math.min(1, Number(m[1]) || 0));
-    musicWant.theme = musicWant.b1 = musicWant.b2 = 0;
-    musicWant[name] = vol;
+    if (!T || !music[0]) return;
+    var name = trackForTV(), m = Array.isArray(T.mus) ? T.mus : ["theme", 1];
+    musicWant[0] = musicWant[1] = 0;
+    if (music[musicSlot].track !== name) {
+      if (music[1 - musicSlot]) musicSlot = 1 - musicSlot;
+      var a = music[musicSlot];
+      if (a.track !== name) {
+        a.pause();
+        a.track = name;
+        a.retryAfter = a.mixLevel = 0;
+        if (a.mixGain) {
+          a.mixGain.cancelScheduledValues(audio.currentTime);
+          a.mixGain.value = 0;
+        } else a.volume = 0;
+        a.src = "audio/" + name + ".mp3";
+      }
+    }
+    musicWant[musicSlot] = Math.max(0, Math.min(1, Number(m[1]) || 0));
   }
   var lastFrameT = performance.now();
   function fadeMusic(now) {
@@ -18038,6 +18062,7 @@ Impreza | drętwa | legendarna`
       audio = null;
     }
     initMusic();
+    setMusic();
     var _loop6 = function _loop6(k) {
       var a = music[k];
       a.play().then(() => {
