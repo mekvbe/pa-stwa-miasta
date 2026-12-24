@@ -9724,6 +9724,7 @@ Impreza | drętwa | legendarna`
     info.querySelector("h3").setAttribute("autofocus", "");
     info.showModal();
     gameInfoId = game.id;
+    cue("menu-info");
     queueSend();
   }
   function openSettings(id) {
@@ -17815,7 +17816,8 @@ Impreza | drętwa | legendarna`
 
     c.className = live ? "chip on" : "chip warn";
   }
-  var SFX_NAMES = ["ok", "join", "pass", "start", "choose", "ready", "duelwin", "champion", "gamestart", "timeout", "pmtype", "pmbell", "pmpage", "pmstamp"];
+  var menuEffects = {choose: "menu-card", ready: "menu-confirm", join: "menu-join"};
+  var SFX_NAMES = ["menu-card", "menu-confirm", "menu-join", "menu-info", "ok", "join", "pass", "start", "choose", "ready", "duelwin", "champion", "gamestart", "timeout", "pmtype", "pmbell", "pmpage", "pmstamp"];
   var auDiag = {
     n: 0,
     e: "",
@@ -17827,6 +17829,7 @@ Impreza | drętwa | legendarna`
     lastEffect = Object.create(null),
     nextEffect = 0, duckUntil = 0;
   var effectLevel = {
+    "menu-card": .34, "menu-confirm": .54, "menu-join": .42, "menu-info": .45,
     join: .34, choose: .4, ready: .5, ok: .65, pass: .48,
     timeout: .45, pmtype: .35, pmbell: .35, pmpage: .45, pmstamp: .5
   };
@@ -17836,9 +17839,24 @@ Impreza | drętwa | legendarna`
     cu: "tense-drive", kal: "electro-swing", kzn: "look-up", targ: "hidden-market"
   };
   var music = {}, musicWant = [0, 0], musicSlot = 0;
+  var menuTracks = ["ramen", "keeping-cool", "something-in-the-air", "waves"];
+  var menuQueue = [], menuFade = 0;
+  function peekMenuTrack(previous) {
+    if (!menuQueue.length) {
+      menuQueue = menuTracks.slice();
+      for (var i = menuQueue.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        [menuQueue[i], menuQueue[j]] = [menuQueue[j], menuQueue[i]];
+      }
+      if (menuQueue[0] === previous) menuQueue.push(menuQueue.shift());
+    }
+    return menuQueue[0];
+  }
+  peekMenuTrack();
+  var menuTrack = menuQueue.shift();
   function trackForTV() {
     var game = T && T.app, mode = AUc().bt;
-    if (!Object.prototype.hasOwnProperty.call(gameTracks, game)) return "ramen";
+    if (!Object.prototype.hasOwnProperty.call(gameTracks, game)) return menuTrack;
     if (mode === "1") return "ghosts";
     if (mode === "2") return "2-hour-delay";
     if (mode === "shuffle") return T.mus && T.mus[0] === "b2" ? "2-hour-delay" : "ghosts";
@@ -17942,9 +17960,11 @@ Impreza | drętwa | legendarna`
     });
   }
   function sfx(name) {
+    if (T && T.app === "menu" && menuEffects[name]) name = menuEffects[name];
     var b = sfxBuf[name], now = performance.now(), A = AUc();
     if (!audio || !b || !A.s || !A.sv || document.hidden) return;
-    var gap = name === "join" ? 1400 : name === "choose" ? 650 : 320;
+    var gap = name === "join" || name === "menu-join" ? 1400 :
+      name === "menu-card" ? 380 : name === "choose" ? 650 : 320;
     if (now - lastEffect[name] < gap || (now < nextEffect && effectLevel[name])) return;
     try {
       var src = audio.createBufferSource(), gain = audio.createGain();
@@ -17966,36 +17986,59 @@ Impreza | drętwa | legendarna`
     if (!level) sfxGain.gain.value = 0;
     else sfxGain.gain.setTargetAtTime(level, audio.currentTime, .02);
   }
+  function loadTrack(a, name) {
+    if (a.track === name) {
+      if (a.ended || a.currentTime >= a.duration - .2) a.currentTime = 0;
+      return;
+    }
+    a.pause();
+    a.track = name;
+    a.retryAfter = a.mixLevel = 0;
+    if (a.mixGain) {
+      a.mixGain.cancelScheduledValues(audio.currentTime);
+      a.mixGain.value = 0;
+    } else a.volume = 0;
+    a.src = "audio/" + name + ".mp3";
+  }
   function setMusic() {
     if (!T || !music[0]) return;
     var name = trackForTV(), m = Array.isArray(T.mus) ? T.mus : ["theme", 1];
     musicWant[0] = musicWant[1] = 0;
+    if (T.app !== "menu") menuFade = 0;
     if (music[musicSlot].track !== name) {
       if (music[1 - musicSlot]) musicSlot = 1 - musicSlot;
-      var a = music[musicSlot];
-      if (a.track !== name) {
-        a.pause();
-        a.track = name;
-        a.retryAfter = a.mixLevel = 0;
-        if (a.mixGain) {
-          a.mixGain.cancelScheduledValues(audio.currentTime);
-          a.mixGain.value = 0;
-        } else a.volume = 0;
-        a.src = "audio/" + name + ".mp3";
-      }
+      loadTrack(music[musicSlot], name);
     }
+    music[musicSlot].loop = T.app !== "menu" || !music[1];
     musicWant[musicSlot] = Math.max(0, Math.min(1, Number(m[1]) || 0));
+  }
+  function advanceMenu() {
+    var current = music[musicSlot], next = music[1 - musicSlot];
+    if (!next || !T || T.app !== "menu" || !isFinite(current.duration)) return;
+    var left = current.duration - current.currentTime;
+    if (left > 14 || menuFade) return;
+    // Keep the queued song until playback starts, even if a game interrupts preloading.
+    if (next.mixLevel > 0) return;
+    loadTrack(next, peekMenuTrack(menuTrack));
+    if (left > 4 || (next.readyState < 3 && !current.ended)) return;
+    menuTrack = menuQueue.shift();
+    menuFade = current.ended ? 0 : Math.max(.1, left);
+    setMusic();
   }
   var lastFrameT = performance.now();
   function fadeMusic(now) {
     var dt = Math.min(.25, (now - lastFrameT) / 1000);
     lastFrameT = now;
     if (!started) return;
-    var A = AUc();
+    var A = AUc(), audible = A.m && A.mv && !document.hidden && Date.now() - recvAt < 8000;
+    if (audible) advanceMenu();
+    var blend = menuFade ? Math.min(1, music[musicSlot].currentTime / menuFade) : 1;
+    if (blend >= 1) menuFade = 0;
     for (var k in music) {
       let a = music[k],
-        tgt = A.m && !document.hidden && Date.now() - recvAt < 8000 ?
-          musicWant[k] * A.mv / 100 * (now < duckUntil ? .45 : 1) : 0;
+        weight = menuFade ? musicWant[musicSlot] * (+k === musicSlot ?
+          Math.sin(blend * Math.PI / 2) : Math.cos(blend * Math.PI / 2)) : musicWant[k],
+        tgt = audible && !a.ended ? weight * A.mv / 100 * (now < duckUntil ? .45 : 1) : 0;
       var v = a.mixLevel || 0;
       v += (tgt - v) * (1 - Math.exp(-dt / (tgt > v ? .56 : tgt ? .12 : .19)));
       if (Math.abs(tgt - v) < .001) v = tgt;
@@ -18004,11 +18047,12 @@ Impreza | drętwa | legendarna`
         if (a.mixGain) a.mixGain.setTargetAtTime(v, audio.currentTime, .015);
         else a.volume = v;
       }
-      if (tgt > 0 && a.paused && !(now < a.retryAfter)) {
+      var entering = audible && menuFade && +k === musicSlot;
+      if ((tgt > 0 || entering) && a.paused && !(now < a.retryAfter)) {
         a.retryAfter = now + 5000;
         a.play().then(() => { a.retryAfter = 0; }).catch(() => {});
       }
-      if (tgt === 0 && v === 0 && !a.paused) a.pause();
+      if (!entering && tgt === 0 && v === 0 && !a.paused) a.pause();
     }
   }
   document.addEventListener("visibilitychange", () => {
