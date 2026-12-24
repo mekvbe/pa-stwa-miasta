@@ -8,14 +8,44 @@ Strona działa na GitHub Pages, a telefony łączą się przez darmową bazę Fi
 2. Każdy na telefonie otwiera ten sam link, wybiera **Dołącz do gry** i wpisuje kod.
 3. Pierwsza osoba, która dołączy, zostaje gospodarzem: ustawia grę i ją uruchamia. Grać może od 3 do 10 osób.
 
-## Konfiguracja (jednorazowo, ok. 5 minut)
+## Wdrożenie synchronizacji v2
+
+**Przed wdrożeniem na GitHub Pages** uzupełnij publiczny `apiKey` aplikacji WWW w `firebase-config.js`, sprawdź `databaseURL` i `projectId` oraz włącz **Authentication → Sign-in method → Anonymous** w tym samym projekcie. Konta powstają w tle, bez formularza logowania. Pusty klucz pozostawia tylko grę w oknach tej samej przeglądarki. Moduł Auth 8.10.1 jest pobierany z www.gstatic.com.
+
+Przetestuj reguły na emulatorze i najpierw sprawdź wdrożenie na projekcie testowym. Wybierz przerwę między rozgrywkami. Reguły z tego repozytorium obsługują wyłącznie `wmg/v2`. Opublikowanie ich w miejsce reguł v1 odetnie stare karty. Jeśli baza obsługuje również inne aplikacje, zachowaj ich reguły. Opublikuj stronę z nową konfiguracją i odśwież TV oraz telefony. Sesje v1 nie są przenoszone. W razie wycofania przywróć razem starą stronę i jej reguły.
+
+### Jak działa pokój
+
+- Klient subskrybuje wyłącznie `wmg/v2/rooms/<kod>`. Znajomość kodu pozwala dołączyć. Kod nie jest hasłem. Każda karta dostaje własny anonimowy UID. Stan gry mogą odczytać uczestnicy. Odpowiedzi i kopię rozgrywki może odczytać gospodarz, a skrzynkę prywatną wyłącznie jej adresat.
+- Gospodarz odnawia prawo zapisu co 4 s. Po 14 s bez odnowienia inny uczestnik może je przejąć transakcją. Wybór może trwać dłużej, gdy karta została uśpiona. Aktywna gra wznawia się z ostatniego zapisu, z pozostałym czasem z chwili zapisu. Niepotwierdzone ruchy mogą zginąć. Zapis obejmuje stan silnika i identyfikatory akcji. Lokalne pliki, zdjęcia oraz własne biblioteki treści pozostają na urządzeniach.
+- Zmiany stanu są wysyłane od razu. Przy niezmienionym stanie lub równomiernym odliczaniu klient synchronizuje ekran co około 3 s. Limit wiadomości wynosi 64 KiB. Telewizor pozostaje w pokoju wyświetlonym na ekranie.
+- Po 6 h od ostatniego zapisu gra ignoruje starą kopię. Do fizycznego usuwania danych ustaw w zaufanym środowisku zadanie uruchamiające co godzinę `node tools/cleanup-rooms.cjs`. Wymaga pakietu `firebase-admin`, zmiennej `FIREBASE_DATABASE_URL` i Application Default Credentials z dostępem do bazy. Nie umieszczaj poświadczeń administratora w repozytorium ani na stronie. Skrypt przed usunięciem sprawdza ponownie w transakcji, czy pokój jest pusty i wygasł.
+
+### Testy
+
+Test logiki, symulowanej sieci i przejęcia quizu działa w Node.js 22+ bez zależności.
+
+```sh
+node tests/rooms.cjs
+```
+
+Test reguł wymaga Javy, Node.js i lokalnego emulatora. Używa wyłącznie projektu demonstracyjnego.
+
+```sh
+npm install --no-save firebase firebase-tools @firebase/rules-unit-testing
+npx firebase emulators:exec --project demo-wmg --config firebase.emulator.json --only database "node tests/firebase-rules.cjs"
+```
+
+Przed publikacją otwórz dwa pokoje na różnych urządzeniach, rozegraj quiz i odłącz telefon gospodarza. Sprawdź przejęcie, wyniki, odliczanie, odpowiedzi i ponowne dołączenie. W drugim pokoju sprawdź, czy nic się nie zmieniło.
+
+## Konfiguracja nowego projektu
 
 ### 1. Firebase
 1. Wejdź na https://console.firebase.google.com i kliknij **Utwórz projekt**. Nazwa np. `panstwa-miasta`. Google Analytics możesz wyłączyć.
 2. W menu po lewej wybierz **Kompilacja → Realtime Database → Utwórz bazę danych**. Jako lokalizację wybierz **Belgia (europe-west1)**, potem **Uruchom w trybie zablokowanym** i **Włącz**.
 3. Przejdź do zakładki **Reguły**, zastąp całą treść zawartością pliku `database.rules.json` z tego repo i kliknij **Opublikuj**.
 4. Kliknij zębatkę → **Ustawienia projektu** → **Twoje aplikacje** → ikona **`</>`** (aplikacja internetowa). Wpisz dowolną nazwę i kliknij **Zarejestruj aplikację**. Hostingu Firebase nie zaznaczaj.
-5. Skopiuj wartości z wyświetlonego `firebaseConfig` do pliku `firebase-config.js`. Najważniejsze jest `databaseURL`. Jeśli go brakuje, znajdziesz go na górze strony Realtime Database (adres zaczyna się od `https://` i kończy na `firebasedatabase.app`).
+5. Skopiuj wartości z wyświetlonego `firebaseConfig` do pliku `firebase-config.js`. Uzupełnij `apiKey`, `projectId` i `databaseURL`. Włącz logowanie anonimowe w Authentication. Jeśli go brakuje, znajdziesz go na górze strony Realtime Database (adres zaczyna się od `https://` i kończy na `firebasedatabase.app`).
 
 Dane z `firebase-config.js` nie są tajne: są widoczne w kodzie każdej strony korzystającej z Firebase. Dostęp do bazy ograniczają reguły.
 
@@ -37,14 +67,14 @@ Na ekranie startowym jest przycisk **Wyślij ekran TV na Chromecast**.
 - Jednocześnie może być połączonych do 100 urządzeń.
 - Miesięcznie można pobrać do 10 GB danych.
 
-Jedna gra na 10 osób zużywa około 60–80 MB na godzinę, więc na imprezy wystarcza z dużym zapasem.
+Zużycie transferu dla v2 sprawdź w konsoli Firebase podczas rzeczywistej rozgrywki.
 
 ## Pliki
 - `index.html`: cała gra.
 - `net-firebase.js`: połączenie telefonów i telewizora przez Firebase.
 - `firebase-config.js`: ustawienia Twojej bazy.
 - `database.rules.json`: reguły bezpieczeństwa bazy, do wklejenia w konsoli Firebase.
-- `firebase/`: biblioteka Firebase JS SDK 10.12.2 (Apache-2.0).
+- `firebase/`: biblioteka Firebase JS SDK 8.10.1 (Apache-2.0).
 - `audio/`, `sfx/`, `pm/`, `mx/`: dźwięki, hasła i grafiki.
 
 ## Zdjęcia do Planszy
