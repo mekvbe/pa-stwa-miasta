@@ -63,7 +63,6 @@ html,body,button,a,input,select,textarea,label,.pcard{touch-action:manipulation}
 .gov-item b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05}
 .gov-item p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
 .gov-item small{display:block;margin-top:8px;font-weight:800;font-size:12px;color:var(--amber)}
-.gov-soon{color:var(--muted);font-size:14px;margin:0}
 .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-gap:16px;gap:16px}
 .choice{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-gap:8px;gap:8px;transition:border-color .15s, transform .15s}
 .choice:hover{border-color:var(--sel);transform:translateY(-2px)}
@@ -2065,6 +2064,31 @@ body[data-acc="pm"] .pcard.pm-note.pmv-ph{background:var(--pmv-paper);display:fl
 .pmv-r .m .ai .q{display:inline-block;width:1em;text-align:center}
 .pmv-ai{position:relative;font:inherit;font-weight:800;color:var(--pmv-ai);background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:underline;text-underline-offset:2px}
 .pmv-ai::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
+
+/* Family lobby */
+body[data-bg=fam]:has(.family-lobby)::after{filter:brightness(.46) saturate(.78)}
+.family-lobby{margin:auto;max-width:460px;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.family-lobby header{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.family-lobby header h2{font-size:clamp(22px,6.6vw,32px);line-height:1.05}
+.family-lobby .iconbtn{background:#071922b3;border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px}
+.family-lobby .info-art{position:relative;cursor:default;--cw:clamp(72px,min(33vw,20dvh),154px);transform:rotate(-5deg);margin:auto 0;box-shadow:0 12px 25px #0005,inset 0 0 0 1px #ffffff42}
+.family-lobby .gc-bg{color:#ffdc91;font-size:calc(var(--cw)*.26)}
+.family-seats{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,1.5vw,8px);width:100%;margin-top:12px}
+.family-seats>span{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px dashed #c9e8e56b;background:#08192399;border-radius:50%;color:#d7eae6aa;font-size:18px}
+.family-seats>span.filled{background:#c9fff51c;border:1px solid #a7f3d9}
+.family-seats .av{width:92%;height:92%}
+.family-lobby .players{width:100%;font-size:17px;font-weight:700}
+.family-lobby .players b{color:#ffcb73;white-space:nowrap}
+.family-lobby .training-link{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:9px;color:#f0fff9;border:1px solid #d5fff53d;background:#112c32;border-radius:30px;text-decoration:none;font-weight:700}
+.family-lobby footer{width:100%;margin-top:auto;display:grid;gap:9px}
+.family-lobby .privacy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:#e3efee;font:inherit;font-size:13px;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+.family-lobby .start:disabled{opacity:1;background:#23383e;color:#b8caca;border:1px solid #ffffff24;box-shadow:none}
+.family-lobby .start{width:100%;min-height:52px}
+.family-note{background:#10222b;color:white;padding:24px;border:1px solid #ffffff26;border-radius:22px;width:min(90vw,360px)}
+.family-note::backdrop{background:#020a11c9}
+.family-note p{font-size:15px;line-height:1.5;color:#dbebee;margin:12px 0 20px}
+.family-note .btn{width:100%}
+@media(max-height:610px){.family-lobby{gap:9px}.family-lobby .info-art{--cw:76px}.family-lobby footer{gap:3px}}
 </style>
 <script src="polyfills.js"></script>
 <script src="firebase/firebase-app.js"></script>
@@ -7862,8 +7886,7 @@ Impreza | drętwa | legendarna`
   function openGamesOverview() {
     var old = document.querySelector(".picker.govp");
     if (old) old.remove();
-    var ready = GAMES.filter(g => !g.soon),
-      soon = GAMES.filter(g => g.soon);
+    var ready = GAMES.filter(g => !g.soon);
     var close = () => {
       box.remove();
       document.removeEventListener("keydown", esc);
@@ -7904,10 +7927,7 @@ Impreza | drętwa | legendarna`
       }), h("small", {
         text: g.meta
       })));
-    })), soon.length ? h("p", {
-      class: "gov-soon",
-      text: "Wkrótce: " + soon.map(g => g.name).join(", ")
-    }) : null));
+    }))));
     document.body.append(box);
     document.addEventListener("keydown", esc);
     var cb = $("#govClose");
@@ -10070,7 +10090,45 @@ Impreza | drętwa | legendarna`
     }))), list));
     document.body.append(box);
   }
+  function familyLobby(root) {
+    var players = _S.roster, connected = phoneIdxSet();
+    var online = players.filter((p, i) => connected.has(i) && !p.bot);
+    var ready = players.length === 8 && online.length === 8;
+    var problem = players.length > 8 ? "W grze jest miejsce dla 8 osób." :
+      players.some(p => p.bot) ? "Usuń boty, aby zacząć grę." : "";
+    var slots = Array.from({length:8}, (_, i) => {
+      var p = online[i];
+      return h("span", {class:p ? "filled" : "", title:p && p.name, "aria-label":p ? p.name : "Wolne miejsce"},
+        p ? avEl(avIdx(p.av)) : "+");
+    });
+    function details() {
+      var dialog = h("dialog", {class:"family-note", "aria-labelledby":"family-help",
+        onkeydown:e=>e.stopPropagation(), onclose:()=>dialog.remove()},
+        h("h2", {id:"family-help", text:"Jak dołączyć?"}),
+        h("p", {text:"Zeskanujcie kod QR z telewizora. Każdy gra na swoim telefonie i dodaje zdjęcie przed ankietą. Gospodarz przechodzi do kolejnych pytań."}),
+        h("h2", {text:"Prywatność"}),
+        h("p", {text:"Dane gry i głosy są dostępne w publicznej bazie. Wpisujcie tylko historie, które możecie ujawnić publicznie."}),
+        h("button", {type:"button",class:"btn primary",text:"Rozumiem",onclick:()=>dialog.close()}));
+      document.body.append(dialog);
+      dialog.showModal();
+    }
+    var train = h("a", {class:"training-link", href:"rodzina/proba.html", target:"_blank", rel:"noopener"});
+    train.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffca70" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 5l1 7q-1 5-6-1H8q-5 6-6 1l1-7q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>Trening';
+    root.append(h("section",{class:"family-lobby"},
+      h("header",{},h("button",{class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings}),
+        h("h2",{text:gameById("fam").name})),
+      gameInfoArt(gameById("fam")),
+      h("div",{class:"players"},h("b",{text:online.length+" / 8"})," graczy",
+        h("div",{class:"family-seats"},slots)),
+      train,
+      h("footer",{},
+        h("button",{type:"button",class:"privacy",onclick:details,"aria-haspopup":"dialog",
+          "aria-label":"Dane gry i głosy są publiczne. Jak dołączyć i prywatność",text:"ⓘ  Dane gry i głosy są publiczne."}),
+        problem ? h("p",{class:"why",text:problem}) : null,
+        h("button",{type:"button",class:"btn primary big start",disabled:!ready,text:"Zacznij grę",onclick:()=>startGame("fam")}))));
+  }
   function renderSetup(root, id) {
+    if (id === "fam") return familyLobby(root);
     var g = gameById(id),
       cfg = _S.cfg[id],
       n = _S.roster.length;
@@ -10421,10 +10479,6 @@ Impreza | drętwa | legendarna`
       }))));
       if (total < 6) err = `Potrzeba 6–15 uczestników – dodaj ${6 - total} ${plural(6 - total, "bota", "boty", "botów")} albo poczekaj na graczy.`;else if (total > 15) err = "Maksymalnie 15 uczestników.";
     }
-    if(id==="fam"){
- groups.push(sgroup("Edycja świąteczna",null,srow("Gracze",h("b",{text:n+" / 8"}),"Każda osoba gra na własnym telefonie. Każdy dołącza przez QR z TV i dodaje zdjęcie przed ankietą. Gospodarz przechodzi do następnego pytania."),srow("Rozgrzewka",h("a",{href:"rodzina/proba.html",target:"_blank",class:"btn",text:"Trening"}),"10 minigier do wypróbowania"),srow("Prywatność",null,"Wpisujcie tylko historie, które można ujawnić publicznie. Dane gry i głosy są dostępne w bazie publicznej.")))
- if(n!==8||phoneIdxSet().size!==8||_S.roster.some(p=>p.bot))err="Dołączcie ośmioma telefonami bez botów."
- }
  if (team) {
       groups.push(teamsGroup());
       if (!err && !teamsOk()) err = "Każda drużyna potrzebuje co najmniej jednej osoby.";
