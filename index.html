@@ -11079,6 +11079,14 @@ Impreza | drętwa | legendarna`
     cue("gamestart");
     changed();
   }
+  /* tylko gospodarz: przycisk na jego telefonie kończy intro na TV */
+  var introSkipBtn = () => h("button", {
+    class: "btn primary big",
+    type: "button",
+    style: "width:100%;margin-top:14px",
+    text: "Pomiń intro",
+    onclick: () => fIntroEnd()
+  });
   function engineIntroMsg(code, ix) {
     var f = _S && _S.floor;
     if (!f || _S.app !== "floor" || f.phase !== "intro" || !f.intro || String(code || "") !== _S.code || !Array.isArray(ix) || String(ix[0]) !== f.intro.id) return;
@@ -11371,7 +11379,7 @@ Impreza | drętwa | legendarna`
       }), h("p", {
         class: "hint",
         text: "Na telewizorze leci intro. Plansza ruszy sama, gdy się skończy – gracze, pola i ustawienia zostają bez zmian."
-      })));
+      }), introSkipBtn()));
       return;
     }
     var layout = h("div", {
@@ -21846,6 +21854,7 @@ Impreza | drętwa | legendarna`
     if (ph === "setup") return phoneWait(root, "Za chwilę: Plansza", "W pojedynku wybierasz tutaj, co widać na TV.");
     if (ph === "intro") {
       phoneWait(root, "Pan Błysk zaczyna show", "Patrz na telewizor – plansza ruszy po intrze.");
+      if (isEngine) root.append(introSkipBtn());
       return;
     }
     if (ph === "champion") return phoneWait(root, PT.ch === me ? "Cała plansza twoja!" : "Koniec gry", "Patrz na telewizor.");
