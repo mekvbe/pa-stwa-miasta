@@ -835,18 +835,25 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .gc-quiz{background:linear-gradient(165deg,#3fe0f0,#1667d0)}
 .gc-kzn{background:linear-gradient(165deg,#5ce892,#10965a)}
 .gc-targ{background:linear-gradient(165deg,#2ee6c5,#0f6f86)}
-.gc-beta{position:absolute;right:calc(var(--cw) * .06);top:calc(var(--cw) * .06);z-index:3;font-size:calc(var(--cw) * .05);font-weight:900;letter-spacing:.08em;background:#ffe14f;color:#1b1226;border-radius:99px;padding:calc(var(--cw) * .015) calc(var(--cw) * .04)}
-.gc-top{position:absolute;left:0;right:0;top:0;padding:calc(var(--cw) * .07);display:flex;justify-content:space-between;align-items:flex-start;gap:calc(var(--cw) * .04);z-index:2}
-.gc-t{display:grid;grid-gap:calc(var(--cw) * .01);gap:calc(var(--cw) * .01);min-width:0}
+.gcard[data-g]::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#100d366b,transparent 58%),radial-gradient(ellipse at 50% 75%,#ffffff4d,transparent 56%),repeating-conic-gradient(from 6deg at 50% 74%,#fff1 0deg 10deg,transparent 10deg 24deg);mask-image:linear-gradient(transparent 0%,black 55%)}
+.gc-top{position:absolute;inset:0 0 auto;z-index:2;padding:calc(var(--cw)*.085) calc(var(--cw)*.04) 0;text-align:center}
+.gc-t{display:grid;justify-items:center;gap:calc(var(--cw)*.052)}
 .gcard.gc-pm,[data-game="pm"],.pick-info:has(.gc-pm){--card-title:"Playfair Display",Georgia,serif}
 .gc-t b,.game-lobby header h2,.setup-nav h2,.setup-help h2,.pick-info .info-copy h3{
   font-family:var(--card-title,var(--display));font-weight:900;text-transform:uppercase;
 }
-.gc-t b{font-size:calc(var(--cw) * .13);line-height:.95;text-shadow:0 2px 0 rgba(0,0,0,.15);overflow-wrap:anywhere}
-.gc-t small{font-size:calc(var(--cw) * .058);font-weight:700;opacity:.85}
-.gc-pills{display:flex;flex-wrap:wrap;gap:calc(var(--cw) * .02);margin-top:calc(var(--cw) * .025)}
-.gc-badge.alt{background:rgba(0,0,0,.28);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.gc-badge{font-size:calc(var(--cw) * .05);font-weight:800;background:rgba(255,255,255,.95);color:#1b1226;border-radius:99px;padding:calc(var(--cw) * .018) calc(var(--cw) * .04);white-space:nowrap}
+.gc-t b{font-size:calc(var(--cw)*.166);line-height:1;text-shadow:0 .04em .1em #14093644;text-wrap:balance}
+.gc-mys .gc-t b,.gc-fam .gc-t b{font-size:calc(var(--cw)*.123)}
+.gc-pm .gc-t b{font-size:calc(var(--cw)*.093);line-height:1.12}
+.gc-pills{display:flex;align-items:center;gap:calc(var(--cw)*.025)}
+.gc-badge,.gc-beta{font-size:calc(var(--cw)*.067);line-height:1.25;font-weight:800;border-radius:99px;padding:.3em .8em;white-space:nowrap;background:#120f30df;color:#fff}
+.gc-beta{font-size:calc(var(--cw)*.05);background:#ffe485;color:#251625;text-transform:uppercase;letter-spacing:.06em}
+.gcard[data-g] .gc-bg{top:39%;font-size:calc(var(--cw)*.32)}
+.gcard[data-g] .gc-av{bottom:calc(var(--cw)*-.025);width:calc(var(--cw)*.84);height:calc(var(--cw)*.84);margin-left:calc(var(--cw)*-.42)}
+.gcard.gc-ank[data-g],.gcard.gc-quiz[data-g]{color:#111731}
+.gcard.gc-ank .gc-t b,.gcard.gc-quiz .gc-t b{text-shadow:none}
+.gcard.gc-floor[data-g]{background:linear-gradient(160deg,#5134c1,#8462ff 60%,#291994)}
+.gcard.gc-mys[data-g]{background:linear-gradient(160deg,#8020a0,#d955ed 65%,#610ca9)}
 .gc-bg{position:absolute;left:-4%;right:-4%;top:30%;text-align:center;font-family:var(--display);font-weight:900;font-size:calc(var(--cw) * .42);line-height:1;color:rgba(255,255,255,.16);letter-spacing:-.02em;white-space:nowrap}
 .gcard .gc-av{position:absolute;left:50%;bottom:calc(var(--cw) * -.1);width:calc(var(--cw) * .92);height:calc(var(--cw) * .92);margin-left:calc(var(--cw) * -.46);filter:drop-shadow(0 calc(var(--cw) * .03) calc(var(--cw) * .04) rgba(0,0,0,.35))}
 .gcard.on .gc-av{animation:avPop .65s cubic-bezier(.3,1.7,.5,1) both,bob 2.2s .65s ease-in-out infinite}
@@ -857,21 +864,11 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 @keyframes sheen{to{transform:translateX(110%)}}
 .gcard.on .gc-bg{animation:bgSlide .9s cubic-bezier(.2,.8,.2,1)}
 @keyframes bgSlide{from{transform:translateX(14%);opacity:0}}
-.gcard.on .gc-t,.gcard.on .gc-pills{animation:txtIn .5s .08s cubic-bezier(.2,.8,.2,1) both}
+.gcard.on .gc-t{animation:txtIn .5s .08s cubic-bezier(.2,.8,.2,1) both}
 @keyframes txtIn{from{transform:translateY(-12%);opacity:0}}
 .gcard.on{animation:cardFloat 3.4s ease-in-out infinite}
 @keyframes cardFloat{50%{translate:0 calc(var(--cw) * -.03)}}
 .gcard:not(.on){filter:brightness(var(--dim,1)) saturate(.8)}
-/* gra w trakcie tworzenia: taśma „w budowie” i wyszarzona maskotka */
-.gcard.soon .gc-av,.gcard.soon .gc-bg{filter:grayscale(.75) brightness(.8)}
-.gcard.soon .gc-av{opacity:.75}
-.gcard.soon:not(.on){filter:brightness(var(--dim,1)) saturate(.45)}
-.gc-soon{position:absolute;left:-12%;right:-12%;top:55%;z-index:3;transform:rotate(-9deg);padding:calc(var(--cw) * .035) 0;text-align:center;
-  background:repeating-linear-gradient(-45deg,#ffd23f 0 calc(var(--cw) * .05),#1b1226 0 calc(var(--cw) * .1));box-shadow:0 calc(var(--cw) * .02) calc(var(--cw) * .05) rgba(0,0,0,.45)}
-.gc-soon span{display:inline-block;background:#ffd23f;color:#1b1226;font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:calc(var(--cw) * .062);padding:calc(var(--cw) * .012) calc(var(--cw) * .045);border-radius:calc(var(--cw) * .015)}
-.gtile.soon{opacity:.5;cursor:not-allowed}
-.gtile.soon:hover{transform:none;border-color:var(--line)}
-#pickGo:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.4)}
 .pickwrap .cta{grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:12px}
 #pickInfo{width:52px;height:52px;border-radius:50%;font:italic 700 28px Georgia,serif}
 .pick-info{
@@ -1146,14 +1143,8 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
 .pickwrap,.setupwrap{height:100%;min-height:0;display:flex;flex-direction:column;gap:12px}
 .pickwrap > *,.setupwrap > *{flex:none}
 .pickwrap .fan{flex:1 1 auto;min-height:0}
-.pickwrap .phonefan{--cw:clamp(104px,min(50vw,calc((100dvh - 380px) * .6)),230px);min-height:calc(var(--cw) * 1.53)}
-.upcoming{border-top:1px solid var(--line);padding-top:10px;margin-top:3px}
-.upcoming h3{margin:0 0 8px;color:var(--muted);font-size:13px;font-weight:700}
-.upcoming-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-.upcoming-list button{display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:transparent;color:#c2c7d9;padding:3px 0;font-size:clamp(11px,3vw,14px);line-height:1.2;font-weight:600;text-wrap:balance;border-radius:10px}
-.upcoming-list button:is(:hover,:focus-visible){background:#ffffff0d;color:white}
-.upcoming-list .av{width:clamp(32px,5dvh,46px);height:auto;filter:saturate(.7)}
-@media(max-height:620px){.pickwrap{gap:7px}.upcoming{padding-top:6px}.upcoming h3{margin-bottom:4px}}
+.pickwrap .phonefan{--cw:clamp(112px,min(57vw,calc((100dvh - 286px) * .61)),264px);min-height:calc(var(--cw) * 1.53)}
+@media(max-height:620px){.pickwrap{gap:7px}}
 .s-body{flex:1 1 auto !important;min-height:0;overflow-y:auto;display:grid;grid-gap:12px;gap:12px;align-content:start;padding-bottom:4px}
 .cta.sticky{position:static;padding-top:4px;padding-bottom:0;background:none;margin-top:0}
 #hostMain > #handBanner{margin-bottom:10px}
@@ -1340,7 +1331,6 @@ body[data-bg="targ"]::after{background:
 .gc-pm{background:linear-gradient(165deg,#f6ecd4,#cdb68a);color:#1d1711}
 .gc-pm .gc-bg{color:rgba(29,23,17,.13);font-family:"UnifrakturMaguntia","Playfair Display",Georgia,serif}
 .gc-pm .gc-t b{text-shadow:none;letter-spacing:-.01em}
-.gc-pm .gc-badge{background:rgba(29,23,17,.12);color:#1d1711}
 body[data-acc="pm"]{--g1:#d8362a;--g2:#8c1d15}
 /* biurko redakcji: ciemne drewno i lampa */
 body[data-bg="pm"]::after{background:
@@ -1981,7 +1971,6 @@ img.cu-pic{width:100%;height:100%;object-fit:contain}
 .castmsg.ok{border-color:#3ecf8e;color:#bff3dc}
 .netwarn{margin-top:10px;padding:10px 12px;border:2px solid #ffb020;border-radius:10px;color:#ffd27a;background:rgba(255,176,32,.08);font-weight:700}
 .gc-fam{background:radial-gradient(circle at 85% 70%,#ffe29e55,transparent 58%),linear-gradient(155deg,#ff8561,#dc2259 65%,#8d1744)}
-.gc-fam .gc-t b{font-size:calc(var(--cw)*.109);max-width:6.25em}
 body[data-acc=fam]{--g1:#ff8561;--g2:#dc2259}
 body[data-bg=fam]::after,.fmSky{background:radial-gradient(ellipse at 48% 12%,#bd275742,transparent 63%),radial-gradient(ellipse at 80% 95%,#1d535c44,transparent 55%),#06080f}
 .t-fam{background:linear-gradient(145deg,#641932,#150c22)}
@@ -2142,13 +2131,12 @@ body[data-bg=fam]:has(.game-lobby)::after{filter:brightness(.46) saturate(.78)}
 .game-lobby header h2,.setup-nav h2{min-width:0;margin:0;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(23px,7vw,32px);line-height:1.05}
 [data-game="pm"] :is(header,.setup-nav) h2{font-size:clamp(18px,5.5vw,25px)}
 .pickwrap .btn.big,.pick-info .info-play,.game-lobby .btn.big,.game-setup .cta .btn,.setup-help .btn,
-.game-lobby .training-link,.game-lobby .settings-link,.pickwrap .upcoming h3,.pickwrap .upcoming-list button,
+.game-lobby .training-link,.game-lobby .settings-link,
 .game-setup .sgroup-h h4,.game-setup .srow-l span{
   font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.02em;
 }
 .pickwrap .btn.big,.game-lobby .btn.big,.game-setup .cta .btn,.pick-info .info-play{font-size:22px}
-.game-lobby :is(.settings-link,.training-link),.pickwrap .upcoming h3{font-size:17px}
-.pickwrap .upcoming-list button{font-size:clamp(12px,3.55vw,16px)}
+.game-lobby :is(.settings-link,.training-link){font-size:17px}
 .game-lobby .iconbtn{background:#071922b3;border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px}
 .game-lobby>*{flex:none}
 .game-lobby .info-art{position:relative;cursor:default;--cw:clamp(72px,min(33vw,20dvh),154px);transform:rotate(-5deg);margin:auto 0;box-shadow:0 12px 25px #0005,inset 0 0 0 1px #ffffff42}
@@ -3880,17 +3868,12 @@ function familyPhone(root,g,i){
     modes: ["Każdy na siebie", "Pakty"],
     beta: true
   }];
-  var GAMES = PMONLY ? GAMES_ALL.filter(g => g.id === "pm") : GAMES_ALL;
-  var upcomingGames = GAMES.filter(g => g.soon);
-  var playableGames = GAMES.filter(g => !g.soon);
+  var GAMES = GAMES_ALL.filter(g => !g.soon && (!PMONLY || g.id === "pm"));
   var FLOOR_TIMES = [25, 30],
     FLOOR_PENS = [3, 5];
   var snapTo = (v, opts) => opts.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, opts[0]);
   var gameById = id => GAMES.find(g => g.id === id);
-  var gameLocked = id => {
-    var g = gameById(id);
-    return !!(g && g.soon);
-  };
+  var gameLocked = id => !gameById(id);
   var RULES = {fam:["Odpowiedz na dwa pytania","Wskaż osobę i obstawiaj odpowiedzi","Zagraj w wyzwania","Odbierz rodzinną nagrodę"],
     floor: ["Pretendent wyzywa sąsiada", "Kategoria broniącego się", "Dobrze = zegar przechodzi", "Kto straci czas, traci pola"],
     kal: ["Jedna osoba pokazuje, bez słów", "Drużyna zgaduje na czas", "Każde hasło = 1 punkt", "Pominięte hasło przepada"],
@@ -8261,7 +8244,7 @@ Impreza | drętwa | legendarna`
   function openGamesOverview() {
     var old = document.querySelector(".picker.govp");
     if (old) old.remove();
-    var ready = playableGames;
+    var ready = GAMES;
     var close = () => {
       box.remove();
       document.removeEventListener("keydown", esc);
@@ -8502,7 +8485,7 @@ Impreza | drętwa | legendarna`
     lastT = Date.now();
 
     _S.cfg = withDefaults(_S.cfg, DEF_CFG);
-    if (gameLocked(_S.app)) {
+    if (_S.app !== "menu" && gameLocked(_S.app)) {
       _S.app = "menu";
       _S.cfgOpen = false;
     }
@@ -9930,38 +9913,14 @@ Impreza | drętwa | legendarna`
   }
   function gameCard(id) {
     var g = gameById(id);
-    return h("div", {
-      class: "gcard gc-" + id + (g.soon ? " soon" : ""),
-      "data-g": id
-    }, h("div", {
-      class: "gc-bg",
-      "aria-hidden": "true",
-      text: g.bg
-    }), h("div", {
-      class: "gc-top"
-    }, h("div", {
-      class: "gc-t"
-    }, h("b", {
-      text: g.name
-    }), h("small", {
-      text: g.tag
-    }), h("div", {
-      class: "gc-pills"
-    }, h("span", {
-      class: "gc-badge",
-      text:`${g.min}-${g.max} graczy${g.soloMax ? ` · solo do ${g.soloMax}` : ""}`
-    }), g.modes.map(m => h("span", {
-      class: "gc-badge alt",
-      text: m
-    }))))), g.soon ? null : g.beta ? h("span", {
-      class: "gc-beta",
-      text: "BETA"
-    }) : null, g.soon ? h("div", {
-      class: "gc-soon",
-      "aria-label": "W trakcie tworzenia"
-    }, h("span", {
-      text: "W trakcie tworzenia"
-    })) : null, avEl(g.av, "gc-av"));
+    return h("div", {class:"gcard gc-" + id, "data-g":id},
+      h("div", {class:"gc-bg", "aria-hidden":"true", text:g.bg}),
+      h("div", {class:"gc-top"}, h("div", {class:"gc-t"},
+        h("b", {text:g.name}),
+        h("div", {class:"gc-pills"},
+          h("span", {class:"gc-badge", text:g.min+"-"+g.max+" graczy"}),
+          g.beta ? h("span", {class:"gc-beta",text:"Beta"}) : null))),
+      avEl(g.av, "gc-av"));
   }
   var fanTf = d => {
     var ad = Math.abs(d),
@@ -9969,8 +9928,8 @@ Impreza | drętwa | legendarna`
     return `perspective(calc(var(--cw) * 4)) translateX(-50%) translateX(calc(var(--drag, 0px) + var(--cw) * ${(d * .74).toFixed(2)})) translateY(calc(var(--cw) * ${(ad * .1 + (ad > 1 ? .05 : 0) - (d === 0 ? .08 : 0)).toFixed(2)})) rotate(calc(${d * 8}deg + var(--dragn, 0) * 6deg)) rotateY(${-d * 9}deg) scale(${sc.toFixed(2)})`;
   };
   function fanLayout(fan, activeId) {
-    var n = playableGames.length,
-      a = Math.max(0, playableGames.findIndex(g => g.id === activeId)),
+    var n = GAMES.length,
+      a = Math.max(0, GAMES.findIndex(g => g.id === activeId)),
       half = Math.floor(n / 2);
     if (fan.dataset.g !== activeId) {
       fan.dataset.g = activeId;
@@ -9979,7 +9938,7 @@ Impreza | drętwa | legendarna`
       fan.classList.add("glowpulse");
     }
     fan.querySelectorAll(".gcard").forEach(card => {
-      var i = playableGames.findIndex(g => g.id === card.dataset.g);
+      var i = GAMES.findIndex(g => g.id === card.dataset.g);
       var d = ((i - a) % n + n + half) % n - half,
         ad = Math.abs(d),
         vis = ad <= 2;
@@ -10007,7 +9966,7 @@ Impreza | drętwa | legendarna`
       "aria-hidden": "true"
     }, h("div", {
       class: "fan-glow"
-    }), playableGames.map(g => gameCard(g.id)));
+    }), GAMES.map(g => gameCard(g.id)));
   }
   function thumb(id) {
     var t = h("div", {
@@ -10115,13 +10074,13 @@ Impreza | drętwa | legendarna`
     return [];
   }
   function stepGame(delta) {
-    var i = playableGames.findIndex(g => g.id === _S.browse);
-    var n = playableGames.length;
-    var next = playableGames[(i + delta + n) % n];
+    var i = GAMES.findIndex(g => g.id === _S.browse);
+    var n = GAMES.length;
+    var next = GAMES[(i + delta + n) % n];
     if (next) selectGame(next.id);
   }
   function selectGame(id) {
-    if (!gameById(id) || gameLocked(id)) return;
+    if (gameLocked(id)) return;
     if (_S.browse !== id) cue("choose");
     _S.browse = id;
     _S.browseOn = true;
@@ -10129,15 +10088,9 @@ Impreza | drętwa | legendarna`
     var fan = $("#phoneFan");
     if (fan) fanLayout(fan, id);
     var dots = $("#pickDots");
-    if (dots) dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", playableGames[k].id === id));
-    var go = $("#pickGo");
-    if (go) {
-      go.textContent = pickGoText(id);
-      go.disabled = gameLocked(id);
-    }
+    if (dots) dots.querySelectorAll("i").forEach((d, k) => d.classList.toggle("on", GAMES[k].id === id));
     setAcc(id);
   }
-  var pickGoText = id => gameLocked(id) ? "W trakcie tworzenia" : "Zagraj!";
   var gameInfoId = null;
   function gameInfoArt(game) {
     return h("div", {
@@ -10146,11 +10099,13 @@ Impreza | drętwa | legendarna`
   }
   function gameInfoCopy(game) {
     return h("div", {class: "info-copy"},
-      h("span", {class: "info-meta", text: game.id === "quiz" ? "2-16 graczy" : game.meta.split(" · ")[0]}),
+      h("span", {class: "info-meta", text: game.id === "quiz" ? "2-16 graczy · solo do 12" : game.meta}),
       h("h3", {id: "pickInfoTitle", tabindex: "-1", text: game.name}),
       h("p", {id: "pickInfoDesc", text: game.desc}));
   }
-  function showGameInfo(game = gameById(_S.browse)) {
+  function showGameInfo() {
+    var game = gameById(_S.browse);
+    if (!game) return;
     var info = h("dialog", {
       class: "picker-box pick-info",
       "aria-labelledby": "pickInfoTitle",
@@ -10171,8 +10126,7 @@ Impreza | drętwa | legendarna`
       text: "×", onclick: () => info.close()
     }), gameInfoArt(game), gameInfoCopy(game),
       h("button", {
-        type: "button", class: "btn info-play" + (gameLocked(game.id) ? "" : " primary"),
-        disabled: gameLocked(game.id), text: pickGoText(game.id),
+        type: "button", class: "btn info-play primary", text: "Zagraj!",
         onclick: () => {
           info.close();
           openSettings(game.id);
@@ -10217,7 +10171,7 @@ Impreza | drętwa | legendarna`
   }
   var pickHintText = () => "Przesuń, żeby wybrać";
   function renderPicker(root) {
-    if (!gameById(_S.browse) || gameLocked(_S.browse)) _S.browse = playableGames[0].id;
+    if (gameLocked(_S.browse)) _S.browse = GAMES[0].id;
     if (PMONLY && (!_S.cfgOpen || !_S.browseOn || _S.browse !== "pm")) {
       _S.browse = "pm";
       _S.browseOn = true;
@@ -10268,7 +10222,6 @@ Impreza | drętwa | legendarna`
       x0 = null;
       drag(null);
     });
-    var g = gameById(_S.browse);
     root.append(h("div", {
       class: "pickwrap"
     }, h("header", {
@@ -10292,7 +10245,7 @@ Impreza | drętwa | legendarna`
       class: "dots",
       id: "pickDots",
       "aria-hidden": "true"
-    }, playableGames.map(x => h("i", {
+    }, GAMES.map(x => h("i", {
       class: x.id === _S.browse ? "on" : ""
     }))), h("button", {
       class: "iconbtn",
@@ -10307,8 +10260,7 @@ Impreza | drętwa | legendarna`
       class: "btn primary big",
       id: "pickGo",
       type: "button",
-      disabled: gameLocked(g.id),
-      text: pickGoText(g.id),
+      text: "Zagraj!",
       onclick: () => openSettings(_S.browse)
     }), h("button", {
       class: "iconbtn",
@@ -10319,12 +10271,6 @@ Impreza | drętwa | legendarna`
       text: "i",
       onclick: () => showGameInfo()
     }))));
-    if (upcomingGames.length) root.querySelector(".pickwrap").append(
-      h("section", {class:"upcoming", "aria-labelledby":"upcomingTitle"},
-        h("h3", {id:"upcomingTitle", text:"W trakcie tworzenia"}),
-        h("div", {class:"upcoming-list"}, upcomingGames.map(game =>
-          h("button", {type:"button", "aria-haspopup":"dialog", onclick:()=>showGameInfo(game)},
-            avEl(game.av), h("span",{text:game.name}))))));
     fanLayout(fan, _S.browse);
   }
   function stepper(id, val, min, max, step, unit, onset) {
@@ -11126,16 +11072,13 @@ Impreza | drętwa | legendarna`
     root.append(h("div", {
       class: "games"
     }, GAMES.map(g => h("button", {
-      class: "gtile" + (gameLocked(g.id) ? " soon" : ""),
-      disabled: gameLocked(g.id),
+      class: "gtile",
       onclick: () => openGame(g.id)
     }, avEl(g.av), h("b", {
       text: g.name
     }), h("p", {
       text: g.desc
-    }), gameLocked(g.id) ? h("small", {
-      text: "W trakcie tworzenia"
-    }) : gameInProgress(g.id) ? h("small", {
+    }), gameInProgress(g.id) ? h("small", {
       class: "live",
       text: "● Gra w toku · wróć"
     }) : h("small", {
@@ -11365,7 +11308,7 @@ Impreza | drętwa | legendarna`
       text: "Podział na drużyny"
     }), h("p", {
       class: "hint",
-      text: "Kalambury, Ankieta i Quiz grają drużynami. Kliknij osobę, żeby przenieść ją do drugiej drużyny."
+      text: "W Ankiecie i Quizie możesz grać drużynowo. Dotknij gracza, żeby zmienić drużynę."
     }), h("div", {
       class: "teams"
     }, [0, 1].map(ti => {
@@ -18646,7 +18589,8 @@ Impreza | drętwa | legendarna`
   function sanitize(d) {
     var _d$code;
     if (!d || typeof d !== "object") return null;
-    d.app = ["menu", "floor", "kal", "ank", "quiz", "kzn", "mys", "pm", "targ", "cu","fam"].includes(d.app) ? d.app : "menu";
+    if (d.app !== "menu" && gameLocked(d.app)) d.app = "menu";
+    if (d.pv && gameLocked(d.pv.g)) d.pv = null;
     d.code = String((_d$code = d.code) !== null && _d$code !== void 0 ? _d$code : "").replace(/[^A-Z0-9]/g, "").slice(0, 8);
     d.np = int(d.np, 0);
     d.dd = Array.isArray(d.dd) ? d.dd.map(x => String(x !== null && x !== void 0 ? x : "")).slice(0, 6) : [];
@@ -18922,9 +18866,9 @@ Impreza | drętwa | legendarna`
     if (!tvFanTimer) tvFanTimer = setInterval(() => {
       var f = $("#tvFan");
       if (!f || !T || T.app !== "menu" || T.pv && gameById(T.pv.g)) return;
-      tvFanIdx = tvFanIdx + 1 < playableGames.length ? tvFanIdx + 1 : 0;
-      fanLayout(f, playableGames[tvFanIdx].id);
-      setAcc(playableGames[tvFanIdx].id);
+      tvFanIdx = tvFanIdx + 1 < GAMES.length ? tvFanIdx + 1 : 0;
+      fanLayout(f, GAMES[tvFanIdx].id);
+      setAcc(GAMES[tvFanIdx].id);
     }, 3200);
   }
   function tvGameInfo(game) {
@@ -18957,7 +18901,7 @@ Impreza | drętwa | legendarna`
       $("#lTitle").className = "";
       $("#lSub").hidden = true;
       $("#lSub").textContent = "";
-      if (!g.soon) tvFanIdx = playableGames.findIndex(x => x.id === g.id);
+      tvFanIdx = GAMES.findIndex(x => x.id === g.id);
     } else {
       $("#lEye").hidden = true;
       $("#lEye").textContent = "";
@@ -18967,7 +18911,7 @@ Impreza | drętwa | legendarna`
       $("#lSub").textContent = n ? `${n} ${plural(n, "gracz", "graczy", "graczy")} w grze` : "Czekamy na pierwszych graczy…";
     }
     tvGameInfo(browsing && T.pv.info ? gameById(T.pv.g) : null);
-    fanLayout($("#tvFan"), playableGames[tvFanIdx].id);
+    fanLayout($("#tvFan"), GAMES[tvFanIdx].id);
     var pl = $("#lPlayers"),
       hostKey = gn && gn !== "prowadzący" ? gn.trim().toLowerCase() : "",
       sig = JSON.stringify(T.ros) + "|" + hostKey;
@@ -19168,7 +19112,7 @@ Impreza | drętwa | legendarna`
     var st = $("#stage");
     var lobbyNow = T.app === "menu" && !(T.pv && gameById(T.pv.g) && T.pv.c);
     if (lobbyNow) {
-      setAcc(T.pv && !T.pv.c ? T.pv.g : playableGames[tvFanIdx].id);
+      setAcc(T.pv && !T.pv.c ? T.pv.g : GAMES[tvFanIdx].id);
       setBg("");
       tvRoundUpdate("menu");
       if (!st.querySelector(".lobby2")) {
