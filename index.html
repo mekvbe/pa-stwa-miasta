@@ -134,6 +134,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hmain{padding-top:18px;padding-bottom:18px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .gamehead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:16px}
 .gamehead h2{margin:0;font-family:var(--display);font-size:36px;font-weight:900;text-transform:uppercase;line-height:1}
+.judge-panel h2,.judge-panel b{overflow-wrap:anywhere}
+.judge-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.judge-choices .btn.big{min-width:0;padding:12px 6px;white-space:normal;overflow-wrap:anywhere;font-size:15px}
 .board-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-gap:20px;gap:20px;align-items:start}
 @media (max-width:900px){.board-layout{grid-template-columns:1fr}}
 .hgrid{display:grid;grid-gap:4px;gap:4px;width:100%;max-width:640px}
@@ -8328,6 +8331,7 @@ Impreza | drętwa | legendarna`
   }
   var DEF_CFG = {fam:{},
     floor: {
+      presenter: "",
       time: 25,
       pen: 3,
       shuffle: true,
@@ -8589,7 +8593,30 @@ Impreza | drętwa | legendarna`
     phoneRoom.checkpoint({state:_S, actions:lastActBy})
       .then(() => phoneRoom.release()).catch(netError).finally(() => location.reload());
   }
-  var autoMode = () => vipMode();
+  // A presenter stays in the room. Only the board roster omits their seat.
+  function floorPresenterIndex() {
+    const name = _S.cfg.floor.presenter;
+    return name ? _S.roster.findIndex(p => !p.bot && p.name === name) : -1;
+  }
+  function floorRoster() {
+    const presenter = floorPresenterIndex();
+    return _S.roster.filter((_,i) => i !== presenter);
+  }
+  function floorPresenterId(name) {
+    if (!name) return "";
+    const key = name.trim().toLowerCase();
+    if (vipMode() && PH.name.trim().toLowerCase() === key) return (window.__wmgNet && window.__wmgNet.pid) || DEV;
+    return privateAddress(key).recipient || "";
+  }
+  function floorPresenterMissing() {
+    const name = _S.cfg.floor.presenter;
+    return !!name && (floorPresenterIndex() < 0 || !floorPresenterId(name));
+  }
+  function localPresenter() {
+    const f = _S.floor;
+    return !!f.presenter && f.presenterUid === ((window.__wmgNet && window.__wmgNet.pid) || DEV) && PH.name.trim().toLowerCase() === f.presenter.toLowerCase();
+  }
+  var autoMode = () => vipMode() && !(_S.app === "floor" && _S.floor.presenter);
   function normTxt(s) {
     return String(s || "").toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   }
@@ -8726,7 +8753,7 @@ Impreza | drętwa | legendarna`
   function tickFor() {
     if (_S.app === "floor") {
       var d = _S.floor.duel;
-      if (_S.floor.phase === "duel" && d) return [Math.round(d.k[d.act]), !!d.run, "f" + d.act];
+      if (_S.floor.phase === "duel" && d) return [Math.round(d.k[d.act]), !!d.run && !judgeOfflineAt, "f" + d.act];
     }
     if (_S.app === "kal" && _S.kal.phase === "run") return [Math.round(_S.kal.t), !!_S.kal.run, "k" + _S.kal.turns];
     if (_S.app === "targ" && _S.targ.phase === "offers" && _S.targ.limit) return [Math.round(_S.targ.t), !!_S.targ.run, "t" + _S.targ.r];
@@ -8833,14 +8860,17 @@ Impreza | drętwa | legendarna`
     st.name = name.toLowerCase();
     var a = pres.act;
     if (a && typeof a === "object") {
+      if (a.k === "floorJudge" && (!st.uid || _S.app !== "floor" || st.uid !== _S.floor.presenterUid)) return;
       var id = String(a.source || pres.dev || "") + ":" + int(a.n, -1);
       if (int(a.n, -1) >= 0 && lastActBy[name.toLowerCase()] !== id) {
         lastActBy[name.toLowerCase()] = id;
-        phoneAction(idx, a);
+        phoneAction(idx, a, st.uid);
       }
     }
   }
-  function phoneAction(idx, a) {if(a.k==="fam"&&_S.app==="fam")return familyAction(idx,a);
+  function phoneAction(idx, a, uid) {
+    if (a.k === "floorJudge") return floorJudge(idx, uid, a);
+    if(a.k==="fam"&&_S.app==="fam")return familyAction(idx,a);
     if(a.k==="ankBuzz" && _S.app==="ank") return ankClaim(idx, String(a.q));
     var _a$v, _S$kal$turns, _a$v2;
     if (a.k === "ans" && _S.app === "quiz") quizAnswer(idx, String(a.q), a.v);else if (a.k === "qv" && _S.app === "quiz") quizVote(idx, String(a.q), int(a.v, -1));else if (a.k === "cuB" && _S.app === "cu") cuBuzz(idx, String(a.q));else if (a.k === "cuA" && _S.app === "cu") cuAnswer(idx, String(a.q), int(a.v, -1));else if (a.k === "cuH" && _S.app === "cu") cuHostAct(idx, String(a.q), a.v);else if (a.k === "vote" && _S.app === "kzn") kznVote(idx, String(a.q), int(a.v, -1));else if (a.k === "mysH" && _S.app === "mys") mysHint(idx, String(a.q), String((_a$v = a.v) !== null && _a$v !== void 0 ? _a$v : ""));else if (a.k === "mysG" && _S.app === "mys") mysGuess(idx, String(a.q), int(a.v, -1));else if ((a.k === "pmA" || a.k === "pmS") && _S.app === "pm") pmAnswers(idx, String(a.q), a.v, a.k === "pmS");else if (a.k === "pmV" && _S.app === "pm") pmVote(idx, String(a.q), a.v);else if (a.k === "pmAI" && _S.app === "pm") pmAiAsk(idx, String(a.q), a.v);else if (a.k === "kal" && _S.app === "kal" && String(a.q) === String((_S$kal$turns = _S.kal.turns) !== null && _S$kal$turns !== void 0 ? _S$kal$turns : 0) && idx === kalPerf()) {
@@ -9212,6 +9242,7 @@ Impreza | drętwa | legendarna`
       pv: _S.app === "menu" && (_S.browseOn || gameInfoId) && gameById(_S.browse) ? {
         info: !_S.cfgOpen && !!gameInfoId,
         g: (!_S.cfgOpen && gameInfoId) || _S.browse,
+        presenter: _S.cfgOpen && _S.browse === "floor" ? floorPresenterIndex() : -1,
         s: _S.cfgOpen ? settingsSummary(_S.browse) : [],
         t: !!_S.cfgOpen && isTeamGame(_S.browse),
         c: !!_S.cfgOpen
@@ -9458,7 +9489,8 @@ Impreza | drętwa | legendarna`
   var curTab = "games",
     menuOpen = false,
     pickIgnore = 0;
-  var vipPlayView = () => vipMode() && _S.app !== "menu" && gameInProgress(_S.app);
+  var vipPlayView = () => _S.app !== "menu" && gameInProgress(_S.app) &&
+    (_S.app === "floor" && _S.floor.presenter ? !localPresenter() : vipMode());
   function setRoleUi() {
     renderHost();
   }
@@ -9852,7 +9884,7 @@ Impreza | drętwa | legendarna`
     var root = $("#hostMain");
     if (!root) return;
     if (!vipPlayView() && _S.app === "menu") {
-      var sig = _S.browse==="fam"&&_S.cfgOpen?null:_S.cfgOpen ? JSON.stringify(["s", _S.browse, _S.cfg[_S.browse], _S.roster.map(p => [p.name, p.av, p.cat]), _S.teams, hostWaiting]) : JSON.stringify(["p", hostWaiting]);
+      var sig = _S.browse==="fam"&&_S.cfgOpen?null:_S.cfgOpen ? JSON.stringify(["s", _S.browse, _S.cfg[_S.browse], _S.roster.map(p => [p.name, p.av, p.cat]), _S.teams, hostWaiting, _S.browse==="floor" && !!floorPresenterId(_S.cfg.floor.presenter)]) : JSON.stringify(["p", hostWaiting]);
       if (sig && sig === lastMenuSig && root.firstChild) {
         var hint = $("#pickHint");
         if (hint) hint.textContent = pickHintText();
@@ -9880,6 +9912,7 @@ Impreza | drętwa | legendarna`
     if (gameLocked(id) || id === "fam" && !familyReady()) return;
     var gm = gameById(id),
       mx = id === "quiz" && _S.cfg.quiz.mode === "solo" ? gm.soloMax : gm.max;
+    if (id === "floor" && (floorRoster().length < MIN_FLOOR || floorPresenterMissing())) return;
     if (_S.roster.length > mx) return;
     var prev = _S.app;
     _S.app = id;
@@ -10041,7 +10074,7 @@ Impreza | drętwa | legendarna`
   var isTeamGame = id => id === "kal" || id === "ank" || id === "quiz" && _S.cfg.quiz.mode !== "solo";
   function settingsSummary(id) {if(id==="fam")return ["4-12 graczy",Math.ceil(_S.roster.length/2)+" "+plural(Math.ceil(_S.roster.length/2),"wyzwanie","wyzwania","wyzwań"),"Rodzinna gala"];
     var c = _S.cfg[id];
-    if (id === "floor") return [`${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
+    if (id === "floor") return [...(floorPresenterIndex() >= 0 ? ["Prowadzi " + c.presenter] : []), `${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
     if (id === "ank") return [`pakiet: ${packName(C.ank, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, ...(autoMode() ? [c.buzz ? "na refleks" : "na zmianę", c.seconds ? c.seconds + " s na odpowiedź" : "bez limitu"] : []), ...(c.doubleLast ? ["finał ×2"] : [])];
     if (id === "quiz") return [c.mode === "solo" ? "każdy na siebie" : "drużynowo", c.cat !== "pack" && autoMode() ? "kategorie: głosowanie" : `pakiet: ${packName(C.quiz, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, `${c.time} s na pytanie`];
@@ -10505,7 +10538,7 @@ Impreza | drętwa | legendarna`
   function gameLobby(root, game, max, error) {
     const id = game.id, family = id === "fam";
     const min = id === "cu" ? 3 : game.min;
-    let players = _S.roster;
+    let players = id === "floor" ? floorRoster() : _S.roster;
     let ready = !error;
     if (family) {
       const connected = phoneIdxSet();
@@ -10531,13 +10564,15 @@ Impreza | drętwa | legendarna`
       action.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffca70" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Ustawienia gry';
     }
     // Empty seats already explain a short roster. Keep actionable setup errors.
-    const reason = count < min && id !== "targ" && !family ? "" : error;
+    const presenting = id === "floor" && (floorPresenterIndex() >= 0 || !vipMode());
+    const reason = count < min && id !== "targ" && !family && !presenting && !(id === "floor" && _S.cfg.floor.presenter) ? "" : error;
     root.append(h("section",{class:"game-lobby","data-game":id},
       h("header",{},PMONLY?h("span"):h("button",{class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings}),
         h("h2",{text:game.name})),
       gameInfoArt(game),
       h("div",{class:"players"},h("b",{text:count+" "+plural(count,"gracz","graczy","graczy")}),
         " · "+min+"-"+max+" osób",h("div",{class:"game-seats"},seats)),
+      presenting ? h("small",{class:"hint",text:_S.cfg.floor.presenter ? "Prowadzi: "+_S.cfg.floor.presenter : "Prowadzisz grę"}) : null,
       action,
       h("footer",{},reason ? h("p",{class:"why",role:"status",text:reason}) : null,
         h("button",{type:"button",class:"btn primary big start",disabled:!ready,text:"Zacznij grę",onclick:()=>startGame(id)}))));
@@ -10553,6 +10588,20 @@ Impreza | drętwa | legendarna`
     document.body.append(dialog);
     dialog.showModal();
   }
+  function floorPresenterPicker(cfg) {
+    const picker = h("select",{id:"fPresenter","aria-label":"Prowadzący",style:"min-width:0;max-width:57%"},
+      h("option",{value:""},vipMode() ? "Automatycznie" : "Gospodarz"),
+      _S.roster.filter(p=>!p.bot).map(p=>h("option",{value:p.name},p.name)));
+    if (cfg.presenter && floorPresenterIndex()<0)
+      picker.append(h("option",{value:cfg.presenter,disabled:true},cfg.presenter+" (offline)"));
+    picker.value = cfg.presenter || "";
+    picker.onchange = () => {
+      if (!canConfigureGame() || _S.app !== "menu" || editingGame !== "floor") return;
+      cfg.presenter = picker.value;
+      changed();
+    };
+    return picker;
+  }
   function renderSetup(root, id) {
     if (!canConfigureGame()) return;
     if (id === "fam") return gameLobby(root,gameById(id),gameById(id).max,"");
@@ -10565,11 +10614,16 @@ Impreza | drętwa | legendarna`
     if (id === "floor") {
       notes.push("Kategorie losujemy na początku gry. Są wśród nich zdjęcia, parodie, emoji i hasła.");
       groups.push(sgroup(null, null,
+        srow("Prowadzący",floorPresenterPicker(cfg)),
         srow("Czas na gracza",optSeg("fTime","Czas na gracza",FLOOR_TIMES,snapTo(cfg.time,FLOOR_TIMES)," s",v=>cfg.time=v)),
         srow("Kara za pas",optSeg("fPen","Kara za pas",FLOOR_PENS,snapTo(cfg.pen,FLOOR_PENS)," s",v=>cfg.pen=v)),
         srow("Losowe miejsca",toggleSw("shufIn",cfg.shuffle,v=>cfg.shuffle=v)),
         srow("Treści 18+",toggleSw("adultIn",cfg.adult,v=>{cfg.adult=v;changed()}),"Pikantne obrazki i parodie logo")));
-      if (n < MIN_FLOOR) err = `Minimum ${MIN_FLOOR} graczy.`;
+      n = floorRoster().length;
+      notes.push("Prowadzący wybiera rywali i ocenia odpowiedzi na głos. Nie zajmuje pola na planszy.");
+      if (floorPresenterMissing()) err = "Prowadzący jest poza pokojem. Wybierz inną osobę.";
+      else if (n < MIN_FLOOR) err = cfg.presenter || !vipMode()
+        ? `Potrzeba ${MIN_FLOOR} graczy poza prowadzącym.` : `Minimum ${MIN_FLOOR} graczy.`;
     } else if (id === "kal") {
       groups.push(sgroup(null, null, srow("Pakiet haseł", packPicker(id, C.kal)), srow("Czas na turę", stepper("kTime", cfg.time, 20, 180, 10, " s", v => cfg.time = v)), srow("Tury na drużynę", stepper("kRounds", cfg.rounds, 1, 10, 1, "", v => cfg.rounds = v))));
       team = true;
@@ -11427,20 +11481,21 @@ Impreza | drętwa | legendarna`
     });
     return [...set];
   }
-  function fDealRandom() {
-    var R = _S.roster;
+  function fDealRandom(R = _S.roster) {
     if (!R.length) return;
     var ids = shuffle(floorCatList().map(c => c.id));
     if (!ids.length) return;
     shuffle(R.map((_, i) => i)).forEach((pi, k) => R[pi].cat = ids[k % ids.length]);
   }
   function floorStart() {
-    fDealRandom();
-    var roster = _S.roster.map((p, i) => ({
+    judgeOfflineAt = 0;
+    var eligible = floorRoster();
+    fDealRandom(eligible);
+    var roster = eligible.map(p => ({
       name: p.name.trim() || "?",
       cat: p.cat,
       av: avIdx(p.av),
-      ri: i
+      ri: _S.roster.indexOf(p)
     }));
     var n = roster.length;
     if (n < MIN_FLOOR || n > MAX_PLAYERS) return;
@@ -11460,6 +11515,10 @@ Impreza | drętwa | legendarna`
     _S.floor = {
       phase: intro ? "intro" : "board",
       players: roster,
+      presenter: _S.cfg.floor.presenter || "",
+      presenterUid: floorPresenterId(_S.cfg.floor.presenter),
+      roundId: Date.now().toString(36),
+      revision: 0,
       owner,
       rows,
       cols,
@@ -11521,6 +11580,9 @@ Impreza | drętwa | legendarna`
       ch: (_f$champ = f.champ) !== null && _f$champ !== void 0 ? _f$champ : null,
       early: !!f.early,
       auto: autoMode(),
+      presenter: f.presenter || "",
+      judgeKey: f.presenter ? judgeKey(f) : "",
+      judgeOffline: !!judgeOfflineAt,
       ak: f.aAct || "",
       at: Math.round(f.aT || 0),
       ck: "c" + (f.hist || []).length + ":" + ((_f$sel2 = f.sel) !== null && _f$sel2 !== void 0 ? _f$sel2 : ""),
@@ -11532,7 +11594,7 @@ Impreza | drętwa | legendarna`
       cn: clamp(catById(d.cat).name, 40),
       k: [Math.round(d.k[0]), Math.round(d.k[1])],
       act: d.act,
-      run: !!d.run,
+      run: !!d.run && !judgeOfflineAt,
       pen: Math.round(d.pen || 0),
       q: clamp(d.q, 200),
       f: d.f,
@@ -11569,6 +11631,49 @@ Impreza | drętwa | legendarna`
     d.okI = d.opt.indexOf(d.ans);
     d.ck = (d.ck || 0) + 1;
   }
+  function judgeKey(f) {
+    const d = f.duel;
+    return [f.roundId,f.revision,f.phase,d && d.ck,d && +d.run,d && +(d.pen>0)].join(".");
+  }
+  function floorJudge(idx, uid, action) {
+    if (!canConfigureGame() || _S.app !== "floor") return;
+    const f = _S.floor, d = f.duel, v = action.v;
+    if (!f.presenter || !uid || uid !== f.presenterUid || (_S.roster[idx] || {}).name !== f.presenter ||
+        action.q !== judgeKey(f)) return;
+    let run;
+    if (f.phase === "intro" && v === "skip") run = () => fIntroEnd();
+    if (f.phase === "board") {
+      if (v === "random") run = fRandom;
+      else if (v === "clear") run = () => { f.sel = null; changed(); };
+      else if (Number.isInteger(v) && fAlive().includes(v)) {
+        if (f.sel == null) run = () => { f.sel = v; changed(); };
+        else if (fNeighbors(f.sel).includes(v)) run = () => fStartDuel(f.sel,v);
+      }
+    }
+    if (f.phase === "ready" && (v === 0 || v === 1)) run = () => { d.act = v; fToggle(); };
+    if (f.phase === "duel") {
+      if (v === "pause") run = fToggle;
+      else if (d.run && !d.pen && v === "hit") run = fHit;
+      else if (d.run && !d.pen && v === "pass") run = fPass;
+    }
+    if (f.phase === "result") {
+      if (v === "confirm") run = fConfirm;
+      if (v === "reverse") run = () => fForceWin(1-d.w);
+    }
+    if (run) { f.revision++; run(); }
+  }
+  let judgeSent = "", judgeAt = 0;
+  function sendJudgeAnswer() {
+    const f = _S.floor, d = f.duel;
+    if (!canConfigureGame() || !f.presenter || localPresenter() || f.phase !== "duel" || !d || d.pen>0 ||
+        !room || !room.connected() || floorPresenterId(f.presenter) !== f.presenterUid) return;
+    const key = judgeKey(f);
+    if (key === judgeSent && Date.now()-judgeAt < 3000) return;
+    judgeSent = key;
+    judgeAt = Date.now();
+    room.emit("priv",{code:_S.code,e:EPOCH,recipient:f.presenterUid,to:f.presenter.toLowerCase(),
+      d:{floor:{key,answer:clamp(d.ans,200)}}}).catch(()=>{if(judgeSent===key)judgeSent="";});
+  }
   function floorAuto(dt) {
     var f = _S.floor;
     if (!f.players) return;
@@ -11597,7 +11702,20 @@ Impreza | drętwa | legendarna`
       if (v === d.okI) fHit();else fPass();
     }
   }
+  var judgeOfflineAt = 0;
   function floorTick(dt) {
+    const board = _S.floor;
+    if (board.presenter && gameInProgress("floor") && !localPresenter() && floorPresenterId(board.presenter) !== board.presenterUid) {
+      if (!judgeOfflineAt) { judgeOfflineAt = Date.now(); return true; }
+      if (Date.now()-judgeOfflineAt < 12000) return false;
+      board.presenter = "";
+      board.presenterUid = "";
+      _S.cfg.floor.presenter = "";
+      judgeOfflineAt = 0;
+      if (board.phase === "duel" && board.duel) board.duel.run = true;
+      return true;
+    }
+    if (judgeOfflineAt) { judgeOfflineAt = 0; return true; }
     {
       var _f = _S.floor;
       if (_f.phase === "intro") {
@@ -11792,9 +11910,11 @@ Impreza | drętwa | legendarna`
         class: "rail"
       });
     layout.append(g, r);
+    if (f.phase !== "board") layout.style.gridTemplateColumns = "minmax(0,1fr)";
     root.append(layout);
     g.style.gridTemplateColumns = `repeat(${f.cols}, 1fr)`;
     var canPick = f.phase === "board";
+    if (!canPick) g.hidden = true;
     var opps = canPick && f.sel != null ? fNeighbors(f.sel) : [];
     f.owner.forEach(o => {
       if (o < 0) {
@@ -11994,7 +12114,7 @@ Impreza | drętwa | legendarna`
         text: d.q
       }), h("div", {
         class: "a",
-        text: vipMode() ? "Odpowiedź ukryta · grasz. Gracze wybierają ją na telefonach." : "Odpowiedź: " + d.ans
+        text: autoMode() ? "Odpowiedź ukryta · grasz. Gracze wybierają ją na telefonach." : "Odpowiedź: " + d.ans
       })), h("div", {
         class: "row"
       }, h("button", {
@@ -17911,6 +18031,7 @@ Impreza | drętwa | legendarna`
   var privCache = {};
   var privAt = 0;
   function targSendPriv(force) {
+    if (_S && _S.app === "floor") return sendJudgeAnswer();
     if (_S && _S.app === "cu") {
       cuSendPriv(force);
       return;
@@ -18978,6 +19099,7 @@ Impreza | drętwa | legendarna`
     var id = T.pv.g,
       g = gameById(id),
       sets = Array.isArray(T.pv.s) ? T.pv.s.map(String).slice(0, 6) : [];
+    var seats = id === "floor" ? T.ros.filter((_,i)=>i !== T.pv.presenter) : T.ros;
     var fresh = lastPvG !== id;
     lastPvG = id;
     var gn = String(T.gn || "");
@@ -18988,7 +19110,7 @@ Impreza | drętwa | legendarna`
     }), h("b", {
       text: T.code
     }), h("span", {
-      text: T.ros.length < 3 ? `Potrzeba co najmniej 3 graczy · jest ${T.ros.length}` : `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} · maks. ${MAX_PLAYERS}`
+      text: seats.length < 3 ? `Potrzeba co najmniej 3 graczy · jest ${seats.length}` : `${seats.length} ${plural(seats.length, "gracz", "graczy", "graczy")} · maks. ${MAX_PLAYERS}`
     })) : qrBox(T.code) ? h("div", {
       class: "pv-join"
     }, h("small", {
@@ -18997,7 +19119,7 @@ Impreza | drętwa | legendarna`
       style: "font-size:8vh",
       text: T.code
     }), h("span", {
-      text: `${T.ros.length} ${plural(T.ros.length, "gracz", "graczy", "graczy")} w grze`
+      text: `${seats.length} ${plural(seats.length, "gracz", "graczy", "graczy")} w grze`
     })) : null;
     var joinQr = joinBox ? qrWrap(T.code, "mid") : null;
     var joinCode = joinBox && joinQr ? h("div", {
@@ -19007,7 +19129,7 @@ Impreza | drętwa | legendarna`
       class: "tvscreen"
     }, heroSplit(id, `${gn && gn !== "prowadzący" ? gn : "Prowadzący"} ustawia grę…`, g.name, null, sets, T.pv.t ? tvTeams(null) : joinCode, fresh), h("div", {
       class: "pv-strip"
-    }, T.ros.slice(0, 36).map((p, i) => h("div", {}, avEl(p[1]), h("span", {
+    }, seats.slice(0, 36).map((p, i) => h("div", {}, avEl(p[1]), h("span", {
       style: `color:${pcol(i)}`,
       text: p[0]
     })))));
@@ -20891,7 +21013,7 @@ Impreza | drętwa | legendarna`
       var bm = tvGame(st, {
         info: "Plansza",
         sub: `${alive} ${plural(alive, "gracz", "graczy", "graczy")} na planszy`,
-        status: ph === "board" && T.auto ? T.sel != null && T.p[T.sel] ? `${T.p[T.sel][0]} wybiera rywala…` : "Losuję pretendenta…" : ph === "champion" ? "Koniec gry" : null
+        status: ph === "board" && T.auto ? T.sel != null && T.p[T.sel] ? `${T.p[T.sel][0]} wybiera rywala…` : "Losuję pretendenta…" : ph === "champion" ? "Koniec gry" : ph === "board" ? "Prowadzący wybiera pojedynek" : null
       });
       var disco = ph === "board" || ph === "champion" || ph === "intro",
         t0 = `--t0:${-(Date.now() % 3600000)}ms`;
@@ -21931,7 +22053,7 @@ Impreza | drętwa | legendarna`
     }
     if (PT && PT.app === "pm" && (pmHold() || pmReviewHold())) return;
     var live = phoneLive();
-    var sig = JSON.stringify([PH, live, isEngine, lastEng && lastEng.name, PT ? sigOf(PT) : null, pChosen, PT && PT.app === "targ" ? PP : 0]);
+    var sig = JSON.stringify([PH, live, isEngine, lastEng && lastEng.name, PT ? sigOf(PT) : null, pChosen, PT && (PT.app === "targ" || PT.app === "floor" && PT.presenter) ? PP : 0]);
     if (!force && sig === pSig) return;
     pSig = sig;
     var root = isEngine ? vipPlayView() ? $("#hostMain") : null : $("#phoneRoot");
@@ -22263,7 +22385,46 @@ Impreza | drętwa | legendarna`
       }, 60);
     }
   }
+  function phoneJudge(root) {
+    const t = PT, d = t.d, key = t.judgeKey;
+    const name = i => t.p[i][0];
+    const card = h("div",{class:"pcard judge-panel"},h("div",{class:"eyebrow",text:"Plansza · Prowadzisz"}));
+    root.append(card);
+    const title = text => card.append(h("h2",{text}));
+    const button = (text,v,kind="") => h("button",{type:"button",class:"btn big "+kind,text,
+      onclick:()=>phoneDo("floorJudge",key,v)});
+    if (t.ph === "intro") return card.append(button("Pomiń intro","skip","primary"));
+    if (t.ph === "board") {
+      const first = t.sel == null;
+      title(first ? "Wybierz pretendenta" : name(t.sel)+" kontra…");
+      const ids = first ? [...new Set(t.o.filter(i=>i>=0))] : t.nb;
+      card.append(h("div",{class:"judge-choices"},ids.map(i=>button(name(i)+" · "+t.p[i][1],i))),
+        first ? button("Losuj pretendenta","random","primary") : button("Zmień pretendenta","clear"));
+      return;
+    }
+    if (!d) return;
+    if (t.ph === "result") {
+      title("Wygrywa "+name(d.w===0?d.a:d.b));
+      return card.append(button("Zatwierdź wynik","confirm","primary"),button("Odwróć wynik","reverse"));
+    }
+    if (t.ph === "ready") {
+      title("Kto zaczyna?");
+      return card.append(h("p",{class:"hint",text:d.cn+" · Wybór rozpoczyna pojedynek."}),
+        button(name(d.a),0,"primary"),button(name(d.b),1,"primary"));
+    }
+    if (t.ph === "countdown") return title("Odliczanie…");
+    if (t.ph !== "duel") return;
+    const timer = h("span",{class:"ptimer num",text:fmt(d.k[d.act])});
+    pTimers.push({el:timer,get:()=>PT.d ? Math.max(0,PT.d.k[PT.d.act]-(PT.d.run?Date.now()-pRecv:0)):0,fmt});
+    card.append(h("div",{class:"row"},h("b",{text:name(d.act===0?d.a:d.b)}),timer));
+    const answer = PP && PP.floor && PP.floor.key === key ? PP.floor.answer : "";
+    title(d.pen>0 ? "Kara za pas" : answer || "Czekam na odpowiedź…");
+    if (d.run && d.pen<=0 && answer) card.append(button("Dobrze","hit","ok"),button("Pas","pass","bad"));
+    card.append(button(d.run?"Pauza":"Wznów","pause"));
+  }
   function phoneFloor(root) {
+    if (PT.judgeOffline) return phoneWait(root,"Pauza","Czekamy na powrót prowadzącego.");
+    if (PT.ph !== "champion" && PT.presenter && PH.name === PT.presenter) return phoneJudge(root);
     var ph = PT.ph,
       d = PT.d,
       nm = PH.name.trim().toLowerCase();
@@ -22272,7 +22433,7 @@ Impreza | drętwa | legendarna`
     if (ph === "setup") return phoneWait(root, "Za chwilę: Plansza", "W pojedynku wybierasz tutaj, co widać na TV.");
     if (ph === "intro") {
       phoneWait(root, "Zaraz zaczynamy!");
-      if (isEngine) root.append(introSkipBtn());
+      if (isEngine && !PT.presenter) root.append(introSkipBtn());
       return;
     }
     if (ph === "champion") return phoneWait(root, PT.ch === me ? "Cała plansza twoja!" : "Koniec gry", "Patrz na telewizor.");
@@ -22299,7 +22460,7 @@ Impreza | drętwa | legendarna`
         }))))));
         return;
       }
-      return phoneWait(root, PT.sel != null ? `${name(PT.sel)} wybiera rywala` : "Plansza", me < 0 ? "Kibicujesz" : "Patrz na telewizor.");
+      return phoneWait(root, !PT.auto ? "Prowadzący wybiera pojedynek" : PT.sel != null ? `${name(PT.sel)} wybiera rywala` : "Plansza", me < 0 ? "Kibicujesz" : "Patrz na telewizor.");
     }
     if (!d) return phoneWait(root, "Plansza", "");
     var side = d.a === me ? 0 : d.b === me ? 1 : -1;
