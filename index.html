@@ -441,9 +441,15 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .bigx b{font-family:var(--display);font-weight:900;font-size:60vh;line-height:.8;color:var(--bad);text-shadow:0 0 80px var(--bad);animation:pop .2s ease-out}
 
 /* TV: quiz */
-#tv .gm.gq{--side:21vw}
 .gm.gq .qlb{--rh:min(6vh, calc(70vh / var(--n)))}
 .gm.gq .qlbh{font-size:2vh}
+#tv .gm.gq{--side:23vw}
+.gm.gq .qlb div{grid-template-columns:calc(var(--rh) * .5) calc(var(--rh) * .8) minmax(0,1fr) auto auto;gap:.5vw;padding:0 .8vw 0 .4vw}
+.gm.gq .qlb .p{font-size:calc(var(--rh) * .45)}
+.gm.gq .qlb .av{width:calc(var(--rh) * .72);height:calc(var(--rh) * .72)}
+.gm.gq .qlb b{font-size:calc(var(--rh) * .32)}
+.gm.gq .qlb em{font-size:calc(var(--rh) * .28)}
+.gm.gq .qlb i{font-size:calc(var(--rh) * .44)}
 .gm.gq .tp-top b{font-size:3.4vh}
 .gm.gq .tp-top i{font-size:6.6vh}
 .gm.gq .tp-team{padding:1.6vh 1.2vw}
@@ -468,6 +474,12 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .qa.pf{width:min(80vw,140vh)}
 .qa.pf div{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:20vh;font-family:var(--display);font-size:8vh;text-transform:uppercase}
 .qa.pf div .l{display:none}
+/* kto co zaznaczył: małe awatary „wiszą” nad rogiem kafelka i nie zasłaniają odpowiedzi */
+.gm.gq .qa{row-gap:3.4vh}
+.gm.gq .qa .voters{top:-2.4vh;right:1.2vw;transform:none;padding:0 0 0 1vh}
+.gm.gq .qa .voters .vt{width:4.6vh;height:4.6vh;margin-left:-1vh;background:#10162b;border-width:.3vh}
+.gm.gq .qa .voters .vt .av{width:3.6vh;height:3.6vh}
+.gm.gq .qa .voters em{font-style:normal;font-weight:900;font-size:2.2vh;margin-left:.6vh;padding:.2vh .8vh;border-radius:99px;background:#10162b;border:.25vh solid rgba(255,255,255,.35)}
 .qa.pf div:first-child:not(.dim){border-color:rgba(53,214,138,.6)}
 .qa.pf div:last-child:not(.dim){border-color:rgba(255,92,108,.6)}
 .qa.pf div:last-child.good{border-color:var(--ok)}
@@ -953,6 +965,9 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
 #tv .stage{padding:11vh 3vw 3vh}
 .tvtop{position:absolute;top:3vh;left:3vw;right:3vw;z-index:5}
 .tvtop .gchip{position:absolute;left:50%;transform:translateX(-50%)}
+.tvtop .l-code{padding:.5vh .8vh .5vh 1.6vh;gap:.8vw}
+.tvtop .l-code small{font-size:1.4vh}
+.tvtop .l-code b{font-size:3vh;padding:.1vh 1.2vh}
 .gchip{display:inline-block;font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:99px;padding:.35em 1em;font-size:16px;line-height:1.1;box-shadow:0 6px 18px color-mix(in srgb,var(--g2) 40%,transparent)}
 #tv .gchip{font-size:3vh}
 .tvscreen{display:grid;grid-template-rows:1fr auto;grid-gap:3vh;gap:3vh;height:100%;min-height:0}
@@ -11473,7 +11488,7 @@ Impreza | drętwa | legendarna`
       best = cnt.map((c, k) => c === mx ? k : -1).filter(k => k >= 0);
     z.vwin = best[Math.floor(Math.random() * best.length)];
     z.phase = "voted";
-    z.vt = 3200;
+    z.vt = 2200;
     cue("ok");
     changed();
   }
@@ -11604,7 +11619,7 @@ Impreza | drętwa | legendarna`
     if (autoMode() && z.list) {
       autoKey(z, z.phase + ":" + z.qi);
       if (!z.aAct) {
-        if (z.phase === "q" && !z.run && z.buzz == null && z.t === _S.cfg.quiz.time * 1000) autoSet(z, "start", 3000);else if (z.phase === "reveal") autoSet(z, "next", quizQ() && (quizQ().ty === "num" || quizQ().ty === "ord") ? 8000 : 6000);
+        if (z.phase === "q" && !z.run && z.buzz == null && z.t === _S.cfg.quiz.time * 1000) autoSet(z, "start", 400);else if (z.phase === "reveal") autoSet(z, "next", quizQ() && (quizQ().ty === "num" || quizQ().ty === "ord") ? 8000 : 6000);
       }
       var a = autoStep(z, dt);
       if (a === "start" && z.phase === "q" && !z.run && z.buzz == null) {
