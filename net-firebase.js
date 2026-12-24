@@ -109,6 +109,24 @@
   function touch(s) {
     return db.ref(ROOT + "/expiry/" + s.code).set({t:TS});
   }
+  // Fallback when GitHub pauses scheduled runs on an inactive repository.
+  async function sweepOnTV(s) {
+    if (s.swept || JSON.parse(s.j).role !== "tv") return;
+    s.swept = true;
+    const hour = 3600000;
+    const end = Math.floor(now() / hour) * hour - MAX_AGE;
+    const batch = await db.ref(ROOT + "/expiry").orderByChild("t")
+      .endAt(end).limitToFirst(10).once("value");
+    for (const code of Object.keys(batch.val() || {})) {
+      if (!/^[A-Z0-9]{4,8}$/.test(code) || code === s.code) continue;
+      try {
+        await db.ref(ROOT + "/rooms/" + code).remove();
+        await db.ref(ROOT + "/expiry/" + code).remove();
+      } catch (e) {
+        if (normalize(e).code !== "firebase_denied") throw e;
+      }
+    }
+  }
   function close() {
     const s = session;
     session = null;
@@ -162,7 +180,10 @@
       s.ready = true;
       if (s.j !== sent) await ref.set({j: s.j, t: TS});
       if (s.act !== act) await s.ref.child("actions/" + s.uid).set(s.act ? {j:s.act, t:TS} : null);
-      if (s === session) notify("connection", true);
+      if (s === session) {
+        notify("connection", true);
+        sweepOnTV(s).catch(e => console.warn("[net] sweep",normalize(e).code));
+      }
     } catch (e) {
       if (s === session) {
         s.ready = false;
