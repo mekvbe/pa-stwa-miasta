@@ -1,28 +1,62 @@
 {
   "rules": {
     "wmg": {
-      "v1": {
-        "pres": {
-          ".read": true,
-          "$peer": {
-            ".write": "$peer.length <= 24",
-            ".validate": "newData.hasChildren(['j', 't']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').isNumber()"
-          }
-        },
-        "ev": {
-          "$topic": {
-            ".read": "$topic === 'state' || $topic === 'priv'",
-            "$peer": {
-              ".write": "($topic === 'state' || $topic === 'priv') && $peer.length <= 24",
-              ".validate": "newData.hasChildren(['j', 't']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').isNumber()"
+      "v2": {
+        "rooms": {
+          "$code": {
+            "pres": {
+              ".read": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists()",
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && $code.matches(/^[A-Z0-9]{4,8}$/)",
+                ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 2048 && newData.child('t').val() === now"
+              }
+            },
+            "actions": {
+              ".read": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists() && root.child('wmg/v2/rooms').child($code).child('lease/uid').val() === auth.uid && root.child('wmg/v2/rooms').child($code).child('lease/t').val() > now - 14000",
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists())",
+                ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 65536 && newData.child('t').val() === now"
+              }
+            },
+            "lease": {
+              ".read": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists()",
+              ".write": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists() && (data.child('uid').val() === auth.uid || (newData.exists() && (!data.exists() || data.child('t').val() <= now - 14000)))",
+              ".validate": "newData.child('uid').val() === auth.uid && newData.child('t').val() === now"
+            },
+            "backup": {
+              ".read": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists() && root.child('wmg/v2/rooms').child($code).child('lease/uid').val() === auth.uid && root.child('wmg/v2/rooms').child($code).child('lease/t').val() > now - 14000",
+              ".write": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists() && root.child('wmg/v2/rooms').child($code).child('lease/uid').val() === auth.uid && root.child('wmg/v2/rooms').child($code).child('lease/t').val() > now - 14000",
+              ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 4194304 && newData.child('t').val() === now"
+            },
+            "state": {
+              ".read": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists()",
+              ".write": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists() && root.child('wmg/v2/rooms').child($code).child('lease/uid').val() === auth.uid && root.child('wmg/v2/rooms').child($code).child('lease/t').val() > now - 14000",
+              ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 65536 && newData.child('t').val() === now && newData.child('uid').val() === auth.uid"
+            },
+            "inbox": {
+              "$uid": {
+                ".read": "auth != null && auth.uid === $uid",
+                ".write": "(auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists() && root.child('wmg/v2/rooms').child($code).child('lease/uid').val() === auth.uid && root.child('wmg/v2/rooms').child($code).child('lease/t').val() > now - 14000) || (auth != null && auth.uid === $uid && !newData.exists())",
+                ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 65536 && newData.child('t').val() === now && newData.child('uid').val() === auth.uid"
+              }
+            },
+            "photos": {
+              ".read": "auth != null && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists()",
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists())",
+                ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').val() === now && newData.child('uid').val() === auth.uid"
+              }
             }
-          }
+          },
+          ".indexOn": [
+            "backup/t"
+          ]
         },
         "pmprop": {
           ".read": false,
           "$cat": {
             "$id": {
-              ".write": "!data.exists()",
+              ".write": "auth != null && !data.exists()",
               ".validate": "$cat.length <= 20 && newData.hasChildren(['t', 'l', 'ts']) && newData.child('t').isString() && newData.child('t').val().length >= 1 && newData.child('t').val().length <= 60 && newData.child('l').isString() && newData.child('l').val().length <= 2 && newData.child('ts').val() === now"
             }
           }
