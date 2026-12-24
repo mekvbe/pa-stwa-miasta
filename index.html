@@ -45,6 +45,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* telefon: bez powiększania strony podwójnym stuknięciem */
 html,body,button,a,input,select,textarea,label,.pcard{touch-action:manipulation}
 @media (max-width:600px){input,select,textarea{font-size:16px}}
+.jointop{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-top:6px}
+.backbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--text);font:inherit;font-size:22px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.backbtn:hover,.backbtn:focus{border-color:var(--sel)}
+.backbtn.tvback{position:fixed;top:3vh;left:3vw;z-index:20;width:auto;height:auto;border-radius:99px;padding:1.2vh 2.4vh;font-size:2.4vh;background:rgba(14,19,34,.85)}
 .start-corner{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:20;display:flex;align-items:center}
 .start-corner>*+*{margin-left:10px}
 .cornerbtn{background:rgba(14,19,34,.85);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
@@ -6914,6 +6918,13 @@ Impreza | drętwa | legendarna`
     if (m === "start") initStart();else if (m === "client") initClient(hsh === "prowadzacy" ? "host" : null);else initTv();
   }
   window.addEventListener("hashchange", route);
+  // powrót z ekranu TV albo z dołączania na stronę startową
+  function goStart() {
+    try {
+      if (history.replaceState) history.replaceState(null, "", location.pathname);
+    } catch (e) {}
+    location.reload();
+  }
   var IS_PHONE = (() => {
     try {
       var ua = navigator.userAgent || "";
@@ -16819,6 +16830,12 @@ Impreza | drętwa | legendarna`
   function renderTvWait() {
     var st = $("#stage");
     st.textContent = "";
+    st.append(h("button", {
+      type: "button",
+      class: "backbtn tvback",
+      "aria-label": "Wróć do strony startowej",
+      onclick: goStart
+    }, "← Wróć"));
     st.append(h("div", {
       class: "tvwait"
     }, h("div", {
@@ -20353,11 +20370,21 @@ Impreza | drętwa | legendarna`
       renderPhone(true);
     };
     root.append(h("div", {
+      class: "jointop"
+    }, h("button", {
+      type: "button",
+      class: "backbtn",
+      "aria-label": "Wróć do strony startowej",
+      text: "←",
+      onclick: goStart
+    }), h("div", {
       class: "logo",
-      style: "font-size:30px;text-align:center;margin-top:6px"
+      style: "font-size:26px;text-align:center;white-space:nowrap"
     }, "Wielki mix gier", h("span", {
       class: "pl",
       text: "PL"
+    })), h("span", {
+      class: "backsp"
     })), PMONLY ? h("div", {
       class: "ed-sub",
       style: "font-size:20px;text-align:center",
