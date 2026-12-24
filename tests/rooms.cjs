@@ -14,7 +14,7 @@ function fakeFirebase() {
     const key = path.split("/").pop();
     return {
       child: k => ref(path + "/" + k),
-      onDisconnect: () => ({remove: async () => {}}),
+      onDisconnect: () => ({remove: async () => {},update:async()=>{}}),
       on(event, cb) {
         watchers.add({path, event, cb, uid});
         if (event === "value") cb(snap(key, path === ".info/connected" || store.get(path)));
@@ -135,6 +135,7 @@ async function advance(ms) {
   b.probe.action("test",key,1);
   await advance(100);
   const base="wmg/v2/rooms/MIX1/";
+  assert.ok(parent.records.get("wmg/v2/expiry/MIX1").t);
   assert.equal(JSON.parse(parent.records.get(base+"pres/Ola").j).act,undefined);
   assert.equal(JSON.parse(parent.records.get(base+"actions/Ola").j).v,1);
   assert.ok(a.__wmgNet.stats.dropped>0);

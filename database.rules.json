@@ -46,7 +46,8 @@
                 ".write": "auth != null && auth.uid === $uid && (!newData.exists() || root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists())",
                 ".validate": "newData.hasChildren(['j','t']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').val() === now && newData.child('uid').val() === auth.uid"
               }
-            }
+            },
+            ".write": "auth != null && !newData.exists() && !data.child('pres').exists() && root.child('wmg/v2/expiry').child($code).child('t').isNumber() && root.child('wmg/v2/expiry').child($code).child('t').val() <= now - 21600000 && (!data.child('backup').exists() || data.child('backup/t').val() <= now - 21600000) && (!data.child('lease').exists() || data.child('lease/t').val() <= now - 21600000) && (!data.child('state').exists() || data.child('state/t').val() <= now - 21600000)"
           },
           ".indexOn": [
             "backup/t"
@@ -58,6 +59,19 @@
             "$id": {
               ".write": "auth != null && !data.exists()",
               ".validate": "$cat.length <= 20 && newData.hasChildren(['t', 'l', 'ts']) && newData.child('t').isString() && newData.child('t').val().length >= 1 && newData.child('t').val().length <= 60 && newData.child('l').isString() && newData.child('l').val().length <= 2 && newData.child('ts').val() === now"
+            }
+          }
+        },
+        "expiry": {
+          ".indexOn": [
+            "t"
+          ],
+          ".read": "auth != null && query.orderByChild === 't' && query.endAt === now - (now % 3600000) - 21600000 && query.limitToFirst != null && query.limitToFirst <= 100",
+          "$code": {
+            ".write": "auth != null && ((newData.exists() && root.child('wmg/v2/rooms').child($code).child('pres').child(auth.uid).exists()) || (!newData.exists() && !root.child('wmg/v2/rooms').child($code).exists()))",
+            ".validate": "newData.child('t').val() === now",
+            "$field": {
+              ".validate": "$field === 't'"
             }
           }
         }
