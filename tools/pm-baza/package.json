@@ -1,0 +1,19 @@
+{
+  "name": "pm-baza",
+  "private": true,
+  "description": "Budowanie bazy odpowiedzi i dostępności liter do Państw-Miast (WIELKIMIXGIERPL)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "cldr-localenames-full": "49.1.0",
+    "cldr-numbers-full": "49.1.0",
+    "cldr-units-full": "49.1.0",
+    "dictionary-pl": "2.0.0",
+    "i18n-iso-countries": "7.14.0",
+    "imieniny": "1.0.1",
+    "polish-cities": "2026.0.2"
+  }
+}

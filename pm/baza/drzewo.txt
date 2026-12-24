@@ -1,0 +1,75 @@
+Ailant|Bożodrzew
+Akacja
+Baobab
+Brzoza
+Buk
+Cedr
+Cis
+Cyprys
+Czeremcha
+Czereśnia
+Daglezja
+Daktylowiec
+Dąb
+Dereń
+Eukaliptus
+Figowiec
+Głóg
+Grab
+Grochodrzew|Robinia
+Grujecznik
+Grusza
+Hebanowiec|Heban
+Hikora
+Jabłoń
+Jałowiec
+Jarząb|Jarzębina
+Jawor
+Jesion
+Jodła
+Kaki|Hurma
+Kasztan jadalny|Kasztan
+Kasztanowiec
+Kauczukowiec
+Klon
+Kokosowiec|Palma kokosowa
+Korkowiec|Dąb korkowy
+Laur|Wawrzyn
+Leszczyna
+Limba
+Lipa
+Lipa drobnolistna
+Magnolia
+Mahoń
+Mangowiec
+Metasekwoja
+Migdałowiec
+Miłorząb
+Modrzew
+Morwa
+Nieszpułka
+Olcha
+Oliwka|Drzewo oliwne
+Orzech|Orzech włoski
+Osika
+Ostrokrzew
+Palma
+Pigwa
+Platan
+Sekwoja
+Sosna
+Sumak
+Surmia
+Sykomora
+Śliwa
+Świerk
+Tamaryndowiec
+Tek|Tekowiec
+Topola
+Tulipanowiec
+Wiąz
+Wiązowiec
+Wierzba
+Wiśnia
+Zelkowa
+Żywotnik|Tuja

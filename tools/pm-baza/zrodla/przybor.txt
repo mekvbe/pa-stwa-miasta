@@ -1,0 +1,2 @@
+# Przybory szkolne. Źródło: lista redakcyjna.
+Atlas;Blok rysunkowy|Blok;Brystol;Cyrkiel;Cienkopis;Długopis;Dziurkacz;Ekierka;Farby;Flamaster|Mazak;Gumka;Globus;Grafit;Kalkulator;Kredki;Kreda;Klej;Kątomierz;Korektor;Linijka;Nożyczki;Notes;Ołówek;Okładka;Piórnik;Pióro;Pastele;Plastelina;Pinezka;Plecak;Podręcznik;Spinacz;Segregator;Słownik;Strugaczka|Temperówka;Teczka;Tornister;Taśma klejąca;Tusz;Węgiel rysunkowy|Węgiel;Zakreślacz;Zeszyt;Zszywacz;Kołonotatnik;Pędzel;Paleta;Skoroszyt;Szkicownik;Trójkąt;Wycinanki;Kartka;Bibuła;Krepina;Modelina

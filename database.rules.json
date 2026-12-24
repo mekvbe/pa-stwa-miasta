@@ -17,6 +17,15 @@
               ".validate": "newData.hasChildren(['j', 't']) && newData.child('j').isString() && newData.child('j').val().length <= 4200 && newData.child('t').isNumber()"
             }
           }
+        },
+        "pmprop": {
+          ".read": false,
+          "$cat": {
+            "$id": {
+              ".write": "!data.exists()",
+              ".validate": "$cat.length <= 20 && newData.hasChildren(['t', 'l', 'ts']) && newData.child('t').isString() && newData.child('t').val().length >= 1 && newData.child('t').val().length <= 60 && newData.child('l').isString() && newData.child('l').val().length <= 2 && newData.child('ts').val() === now"
+            }
+          }
         }
       }
     }

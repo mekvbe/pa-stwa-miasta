@@ -1,0 +1,83 @@
+Absynt
+Ajerkoniak
+Ajran
+Americano
+Bawarka
+Bimber
+Brandy
+Bubble tea
+Calvados
+Cappuccino
+Chai|Czaj
+Cola|Coca-Cola
+Cydr
+Czekolada na gorąco|Gorąca czekolada
+Daiquiri
+Espresso
+Fanta
+Frappe
+Gin
+Grog
+Grzaniec|Grzane wino
+Herbata
+Herbata mrożona|Ice tea
+Herbata owocowa
+Horchata
+Inka
+Isotonik|Napój izotoniczny
+Kakao
+Kawa
+Kawa mrożona
+Kawa zbożowa
+Kefir
+Koktajl
+Kombucha
+Kompot
+Koniak
+Krupnik
+Kwas chlebowy|Kwas
+Lassi
+Latte|Latte macchiato
+Lemoniada
+Likier
+Margarita
+Maślanka
+Matcha
+Miód pitny
+Mleko
+Mojito
+Nalewka
+Napój energetyczny|Energetyk
+Oranżada
+Pepsi
+Pina colada
+Piwo
+Poncz
+Prosecco
+Rakija
+Rooibos
+Rum
+Sake
+Sangria
+Smoothie
+Sok
+Sok jabłkowy
+Sok pomarańczowy
+Sprite
+Szampan
+Sznaps
+Szprycer
+Śliwowica
+Tequila
+Tonik
+Uzo|Ouzo
+Wermut
+Whisky
+Wino
+Wiśniówka
+Woda
+Woda mineralna
+Wódka
+Yerba mate|Mate
+Zielona herbata
+Zsiadłe mleko

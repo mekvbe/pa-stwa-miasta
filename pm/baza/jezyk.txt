@@ -1,0 +1,642 @@
+abchaski|język abchaski
+aceh|język aceh
+aczoli|język aczoli
+adangme|język adangme
+adygejski|język adygejski
+afar|język afar
+afrihili|język afrihili
+afrikaans|język afrikaans
+aghem|język aghem
+ajmara|język ajmara
+ajnu|język ajnu
+akadyjski|język akadyjski
+akan|język akan
+akoose|język akoose
+alabama|język alabama
+albański|język albański
+albański gegijski|język albański gegijski
+aleucki|język aleucki
+algierski arabski|język algierski arabski
+amerykański hiszpański|język amerykański hiszpański
+amerykański język migowy|język amerykański język migowy
+amharski|język amharski
+angielski|język angielski
+angielski amerykański|język angielski amerykański
+angielski australijski|język angielski australijski
+angielski brytyjski|język angielski brytyjski
+angielski kanadyjski|język angielski kanadyjski
+angika|język angika
+anii|język anii
+ao|język ao
+arabski|język arabski
+arabski nadżdyjski|język arabski nadżdyjski
+aragoński|język aragoński
+aramejski|język aramejski
+araona|język araona
+arapaho|język arapaho
+arawak|język arawak
+arumuński|język arumuński
+asamski|język asamski
+asturyjski|język asturyjski
+asu|język asu
+ateso|język ateso
+atikamekw|język atikamekw
+atsam|język atsam
+awadhi|język awadhi
+awarski|język awarski
+awestyjski|język awestyjski
+azerbejdżański|język azerbejdżański
+bachtiarski|język bachtiarski
+badaga|język badaga
+bafia|język bafia
+bafut|język bafut
+balijski|język balijski
+bambara|język bambara
+bamum|język bamum
+banjar|język banjar
+basaa|język basaa
+baskijski|język baskijski
+baszkirski|język baszkirski
+batak toba|język batak toba
+bawarski|język bawarski
+bedża|język bedża
+beludżi|język beludżi
+beludżi północny|język beludżi północny
+bemba|język bemba
+bena|język bena
+bengalski|język bengalski
+betawi|język betawi
+bhodżpuri|język bhodżpuri
+białoruski|język białoruski
+bikol|język bikol
+bini|język bini
+birmański|język birmański
+bislama|język bislama
+bisznuprija-manipuri|język bisznuprija-manipuri
+blin|język blin
+bliss|język bliss
+bodo|język bodo
+bośniacki|język bośniacki
+bradź|język bradź
+brahui|język brahui
+brazylijski portugalski|język brazylijski portugalski
+bretoński|język bretoński
+bugijski|język bugijski
+bulu|język bulu
+bułgarski|język bułgarski
+buriacki|język buriacki
+cachurski|język cachurski
+cajuński|język cajuński
+cakoński|język cakoński
+capiznon|język capiznon
+cebuański|język cebuański
+cerkiewnosłowiański|język cerkiewnosłowiański
+chiga|język chiga
+chilcotin|język chilcotin
+chiński|język chiński
+chiński klasyczny|język chiński klasyczny
+chiński tradycyjny|język chiński tradycyjny
+chiński uproszczony|język chiński uproszczony
+chorwacki|język chorwacki
+chotański|język chotański
+chuuk|język chuuk
+cygański|język cygański
+czagatajski|język czagatajski
+czakma|język czakma
+czamorro|język czamorro
+czeczeński|język czeczeński
+czejeński|język czejeński
+czeski|język czeski
+czibcza|język czibcza
+czipewiański|język czipewiański
+czirokeski|język czirokeski
+czoktawski|język czoktawski
+czuang|język czuang
+czuwaski|język czuwaski
+dakota|język dakota
+dargwijski|język dargwijski
+dari|język dari
+dazaga|język dazaga
+delaware|język delaware
+dinka|język dinka
+diola|język diola
+diula|język diula
+dogri|język dogri
+dogrib|język dogrib
+dolnołużycki|język dolnołużycki
+dolnoniemiecki|język dolnoniemiecki
+dolnosaksoński|język dolnosaksoński
+dolnośląski|język dolnośląski
+duala|język duala
+duński|język duński
+dusun centralny|język dusun centralny
+dzongkha|język dzongkha
+dżerma|język dżerma
+efik|język efik
+egipski arabski|język egipski arabski
+ekajuk|język ekajuk
+elamicki|język elamicki
+embu|język embu
+emilijski|język emilijski
+erzja|język erzja
+esperanto|język esperanto
+estoński|język estoński
+estremadurski|język estremadurski
+europejski hiszpański|język europejski hiszpański
+europejski portugalski|język europejski portugalski
+ewe|język ewe
+ewondo|język ewondo
+fang|język fang
+fanti|język fanti
+farerski|język farerski
+fenicki|język fenicki
+fidżijski|język fidżijski
+filipiński|język filipiński
+fiński|język fiński
+flamandzki|język flamandzki
+fon|język fon
+frafra|język frafra
+francuski|język francuski
+francuski kanadyjski|język francuski kanadyjski
+francuski szwajcarski|język francuski szwajcarski
+franko-prowansalski|język franko-prowansalski
+friulski|język friulski
+fryzyjski saterlandzki|język fryzyjski saterlandzki
+fulani|język fulani
+ga|język ga
+gagauski|język gagauski
+galicyjski|język galicyjski
+gan|język gan
+ganda|język ganda
+gayo|język gayo
+gbaya|język gbaya
+ghomala|język ghomala
+gilbertański|język gilbertański
+giliański|język giliański
+gocki|język gocki
+gondi|język gondi
+gorontalo|język gorontalo
+górnołużycki|język górnołużycki
+grebo|język grebo
+grecki|język grecki
+grenlandzki|język grenlandzki
+gruziński|język gruziński
+guarani|język guarani
+gudżarati|język gudżarati
+gusii|język gusii
+gwara kolońska|język gwara kolońska
+gwichʼin|język gwichʼin
+gyyz|język gyyz
+haida|język haida
+haida południowy|język haida południowy
+hakka|język hakka
+halkomelem|język halkomelem
+haryanvi|język haryanvi
+hausa|język hausa
+hawajski|język hawajski
+hebrajski|język hebrajski
+herero|język herero
+hetycki|język hetycki
+hiligaynon|język hiligaynon
+hindi|język hindi
+hindi fidżyjskie|język hindi fidżyjskie
+hiri motu|język hiri motu
+hiszpański|język hiszpański
+hmong|język hmong
+hupa|język hupa
+iban|język iban
+ibibio|język ibibio
+ido|język ido
+igbo|język igbo
+ilokano|język ilokano
+inari|język inari
+indonezyjski|język indonezyjski
+ingryjski|język ingryjski
+inguski|język inguski
+innu-aimun|język innu-aimun
+interlingua|język interlingua
+interlingue|język interlingue
+inuktitut|język inuktitut
+inuktitut zachodniokanadyjski|język inuktitut zachodniokanadyjski
+inupiak|język inupiak
+irlandzki|język irlandzki
+islandzki|język islandzki
+jakucki|język jakucki
+jamajski|język jamajski
+japoński|język japoński
+japski|język japski
+jawajski|język jawajski
+jidysz|język jidysz
+jju|język jju
+joruba|język joruba
+judeo-perski|język judeo-perski
+judeoarabski|język judeoarabski
+jutlandzki|język jutlandzki
+kabardyjski|język kabardyjski
+kabylski|język kabylski
+kaczin|język kaczin
+kaddo|język kaddo
+kaingang|język kaingang
+kajuga|język kajuga
+kako|język kako
+kalenjin|język kalenjin
+kałmucki|język kałmucki
+kamba|język kamba
+kanembu|język kanembu
+kangri|język kangri
+kannada|język kannada
+kantoński|język kantoński
+kanuri|język kanuri
+karaczajsko-bałkarski|język karaczajsko-bałkarski
+karaibski|język karaibski
+karakałpacki|język karakałpacki
+karelski|język karelski
+kaszmirski|język kaszmirski
+kaszubski|język kaszubski
+kataloński|język kataloński
+kawi|język kawi
+kazachski|język kazachski
+keczua|język keczua
+kenyang|język kenyang
+khasi|język khasi
+khmerski|język khmerski
+khosa|język khosa
+khowar|język khowar
+kicze|język kicze
+kikuju|język kikuju
+kimbundu|język kimbundu
+kinaraya|język kinaraya
+kinya-ruanda|język kinya-ruanda
+kirgiski|język kirgiski
+kirmandżki|język kirmandżki
+klingoński|język klingoński
+kom|język kom
+komi|język komi
+komi-permiacki|język komi-permiacki
+komoryjski|język komoryjski
+kongijski suahili|język kongijski suahili
+kongo|język kongo
+konkani|język konkani
+koptyjski|język koptyjski
+koreański|język koreański
+kornijski|język kornijski
+koro|język koro
+korsykański|język korsykański
+kosrae|język kosrae
+kotava|język kotava
+koyra chiini|język koyra chiini
+koyraboro senni|język koyraboro senni
+kpelle|język kpelle
+kreolski haitański|język kreolski haitański
+kreolski luizjański|język kreolski luizjański
+kreolski Mauritiusa|język kreolski Mauritiusa
+kreolski seszelski|język kreolski seszelski
+kreolski Wysp Zielonego Przylądka|język kreolski Wysp Zielonego Przylądka
+kri|język kri
+kri bagienny|język kri bagienny
+kri Moose|język kri Moose
+kri południowo-wschodni|język kri południowo-wschodni
+kri północno-wschodni|język kri północno-wschodni
+kri równinny|język kri równinny
+krik|język krik
+krio|język krio
+krymskotatarski|język krymskotatarski
+kumycki|język kumycki
+kurdyjski|język kurdyjski
+kurmandżi|język kurmandżi
+kurukh|język kurukh
+kutenai|język kutenai
+kuvi|język kuvi
+kwakiutl|język kwakiutl
+kwanyama|język kwanyama
+ladyński|język ladyński
+lahnda|język lahnda
+lakota|język lakota
+lamba|język lamba
+langi|język langi
+laotański|język laotański
+lazyjski|język lazyjski
+lezgijski|język lezgijski
+liguryjski|język liguryjski
+lillooet|język lillooet
+limburski|język limburski
+lingala|język lingala
+Lingua Franca Nova|język Lingua Franca Nova
+litewski|język litewski
+liwski|język liwski
+lojban|język lojban
+lombardzki|język lombardzki
+lozi|język lozi
+luba-katanga|język luba-katanga
+luba-lulua|język luba-lulua
+luhya|język luhya
+luiseno|język luiseno
+luksemburski|język luksemburski
+lule|język lule
+lunda|język lunda
+luryjski północny|język luryjski północny
+lushootseed południowy|język lushootseed południowy
+łaciński|język łaciński
+łatgalski|język łatgalski
+łotewski|język łotewski
+maba|język maba
+macedoński|język macedoński
+machame|język machame
+madurski|język madurski
+mafa|język mafa
+magahi|język magahi
+maithili|język maithili
+makasar|język makasar
+makonde|język makonde
+makua|język makua
+makua-meetto|język makua-meetto
+malajalam|język malajalam
+malajski|język malajski
+malecite-passamaquoddy|język malecite-passamaquoddy
+malediwski|język malediwski
+malgaski|język malgaski
+maltański|język maltański
+manchu|język manchu
+mandar|język mandar
+mandingo|język mandingo
+manipuri|język manipuri
+manx|język manx
+maoryjski|język maoryjski
+mapudungun|język mapudungun
+marathi|język marathi
+marokański arabski|język marokański arabski
+marszalski|język marszalski
+marwari|język marwari
+maryjski|język maryjski
+masajski|język masajski
+mazanderański|język mazanderański
+meänkieli|język meänkieli
+medumba|język medumba
+megrelski|język megrelski
+meksykański hiszpański|język meksykański hiszpański
+mende|język mende
+mentawai|język mentawai
+meński frankoński|język meński frankoński
+meru|język meru
+meta|język meta
+mikmak|język mikmak
+minangkabu|język minangkabu
+minnański|język minnański
+mirandyjski|język mirandyjski
+miszif|język miszif
+mizo|język mizo
+mohawk|język mohawk
+moksza|język moksza
+mołdawski|język mołdawski
+mongo|język mongo
+mongolski|język mongolski
+mossi|język mossi
+mundang|język mundang
+myene|język myene
+n’ko|język n’ko
+nama|język nama
+nauruański|język nauruański
+nawaho|język nawaho
+ndebele południowy|język ndebele południowy
+ndebele północny|język ndebele północny
+ndonga|język ndonga
+neapolitański|język neapolitański
+nepalski|język nepalski
+newarski|język newarski
+newarski klasyczny|język newarski klasyczny
+ngambay|język ngambay
+ngiemboon|język ngiemboon
+ngombe|język ngombe
+ngumba|język ngumba
+nheengatu|język nheengatu
+niamwezi|język niamwezi
+nias|język nias
+niderlandzki|język niderlandzki
+niemiecki|język niemiecki
+niemiecki austriacki|język niemiecki austriacki
+niue|język niue
+njandża|język njandża
+nogajski|język nogajski
+norweski|język norweski
+novial|język novial
+nuer|język nuer
+nyankole|język nyankole
+nyoro|język nyoro
+nzema|język nzema
+obolo|język obolo
+odżi-kri|język odżi-kri
+odżibwa|język odżibwa
+odżibwe centralny|język odżibwe centralny
+odżibwe północno-zachodni|język odżibwe północno-zachodni
+odżibwe zachodni|język odżibwe zachodni
+okanagan|język okanagan
+oksytański|język oksytański
+orija|język orija
+ormiański|język ormiański
+oromo|język oromo
+osage|język osage
+osetyjski|język osetyjski
+osmańsko-turecki|język osmańsko-turecki
+pahlavi|język pahlavi
+palatynacki|język palatynacki
+palau|język palau
+palijski|język palijski
+pampango|język pampango
+pangasinan|język pangasinan
+papiamento|język papiamento
+paszto|język paszto
+pendżabski|język pendżabski
+pensylwański|język pensylwański
+perski|język perski
+pidżyn nigeryjski|język pidżyn nigeryjski
+piemoncki|język piemoncki
+pijin|język pijin
+pikardyjski|język pikardyjski
+plautdietsch|język plautdietsch
+południowoałtajski|język południowoałtajski
+południowokurdyjski|język południowokurdyjski
+południowolapoński|język południowolapoński
+ponpejski|język ponpejski
+pontyjski|język pontyjski
+portugalski|język portugalski
+północnofryzyjski|język północnofryzyjski
+północnolapoński|język północnolapoński
+pruski|język pruski
+radźasthani|język radźasthani
+rapanui|język rapanui
+rarotonga|język rarotonga
+retoromański|język retoromański
+rohingya|język rohingya
+romagnol|język romagnol
+rombo|język rombo
+rosyjski|język rosyjski
+rotumański|język rotumański
+roviana|język roviana
+rumuński|język rumuński
+rundi|język rundi
+rusiński|język rusiński
+rwa|język rwa
+saamia|język saamia
+saho|język saho
+salisz|język salisz
+samarytański aramejski|język samarytański aramejski
+sambala|język sambala
+samburu|język samburu
+samoański|język samoański
+sandawe|język sandawe
+sango|język sango
+sangu|język sangu
+sanskryt|język sanskryt
+santali|język santali
+sardyński|język sardyński
+sasak|język sasak
+sassarski|język sassarski
+saurasztryjski|język saurasztryjski
+scots|język scots
+selayar|język selayar
+selkupski|język selkupski
+sena|język sena
+seneka|język seneka
+serbski|język serbski
+serbsko-chorwacki|język serbsko-chorwacki
+serer|język serer
+seri|język seri
+setswana|język setswana
+shona|język shona
+sidamo|język sidamo
+siksika|język siksika
+sindhi|język sindhi
+skolt|język skolt
+slave|język slave
+słowacki|język słowacki
+słoweński|język słoweński
+soga|język soga
+sogdyjski|język sogdyjski
+somalijski|język somalijski
+soninke|język soninke
+sorani|język sorani
+sotho południowy|język sotho południowy
+sotho północny|język sotho północny
+sranan tongo|język sranan tongo
+standardowy marokański tamazight|język standardowy marokański tamazight
+staro-wysoko-niemiecki|język staro-wysoko-niemiecki
+staroangielski|język staroangielski
+staroegipski|język staroegipski
+starofrancuski|język starofrancuski
+starogrecki|język starogrecki
+staroirlandzki|język staroirlandzki
+staronordyjski|język staronordyjski
+staroperski|język staroperski
+staroprowansalski|język staroprowansalski
+suahili|język suahili
+suazi|język suazi
+sukuma|język sukuma
+sumeryjski|język sumeryjski
+sundajski|język sundajski
+susu|język susu
+sycylijski|język sycylijski
+syczuański|język syczuański
+syngaleski|język syngaleski
+syriacki|język syriacki
+syryjski|język syryjski
+szan|język szan
+szkocki gaelicki|język szkocki gaelicki
+szwajcarski niemiecki|język szwajcarski niemiecki
+szwedzki|język szwedzki
+śląski|język śląski
+średnio-wysoko-niemiecki|język średnio-wysoko-niemiecki
+średnioangielski|język średnioangielski
+średniofrancuski|język średniofrancuski
+średnioirlandzki|język średnioirlandzki
+średniowieczny niderlandzki|język średniowieczny niderlandzki
+tacki|język tacki
+tadżycki|język tadżycki
+tagalski|język tagalski
+tagish|język tagish
+tahitański|język tahitański
+tahltan|język tahltan
+taita|język taita
+tajski|język tajski
+tałyski|język tałyski
+tamaszek|język tamaszek
+tamilski|język tamilski
+tarifit|język tarifit
+taroko|język taroko
+tasawaq|język tasawaq
+tashelhiyt|język tashelhiyt
+tatarski|język tatarski
+telugu|język telugu
+temne|język temne
+tereno|język tereno
+tetum|język tetum
+tigre|język tigre
+tigrinia|język tigrinia
+tiw|język tiw
+tlingit|język tlingit
+tok pisin|język tok pisin
+tokelau|język tokelau
+toki pona|język toki pona
+tonga|język tonga
+tsimshian|język tsimshian
+tsonga|język tsonga
+tulu|język tulu
+tumbuka|język tumbuka
+tunezyjski arabski|język tunezyjski arabski
+turecki|język turecki
+turkmeński|język turkmeński
+turoyo|język turoyo
+tutchone południowy|język tutchone południowy
+tutchone północny|język tutchone północny
+tuvalu|język tuvalu
+tuwiński|język tuwiński
+twi|język twi
+tyap|język tyap
+tybetański|język tybetański
+udmurcki|język udmurcki
+ugarycki|język ugarycki
+ujgurski|język ujgurski
+ukraiński|język ukraiński
+umbundu|język umbundu
+urdu|język urdu
+uzbecki|język uzbecki
+venda|język venda
+võro|język võro
+vunjo|język vunjo
+wai|język wai
+walijski|język walijski
+waloński|język waloński
+walser|język walser
+waraj|język waraj
+warlpiri|język warlpiri
+washo|język washo
+wayúu|język wayúu
+wenecki|język wenecki
+wepski|język wepski
+węgierski|język węgierski
+wietnamski|język wietnamski
+włoski|język włoski
+wolapik|język wolapik
+wolayta|język wolayta
+wolof|język wolof
+wotiacki|język wotiacki
+wschodniofryzyjski|język wschodniofryzyjski
+współczesny arabski|język współczesny arabski
+wu|język wu
+wysokoniemiecki szwajcarski|język wysokoniemiecki szwajcarski
+xiang|język xiang
+yangben|język yangben
+yao|język yao
+yemba|język yemba
+yupik środkowosyberyjski|język yupik środkowosyberyjski
+zachodnioflamandzki|język zachodnioflamandzki
+zachodniofryzyjski|język zachodniofryzyjski
+zachodniomaryjski|język zachodniomaryjski
+zapotecki|język zapotecki
+zaratusztriański dari|język zaratusztriański dari
+zazaki|język zazaki
+zelandzki|język zelandzki
+zenaga|język zenaga
+zulu|język zulu
+zuni|język zuni
+żargon czinucki|język żargon czinucki
+żmudzki|język żmudzki

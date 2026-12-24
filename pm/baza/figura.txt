@@ -1,0 +1,66 @@
+Antygraniastosłup
+Asteroida
+Butelka Kleina
+Cykloida
+Czworokąt
+Czworościan
+Deltoid
+Dwudziestościan
+Dwunastokąt
+Dwunastościan
+Dziesięciokąt
+Dziewięciokąt
+Elipsa
+Elipsoida
+Epicykloida
+Fraktal
+Graniastosłup
+Gwiazda
+Heksagon|Sześciokąt
+Hiperbola
+Hiperboloida
+Kardioida
+Koło
+Kula
+Kwadrat
+Lemniskata
+Łamana
+Łuk
+Odcinek
+Okrąg
+Ostrosłup
+Ośmiokąt
+Ośmiościan
+Parabola
+Paraboloida
+Pierścień
+Pięciokąt
+Piramida
+Półkole
+Półprosta
+Prosta
+Prostokąt
+Prostopadłościan
+Punkt
+Romb
+Romboedr
+Równoległobok
+Sfera
+Siedmiokąt
+Sinusoida
+Spirala
+Stożek
+Sześcian
+Torus
+Trapez
+Trapezoid
+Trójkąt
+Trójkąt prostokątny
+Trójkąt równoboczny
+Trójkąt równoramienny
+Trójkąt Sierpińskiego
+Walec
+Wielokąt
+Wielościan
+Wstęga Möbiusa|Wstęga Mobiusa
+Wycinek koła

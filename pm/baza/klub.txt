@@ -1,0 +1,124 @@
+AC Milan|Milan
+Ajax|Ajax Amsterdam
+Apator Toruń|Apator
+Arka Gdynia|Arka
+Arsenal
+AS Roma|Roma
+Asseco Resovia|Resovia
+Aston Villa
+Atalanta|Atalanta Bergamo
+Athletic Bilbao
+Atlético Madryt|Atletico Madryt|Atlético Madrid
+Barcelona|FC Barcelona|Barça|Barca
+Bayer Leverkusen|Bayer
+Bayern Monachium|Bayern
+Benfica|Benfica Lizbona
+Boca Juniors
+Borussia Dortmund|Borussia
+Boston Celtics|Celtics
+Brighton
+Celtic|Celtic Glasgow
+Chelsea
+Chicago Bulls
+Cracovia
+Crvena Zvezda|Czerwona Gwiazda Belgrad
+Dallas Mavericks
+Dinamo Zagrzeb|Dinamo
+Dynamo Kijów
+Eintracht Frankfurt|Eintracht
+Elana Toruń|Elana
+Everton
+Falubaz Zielona Góra|Falubaz
+Fenerbahçe|Fenerbahce
+Ferencváros|Ferencvaros
+Feyenoord
+Fiorentina
+Flamengo
+Galatasaray
+GKS Katowice|GKS
+Golden State Warriors
+Górnik Zabrze|Górnik
+Gwardia Koszalin|Gwardia
+Hajduk Split|Hajduk
+Hamburger SV|HSV
+Hertha Berlin|Hertha
+Hutnik Kraków|Hutnik
+Igloopol Dębica|Igloopol
+Inter Mediolan|Inter
+Jagiellonia Białystok|Jagiellonia
+Jastrzębski Węgiel
+Juventus|Juventus Turyn
+Korona Kielce|Korona
+Kotwica Kołobrzeg|Kotwica
+LA Lakers|Los Angeles Lakers|Lakers
+Lazio|Lazio Rzym
+Lech Poznań|Lech
+Lechia Gdańsk|Lechia
+Legia Warszawa|Legia
+Lille
+Liverpool
+Lyon|Olympique Lyon
+Łódzki KS|ŁKS|ŁKS Łódź
+Manchester City|Man City
+Manchester United|Man United
+Marseille|Olympique Marsylia
+Miami Heat
+Monaco|AS Monaco
+Motor Lublin|Motor
+Napoli|SSC Napoli
+New York Yankees|Yankees
+Newcastle United|Newcastle
+Nottingham Forest
+Odra Opole
+Olympiakos|Olympiakos Pireus
+Orlen Wisła Płock|Wisła Płock
+Paris Saint-Germain|PSG
+Piast Gliwice|Piast
+Pogoń Szczecin|Pogoń
+Polonia Warszawa|Polonia
+Porto|FC Porto
+PSV Eindhoven|PSV
+Puszcza Niepołomice|Puszcza
+Raków Częstochowa|Raków
+Rangers|Glasgow Rangers
+RB Lipsk|RB Leipzig
+Real Madryt|Real Madrid|Real
+Real Sociedad
+River Plate
+Ruch Chorzów|Ruch
+Sandecja Nowy Sącz|Sandecja
+Schalke 04|Schalke
+Sevilla|Sewilla FC
+Skra Bełchatów|PGE Skra Bełchatów|Skra
+Slavia Praga|Slavia
+Sparta Praga|Sparta
+Sporting|Sporting Lizbona
+Stal Gorzów Wielkopolski|Stal Gorzów
+Stal Mielec|Stal
+Steaua Bukareszt|Steaua|FCSB
+Stomil Olsztyn|Stomil
+Szachtar Donieck|Szachtar
+Śląsk Wrocław|Śląsk
+Termalica|Bruk-Bet Termalica Nieciecza
+Torino
+Tottenham|Tottenham Hotspur
+Trefl Gdańsk|Trefl
+Udinese
+Unia Leszno
+Unia Tarnów
+Valencia|Valencia CF
+Villarreal
+Warta Poznań|Warta
+Werder Brema|Werder
+West Ham United|West Ham
+Widzew Łódź|Widzew
+Wigry Suwałki|Wigry
+Wisła Kraków|Wisła
+Włókniarz Częstochowa|Włókniarz
+Wolfsburg|VfL Wolfsburg
+Wolverhampton|Wolves
+Zagłębie Lubin|Zagłębie
+ZAKSA Kędzierzyn-Koźle|ZAKSA
+Zawisza Bydgoszcz|Zawisza
+Zenit|Zenit Petersburg
+Znicz Pruszków|Znicz

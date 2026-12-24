@@ -1,0 +1,100 @@
+Akumulator
+Alternator
+Amortyzator
+Antena
+Bagażnik
+Bezpiecznik
+Błotnik
+Chłodnica
+Cylinder
+Dach
+Drążek kierowniczy
+Drzwi
+Dyferencjał|Mechanizm różnicowy
+Dywanik
+Felga
+Filtr kabinowy
+Filtr oleju
+Filtr powietrza
+Fotel
+Gałka zmiany biegów
+Gaźnik
+Głośnik
+Głowica
+Grill|Atrapa chłodnicy
+Hak
+Hamulec
+Hamulec tarczowy
+Immobilizer
+Kabina
+Karoseria
+Katalizator
+Kierownica
+Kierunkowskaz
+Klakson
+Klamka
+Klimatyzacja
+Klocki hamulcowe
+Kokpit|Deska rozdzielcza
+Kolumna kierownicza
+Koło
+Koło zapasowe|Zapas
+Kołpak
+Kompresor
+Lampa
+Licznik
+Listwa
+Lusterko
+Lusterko wsteczne
+Łożysko
+Maska
+Nadkole
+Nadwozie
+Opona
+Pasek rozrządu|Rozrząd
+Pasy|Pas bezpieczeństwa
+Pedał gazu|Gaz
+Poduszka powietrzna
+Podwozie
+Pompa paliwa
+Pompa wody
+Popielniczka
+Półoś
+Progi|Próg
+Przednia szyba|Szyba
+Przekładnia
+Radio|Radioodtwarzacz
+Rama
+Reflektor
+Ręczny hamulec|Hamulec ręczny
+Rozrusznik
+Rura wydechowa|Wydech
+Siedzenie
+Silnik
+Skrzynia biegów
+Sonda lambda
+Spojler
+Sprężyna
+Sprzęgło
+Stacyjka
+Szyberdach
+Świece zapłonowe|Świeca
+Tablica rejestracyjna
+Tapicerka
+Tarcza hamulcowa
+Termostat
+Tłok
+Tłumik
+Turbosprężarka|Turbo
+Uszczelka
+Wahacz
+Wał korbowy
+Wentylator
+Wspomaganie
+Wtryskiwacz
+Wycieraczka|Wycieraczki
+Zagłówek
+Zamek
+Zawieszenie
+Zbiornik paliwa|Bak
+Zderzak

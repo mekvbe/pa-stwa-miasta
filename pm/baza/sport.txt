@@ -1,0 +1,114 @@
+Aerobik
+Akrobatyka
+Alpinizm
+Badminton
+Baseball
+Biathlon
+Bieganie
+Biegi narciarskie
+BMX
+Bobsleje
+Boks
+Bowling|Kręgle
+Chód sportowy
+Curling
+Darts|Rzutki
+Dwubój klasyczny|Kombinacja norweska
+Dziesięciobój
+E-sport
+Floorball|Unihokej
+Formuła 1|F1
+Futbol amerykański
+Futsal
+Gimnastyka
+Gimnastyka artystyczna
+Golf
+Hipika|Jeździectwo
+Hokej
+Hokej na lodzie
+Hokej na trawie
+Hurling
+Jeździectwo
+Judo
+Jujitsu|Ju-jitsu
+Kajakarstwo
+Karate
+Kendo
+Kickboxing
+Kitesurfing
+Kolarstwo
+Kolarstwo górskie
+Kolarstwo torowe
+Koszykówka
+Kręglarstwo
+Krykiet
+Kulturystyka
+Lacrosse
+Lekkoatletyka
+Łucznictwo
+Łyżwiarstwo
+Łyżwiarstwo figurowe
+Łyżwiarstwo szybkie
+Maraton
+MMA
+Motocross|Motokros
+Motorowodniactwo
+Muay thai|Boks tajski
+Narciarstwo
+Narciarstwo alpejskie
+Nordic walking
+Nurkowanie
+Orientacja sportowa|Biegi na orientację
+Paralotniarstwo
+Parkour
+Pchnięcie kulą
+Pięciobój nowoczesny
+Piłka nożna
+Piłka ręczna
+Piłka wodna
+Pływanie
+Pływanie synchroniczne
+Podnoszenie ciężarów|Ciężary
+Polo
+Rafting
+Rajdy samochodowe
+Rugby
+Rzut dyskiem
+Rzut młotem
+Rzut oszczepem
+Saneczkarstwo
+Siatkówka
+Siatkówka plażowa
+Skateboarding|Deskorolka
+Skeleton
+Skok o tyczce
+Skok w dal
+Skok wzwyż
+Skoki do wody
+Skoki narciarskie
+Snowboard
+Softball
+Squash
+Strongman
+Strzelectwo
+Sumo
+Surfing
+Szachy
+Szermierka
+Szybownictwo
+Taekwondo
+Tenis
+Tenis stołowy|Ping-pong
+Triathlon
+Trójskok
+Ujeżdżenie
+Ultramaraton
+Unihokej
+Windsurfing
+Wioślarstwo
+Wspinaczka
+Wspinaczka sportowa
+Wyścigi konne
+Zapasy
+Żeglarstwo
+Żużel

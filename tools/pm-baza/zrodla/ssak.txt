@@ -1,0 +1,18 @@
+# Ssaki. Źródło: lista redakcyjna (polskie nazwy zwyczajowe).
+Antylopa;Alpaka;Armadillo|Pancernik;Aguti;Bawół;Bizon;Bóbr;Borsuk;Baran;Byk;Babirusa;Bawełniak
+Chomik;Chomik syryjski;Szynszyla;Delfin;Dzik;Daniel;Dziobak;Diabeł tasmański;Dromader;Dingo;Desman;Eland;Foka;Fretka;Fenek;Gepard;Goryl;Gibon;Gazela;Gnu;Gronostaj;Guziec
+Hiena;Hipopotam
+Tchórz;Impala;Irbis|Pantera śnieżna;Jeleń;Jeż;Jak;Jaguar;Jenot
+Kot;Koń;Koza;Krowa;Kangur;Koala;Kret;Królik;Kuna;Kuguar|Puma;Kapibara;Kaszalot;Kozica;Kojot;Karakal;Kolczatka
+Lew;Lis;Leniwiec;Lemur;Lama;Lampart;Leming;Lwica;Łoś;Łasica;Łasiczka
+Małpa;Mysz;Mors;Mrównik;Mrówkojad;Mangusta;Manat;Muflon;Świstak
+Nosorożec;Nietoperz;Norka;Narwal;Nornica;Niedźwiedź;Niedźwiedź polarny;Nutria;Nocek
+Orangutan;Osioł;Owca;Okapi;Orka;Opos;Ocelot;Orzesznica;Oryks
+Pies;Pantera;Panda;Pancernik;Pawian;Puma;Pekari;Piżmak;Popielica;Płetwal błękitny;Pika
+Ryś;Renifer;Rosomak
+Słoń;Sarna;Szop;Szop pracz;Surykatka;Suseł;Szympans;Szczur;Ślepiec;Świnia;Świstak;Sambar;Serwal
+Tygrys;Tapir;Tchórz;Tamaryna;Tarpan;Tur
+Uchatka
+Wilk;Wydra;Wiewiórka;Wielbłąd;Wombat;Waleń;Wapiti;Wikunia;Walabia;Wół
+Zebra;Żubr;Żyrafa;Zając;Zebu;Żbik
+Hipopotam karłowaty;Hiena cętkowana;Humbak;Hiena pręgowana;Hulman;Indri;Kolobus;Kudu;Lew morski;Manul;Nilgau;Szakal;Szynszyla;Zając bielak;Zebu;Ostronos;Gerbil|Myszoskoczek;Degu;Kawia|Świnka morska;Mara;Paka;Kinkażu;Kangur rudy;Kuskus;Lori;Makak;Mandryl;Marmozeta|Marmozeta pospolita;Nosacz;Ostronos;Pawian;Rezus|Makak królewski;Sajmiri;Tamaryna;Uakari;Wyjec;Zebu

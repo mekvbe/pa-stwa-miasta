@@ -315,12 +315,31 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       evSlots.forEach(t => db.ref(`${ROOT}/ev/${t}/${PID}`).remove());
     } catch (e) {}
   });
+  /* Państwa-Miasta: odpowiedzi zaakceptowane przez graczy, których nie ma w bazie, trafiają do osobnej
+     listy propozycji (tylko zapis; odczyt wyłącznie przez konsolę Firebase). Nie zmieniają bazy gry. */
+  var propN = 0;
+  function propose(rec) {
+    if (!rec || propN >= 60) return;
+    var k = String(rec.k || "").replace(/[^a-z_]/g, "").slice(0, 20),
+      t = String(rec.t || "").replace(/[.#$\[\]\/\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60),
+      l = String(rec.l || "").slice(0, 2);
+    if (!k || !t) return;
+    propN++;
+    try {
+      db.ref(`${ROOT}/pmprop/${k}`).push({
+        t,
+        l,
+        ts: TS
+      }).catch(() => {});
+    } catch (e) {}
+  }
   window.__wmgNet = {
     ok: true,
     pid: PID,
     db,
     root: ROOT,
-    stats
+    stats,
+    propose
   };
   window.claude = {
     use: function () {

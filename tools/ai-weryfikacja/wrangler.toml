@@ -1,0 +1,13 @@
+name = "wmg-pm-ai"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://www.wielkimixgier.pl,https://mekvbe.github.io"
+RATE_PER_MIN = "12"
+# MODEL = "claude-haiku-5-5"
+
+# Opcjonalna pamięć wyników między instancjami:
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "…"

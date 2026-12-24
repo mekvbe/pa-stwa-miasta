@@ -1,0 +1,217 @@
+akr
+akrostopa
+amper
+Angstrem
+Ar
+atmosfera
+bajt
+bar
+baryłka
+bekerel
+bit
+brytyjska jednostka ciepła
+buszel
+cal
+cal kwadratowy
+cal słupa rtęci
+cal sześcienny
+Celsjusz|Stopień Celsjusza
+Centygram
+centylitr
+centymetr
+centymetr kwadratowy
+centymetr sześcienny
+Cetnar
+ćwierćkwarta amerykańska
+ćwierćkwarta metryczna
+Decybel
+decylitr
+decymetr
+dekada
+Dekagram|Deko
+Doba
+drachma płynu
+dunam
+dzień
+dżul
+elektronowolt
+Erg
+Fahrenheit|Stopień Fahrenheita
+farad
+Femtometr
+firet
+funt
+funt na cal kwadratowy
+funt-siła
+furlong
+Galon
+galon amerykański
+galon angielski
+Gauss
+gigabajt
+gigabit
+gigaherc
+gigawat
+godzina
+gram
+gran
+grej
+hektar
+hektolitr
+hektopaskal
+henr
+herc
+imperialna łyżeczka deserowa
+jard
+jard kwadratowy
+jard sześcienny
+jasność Słońca
+jednostka astronomiczna
+jednostka masy atomowej
+jigger
+kaloria
+kaloria [IT]
+Kalorie|Kaloria
+kamień
+kandela
+karat
+katal
+kelwin
+kilobajt
+kilobit
+kilodżul
+kilogram
+kilogram-siła
+kiloherc
+kilokaloria
+kilometr
+kilometr kwadratowy
+kilometr na godzinę
+kilometr sześcienny
+kilopaskal
+kilowat
+kilowatogodzina
+Kilowolt
+koń mechaniczny
+kropla
+krótka tona
+kulomb
+Kwadrans
+Kwarta
+kwarta amerykańska
+kwarta angielska
+kwartał
+Kwintal
+litr
+litr na kilometr
+luks
+lumen
+Lux|Luks
+Łokieć
+łyżeczka
+łyżka deserowa
+łyżka stołowa
+masa Słońca
+masa Ziemi
+megabajt
+megabit
+megaherc
+Megahertz|Megaherc
+megalitr
+megapaskal
+megapiksel
+megawat
+metr
+metr kwadratowy
+metr na sekundę
+metr na sekundę do kwadratu
+metr sześcienny
+miesiąc
+mikrogram
+mikrometr
+mikrosekunda
+mila
+mila kwadratowa
+mila morska
+mila na galon
+mila na galon angielski
+mila na godzinę
+mila skandynawska
+mila sześcienna
+miliamper
+milibar
+miligram
+miligram na decylitr
+mililitr
+milimetr
+milimetr słupa rtęci
+milimol na litr
+milisekunda
+miliwat
+minuta
+minuta kątowa
+mol
+Morga
+nanometr
+nanosekunda
+niuton|Newton
+niutonometr
+noc
+obrót
+om
+parsek
+paskal
+petabajt
+Piędź
+pikometr
+piksel
+piksel na cal
+piksel na centymetr
+Pint|Pinta
+półkwarta amerykańska
+półkwarta metryczna
+procent
+promień Słońca
+promień Ziemi
+promil
+radian
+rok
+rok świetlny
+sążeń
+sekunda
+sekunda kątowa
+siemens
+Simens
+siwert
+słupa rtęci
+steradian
+stopa
+stopa kwadratowa
+stopa sześcienna
+stopień
+stopień Celsjusza
+stopień Fahrenheita
+stopofunt
+Stulecie
+szczypta
+sztuka
+światło
+terabajt
+terabit
+tesla
+therm amerykański
+tona
+Torr
+tydzień
+Tysiąclecie
+uncja
+uncja płynu amerykańska
+uncja płynu angielska
+uncja trojańska
+w skali Beauforta
+wat
+weber
+węzeł
+wiek
+Wiorsta
+wolt

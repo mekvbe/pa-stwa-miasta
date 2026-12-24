@@ -1,0 +1,86 @@
+Akordeon
+Altówka
+Bałałajka
+Banjo|Bandżo
+Bas|Gitara basowa
+Bęben
+Bongosy
+Buzuki
+Cajón|Cajon
+Cymbałki
+Cymbały
+Cytra
+Czelesta
+Didgeridoo
+Djembe
+Dombra
+Dudy
+Dzwon
+Dzwonki
+Erhu
+Euphonium|Eufonium
+Fagot
+Fisharmonia
+Flet
+Flet poprzeczny
+Flet prosty
+Fletnia Pana
+Flugelhorn|Skrzydłówka
+Fortepian
+Gęśle
+Gitara
+Gitara elektryczna
+Gong
+Grzechotka
+Hang|Handpan
+Harfa
+Harmonia
+Harmonijka|Harmonijka ustna
+Heligonka
+Kalimba
+Kastaniety
+Kazoo
+Keyboard
+Klarnet
+Klawesyn
+Kongi
+Kontrabas
+Kornet
+Kotły
+Koto
+Ksylofon
+Ligawka
+Lira
+Lira korbowa
+Lutnia
+Mandolina
+Marimba
+Melodyka
+Obój
+Okaryna
+Organy
+Perkusja
+Pianino
+Piszczałka
+Puzon
+Rożek angielski
+Róg
+Saksofon
+Sitar
+Skrzypce
+Suka biłgorajska
+Syntezator
+Tabla
+Talerze
+Tamburyn
+Theremin|Teremin
+Trąbka
+Trombita
+Trójkąt
+Tuba
+Ukulele
+Waltornia
+Werbel
+Wibrafon
+Wiolonczela
+Wirginał

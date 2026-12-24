@@ -1,0 +1,231 @@
+afgani afgańskie|afgani|AFN
+ariary malgaski|ariary|MGA
+austral argentyński|austral|ARA
+baht tajski|baht|THB
+balboa panamski|balboa|PAB
+birr etiopski|birr|ETB
+boliviano boliwijskie|boliviano|BOB
+boliwar wenezuelski|boliwar|VES
+cedi ghańskie|cedi|GHS
+colon kostarykański|colon|CRC
+colon salwadorski|colon|SVC
+cordoba nikaraguańska|cordoba|NIO
+cruzado brazylijskie|cruzado|BRC
+cruzeiro brazylijskie|cruzeiro|BRR
+dalasi gambijskie|dalasi|GMD
+denar macedoński|denar|MKD
+dinar algierski|dinar|DZD
+dinar bahrański|dinar|BHD
+dinar Bośni i Hercegowiny|dinar|BAD
+dinar chorwacki|dinar|HRD
+dinar iracki|dinar|IQD
+dinar jemeński|dinar|YDD
+dinar jordański|dinar|JOD
+dinar jugosławiański wymienny|dinar|YUN
+dinar kuwejcki|dinar|KWD
+dinar libijski|dinar|LYD
+dinar serbski|dinar|RSD
+dinar sudański|dinar|SDD
+dinar tunezyjski|dinar|TND
+dirham marokański|dirham|MAD
+dirham ZEA|dirham|AED
+dobra Wysp Świętego Tomasza i Książęcej|dobra|STN
+dolar amerykański|dolar|USD
+dolar australijski|dolar|AUD
+dolar bahamski|dolar|BSD
+dolar barbadoski|dolar|BBD
+dolar belizeński|dolar|BZD
+dolar bermudzki|dolar|BMD
+dolar brunejski|dolar|BND
+dolar fidżyjski|dolar|FJD
+dolar gujański|dolar|GYD
+dolar hongkoński|dolar|HKD
+dolar jamajski|dolar|JMD
+dolar kajmański|dolar|KYD
+dolar kanadyjski|dolar|CAD
+dolar liberyjski|dolar|LRD
+dolar namibijski|dolar|NAD
+dolar nowozelandzki|dolar|NZD
+dolar rodezyjski|dolar|RHD
+dolar singapurski|dolar|SGD
+dolar surinamski|dolar|SRD
+dolar trynidadzki|dolar|TTD
+dolar wschodniokaraibski|dolar|XCD
+dolar Wysp Salomona|dolar|SBD
+dong wietnamski|dong|VND
+drachma grecka|drachma|GRD
+dram armeński|dram|AMD
+ECU|XEU
+ekwele gwinejskie Gwinei Równikowej|ekwele|GQE
+escudo Gwinea Portugalska|escudo|GWE
+escudo mozambickie|escudo|MZE
+escudo portugalskie|escudo|PTE
+escudo timorskie|escudo|TPE
+escudo zielonoprzylądkowe|escudo|CVE
+euro|EUR
+florin arubański|florin|AWG
+forint węgierski|forint|HUF
+frank belgijski|frank|BEF
+frank burundyjski|frank|BIF
+frank CFA|frank|XOF
+frank CFA BEAC|frank|XAF
+frank CFP|frank|XPF
+frank dżibutyjski|frank|DJF
+frank francuski|frank|FRF
+frank gwinejski|frank|GNF
+frank komoryjski|frank|KMF
+frank kongijski|frank|CDF
+frank luksemburski|frank|LUF
+frank malgaski|frank|MGF
+frank malijski|frank|MLF
+frank marokański|frank|MAF
+frank ruandyjski|frank|RWF
+frank szwajcarski|frank|CHF
+frank złoty francuski|frank|XFO
+funt cypryjski|funt|CYP
+funt egipski|funt|EGP
+funt falklandzki|funt|FKP
+funt gibraltarski|funt|GIP
+funt irlandzki|funt|IEP
+funt izraelski|funt|ILP
+funt libański|funt|LBP
+funt maltański|funt|MTP
+funt południowosudański|funt|SSP
+funt sudański|funt|SDG
+funt syryjski|funt|SYP
+funt szterling|funt|GBP
+funt Świętej Heleny|funt|SHP
+gourde haitański|gourde|HTG
+guarani paragwajskie|guarani|PYG
+gulden antylski|gulden|ANG
+gulden holenderski|gulden|NLG
+gulden karaibski|gulden|XCG
+gulden surinamski|gulden|SRG
+hrywna ukraińska|hrywna|UAH
+inti peruwiański|inti|PEI
+jen japoński|jen|JPY
+juan chiński|juan|CNY
+karbowaniec ukraiński|karbowaniec|UAK
+kiat birmański|kiat|MMK
+kina papuańska|kina|PGK
+kip laotański|kip|LAK
+korona czechosłowacka|korona|CSK
+korona czeska|korona|CZK
+korona duńska|korona|DKK
+korona estońska|korona|EEK
+korona islandzka|korona|ISK
+korona norweska|korona|NOK
+korona słowacka|korona|SKK
+korona szwedzka|korona|SEK
+kuna chorwacka|kuna|HRK
+kupon gruziński larit|kupon|GEK
+kwacha malawijska|kwacha|MWK
+kwacha zambijska|kwacha|ZMW
+kwanza angolska|kwanza|AOA
+kyat birmański|kyat|BUK
+lari gruzińskie|lari|GEL
+lej mołdawski|lej|MDL
+lej rumuński|lej|RON
+lek albański|lek|ALL
+lempira honduraska|lempira|HNL
+leone sierraleoński|leone|SLE
+lew bułgarski|lew|BGN
+lew bułgarski socjalistyczny|lew|BGM
+lew bułgarski wymienny|lew|BGL
+lilangeni Suazi|lilangeni|SZL
+lir włoski|lir|ITL
+lira maltańska|lira|MTL
+lira turecka|lira|TRY
+lit litewski|lit|LTL
+loti sotyjskie|loti|LSL
+łat łotewski|łat|LVL
+manat azerbejdżański|manat|AZM
+manat azerski|manat|AZN
+manat turkmeński|manat|TMT
+marka fińska|marka|FIM
+marka niemiecka|marka|DEM
+marka zamienna Bośni i Hercegowiny|marka|BAM
+metical mozambicki|metical|MZN
+metical Mozambik|metical|MZM
+mvdol boliwijski|mvdol|BOV
+naira nigeryjska|naira|NGN
+nakfa erytrejska|nakfa|ERN
+ngultrum bhutański|ngultrum|BTN
+nieznana waluta|nieznana|XXX
+nowe cruzado brazylijskie|nowe|BRN
+nowy dinar jugosławiański|nowy|YUM
+nowy dolar tajwański|nowy|TWD
+nowy szekel izraelski|nowy|ILS
+nowy zair zairski|nowy|ZRN
+pa’anga tongijska|pa’anga|TOP
+pallad|XPD
+pataca Makau|pataca|MOP
+peseta andorska|peseta|ADP
+peseta hiszpańska|peseta|ESP
+peso argentyńskie|peso|ARS
+peso boliwijskie|peso|BOP
+peso chilijskie|peso|CLP
+peso dominikańskie|peso|DOP
+peso filipińskie|peso|PHP
+peso Guinea-Bissau|peso|GWP
+peso kolumbijskie|peso|COP
+peso kubańskie|peso|CUP
+peso kubańskie wymienialne|peso|CUC
+peso meksykańskie|peso|MXN
+peso urugwajskie|peso|UYU
+platyna|XPT
+pula botswańska|pula|BWP
+quetzal gwatemalski|quetzal|GTQ
+rand południowoafrykański|rand|ZAR
+real brazylijski|real|BRL
+rial irański|rial|IRR
+rial jemeński|rial|YER
+rial katarski|rial|QAR
+rial omański|rial|OMR
+rial saudyjski|rial|SAR
+riel kambodżański|riel|KHR
+ringgit malezyjski|ringgit|MYR
+rubel białoruski|rubel|BYN
+rubel łotewski|rubel|LVR
+rubel radziecki|rubel|SUR
+rubel rosyjski|rubel|RUB
+rubel tadżycki|rubel|TJR
+rupia indonezyjska|rupia|IDR
+rupia indyjska|rupia|INR
+rupia lankijska|rupia|LKR
+rupia malediwska|rupia|MVR
+rupia maurytyjska|rupia|MUR
+rupia nepalska|rupia|NPR
+rupia pakistańska|rupia|PKR
+rupia seszelska|rupia|SCR
+sol peruwiański|sol|PEN
+som kirgiski|som|KGS
+som uzbecki|som|UZS
+somoni tadżyckie|somoni|TJS
+specjalne prawa ciągnienia|specjalne|XDR
+srebro|XAG
+stary dinar serbski|stary|CSD
+sucre ekwadorski|sucre|ECS
+syli gwinejskie|syli|GNS
+szyling austriacki|szyling|ATS
+szyling kenijski|szyling|KES
+szyling somalijski|szyling|SOS
+szyling tanzański|szyling|TZS
+szyling ugandyjski|szyling|UGX
+taka bengalska|taka|BDT
+tala samoańskie|tala|WST
+talon litewski|talon|LTT
+tenge kazachskie|tenge|KZT
+testowy kod waluty|testowy|XTS
+tolar słoweński|tolar|SIT
+tugrik mongolski|tugrik|MNT
+ugija mauretańska|ugija|MRU
+UIC-frank francuski|UIC-frank|XFU
+vatu wanuackie|vatu|VUV
+won południowokoreański|won|KRW
+won północnokoreański|won|KPW
+wschodnia marka wschodnioniemiecka|wschodnia|DDM
+zair zairski|zair|ZRZ
+złoto|XAU
+złoto Zimbabwe|złoto|ZWG
+złoty polski|złoty|PLN
