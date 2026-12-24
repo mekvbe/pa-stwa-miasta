@@ -1971,6 +1971,9 @@ body[data-bg=fam]::after{z-index:-1}
 .fmPhotoStar{display:grid;justify-items:center;gap:2.5vh}
 .fmPhotoStar .fmFace.av{width:32vh;height:32vh;box-shadow:0 0 0 .45vh #fff0bc,0 0 0 1.2vh #b3293c,0 2vh 6vh #0006}
 .fmPhotoStar h1{font-size:6.5vh;max-width:60vw}
+.fmTV.many .fmRows:not(.few):not(.solo){grid-template-columns:repeat(3,minmax(0,1fr));width:88vw}.fmTV.many .fmRows:not(.few):not(.solo)>div{font-size:2.35vh;padding:1.1vh .9vw}
+.fmGrid.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.fmHand .fmGrid.many .btn{min-width:0;font-size:14px;padding:9px 4px}
+.fmRoster .answered .av{padding:0;border:0}
 .fmAlbum{display:grid;grid-template-columns:repeat(8,1fr);gap:1vw;width:69vw;margin-top:2vh}
 .fmAlbum>div{display:grid;justify-items:center;align-content:start;gap:1vh;color:#c5e0d7;font-size:1.75vh}
 .fmAlbum>div>span{display:grid;place-items:center;width:6vh;height:6vh;border-radius:50%;font-size:3.5vh}
@@ -2580,9 +2583,9 @@ ${p.bl ? blush(B.fy) : ""}${EYES[p.e](B.fy)}${MOUTH[p.m](B.fy + 15)}${ACC[p.a](B
   }
 function fmPresented(key,i){
  const z=_S.fam,g=z&&z.g
- if(!g||g.r!==0||g.key!==key||!familyIds.includes(i)||g.got[g.seen]!==i)return
+ if(!g||g.r!==0||g.key!==key||!famIds(z.names).includes(i)||g.got[g.seen]!==i)return
  g.seen++
- if(g.seen===8){z.k=1;familyOpen(z)}
+ if(g.seen===z.names.length){z.k=1;familyOpen(z)}
  changed()
 }
 let fmShowing='',fmUntil=0,fmNextAck=0
@@ -2618,7 +2621,7 @@ let fmStarKey=""
 function fmIntroTV(box,g,N){
  const i=g.got[g.seen],session=fmSession(g),active=i!==undefined&&fmPhotos.has(session+'-'+i)
  const ready=g.got.slice(0,g.seen+(active?1:0))
- box.append(h('strong',{text:'Świąteczny album   •   '+ready.length+' / 8'}))
+ box.append(h('strong',{text:'Świąteczny album   •   '+ready.length+' / '+T.ros.length}))
  if(active){
  const starKey=g.key+'-'+i
  box.append(h('div',{class:'fmPhotoStar'+(fmStarKey===starKey?'':' fmEnter')},fmFace(session,i,T.ros[i][1]),h('h1',{text:N(i)})))
@@ -2626,11 +2629,11 @@ function fmIntroTV(box,g,N){
  }else{
  box.append(h('h1',{text:g.seen?'Kto następny?':'Czas na selfie!'}),h('p',{text:i!==undefined?'Czekamy na zdjęcie gracza '+N(i)+'. Sprawdź połączenie z TV.':'Zrób selfie lub wybierz zdjęcie z galerii na telefonie.'}))
  }
- box.append(h('div',{class:'fmAlbum'},familyIds.map(j=>{
+ box.append(h('div',{class:'fmAlbum',style:'grid-template-columns:repeat('+T.ros.length+',1fr)'},famIds(T.ros).map(j=>{
  const idx=g.got[j],done=j<ready.length
  return h('div',{class:done?'inAlbum':''},done?fmFace(session,idx,T.ros[idx][1]):h('span',{text:'✧'}),h('b',{text:done?N(idx):String(j+1)}))
  })))
- if(!fmDemo&&g.got.length<8){
+ if(!fmDemo&&g.got.length<T.ros.length){
  const qr=qrBox(T.code,'mid')
  if(qr)box.append(h('div',{class:'fmJoin'},qr,h('span',{text:'Dołącz przez QR'})))
  }
@@ -2645,10 +2648,10 @@ function fmIntroPhone(box,g,i){
  familyButton('Zrób selfie',()=>fmEdit(g,PT.ros,i,0),true),
  familyButton('Wybierz z galerii',()=>fmEdit(g,PT.ros,i,1)))
  }else{
- box.append(h('p',{text:done?'Po prezentacji całej ósemki zacznie się ankieta.':'Za chwilę zobaczysz swoje zdjęcie na dużym ekranie.'}))
+ box.append(h('p',{text:done?'Kiedy wszyscy będą w albumie, zacznie się ankieta.':'Za chwilę zobaczysz swoje zdjęcie na dużym ekranie.'}))
  if(!done&&!fmDemo)box.append(familyButton('Wyślij zdjęcie ponownie',()=>fmEdit(g,PT.ros,i)))
  }
- box.append(h('small',{text:g.got.length+' / 8 zdjęć dodanych'}))
+ box.append(h('small',{text:'Dodane zdjęcia: '+g.got.length+' / '+PT.ros.length}))
 }
 
 const fmDemo=typeof SITE_ADDR==='undefined'
@@ -2710,7 +2713,7 @@ async function fmReceive(m,state){
  const aes=await crypto.subtle.importKey('raw',fmBytes(key),'AES-GCM',false,['decrypt'])
  const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:fmBytes(m.iv)},aes,fmBytes(m.body))
  const [session,i,t,src]=JSON.parse(new TextDecoder().decode(bytes))
- if(session!==fmSession(state.g)||!familyIds.includes(i)||!Number.isFinite(t)||typeof src!=='string'||(src&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(src)))return
+ if(session!==fmSession(state.g)||!famIds(state.ros).includes(i)||!Number.isFinite(t)||typeof src!=='string'||(src&&!/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(src)))return
  const id=session+'-'+i
  if(t<=(fmRecent.get(id)||0))return
  const first=!fmPhotos.has(id)
@@ -2811,11 +2814,16 @@ const secretBank=[[["Jaki był Twój najbardziej niedorzeczny pomysł na dorosł
 const challenges=[[["wytrzymasz","wytrzyma","miesiąc bez telefonu",20000],["oddasz","odda","rodzinie wybór swojego zdjęcia profilowego na rok",2500],["pozwolisz","pozwoli","rodzinie zaprojektować tapetę na swoim komputerze na rok",300],["będziesz","będzie","przez tydzień odpowiadać na wiadomości tylko głosówkami",750],["przeprowadzisz","przeprowadzi","dla rodziny trzygodzinny kurs obsługi pilota",500],["ustawisz","ustawi","na miesiąc głos kogoś z rodziny jako dźwięk budzika",600],["wytrzymasz","wytrzyma","tydzień z internetem tylko przez godzinę dziennie",4000],["pozwolisz","pozwoli","rodzinie wybrać pseudonim do wszystkich gier na rok",1200],["będziesz","będzie","przez tydzień odbierać każdy telefon słowami „Biuro Świętego Mikołaja, słucham”",1500],["zmontujesz","zmontuje","z rodzinnych nagrań zwiastun filmu grozy na sylwestra",800]],[["założysz","założy","na sylwestra strój wybrany przez rodzinę",1500],["wytrzymasz","wytrzyma","pół roku bez zakupów przez internet",7000],["pójdziesz","pójdzie","na zakupy w piżamie i kapciach",800],["będziesz","będzie","przez miesiąc nosić sweter z własnym zdjęciem",3500],["oddasz","odda","rodzinie wybór fryzury na rodzinne zdjęcie",600],["założysz","założy","na każdą rodzinną imprezę przez rok tę samą cekinową marynarkę",3000],["pozwolisz","pozwoli","rodzinie wybrać wszystkie ubrania na weekendowy wyjazd",1300],["zrobisz","zrobi","wszystkie zakupy odzieżowe przez rok tylko w sklepach z drugiej ręki",2200],["będziesz","będzie","przez tydzień nosić dwie różne skarpetki i sandały w domu",250],["poprowadzisz","poprowadzi","pokaz mody z ubrań znalezionych na strychu",900]],[["będziesz","będzie","przez rok jeździć różową Multiplą",5000],["wytrzymasz","wytrzyma","cały sezon bez oglądania wyścigów",10000],["pozwolisz","pozwoli","rodzinie wybierać muzykę przez 1000 km podróży",300],["umyjesz","umyje","ręcznie wszystkie auta rodziny po zimie",1200],["skomentujesz","skomentuje","całą Wigilię jak wyścig Formuły 1",500],["będziesz","będzie","przez miesiąc myć rodzinne auta w stroju renifera",2500],["zamienisz","zamieni","na tydzień wszystkie rozmowy o autach na rozmowy o ogrodnictwie",700],["przejedziesz","przejedzie","cały urlop koleją zamiast samochodem",4000],["nauczysz","nauczy","całą rodzinę odgłosów dziesięciu różnych silników",600],["wystąpisz","wystąpi","w rodzinnej reklamie używanego malucha jako ekspert od luksusowych aut",1000]],[["zaśpiewasz","zaśpiewa","solo kolędę w środku galerii handlowej",3500],["poprowadzisz","poprowadzi","rodzinną galę w stroju pieroga",1000],["odtworzysz","odtworzy","przed rodziną taniec z dzieciństwa",400],["będziesz","będzie","przez całą kolację mówić rymami",650],["zagrasz","zagra","wszystkich domowników w jednym świątecznym skeczu",1500],["wygłosisz","wygłosi","trzyminutowy toast na cześć sałatki jarzynowej",450],["przeczytasz","przeczyta","listę zakupów głosem lektora zwiastuna filmowego przed całą rodziną",300],["będziesz","będzie","przez godzinę reagować na każdy żart owacją na stojąco",750],["nauczysz","nauczy","wszystkich przy stole własnego układu tanecznego w pięć minut",1200],["odegrasz","odegra","scenę romantycznego pożegnania z ostatnim kawałkiem sernika",550]],[["pozwolisz","pozwoli","rodzinie przemeblować garaż bez nadzoru",10000],["złożysz","złoży","szafę dokładnie według instrukcji pod okiem całej rodziny",500],["oddasz","odda","na rok wszystkie narzędzia pod opiekę rodziny",8000],["wyrzucisz","wyrzuci","wszystkie pudełka po sprzęcie trzymane na wszelki wypadek",2500],["wytrzymasz","wytrzyma","miesiąc bez poprawiania cudzych napraw",1200],["pozwolisz","pozwoli","rodzinie posegregować wszystkie śrubki według koloru",1600],["zbudujesz","zbuduje","z kartonów po prezentach naturalnej wielkości sanie",2200],["będziesz","będzie","przez miesiąc na każdą usterkę odpowiadać „zadzwońmy po fachowca”",3500],["oddasz","odda","na całe lato dowodzenie grillem najmniej doświadczonej osobie w rodzinie",2600],["poprowadzisz","poprowadzi","poważny wykład o montażu jednej półki z pokazem slajdów",850]],[["oddasz","odda","rodzinie całą organizację następnej Wigilii",3000],["pozwolisz","pozwoli","Tacie samodzielnie zaplanować wakacje w ciemno",6000],["zostawisz","zostawi","po Wigilii wszystkie naczynia do rana",350],["będziesz","będzie","przez tydzień odpowiadać „tak, kochanie” na każde pytanie o obiad",900],["pozwolisz","pozwoli","dzieciom udekorować całe mieszkanie bez żadnych poprawek",1500],["pozwolisz","pozwoli","rodzinie wybrać wszystkie obiady na miesiąc w drodze losowania",2800],["spędzisz","spędzi","całą niedzielę bez przypominania komukolwiek o obowiązkach",600],["oddasz","odda","na tydzień zarządzanie domową listą zakupów rodzinie",1250],["będziesz","będzie","przez cały wieczór zwracać się do rodziny wyłącznie per „szanowni goście”",350],["urządzisz","urządzi","uroczysty obiad złożony wyłącznie z dań na literę P",1100]],[["wytrzymasz","wytrzyma","całą Wigilię bez proponowania dokładki",500],["zdradzisz","zdradzi","rodzinie wszystkie sekrety swojej najlepszej potrawy",2500],["podasz","poda","na Wigilię wyłącznie sklepowe pierogi",5000],["wypuścisz","wypuści","wszystkich gości bez pudełek z jedzeniem",750],["pozwolisz","pozwoli","wnukom wymyślić nowy farsz do świątecznych uszek",300],["pozwolisz","pozwoli","rodzinie zrobić świąteczny sernik bez zaglądania do kuchni",1200],["przygotujesz","przygotuje","dla rodziny sto pierogów, każdy o innym kształcie",3000],["wystąpisz","wystąpi","w domowym programie kulinarnym z kimś z rodziny w roli surowego jurora",850],["będziesz","będzie","przez miesiąc odmierzać każdy składnik na wadze zamiast na oko",2400],["podasz","poda","na niedzielny obiad pizzę z ananasem zamiast rosołu",1600]],[["pozwolisz","pozwoli","wnukom zamienić ogród w pole do minigolfa na lato",4500],["postawisz","postawi","w ogrodzie dziesięć różowych flamingów na rok",1000],["oddasz","odda","pilot do telewizora na cały miesiąc",2000],["wytrzymasz","wytrzyma","całe święta bez drzemki w fotelu",550],["przebierzesz","przebierze","się za Mikołaja i rozdasz prezenty sąsiadom",400,"się za Mikołaja i rozda prezenty sąsiadom"],["nazwiesz","nazwie","każdą grządkę imieniem innego członka rodziny i zrobisz tabliczki",650,"każdą grządkę imieniem innego członka rodziny i zrobi tabliczki"],["pozwolisz","pozwoli","rodzinie zamienić ulubiony fotel na worek do siedzenia na miesiąc",3200],["będziesz","będzie","przez tydzień komentować pogodę jak prezenter telewizyjny przy śniadaniu",500],["zorganizujesz","zorganizuje","w ogrodzie uroczyste otwarcie sezonu z przecięciem wstęgi dla sąsiadów",1250],["oddasz","odda","wnukom wybór wszystkich sadzonek na jeden sezon",2300]]]
 function familyStart(){
  const names=_S.roster.map(p=>p.name)
- if(names.length!==8)return
- const seq=n=>Array.from({length:n},(_,i)=>i),ids=familyIds,portraits=familyPics
+ const N=names.length
+ if(N<FAM_MIN||N>FAM_MAX)return
+ // Małe ekipy (4–5) grają podwójne serie, duże (9–12) mają krótsze rundy, żeby partia trwała podobnie.
+ const seq=n=>Array.from({length:n},(_,i)=>i),ids=famIds(names),portraits=familyPics
+ const sets=N<=5?2:1,slots=seq(N*sets),fingers=N>8?6:8,pick8=mix(ids)
+ const priceSlots=N>8?pick8.slice(0,8).sort((x,y)=>x-y):slots
+ const quizWho=N>8?pick8.slice(-8):slots.map(x=>x%N)
 let stages=['Poczekalnia','Tajna ankieta','1. Palec wskazujący','2. Czyj to sekret?','3. Ile kosztuje Twoja godność?','Wyzwanie bez instrukcji','4. Rodzinny casting','5. Kto zna mnie najlepiej?','6. Rodzinny sąd','7. Czy myślimy tak samo?','8. Rodzinny milion','Gala rodzinna','Pamiątka'],deck=[],add=(r,q,v=[],a={})=>deck.push({r,q,v,...a})
 add(0,'No przecież to Ty!')
-add(1,'Ciii… to zostaje między nami.')
+seq(sets).forEach(set=>add(1,'Ciii… to zostaje między nami.',[],{set}))
 const fingerBank=[
 ['Kto składa szafę bez instrukcji, a potem szuka jej w internecie?','Samowolna przebudowa szafy w regał','Zostały tylko trzy śrubki i jedne drzwi.',4],
 ['Kto po wygraniu miliona nadal szukałby masła na promocji?','Zorganizowanie pościgu za masłem tańszym o 20 groszy','Paliwo kosztowało 18 zł. Ale masło było tańsze!',5],
@@ -2862,23 +2870,27 @@ function drawFinger(){
  const key='rodzinnyPalec.v1'
  let pool=[]
  try{pool=JSON.parse(localStorage.getItem(key))}catch{}
- if(!Array.isArray(pool)||!pool.length||pool.length%8||new Set(pool).size!==pool.length||!pool.every(i=>Number.isInteger(i)&&fingerBank[i]))pool=mix(seq(fingerBank.length))
- const picks=pool.splice(0,8)
+ if(!Array.isArray(pool)||new Set(pool).size!==pool.length||!pool.every(i=>Number.isInteger(i)&&fingerBank[i]))pool=[]
+ let picks=pool.splice(0,fingers)
+ if(picks.length<fingers){
+ pool=mix(seq(fingerBank.length).filter(i=>!picks.includes(i)))
+ picks=picks.concat(pool.splice(0,fingers-picks.length))
+ }
  try{localStorage.setItem(key,JSON.stringify(pool))}catch{}
  return picks
 }
 for(const id of drawFinger()){
  const [q,charge,joke,favorite]=fingerBank[id],order=mix(ids)
- const lead=Math.random()<.75?favorite:order[0]
+ const lead=Math.random()<.75?favorite%N:order[0]
  const ballot=mix(ids.map(i=>i<4?lead:order[i]))
  add(2,q,ballot,{charge,joke,id,tieOrder:mix(ids)})
 }
 
-const prompts=drawQuestions(secretBank,'noPrzeciez.secrets80.v1').sort((x,y)=>x.a-y.a)
-let secrets=prompts.map(t=>t.opts[0]),price=[],gift=[1,0,3,2,5,6,0,6]
-mix(ids).forEach(a=>{
- const other=mix(ids.filter(j=>j!==a)),picks=mix([a,a,other[0],other[0],other[1],other[2],other[3]])
- add(3,prompts[a].q,ids.map(j=>j===a?-1:picks.pop()),{a})
+const prompts=drawQuestions(secretBank,'noPrzeciez.secrets80.v2',slots.map(x=>x%N))
+let price=[],gift=ids.map(i=>(i+1)%N)
+mix(slots).forEach(slot=>{
+ const a=slot%N
+ add(3,prompts[slot].q,ids.map(j=>j===a?-1:mix(ids)[0]),{a,s:slot})
 })
 const priceHistoryKey='noPrzeciez.price80.v1'
 let priceHistory=[]
@@ -2896,16 +2908,15 @@ function drawPrice(a){
  try{localStorage.setItem(priceHistoryKey,JSON.stringify(priceHistory))}catch{}
  return chosen
 }
-const activeChallenge=ids.map(drawPrice)
-function challenge(a){return challenges[a][activeChallenge[a]]}
-function askPrice(a){const [verb,,tail]=challenge(a);return 'Za ile złotych '+verb+' '+tail+'?'}
-function priceCard(a){
- const [,verb,tail,base,other]=challenge(a)
- price[a]=base
- const v=ids.map(i=>i===a?-1:Math.max(50,Math.round(base*[.1,.25,.5,.75,1,1.5,2,4,10][(i*5+a+activeChallenge[a])%9]/50)*50))
- return {r:4,a,q:'Za ile '+names[a]+' '+verb+' '+(other||tail)+'?',v}
+const challengeTopics=mix(seq(challenges.length))
+const activeChallenge=slots.map(slot=>{const topic=challengeTopics[slot%challenges.length];return [topic,drawPrice(topic)]})
+function priceCard(slot){
+ const a=slot%N,[topic,index]=activeChallenge[slot],[,verb,tail,base,other]=challenges[topic][index]
+ price[slot]=base
+ const v=ids.map(i=>i===a?-1:Math.max(50,Math.round(base*[.1,.25,.5,.75,1,1.5,2,4,10][(i*5+a+index)%9]/50)*50))
+ return {r:4,a,s:slot,q:'Za ile '+names[a]+' '+verb+' '+(other||tail)+'?',v}
 }
-ids.forEach(i=>deck.push(priceCard(i)))
+priceSlots.forEach(slot=>deck.push(priceCard(slot)))
 
 function mix(list){
  let a=list.slice()
@@ -2925,7 +2936,7 @@ const minis=[
  ['Sanie w labiryncie','Doprowadź sanie do domu, omijając zaspy.',20]
 ]
 function drawChallenges(roster,pool){
- const count=Math.ceil(roster.length/2)
+ const count=Math.max(4,Math.ceil(roster.length/2))
  if(pool.length<count)throw Error('Za mało różnych gier')
  const players=mix(roster),games=mix(seq(pool.length))
  return seq(count).map(i=>({a:players[i],game:games[i]}))
@@ -2972,7 +2983,19 @@ function drawStory(){
  try{localStorage.setItem(key,JSON.stringify({bag:drawBag,last:lastStory}))}catch{}
  return scenarios[lastStory]
 }
-let story=drawStory(),roles=story.roles
+// Przy mniej niż ośmiu osobach wolne role grają goście specjalni.
+function fitStory(base){
+ const parts=mix(seq(8)).slice(0,Math.min(8,N)).sort((x,y)=>x-y)
+ const guests=mix(['kot sąsiadów','kurier z paczką','sąsiad z dołu','listonosz','renifer na zastępstwie','bałwan z ogródka','papuga cioci'])
+ const story=base.story.replace(/\{(\d)\}/g,(m,x,at)=>{
+ const i=parts.indexOf(Number(x))
+ if(i>=0)return '{'+i+'}'
+ const guest=guests.pop(),before=base.story.slice(0,at).trim()
+ return !before||/[.!?]$/.test(before)?guest[0].toUpperCase()+guest.slice(1):guest
+ })
+ return {title:base.title,roles:parts.map(i=>base.roles[i]),story}
+}
+let story=fitStory(drawStory()),roles=story.roles
 function storyBallots(){
  const preferred=mix(ids)
  return ids.map(j=>{
@@ -2987,74 +3010,66 @@ const originalCast=storyBallots()
 roles.forEach((q,t)=>add(6,q,originalCast.map(b=>b[t])))
 const quizBank=[[["Która potrawa musi zostać na Wigilii, gdy można wybrać tylko jedną?","Pierogi","Barszcz z uszkami","Karp","Kapusta z grzybami"],["Co najchętniej znajdę pod choinką?","Bilet na wyjazd","Coś do hobby","Kopertę","Święty spokój"],["Co robię, gdy prezent zupełnie mi nie pasuje?","Gram zachwyt","Pytam o paragon","Szukam nowego właściciela","Daję mu szansę"],["Który świąteczny obowiązek biorę na siebie?","Ubieranie choinki","Lepienie pierogów","Pakowanie prezentów","Próbowanie potraw"],["Co najbardziej zdradza, że u mnie już święta?","Zapach choinki","Kolędy od rana","Pełna lodówka","Brokat na wszystkim"],["Co robię po wigilijnej kolacji?","Szukam kanapy","Wyciągam gry","Zabieram się za zmywanie","Kroję ciasto"],["Którą ozdobę ratuję, gdy choinka zaczyna się przewracać?","Bombkę z dzieciństwa","Lampki","Czubek choinki","Czekoladowe cukierki"],["Kiedy najchętniej otwieram prezenty?","Jeszcze przed kolacją","Po pierwszym daniu","Po całej kolacji","Rano w piżamie"],["Jak wyglądałaby moja wymarzona choinka?","Pachnąca lasem","Cała w jednym kolorze","Pełna starych ozdób","Mała i już ubrana"],["Jaki prezent najtrudniej byłoby mi ukryć przed rodziną?","Szczeniaka","Wycieczkę dla wszystkich","Własnoręczny obraz","Pudełko pralinek"]],[["Co robię po pierwszym dzwonku budzika?","Wstaję od razu","Włączam drzemkę","Sprawdzam telefon","Negocjuję z losem"],["Co najczęściej gubię tuż przed wyjściem?","Klucze","Telefon","Portfel","Poczucie czasu"],["Co robię, kiedy ktoś mówi „musimy porozmawiać”?","Dzwonię od razu","Układam czarne scenariusze","Pytam, co się stało","Czekam spokojnie"],["Jak reaguję na dzwonek do drzwi, gdy nikogo się nie spodziewam?","Otwieram bez pytania","Patrzę przez wizjer","Cichnę jak mysz","Wołam kogoś innego"],["Co robię z instrukcją nowego sprzętu?","Czytam całą","Oglądam obrazki","Szukam filmu w sieci","Odkładam do pierwszej awarii"],["Jak wygląda moja idealna niedziela?","Długie spanie","Rodzinny obiad","Spacer bez planu","Serial pod kocem"],["Co robię podczas długiej rozmowy telefonicznej?","Krążę po pokoju","Rysuję na kartce","Sprzątam","Leżę bez ruchu"],["Co robię, kiedy w domu nagle zabraknie internetu?","Restartuję router","Włączam dane w telefonie","Sięgam po książkę","Idę sprawdzić u sąsiadów"],["Który dźwięk najbardziej mnie irytuje?","Mlaskanie","Tykanie zegara","Wiercenie za ścianą","Ciągłe powiadomienia"],["Co najchętniej wykreślę z domowych obowiązków?","Prasowanie","Mycie okien","Odkurzanie","Wymyślanie obiadu"]],[["Co wybiorę na śniadanie w hotelu?","Jajecznicę","Słodkie naleśniki","Wszystkiego po trochu","Kawę i dalszy sen"],["Który kawałek ciasta biorę jako pierwszy?","Sernik","Szarlotkę","Makowiec","Ciasto czekoladowe"],["Co robię, gdy zostaje ostatni pieróg?","Pytam, czy ktoś chce","Biorę bez pytania","Dzielę na pół","Czekam, aż ktoś mi poda"],["Co jem prosto z lodówki po północy?","Ser żółty","Ogórki kiszone","Resztki obiadu","Nic, o tej porze śpię"],["Które danie mogę jeść przez tydzień?","Rosół","Pizzę","Schabowego","Spaghetti"],["Co zamawiam w nieznanej restauracji?","Sprawdzony klasyk","Specjalność lokalu","To samo co inni","Coś o dziwnej nazwie"],["Co robię, kiedy potrawa jest za ostra?","Udaje mi się to ukryć","Szukam mleka","Oddaję komuś talerz","Dokładam sosu"],["Która przekąska znika u mnie podczas filmu?","Popcorn","Chipsy","Czekolada","Owoce"],["Co jest dla mnie najważniejsze przy grillu?","Dobrze przypieczona kiełbasa","Rozmowy do nocy","Sosy i dodatki","Dym z dala od krzesła"],["Jaką potrawą próbuję zaimponować gościom?","Domowym wypiekiem","Pieczonym mięsem","Wymyślną sałatką","Daniem z dostawą bez pudełek"]],[["Gdzie najchętniej zniknę na tydzień?","W górach","Na gorącej plaży","W wielkim mieście","W domku nad jeziorem"],["Co pakuję na wyjazd na wszelki wypadek?","Zapas jedzenia","Pół apteczki","Własną poduszkę","Dodatkową torbę"],["Co robię po przyjeździe do hotelu?","Testuję łóżko","Sprawdzam widok","Szukam basenu","Rozpakowuję walizkę"],["Które miejsce wybieram w samolocie?","Przy oknie","Przy przejściu","Obok znajomej osoby","Najtańsze"],["Jak planuję urlop?","Rozpisuję każdą godzinę","Zaznaczam kilka miejsc","Zdaję się na innych","Decyduję na miejscu"],["Co robię, kiedy nawigacja każe wjechać w pole?","Zawracam","Sprawdzam drugą mapę","Pytam miejscowych","Jadę jeszcze kawałek"],["Co najchętniej przywożę z wakacji?","Magnes","Lokalne przysmaki","Setki zdjęć","Kamień z plaży"],["Jaką rolę mam w czasie długiej jazdy autem?","Prowadzę","Wybieram muzykę","Rozdaję przekąski","Śpię od pierwszych świateł"],["Co wybieram na bezludną wyspę?","Wędkę","Hamak","Książkę","Telefon satelitarny"],["Na co przeznaczę ostatni dzień wakacji?","Pamiątki","Jeszcze jedną wycieczkę","Opalanie","Spokojne pakowanie"]],[["Na co pójdzie pierwsza część mojej milionowej wygranej?","Mieszkanie","Samochód","Podróż życia","Inwestycje"],["Komu najpierw powiem o wygranej na loterii?","Najbliższej osobie","Całej rodzinie","Doradcy finansowemu","Na razie nikomu"],["Co kupię za bon, który wygasa dziś o północy?","Nowe ubranie","Elektronikę","Coś do domu","Prezent dla kogoś"],["Jak reaguję na promocję „trzy w cenie dwóch”?","Biorę sześć","Liczę cenę za sztukę","Szukam kogoś do podziału","Kupuję tylko jedną rzecz"],["Którą usługę chcę mieć za darmo do końca życia?","Podróże","Sprzątanie","Jedzenie w restauracjach","Naprawy w domu"],["Na co najłatwiej mnie namówić przy kasie?","Batonik","Baterie","Zdrapkę","Nic z tych rzeczy"],["Co zrobię, jeśli znajdę stówę w zimowej kurtce?","Zamówię coś dobrego","Schowam ją z powrotem","Kupię mały prezent","Sprawdzę inne kurtki"],["Którego luksusu spróbuję przez jeden dzień?","Prywatnego kucharza","Limuzyny z kierowcą","Apartamentu z basenem","Jachtu z załogą"],["Co robię przed dużym zakupem?","Czytam opinie","Porównuję ceny","Pytam rodzinę","Działam pod wpływem chwili"],["Co otworzę, jeśli ktoś sfinansuje mi własny biznes?","Kawiarnię","Pensjonat","Warsztat","Sklep internetowy"]],[["Co robię na weselu, gdy zaczyna grać muzyka?","Porywam kogoś do tańca","Pilnuję stołu","Nagrywam parkiet","Czekam na swój hit"],["Którą konkurencję wybieram na rodzinny turniej?","Kalambury","Quiz muzyczny","Rzut do celu","Jedzenie na czas"],["Jak zachowam się na karaoke?","Zaczynam koncert","Śpiewam tylko w duecie","Wybieram piosenki innym","Znikam z sali"],["Co robię, gdy ktoś zaczyna opowiadać znaną mi historię?","Dopowiadam szczegóły","Poprawiam daty","Udaje mi się nie przerywać","Zdradzam zakończenie"],["Co robię po przegranej w planszówkę?","Proponuję rewanż","Sprawdzam regulamin","Gratuluję zwycięzcy","Zmieniam grę"],["Które zadanie biorę na rodzinnym pikniku?","Organizuję zabawy","Rozkładam koc","Robię zdjęcia","Sprawdzam kosz z jedzeniem"],["Jak najczęściej kończę rodzinne spotkanie?","Godzinę stoję w drzwiach","Wychodzę po cichu","Pomagam sprzątać","Namawiam na jeszcze jedną grę"],["Jak reaguję, gdy ktoś pokazuje moje zdjęcia z dzieciństwa?","Śmieję się najgłośniej","Zasłaniam album","Opowiadam całą historię","Szukam zdjęć tej osoby"],["Co robię, jeśli na imprezie nikogo nie znam?","Zagaduję pierwszą osobę","Szukam gospodarza","Idę do kuchni","Zaprzyjaźniam się z psem"],["Jaki prezent najchętniej daję bliskim?","Praktyczny drobiazg","Wspólne przeżycie","Coś zrobionego ręcznie","Żart zrozumiały tylko dla nas"]],[["Którą supermoc wybiorę na jeden dzień?","Czytanie w myślach","Zatrzymanie czasu","Teleportację","Niewidzialność"],["Jakiego domowego robota chcę dostać?","Kucharza","Masażystę","Pogromcę kurzu","Szukacza zgubionych rzeczy"],["Jak spędzę dodatkową godzinę każdego dnia?","Na śnie","Na hobby","Z bliskimi","Na odkładaniu spraw na później"],["Gdzie polecę wehikułem czasu?","Do swojego dzieciństwa","Do czasów dinozaurów","Sto lat w przyszłość","Na pierwszą randkę rodziców"],["W jakim programie telewizyjnym mam największe szanse?","Kulinarnym","Tanecznym","Teleturnieju","Szkole przetrwania"],["Co zrobię, jeśli zwierzęta przemówią w Wigilię?","Zapytam, co o nas myślą","Włączę nagrywanie","Poproszę o dyskrecję","Odstawię kompot"],["Jaką zasadę wprowadzę jako burmistrz?","Wolne poniedziałki","Darmowe autobusy","Ciszę przed dziesiątą","Obowiązkowy dzień pieroga"],["Co zrobię po spotkaniu kosmity w ogrodzie?","Zaproponuję herbatę","Zrobię selfie","Zapytam o lot w kosmos","Zamknę rolety"],["Co najbardziej kusi mnie w zamku na własność?","Tajne przejścia","Ogromna biblioteka","Sala balowa","Brak sąsiadów za ścianą"],["Co jako pierwsze sprawdzę w magicznej kuli?","Przyszłe wyniki meczów","Pogodę na urlop","Swoje życie za 20 lat","Gdzie giną skarpetki"]],[["Czego najchętniej nauczę się w jeden wieczór?","Gry na pianinie","Nowego języka","Tańca","Pieczenia chleba"],["Co najlepiej poprawia mi humor po ciężkim dniu?","Rozmowa","Dobra kolacja","Długi spacer","Cisza"],["Jakie miejsce w domu najchętniej urządzę po swojemu?","Kuchnię","Warsztat","Kącik do czytania","Pokój kinowy"],["Jaki film wybiorę na rodzinny wieczór?","Komedię","Kryminał","Film przygodowy","Klasyk znany na pamięć"],["Jaki talent najchętniej pokażę na scenie?","Opowiadanie żartów","Śpiew","Sztuczki magiczne","Naśladowanie rodziny"],["Za czym najbardziej tęsknię z dzieciństwa?","Wakacjami bez końca","Zabawą na podwórku","Obiadami u babci","Brakiem rachunków"],["Jak najchętniej świętuję urodziny?","Wielką imprezą","Kolacją w małym gronie","Wyjazdem","Jak zwykły dzień"],["Jaką pamiątkę rodzinną chcę zachować na lata?","Album ze zdjęciami","Zeszyt z przepisami","Nagrania głosów bliskich","Ozdobę choinkową"],["Co najchętniej zrobię w wolne popołudnie bez telefonu?","Pójdę na rower","Poczytam","Zajmę się ogrodem","Zdrzemnę się"],["Którą rodzinną tradycję chcę wprowadzić?","Niedzielne spacery","Wieczór gier co miesiąc","Wspólny wyjazd co roku","Coroczne zdjęcie w tej samej pozie"]]]
 const quizTopics=['Święta','Codzienne nawyki','Przy stole','Podróże','Pieniądze','Rodzinne imprezy','Co by było, gdyby…','Czas dla siebie']
-function drawFamilyQuiz(){return drawQuestions(quizBank,'noPrzeciez.quiz80.v1')}
-function drawQuestions(bank,key){
+// Dla każdej osoby z listy losuje jedno pytanie. Tematy idą po kolei, a pytania wracają dopiero po wyczerpaniu tematu.
+function drawQuestions(bank,key,who){
  let state
  try{state=JSON.parse(localStorage.getItem(key))}catch{}
- const ok=(v,n)=>Array.isArray(v)&&v.length===n&&new Set(v).size===n&&v.every(x=>Number.isInteger(x)&&x>=0&&x<n)
- if(!state||!ok(state.players,8)||!Array.isArray(state.order)||state.order.length!==8||!state.order.every(v=>ok(v,10))||!Number.isInteger(state.turn)||state.turn<0||state.turn>10)state=null
- if(!state||state.turn===10){
- const last=state
- const order=ids.map(t=>{
- let bag=mix(seq(10))
- if(last&&bag[0]===last.order[t][9])bag.push(bag.shift())
- return bag
- })
- const players=last?last.players.slice(2).concat(last.players.slice(0,2)):mix(ids)
- state={order,players,turn:0}
+ const ok=(v,n)=>Array.isArray(v)&&new Set(v).size===v.length&&v.every(x=>Number.isInteger(x)&&x>=0&&x<n)
+ if(!state||!Array.isArray(state.bags)||state.bags.length!==bank.length||!state.bags.every((v,t)=>ok(v,bank[t].length))||!Array.isArray(state.last))state={bags:bank.map(()=>[]),last:[]}
+ const topics=mix(seq(bank.length)),turn=mix(ids)
+ const result=who.map((a,j)=>{
+ const topic=topics[(turn[a]+Math.floor(j/N)*N)%bank.length]
+ let bag=state.bags[topic]
+ if(!bag.length){
+ bag=state.bags[topic]=mix(seq(bank[topic].length))
+ if(bag[0]===state.last[topic])bag.push(bag.shift())
  }
- const result=ids.map(i=>{
- const topic=state.players[(i+state.turn)%8],index=state.order[topic][state.turn]
- const [q,...choices]=bank[topic][index]
- return {a:i,topic,q,opts:mix(choices)}
+ const index=state.last[topic]=bag.shift(),[q,...choices]=bank[topic][index]
+ return {a,topic,q,opts:mix(choices)}
  })
- state.turn++
  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
- return mix(result)
+ return result
 }
-for(const {a,topic,q,opts} of drawFamilyQuiz()){
+for(const {a,topic,q,opts} of mix(drawQuestions(quizBank,'noPrzeciez.quiz80.v2',quizWho))){
  const actual=Math.floor(Math.random()*4)
  add(7,q,ids.map(i=>i===a||Math.random()<.30?actual:Math.floor(Math.random()*4)),{a,opts,topic})
 }
 
-const courtDraw=mix(seq(8))
-;[0,1].forEach(i=>add(8,'',mix([0,0,0,0,1,1,1,1]),{opts:['Winny','Niewinny'],case:i}))
+const courtDraw=mix(seq(fingers))
+;[0,1].forEach(i=>add(8,'',ids.map(i=>i%2),{opts:['Winny','Niewinny'],case:i}))
 const duoPool=[[["Kto z was dłużej szykuje się do wyjścia?"],["Kto pierwszy dałby się namówić na spontaniczny wyjazd?"],["Kto lepiej dochowa rodzinnego sekretu?"],["Kto z was ma większą szansę wygrać teleturniej?"],["Kto pierwszy zgubiłby się w hotelu?"],["Kto częściej mówi „zaraz”, a potem znika na godzinę?"],["Kto lepiej udawałby zachwyt nad nietrafionym prezentem?"],["Kto pierwszy zacząłby tańczyć na pustym parkiecie?"],["Kto dłużej wytrzyma bez zaglądania do telefonu?"],["Kto szybciej zaprzyjaźni się z obcym psem?"],["Kto z was pierwszy zaśnie podczas filmu?"],["Kto dłużej potrafi zachować powagę, gdy nie wolno się śmiać?"],["Kto lepiej poprowadziłby rodzinny zespół muzyczny?"],["Kto z was szybciej znajdzie zgubione klucze?"],["Kto z was częściej ma ostatnie słowo?"],["Kto zrobiłby lepszą niespodziankę urodzinową?"],["Kto pierwszy zapyta w drodze „daleko jeszcze”?"],["Kto lepiej wytłumaczyłby kosmicie, czym jest Wigilia?"],["Kto z was pierwszy wydałby całą wygraną?"],["Kto prędzej zabierze do domu coś, co „jeszcze się przyda”?"]],[["Kto z was lepiej poradziłby sobie na bezludnej wyspie?"],["Kto prędzej pomyli sól z cukrem?"],["Kto pierwszy sprawdzi, co jest w paczce pod choinką?"],["Kto lepiej wymyśli wymówkę na poczekaniu?"],["Kto szybciej rozkręci imprezę w windzie?"],["Kto wziąłby więcej bagażu na jedną noc?"],["Kto pierwszy się roześmie podczas robienia poważnego zdjęcia?"],["Kto lepiej poradzi sobie bez nawigacji?"],["Kto dłużej pamięta, że ktoś jest mu winien pięć złotych?"],["Kto prędzej zacznie śpiewać w samochodzie?"],["Kto z was bardziej przeżywa przegraną w planszówkę?"],["Kto kupiłby coś tylko dlatego, że było na promocji?"],["Kto lepiej odgadłby cenę pełnego koszyka zakupów?"],["Kto z was pierwszy wyjdzie sprawdzić dziwny hałas na strychu?"],["Kto szybciej rozpozna bliską osobę po samych krokach?"],["Kto lepiej nadaje się na tajnego agenta?"],["Kto z was miałby większe szanse w konkursie jedzenia pierogów?"],["Kto prędzej nauczy papugę czegoś, czego nie powinna mówić?"],["Kto długo opowiada dowcip, a potem zapomina puenty?"],["Kto z was lepiej ukryje prezent w domu?"]],[["Co powinno trafić na świąteczny stół?","Barszcz z uszkami","Grzybowa"],["Został ostatni kawałek sernika. Co robicie?","Dzielimy na pół","Zostawiamy dla gości"],["Jak wygląda idealna Wigilia?","W kapciach","W eleganckich strojach"],["Który zapach bardziej kojarzy się ze świętami?","Mandarynki","Świeża choinka"],["Jak otwieracie prezenty?","Wszyscy naraz","Po kolei"],["Czego nie może zabraknąć na choince?","Kolorowych lampek","Starych ozdób"],["Co wolicie robić razem w pierwszy dzień świąt?","Lepić bałwana","Oglądać filmy"],["Jaki prezent lepiej dostać?","Coś z listy życzeń","Pełną niespodziankę"],["Jakie pierogi wygrywają następnego dnia?","Odsmażane","Gotowane"],["Co lepiej pasuje do zimowego wieczoru?","Gorąca czekolada","Herbata z pomarańczą"],["Jak powinien wyglądać rodzinny portret?","Wszyscy elegancko","Każdy robi minę"],["Jakie święta wybieracie?","W domu","W górskiej chacie"],["Jak świętujecie sylwestra?","Bal do rana","Kanapa i przekąski"],["Co najlepiej smakuje na zimno prosto z lodówki?","Sałatka jarzynowa","Śledzie"],["Co robicie z papierem po prezentach?","Zachowujemy na później","Od razu do kosza"],["Jaki makowiec wybieracie?","Więcej maku","Więcej ciasta"],["Kiedy stroicie choinkę?","Na początku grudnia","Tuż przed Wigilią"],["Jakie kolędy wolicie?","Śpiewane przez rodzinę","Z nagrania"],["Co wybieracie po świątecznym obiedzie?","Spacer","Drzemkę"],["Jak robicie zakupy przed świętami?","Z listą w ręce","Na żywioł"]],[["Dokąd jedziecie jutro na wspólny urlop?","Nad morze","W góry"],["Gdzie najchętniej zamieszkacie na rok?","W centrum miasta","W domku w lesie"],["Co zamawiacie na wspólną kolację?","Pizzę","Kebab"],["Przycisk przenosi was w czasie. Dokąd lecicie?","W przeszłość","W przyszłość"],["Co wolicie wygrać jako duet?","Rok darmowych podróży","Rok wolnego od pracy"],["Na jaki kurs zapisujecie się razem?","Gotowania","Tańca"],["Wybieracie wspólną supermoc. Jaką?","Czytanie w myślach","Teleportację"],["Co zabieracie na całodniową wycieczkę?","Kanapki z domu","Pieniądze na obiad"],["Który los brzmi gorzej?","Rok bez słodyczy","Rok bez internetu"],["Co wolicie prowadzić razem?","Małą kawiarnię","Schronisko dla psów"],["Jak rozwiązujecie spór o pilota?","Rzut monetą","Dwa osobne ekrany"],["Dostajecie wolną sobotę. Co wybieracie?","Długie spanie","Wyjazd o świcie"],["Jaki film nakręcicie o swojej rodzinie?","Komedię","Kryminał"],["Czym ruszacie w podróż po Europie?","Kamperem","Pociągiem"],["Co robicie po zauważeniu pająka w pokoju?","Wynosimy go w szklance","Wołamy posiłki"],["Które miejsce wybieracie w kinie?","Ostatni rząd","Sam środek"],["Jak wykorzystacie dodatkowy pokój w domu?","Domowe kino","Siłownia"],["Macie wystąpić przed publicznością. Co wybieracie?","Duet na karaoke","Pokaz magii"],["Co robicie, gdy w restauracji przynoszą inne danie?","Prosimy o wymianę","Próbujemy nowości"],["Jak wolicie rozegrać ostatnią rundę?","Razem przeciw reszcie","Przeciwko sobie"]]]
-let duoMemory
 const duoKey=pair=>pair.slice().sort((x,y)=>x-y).join('-')
-function duoSeason(previous=[]){
- const circle=mix(ids),sets=[]
- for(let n=0;n<7;n++){
- sets.push(mix(seq(4).map(j=>mix([circle[j],circle[7-j]]))))
+// Każdy z każdym; przy nieparzystej liczbie osób jedna pauzuje. Najpierw pary, których nie było ostatnio.
+function duoPairs(previous){
+ const circle=mix(ids)
+ if(N%2)circle.push(-1)
+ const M=circle.length,rounds=[]
+ for(let n=0;n<M-1;n++){
+ rounds.push(mix(seq(M/2).map(j=>mix([circle[j],circle[M-1-j]])).filter(p=>!p.includes(-1))))
  circle.splice(1,0,circle.pop())
  }
- const shuffled=mix(sets)
- const allowed=shuffled.findIndex(set=>set.every(p=>!previous.includes(duoKey(p))))
- if(allowed>0)shuffled.unshift(...shuffled.splice(allowed,1))
- return shuffled
+ const seen=set=>set.filter(p=>previous.includes(duoKey(p))).length
+ const order=mix(rounds).map((set,i)=>({set,i,seen:seen(set)})).sort((x,y)=>x.seen-y.seen||x.i-y.i)
+ return order.slice(0,sets).reduce((all,x)=>all.concat(x.set),[])
 }
 function drawDuos(){
- const key='noPrzeciez.duos.v1'
- let state=duoMemory
- try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
- const valid=(arr,len)=>Array.isArray(arr)&&arr.length===len&&new Set(arr).size===len&&arr.every(i=>Number.isInteger(i)&&i>=0&&i<len)
- if(!state||!Array.isArray(state.rounds)||!state.rounds.every(set=>Array.isArray(set)&&set.length===4&&set.every(p=>Array.isArray(p)&&p.length===2)&&valid(set.flat(),8))||!Array.isArray(state.previous)||!Array.isArray(state.order)||state.order.length!==4||!state.order.every(x=>valid(x,20))||!Number.isInteger(state.turn)||state.turn<0||state.turn>20)state={rounds:[],previous:[],turn:20,order:[]}
- if(!state.rounds.length)state.rounds=duoSeason(state.previous)
- if(state.turn===20){
- state.order=seq(4).map(i=>{
- let bag=mix(seq(20))
- if((state.order[i]||[])[19]===bag[0])bag.push(bag.shift())
- return bag
- })
- state.turn=0
- }
- const pairs=state.rounds.shift(),categories=mix(seq(4))
+ const key='noPrzeciez.duos.v2'
+ let state
+ try{state=JSON.parse(localStorage.getItem(key))}catch{}
+ const ok=v=>Array.isArray(v)&&new Set(v).size===v.length&&v.every(x=>Number.isInteger(x)&&x>=0&&x<20)
+ if(!state||!Array.isArray(state.bags)||state.bags.length!==4||!state.bags.every(ok)||!Array.isArray(state.last)||!Array.isArray(state.previous))state={bags:[[],[],[],[]],last:[],previous:[]}
+ const pairs=duoPairs(state.previous),categories=mix(seq(4))
  const result=pairs.map(([a,b],j)=>{
- const cat=categories[j],row=duoPool[cat][state.order[cat][state.turn]]
- const [q,...opts]=row
+ const cat=categories[j%4]
+ let bag=state.bags[cat]
+ if(!bag.length){
+ bag=state.bags[cat]=mix(seq(20))
+ if(bag[0]===state.last[cat])bag.push(bag.shift())
+ }
+ const row=duoPool[cat][state.last[cat]=bag.shift()],[q,...opts]=row
  return {a,b,q,opts:opts.length?mix(opts):[names[a],names[b]]}
  })
- state.turn++;state.previous=pairs.map(duoKey);duoMemory=state
+ state.previous=pairs.map(duoKey)
  try{localStorage.setItem(key,JSON.stringify(state))}catch{}
  return result
 }
@@ -3063,17 +3078,17 @@ drawDuos().forEach(({a,b,q,opts})=>add(9,q,ids.map(()=>Math.random()<.5?0:1),{a,
 stages[9.5]='8. Kim jestem?'
 stages[10]='9. Rodzinny milion'
 const boardIDs=mix(seq(portraits.length)).slice(0,24)
-const whoCards=mix(seq(24)),idPlayers=mix(ids).slice(0,3)
+const whoCards=mix(seq(24)),idPlayers=mix(ids).slice(0,N===4?4:3)
 idPlayers.forEach((a,i)=>add(9.5,'Kim jestem?',[],{a,secret:whoCards[i],phase:'ask',history:[],removed:[],pending:[],pick:null,ballots:{},draft:''}))
 add(10,'Z kim dzielisz się milionem?',gift)
 add(11,'Rodzinne podium')
  _S.fam={phase:'play',id:Date.now(),turn:0,k:0,deck,story,boardIDs,courtDraw,names,
- prompts:prompts.map((t,i)=>[secretBank.flat().findIndex(x=>x[0]===t.q),activeChallenge[i]]),price:[],secrets:[],answers:{},guesses:[],scores:ids.map(()=>0)}
+ prompts:prompts.map((t,i)=>[secretBank.flat().findIndex(x=>x[0]===t.q)].concat(activeChallenge[i])),price:[],secrets:[],answers:{},guesses:[],scores:ids.map(()=>0)}
  familyOpen(_S.fam); changed()
 }
-const familyIds=[0,1,2,3,4,5,6,7],familyMoney=n=>Number(n).toLocaleString('pl-PL')+' zł'
+const FAM_MIN=4,FAM_MAX=12,famIds=list=>list.map((_,i)=>i),famSlot=d=>d.s==null?d.a:d.s,familyMoney=n=>Number(n).toLocaleString('pl-PL')+' zł'
 function familyRules(z){
- const {names,deck,price,story,answers,guesses,courtDraw}=z,roles=story.roles,characters=z.boardIDs.map(i=>familyPics[i]),ids=familyIds,money=familyMoney,shareValue=500000
+ const {names,deck,price,story,answers,guesses,courtDraw}=z,roles=story.roles,characters=z.boardIDs.map(i=>familyPics[i]),ids=famIds(names),N=ids.length,R=roles.length,money=familyMoney,shareValue=500000
  let scores,cast,stats,practice=null,k=z.k
  const didWin=d=>d.result==null?d.demo:d.result
 function leaders(i){
@@ -3093,18 +3108,21 @@ function prepareHearings(){
  })
 }
 const fallback=(x,y)=>x==null?y:x,D=()=>deck[k],votes=i=>deck[i].v.map((v,j)=>deck[i].r===3&&j===deck[i].a?-1:(fallback((answers[i]||{})[j],v))),first=r=>deck.findIndex(d=>d.r===r),count=(v,x)=>v.filter(y=>y===x).length,rank=(v,ls=ids)=>ls.slice().sort((a,b)=>count(v,b)-count(v,a)),winner=i=>rank(votes(i))[0],target=d=>d.a,group=(v,x)=>v.map((y,i)=>y===x?names[i]:'').filter(Boolean).join(', '),pair=(d,v)=>+(v[d.a]!==v[d.b])
-function jury(d){if(d.r===8&&d.source===undefined)prepareHearings();let a=target(d);return [a,(a+6)%8,(a+2)%8]}
+// Do 5 osób oskarżona osoba broni się sama, a w czwórkę głosuje też oskarżyciel, żeby ława miała co najmniej 3 głosy.
+function jury(d){if(d.r===8&&d.source===undefined)prepareHearings();let a=target(d);return [a,N>5?(a+N-2)%N:a,(a+2)%N]}
+function voters(d){const [acc,def,pro]=jury(d);return ids.filter(i=>i!==acc&&i!==def&&(i!==pro||N===4))}
 let castFrame=-1,castClock,castPaused=false,castCache,castKey
 const castStart=()=>first(6)
 function castBallots(){
  const start=castStart()
  return ids.map(j=>{
- const ballot=ids.map(t=>deck[start+t].v[j])
- for(const t of ids){
+ const ballot=roles.map((_,t)=>deck[start+t].v[j])
+ for(let t=0;t<R;t++){
  const choice=(answers[start+t]||{})[j]
  if(choice===undefined)continue
  const pos=ballot.indexOf(choice,t)
  if(pos>=0)[ballot[t],ballot[pos]]=[ballot[pos],ballot[t]]
+ else ballot[t]=choice
  }
  return ballot
  })
@@ -3112,10 +3130,10 @@ function castBallots(){
 function casting(){
  const ballots=castBallots(),key=JSON.stringify(ballots)
  if(key===castKey)return castCache
- const totals=ids.map(t=>ids.map(i=>ballots.filter(b=>b[t]===i).length))
+ const totals=roles.map((_,t)=>ids.map(i=>ballots.filter(b=>b[t]===i).length))
  const memo=new Map()
  function assign(t,mask){
- if(t===8)return {sum:0,team:[]}
+ if(t===R)return {sum:0,team:[]}
  if(memo.has(mask))return memo.get(mask)
  let best=null
  for(let i of ids){
@@ -3131,11 +3149,11 @@ function casting(){
 }
 function points(end){scores=ids.map(()=>0);cast=[];stats=ids.map(()=>[0,0,0,0]);for(let i=0;i<end;i++){let d=deck[i],v=votes(i),a=target(d),r=d.r
 if(r===6){const t=i-castStart(),data=casting();cast.push(data.team[t]);v=data.ballots.map(b=>b[t])}
-let closest=ids.filter(x=>x!==a).sort((x,y)=>Math.abs(v[x]-price[a])-Math.abs(v[y]-price[a]))
+let closest=ids.filter(x=>x!==a).sort((x,y)=>Math.abs(v[x]-price[famSlot(d)])-Math.abs(v[y]-price[famSlot(d)]))
 ids.forEach(j=>{let x=v[j],p=0
 if(r===2){p=count(v,x)===count(v,winner(i))?100:0;stats[j][0]+=count(v,j)}
-if(r===3){p=j===a?50*(7-count(v,a)):x===a?200:0;stats[j][1]+=+(x===a)}
-if(r===4&&j!==a)p=[300,150][closest.filter(t=>Math.abs(v[t]-price[a])<Math.abs(x-price[a])).length]||0
+if(r===3){p=j===a?Math.round(7*(N-1-count(v,a))/(N-1))*50:x===a?200:0;stats[j][1]+=+(x===a)}
+if(r===4&&j!==a)p=[300,150][closest.filter(t=>Math.abs(v[t]-price[famSlot(d)])<Math.abs(x-price[famSlot(d)])).length]||0
 if(r===5)p=j===a?(didWin(d)?300:0):x===+(!didWin(d))?100:0
 if(r===6)p=x===cast[cast.length-1]?100:0
 if(r===7&&j!==a&&x===v[a]){p=200;stats[j][2]++}
@@ -3145,18 +3163,19 @@ if(r===10){let delta=Math.abs(guesses[j]-count(v,j));p=(delta===0?500:delta===1?
 scores[j]+=p})}}
 function awardsForFamily(){
  const candidates=[],awards=[],titles=new Set(),gifts=votes(first(10))
+ const others=(r,i)=>deck.filter(d=>d.r===r&&d.a!==i).length,part=(x,max)=>max?x/max:0,fingers=deck.filter(d=>d.r===2).length
  for(const i of ids){
  const offer=(weight,title,why)=>candidates.push({i,weight,title,why})
  const [popular,found,read]=stats[i],cash=count(gifts,i)
- let hidden=0,accurate=0,bets=0,duets=0,exact=0
+ let hidden=0,hiddenMax=0,accurate=0,bets=0,duets=0,exact=0
  deck.forEach((d,j)=>{
  if(![3,4,5,9,9.5].includes(d.r))return
  const v=votes(j)
- if(d.r===3&&d.a===i)hidden=7-count(v,i)
+ if(d.r===3&&d.a===i){hidden+=N-1-count(v,i);hiddenMax+=N-1}
  if(d.r===4&&d.a!==i){
- const distance=Math.abs(v[i]-price[d.a])
+ const distance=Math.abs(v[i]-price[famSlot(d)])
  if(!distance)exact++
- if(ids.every(z=>z===d.a||Math.abs(v[z]-price[d.a])>=distance))accurate++
+ if(ids.every(z=>z===d.a||Math.abs(v[z]-price[famSlot(d)])>=distance))accurate++
  }
  if(d.r===5){
  if(d.a===i&&didWin(d))offer(91,'🎯 Mistrz wyzwań','Udana próba w grze „'+d.title+'” przyniosła Ci 300 punktów.')
@@ -3165,40 +3184,42 @@ function awardsForFamily(){
  if(d.r===9&&![d.a,d.b].includes(i)&&v[i]===pair(d,v))duets++
  if(d.r===9.5&&d.a===i&&d.won)offer(92+d.won/100,'🎭 Tajna tożsamość','Trafny wybór w „Kim jestem?” — '+characters[d.secret]+'. Liczba pytań: '+d.history.length+'.')
  })
- if(found)offer(55+8*found,'🔎 Rodzinny detektyw','Rozpoznane sekrety: '+found+' z 7. Przy Tobie trudno zachować pokerową twarz.')
- if(hidden>=3)offer(51+6*hidden,'🤫 Mistrz kamuflażu','Twój sekret zmylił '+hidden+' z 7 osób. Rodzina nadal ma co odkrywać!')
- if(read)offer(52+8*read,'🔮 Czytasz w myślach','Trafne przewidywania odpowiedzi bliskich: '+read+' z 7.')
- if(popular)offer(48+popular*5,'🎬 Główna rola','W rundzie „Palec wskazujący” liczba głosów na Ciebie wyniosła '+popular+'.')
- if(cash)offer(50+cash*9,'💰 Magnes na miliony','W finale od rodziny trafiło do Ciebie '+money(cash*shareValue)+'.')
+ if(found)offer(55+56*part(found,others(3,i)),'🔎 Rodzinny detektyw','Rozpoznane sekrety: '+found+' z '+others(3,i)+'. Przy Tobie trudno zachować pokerową twarz.')
+ if(part(hidden,hiddenMax)>.4)offer(51+42*part(hidden,hiddenMax),'🤫 Mistrz kamuflażu','Chybione typy przy Twoich sekretach: '+hidden+' z '+hiddenMax+'. Rodzina nadal ma co odkrywać!')
+ if(read)offer(52+56*part(read,others(7,i)),'🔮 Czytasz w myślach','Trafne przewidywania odpowiedzi bliskich: '+read+' z '+others(7,i)+'.')
+ if(popular)offer(48+320*part(popular,fingers*N),'🎬 Główna rola','W rundzie „Palec wskazujący” liczba głosów na Ciebie wyniosła '+popular+'.')
+ if(cash)offer(50+63*part(cash,N-1),'💰 Magnes na miliony','W finale od rodziny trafiło do Ciebie '+money(cash*shareValue)+'.')
  if(guesses[i]===cash)offer(83,'💎 Złoty strzał','Idealna prognoza w finale! Twój typ i liczba wskazań to '+cash+'.')
  if(gifts[gifts[i]]===i)offer(68,'❤️ Bratnia dusza','Twój wybór w finale to '+names[gifts[i]]+'. Ta osoba też wybrała Ciebie!')
  if(exact)offer(82+exact*5,'🪙 Co do złotówki','W rundzie o cenach liczba idealnie trafionych kwot to '+exact+'.')
- if(accurate)offer(57+9*accurate,'💵 Łowca okazji','W tylu licytacjach nikt nie podał bliższej kwoty niż Ty: '+accurate+' z 7.')
+ if(accurate)offer(57+63*part(accurate,others(4,i)),'💵 Łowca okazji','W tylu licytacjach nikt nie podał bliższej kwoty niż Ty: '+accurate+' z '+others(4,i)+'.')
  if(bets>=2)offer(57+9*bets,'📣 Nos do wyzwań','Trafne typy w „Wyzwaniu bez instrukcji”: '+bets+'.')
  if(duets>=2)offer(57+9*duets,'🤝 Ekspert od duetów','W rundzie „Czy myślimy tak samo?” liczba Twoich trafnych prognoz to '+duets+'.')
  const role=cast.indexOf(i)
- offer(1,'🎬 '+roles[role],'W scenariuszu „'+story.title+'” rodzina powierzyła Ci tę rolę. Głosy: '+casting().totals[role][i]+' z 8.')
+ if(role>=0)offer(1,'🎬 '+roles[role],'W scenariuszu „'+story.title+'” rodzina powierzyła Ci tę rolę. Głosy: '+casting().totals[role][i]+' z '+N+'.')
  }
  for(const a of candidates.sort((x,y)=>y.weight-x.weight)){
  if(!awards[a.i]&&!titles.has(a.title)){awards[a.i]=a;titles.add(a.title)}
  }
+ const extra=['🍿 Honorowa publiczność','🎄 Dusza świąt','📸 Twarz albumu','🥟 Podpora stołu']
+ for(const i of ids)if(!awards[i])awards[i]={i,title:extra.shift(),why:'Bez Ciebie ta gala nie byłaby taka sama.'}
  return awards
 }
- return {jury,leaders,prepareHearings,casting,first,votes,score(end){points(end);return scores},awards(){points(first(11));return awardsForFamily()}}
+ return {jury,voters,leaders,prepareHearings,casting,first,votes,score(end){points(end);return scores},awards(){points(first(11));return awardsForFamily()}}
 }
 function familyOpen(z){
- const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=familyIds
+ const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=famIds(z.names)
  z.turn++;z.frames=[];z.at=0;z.due=0;z.inbox={}
  const same=z.deck.filter(t=>t.r===r)
  const g=z.g={key:z.id+'.'+z.turn,r,tag:familyStages[r]+(same.length>1?'   ·   '+(same.indexOf(d)+1)+' / '+same.length:''),q:d.q,need:ids,got:[],scores:z.scores,opts:d.opts}
  if(r===0){g.seen=0;g.q='Czas na selfie!';g.tag='Świąteczny album'}
- if(r===1){g.forms=z.prompts;g.q='Na rozgrzewkę dwa pytania dla każdego';g.note='Wpiszcie odpowiedzi na telefonach. Bez nazwisk i prywatnych danych.'}
- if(r===3){g.note=d.q;g.q='„'+z.secrets[a]+'”'}
+ if(r===1){const from=(d.set||0)*ids.length;g.forms=z.prompts.slice(from,from+ids.length);g.q=d.set?'Jeszcze dwa pytania i zaczynamy':'Na rozgrzewkę dwa pytania dla każdego';g.note='Wpiszcie odpowiedzi na telefonach. Bez nazwisk i prywatnych danych.'}
+ if(r===3){g.note=d.q;g.q='„'+z.secrets[famSlot(d)]+'”'}
  if(r===4||r===5){g.a=a;g.need=ids.filter(i=>i!==a)}
  if(r===5){g.q=z.names[a]+' • '+d.title;g.note='Czy uda się wykonać zadanie? Najpierw obstawcie wynik.'}
  if(r===6){g.q=z.story.title;g.roles=z.story.roles;g.note='Obsadź wszystkie role. Każda osoba może wystąpić tylko raz.';g.tag='4. Rodzinny casting'}
  if(r===7||r===9){g.a=a;g.b=b;g.note=r===7?'Jak odpowie '+z.names[a]+'?':z.names[a]+' i '+z.names[b]+' • Czy odpowiedzą tak samo?'}
- if(r===8){f.prepareHearings();let [acc,def,pro]=f.jury(d);g.q=d.q;g.note='Oskarżenie • '+z.names[acc]+'   /   Obrona • '+z.names[def]+'   /   Oskarżyciel • '+z.names[pro];g.need=ids.filter(i=>![acc,def,pro].includes(i));g.caseInfo=z.deck[d.source].q;g.waitCourt=true;g.need=[]}
+ if(r===8){f.prepareHearings();let [acc,def,pro]=f.jury(d);g.q=d.q;g.note=(def===acc?'Oskarżenie i obrona • '+z.names[acc]:'Oskarżenie • '+z.names[acc]+'   /   Obrona • '+z.names[def])+'   /   Oskarżyciel • '+z.names[pro];g.caseInfo=z.deck[d.source].q;g.waitCourt=true;g.need=[]}
  if(r===9.5){g.need=[a];g.a=a;g.board=z.boardIDs;g.removed=d.removed;g.note=z.names[a]+' • Zadaj rodzinie pytanie na głos. Pozostali widzą Twoją postać na telefonach.';g.identity=d.secret;g.n=d.history.length}
  if(r===10)g.note='Oddaj połowę miliona jednej osobie i przewidź, ile osób wybierze Ciebie.'
  if(r===11){
@@ -3224,8 +3245,8 @@ function familyTick(){
 }
 function familyNext(){
  const z=_S.fam,g=z.g
- if(g.waitCourt){delete g.waitCourt;g.need=familyIds.filter(i=>!familyRules(z).jury(z.deck[z.k]).includes(i))}
- else if(g.last){if(g.r===11){delete _S.fam;return toMenu()}z.k+=g.r===6?8:1;familyOpen(z)}
+ if(g.waitCourt){delete g.waitCourt;g.need=familyRules(z).voters(z.deck[z.k])}
+ else if(g.last){if(g.r===11){delete _S.fam;return toMenu()}z.k+=g.r===6?z.story.roles.length:1;familyOpen(z)}
  else return
  changed()
 }
@@ -3236,12 +3257,13 @@ function familyAction(i,{q,v}){
  if(v!=='portrait')return
  got.push(i);changed();return
  }
- const num=(x,max=7)=>Number.isInteger(x)&&x>=0&&x<=max
+ const last=z.names.length-1,cast=z.story.roles.length,slot=i+(z.deck[z.k].set||0)*z.names.length
+ const num=(x,max=last)=>Number.isInteger(x)&&x>=0&&x<=max
  if(r===1){
  if(!Array.isArray(v)||typeof v[0]!=='string'||!v[0].trim()||v[0].length>120||!num(v[1],99999999))return
- z.secrets[i]=v[0].trim();z.price[i]=v[1]
+ z.secrets[slot]=v[0].trim();z.price[slot]=v[1]
  }else if(r===6){
- if(!Array.isArray(v)||v.length!==8||new Set(v).size!==8||!v.every(x=>num(x)))return
+ if(!Array.isArray(v)||v.length!==cast||new Set(v).size!==cast||!v.every(x=>num(x)))return
  v.forEach((p,t)=>(z.answers[z.k+t]=z.answers[z.k+t]||{})[i]=p)
  }else if(r===9.5){
  const d=z.deck[z.k]
@@ -3250,12 +3272,12 @@ function familyAction(i,{q,v}){
  if(d.history.length>=5||new Set(v).size!==v.length||v.length+d.removed.length>=24)return
  d.removed.push(...v);d.history.push(1)
  }else{d.pick=v[0];d.phase='locked';d.won=d.pick===d.secret?1200-200*d.history.length:0}
- const f=familyRules(z),start=f.first(9.5),players=z.deck.slice(start,start+3)
- for(let j=1;j<=3;j++){
- let t=(z.k-start+j)%3
+ const f=familyRules(z),start=f.first(9.5),players=z.deck.filter(t=>t.r===9.5),many=players.length
+ for(let j=1;j<=many;j++){
+ let t=(z.k-start+j)%many
  if(players[t].phase!=='locked'){z.k=start+t;familyOpen(z);changed();return}
  }
- z.k=start+2;z.scores=f.score(z.k+1)
+ z.k=start+many-1;z.scores=f.score(z.k+1)
  z.frames=players.flatMap(t=>[['Wybór • '+familyPics[z.boardIDs[t.pick]],[[t.a,'Czy to właściwa postać?']]],['To '+familyPics[z.boardIDs[t.secret]]+'!',[[t.a,'+'+t.won+' pkt']]]])
  familyReveal(z);changed();return
  }else if(r===5&&g.play){
@@ -3263,7 +3285,7 @@ function familyAction(i,{q,v}){
  z.deck[z.k].result=!!v
  }else{
  if(r===10){if(!Array.isArray(v)||!num(v[0])||!num(v[1])||v[0]===i)return;z.guesses[i]=v[1];v=v[0]}
- if(!num(v,r===4?99999999:r===9&&![g.a,g.b].includes(i)?1:g.opts?g.opts.length-1:7))return
+ if(!num(v,r===4?99999999:r===9&&![g.a,g.b].includes(i)?1:g.opts?g.opts.length-1:last))return
  ;(z.answers[z.k]=z.answers[z.k]||{})[i]=v
  }
  got.push(i)
@@ -3275,24 +3297,24 @@ function familyAction(i,{q,v}){
  changed()
 }
 function familyFinish(z){
- const {k,g,names:N,price,guesses}=z,d=z.deck[k],{a,b,r,q,opts:o}=d,F=familyRules(z),I=familyIds,v=F.votes(k),M=familyMoney
+ const {k,g,names:N,price,guesses}=z,d=z.deck[k],{a,b,r,q,opts:o}=d,F=familyRules(z),I=famIds(N),cost=price[famSlot(d)],v=F.votes(k),M=familyMoney
  const count=i=>v.filter(x=>x===i).length,L=z.frames,rows=[],add=(title,i,text)=>{rows.push([i,text]);L.push([title,rows.slice()])}
- z.scores=F.score(k+(r===6?8:1))
+ z.scores=F.score(k+(r===6?z.story.roles.length:1))
  const order=g.need.slice().sort(()=>Math.random()-.5)
  if(r===2||r===3){
  const totals=I.map(()=>0)
  for(let j of order)if(v[j]>=0){totals[v[j]]++;L.push([r===3?'Czyj to sekret?':q,I.map(i=>[i,String(totals[i])])])}
- L.push([r===3?'To '+N[a]+'!':F.leaders(k).map(i=>N[i]).join(' • '),L[L.length-1][1],r===3?'Trafne odpowiedzi • '+count(a)+' z 7':d.joke])
+ L.push([r===3?'To '+N[a]+'!':F.leaders(k).map(i=>N[i]).join(' • '),L[L.length-1][1],r===3?'Trafne odpowiedzi • '+count(a)+' z '+(N.length-1):d.joke])
  }
- if(r===4){order.forEach(i=>add('Wasze typy',i,M(v[i])));const dist=i=>Math.abs(v[i]-price[a]),best=Math.min(...order.map(dist));L.push([N[a]+' • '+M(price[a]),order.filter(i=>dist(i)===best).map(i=>[i,M(v[i])]),'Najbliżej'])}
+ if(r===4){order.forEach(i=>add('Wasze typy',i,M(v[i])));const dist=i=>Math.abs(v[i]-cost),best=Math.min(...order.map(dist));L.push([N[a]+' • '+M(cost),order.filter(i=>dist(i)===best).map(i=>[i,M(v[i])]),'Najbliżej'])}
  if(r===5)L.push([d.result?'Udało się!':'Tym razem się nie udało',I.filter(i=>i!==a).map(i=>[i,o[v[i]]]),N[a]+' • '+d.title])
  if(r===6){
  const {team,totals}=F.casting()
- team.forEach((i,j)=>L.push([z.story.roles[j],[[i,totals[j][i]+' / 8 głosów']],z.story.title]))
+ team.forEach((i,j)=>L.push([z.story.roles[j],[[i,'Głosy: '+totals[j][i]+' / '+N.length]],z.story.title]))
  L.push([z.story.title,[],z.story.story.replace(/\{(\d)\}/g,(_,j)=>N[team[j]])])
  }
  if(r===7){order.filter(i=>i!==a).forEach(i=>add(q,i,o[v[i]]));L.push([N[a]+' • '+o[v[a]],rows.filter(x=>v[x[0]]===v[a]),'Trafne odpowiedzi'])}
- if(r===8){order.forEach(i=>add('Głosowanie ławy',-1,o[v[i]]));let n=order.filter(i=>v[i]===0).length;L.push([o[n>=3?0:1]+'!',[[a,n+' za skazaniem • '+(5-n)+' za uniewinnieniem']]])}
+ if(r===8){order.forEach(i=>add('Głosowanie ławy',-1,o[v[i]]));let n=order.filter(i=>v[i]===0).length;L.push([o[n*2>order.length?0:1]+'!',[[a,n+' za skazaniem • '+(order.length-n)+' za uniewinnieniem']]])}
  if(r===9){order.filter(i=>i!==a&&i!==b).forEach(i=>add('Czy będą zgodni?',i,v[i]?'Nie':'Tak'));add('Pierwsza odpowiedź',a,o[v[a]]);add(v[a]===v[b]?'Pełna zgodność!':'Dwa różne zdania!',b,o[v[b]])}
  if(r===10){order.forEach(i=>L.push(['Pół miliona trafia do…',[[i,'przekazuje'],[v[i],M(500000)]]]));L.push(['Rodzinny milion',I.map(i=>[i,M(count(i)*500000)+(guesses[i]===count(i)?' ✓':'')]),'✓ Trafna prognoza'])}
  familyReveal(z)
@@ -3316,7 +3338,7 @@ function familyTV(root){
  const g=T.g,N=i=>(T.ros[i]||[])[0]||'',A=i=>{
  const f=fmFace(fmSession(g),i,(T.ros[i]||[])[1])
  return fmDemo?h('button',{class:'fmClick',title:'Zmień zdjęcie • '+N(i),onclick:()=>fmEdit(g,T.ros,i)},f):f
- },box=h('div',{class:'fmTV'})
+ },ids=famIds(T.ros),box=h('div',{class:'fmTV'+(ids.length>8?' many':'')})
  root.append(box)
  if(g.r===0)return fmIntroTV(box,g,N)
  const title=g.q||''
@@ -3331,19 +3353,20 @@ function familyTV(root){
  }else{
  if(g.opts&&!g.play&&!g.waitCourt)box.append(h('div',{class:'fmOpts'},g.opts.map(t=>h('span',{text:t}))))
  if(g.roles)box.append(h('div',{class:'fmOpts'},g.roles.map(t=>h('span',{text:t}))))
- box.append(h('div',{class:'fmRoster'},familyIds.map(i=>h('div',{class:g.got.includes(i)?'answered':g.need.includes(i)?'':'rest'},A(i),h('b',{text:N(i)})))))
+ box.append(h('div',{class:'fmRoster',style:'grid-template-columns:repeat('+(ids.length<=6?ids.length:Math.ceil(ids.length/2))+',minmax(0,1fr))'},ids.map(i=>h('div',{class:g.got.includes(i)?'answered':g.need.includes(i)?'':'rest'},A(i),h('b',{text:N(i)})))))
  if(g.need.length)box.append(h('small',{text:g.play?'Wyzwanie w toku':g.got.length+' / '+g.need.length+' odpowiedzi'}))
  }
 }
 let familyDraft={}
 function familyPhone(root,g,i){
- if(i<0||i>7)return phoneWait(root,'Kibicujesz rodzinie','Patrz na telewizor.')
+ const ids=famIds(PT.ros),last=ids.length-1
+ if(i<0||i>last)return phoneWait(root,'Kibicujesz rodzinie','Patrz na telewizor.')
  const r=g.r,N=j=>(PT.ros[j]||[])[0]||'',box=h('section',{class:'fmHand'})
  root.append(box)
  if(familyDraft.key!==g.key)familyDraft={key:g.key,picks:[],num:'',txt:''}
  const s=familyDraft,send=v=>phoneDo('fam',g.key,v),el=(tag,text)=>h(tag,{text}),btn=familyButton
  const redraw=()=>{box.remove();familyPhone(root,g,i)}
- const grid=(opts,fn,faces=false)=>h('div',{class:'fmGrid'},opts.map((t,j)=>{
+ const grid=(opts,fn,faces=false)=>h('div',{class:'fmGrid'+(faces&&opts.length>8?' many':'')},opts.map((t,j)=>{
  const b=btn(t,()=>fn(j))
  if(faces)b.prepend(fmFace(fmSession(g),j,(PT.ros[j]||[])[1]))
  return b
@@ -3375,7 +3398,7 @@ function familyPhone(root,g,i){
  }else if(g.got.includes(i)||!g.need.includes(i)){
  box.append(el('h2',g.got.includes(i)?'Zapisane!':g.waitCourt?'Czas na obronę':r===5?'Wyzwanie':r===4?'To Twoja cena':'Głosuje rodzina'),el('p',g.note||'Spójrz na telewizor.'))
  }else if(r===1){
- const [si,ci]=g.forms[i],question=secretBank.flat()[si][0],ch=challenges[i][ci],cost='Za ile złotych '+ch[0]+' '+ch[2]+'?'
+ const form=g.forms[i],question=secretBank.flat()[form[0]][0],ch=form.length>2?challenges[form[1]][form[2]]:challenges[i][form[1]],cost='Za ile złotych '+ch[0]+' '+ch[2]+'?'
  const input=h('textarea',{maxlength:120,rows:3,placeholder:'Twoja odpowiedź bez imienia',oninput:()=>s.txt=input.value})
  input.value=s.txt
  box.append(el('h2',question),input,el('p',cost),field(99999999,'Kwota w zł'),el('small','Wybierz zabawną historię bez prywatnych danych. Odpowiedzi i głosy są przesyłane publicznie.'),btn('Gotowe',()=>s.txt.trim()&&valid(99999999)?send([s.txt,+s.num]):warn.textContent='Wpisz odpowiedź i pełną kwotę.',true))
@@ -3385,15 +3408,15 @@ function familyPhone(root,g,i){
  frame.addEventListener('load',()=>{frame.contentWindow.finishFamily=win=>{if(frame.isConnected)send(+!!win)}})
  }else if(r===6){
  box.append(el('p',g.q),el('h2',g.roles[s.picks.length]||'Obsada gotowa'))
- if(s.picks.length<8){const list=grid(familyIds.map(N),j=>{s.picks.push(j);redraw()},true);s.picks.forEach(j=>list.children[j].disabled=true);box.append(list)}
+ if(s.picks.length<g.roles.length){const list=grid(ids.map(N),j=>{s.picks.push(j);redraw()},true);s.picks.forEach(j=>list.children[j].disabled=true);box.append(list)}
  else {g.roles.forEach((role,j)=>box.append(el('p',role+' • '+N(s.picks[j]))));box.append(btn('Zatwierdź obsadę',()=>send(s.picks),true))}
  if(s.picks.length)box.append(btn('Cofnij',()=>{s.picks.pop();redraw()}))
  }else{
  box.append(el('h2',g.q))
  if(g.note)box.append(el('p',g.note))
  if(r===4)box.append(field(99999999,'Kwota w zł'),btn('Obstawiam',()=>valid(99999999)?send(+s.num):warn.textContent='Podaj pełną kwotę.',true))
- else if(r===10){const list=grid(familyIds.map(N),j=>valid(7)?send([j,+s.num]):warn.textContent='Wpisz liczbę od 0 do 7.',true);list.children[i].disabled=true;box.append(field(7,'Ile osób wybierze Ciebie?'),list)}
- else if(r===2||r===3){box.append(el('p',r===3?'Kto to napisał? Autor też klika, jego głos pominiemy.':'Wskaż jedną osobę.'),grid(familyIds.map(N),send,true))}
+ else if(r===10){const list=grid(ids.map(N),j=>valid(last)?send([j,+s.num]):warn.textContent='Wpisz liczbę od 0 do '+last+'.',true);list.children[i].disabled=true;box.append(field(last,'Ile osób wybierze Ciebie?'),list)}
+ else if(r===2||r===3){box.append(el('p',r===3?'Kto to napisał? Autor też klika, jego głos pominiemy.':'Wskaż jedną osobę.'),grid(ids.map(N),send,true))}
  else {const actor=i===g.a||i===g.b
  if(r===7||r===9)box.append(el('p',actor?'Wybierz swoją odpowiedź.':r===9?'Czy będą zgodni?':'Obstaw odpowiedź.'))
  box.append(grid(r===9&&!actor?['Tak','Nie']:g.opts,send))}
@@ -3466,7 +3489,7 @@ function familyPhone(root,g,i){
     max: 10,
     modes: ["Każdy na siebie"]
   }, {
-    id:"fam",name:"No przecież to Ty!",av:14,desc:"Za ile tata oddałby pilota? Spróbujcie przewidzieć, co odpowiedzą pozostali przy stole.",meta:"8 graczy · każdy na siebie",host:true,beta:true,tag:"Edycja świąteczna",badge:"8",bg:"✦",min:8,max:8,modes:["Rodzina"]
+    id:"fam",name:"No przecież to Ty!",av:14,desc:"Za ile tata oddałby pilota? Spróbujcie przewidzieć, co odpowiedzą pozostali przy stole.",meta:"4–12 graczy · każdy na siebie",host:true,beta:true,tag:"Edycja świąteczna",badge:"4–12",bg:"✦",min:FAM_MIN,max:FAM_MAX,modes:["Rodzina"]
   }, {
     id: "cu",
     name: "Czas ucieka",
@@ -9496,7 +9519,7 @@ Impreza | drętwa | legendarna`
       class: "gc-pills"
     }, h("span", {
       class: "gc-badge",
-      text:id==="fam"?"8 graczy":`${g.min}–${g.max} graczy${g.soloMax ? ` · solo do ${g.soloMax}` : ""}`
+      text:`${g.min}–${g.max} graczy${g.soloMax ? ` · solo do ${g.soloMax}` : ""}`
     }), g.modes.map(m => h("span", {
       class: "gc-badge alt",
       text: m
@@ -9627,7 +9650,7 @@ Impreza | drętwa | legendarna`
   }
   var packName = (list, id) => id === "all" ? "wszystkie" : (list.find(p => p.id === id) || list[0] || {}).name || "";
   var isTeamGame = id => id === "kal" || id === "ank" || id === "quiz" && _S.cfg.quiz.mode !== "solo";
-  function settingsSummary(id) {if(id==="fam")return ["8 telefonów","4 wyzwania","Rodzinna gala"];
+  function settingsSummary(id) {if(id==="fam")return ["4–12 telefonów","Wyzwania","Rodzinna gala"];
     var c = _S.cfg[id];
     if (id === "floor") return [`${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
@@ -10418,8 +10441,11 @@ Impreza | drętwa | legendarna`
       if (total < 6) err = `Potrzeba 6–15 uczestników – dodaj ${6 - total} ${plural(6 - total, "bota", "boty", "botów")} albo poczekaj na graczy.`;else if (total > 15) err = "Maksymalnie 15 uczestników.";
     }
     if(id==="fam"){
- groups.push(sgroup("Edycja świąteczna",null,srow("Gracze",h("b",{text:n+" / 8"}),"Każda osoba gra na własnym telefonie. Każdy dołącza przez QR z TV i dodaje zdjęcie przed ankietą. Gospodarz przechodzi do następnego pytania."),srow("Rozgrzewka",h("a",{href:"rodzina/proba.html",target:"_blank",class:"btn",text:"Trening"}),"10 minigier do wypróbowania"),srow("Prywatność",null,"Wpisujcie tylko historie, które można ujawnić publicznie. Dane gry i głosy są dostępne w bazie publicznej.")))
- if(n!==8||phoneIdxSet().size!==8||_S.roster.some(p=>p.bot))err="Dołączcie ośmioma telefonami bez botów."
+ groups.push(sgroup("Edycja świąteczna",null,srow("Gracze",h("b",{text:String(n)}),"Od "+FAM_MIN+" do "+FAM_MAX+" osób, rundy same się dopasują. Każda osoba gra na własnym telefonie. Każdy dołącza przez QR z TV i dodaje zdjęcie przed ankietą. Gospodarz przechodzi do następnego pytania."),srow("Rozgrzewka",h("a",{href:"rodzina/proba.html",target:"_blank",class:"btn",text:"Trening"}),"10 minigier do wypróbowania"),srow("Prywatność",null,"Wpisujcie tylko historie, które można ujawnić publicznie. Dane gry i głosy są dostępne w bazie publicznej.")))
+ const online=phoneIdxSet().size
+ if(_S.roster.some(p=>p.bot))err="Usuń boty. W tej grze każdy odpowiada za siebie."
+ else if(n<FAM_MIN)err=`Potrzebne są co najmniej ${FAM_MIN} osoby. Brakuje: ${FAM_MIN-n}.`
+ else if(n<=FAM_MAX&&online!==n)err=`Połączone telefony: ${online} z ${n}. Poczekajcie, aż wszyscy wrócą.`
  }
  if (team) {
       groups.push(teamsGroup());
@@ -10681,7 +10707,7 @@ Impreza | drętwa | legendarna`
   }
   function endGame(id) {
  if(id==="fam"){
- const z=_S.fam;z.due=0;z.g={r:11,tag:"No przecież to Ty!",q:"Wyniki",rows:familyIds.slice().sort((i,j)=>z.scores[j]-z.scores[i]).map(i=>[i,z.scores[i]+" pkt"]),scores:z.scores,need:[],got:[],result:true,last:true};changed();return
+ const z=_S.fam;z.due=0;z.g={r:11,tag:"No przecież to Ty!",q:"Wyniki",rows:famIds(z.names).sort((i,j)=>z.scores[j]-z.scores[i]).map(i=>[i,z.scores[i]+" pkt"]),scores:z.scores,need:[],got:[],result:true,last:true};changed();return
  }
     stopTimers();
     if (id === "floor") {
