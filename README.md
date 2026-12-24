@@ -46,3 +46,7 @@ Jedna gra na 10 osób zużywa około 60–80 MB na godzinę, więc na imprezy wy
 - `database.rules.json`: reguły bezpieczeństwa bazy, do wklejenia w konsoli Firebase.
 - `firebase/`: biblioteka Firebase JS SDK 10.12.2 (Apache-2.0).
 - `audio/`, `sfx/`, `pm/`, `mx/`: dźwięki, hasła i grafiki.
+
+## Zdjęcia do Planszy
+- `mx/kategorie.js` i `mx/<kategoria>/`: kategorie obrazkowe w stylu MIXPL.
+- `tools/plansza_import.py`: dodaje kolejne paczki zdjęć. Bez `--zapisz` tylko pokazuje, co by zrobił.
