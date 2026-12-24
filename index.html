@@ -63,7 +63,6 @@ html,body,button,a,input,select,textarea,label,.pcard{touch-action:manipulation}
 .gov-item b{display:block;font-family:var(--display);font-size:22px;text-transform:uppercase;line-height:1.05}
 .gov-item p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.4}
 .gov-item small{display:block;margin-top:8px;font-weight:800;font-size:12px;color:var(--amber)}
-.gov-soon{color:var(--muted);font-size:14px;margin:0}
 .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-gap:16px;gap:16px}
 .choice{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-gap:8px;gap:8px;transition:border-color .15s, transform .15s}
 .choice:hover{border-color:var(--sel);transform:translateY(-2px)}
@@ -2029,7 +2028,7 @@ body[data-bg=fam] .setupwrap .cta .btn:disabled{opacity:1;background:#26474a;bor
 .fmSetup{display:grid;gap:16px;align-content:start;text-align:center}.fmSetup p{margin:0;font-size:17px;line-height:1.4;font-weight:600;color:#fff}
 .fmCount{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:14px;text-align:left}.fmCount>b{grid-row:1/3;font:900 72px/.9 var(--display);color:#ffd05e}.fmCount span{align-self:end;font-size:21px;font-weight:800;color:#fff}.fmCount small{align-self:start;font-size:16px;font-weight:600;color:#cfe6de}
 .fmWho{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.fmWho>span{display:flex;align-items:center;gap:7px;padding:4px 13px 4px 6px;border-radius:30px;background:#1b5a4d;color:#fff;font-size:16px}.fmWho .av{width:32px;height:32px}
-.fmSetup .fmTrain{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border-radius:18px;background:#1b5a4d;border:1px solid #6fae9b;color:#fff;text-align:left}.fmTrain .ic{font-size:30px}.fmTrain>span:nth-child(2){flex:1;display:grid;gap:2px}.fmTrain b{font-size:20px}.fmTrain small{font-size:15px;font-weight:600;color:#d8ece5}.fmTrain i{font:normal 32px/1 var(--body);color:#ffd05e}
+.fmSetup .fmTrain{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border-radius:18px;background:#1b5a4d;border:1px solid #6fae9b;color:#fff;text-align:left}.fmTrain .ic{display:grid}.fmTrain>span:nth-child(2){flex:1;display:grid;gap:2px}.fmTrain b{font-size:20px}.fmTrain small{font-size:15px;font-weight:600;color:#d8ece5}.fmTrain i{font:normal 32px/1 var(--body);color:#ffd05e}
 .fmTraining{box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#06191f;color:#fff;overflow:hidden}.fmTraining[open]{display:flex;flex-direction:column}
 .fmTraining header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:#0e3a37;border-bottom:1px solid #ffffff24}.fmTraining header b{font:900 30px/1 var(--display);text-transform:uppercase}.fmTraining header .btn{min-height:46px;padding:10px 18px;border-radius:14px;background:#b8263c;border-color:#ff8a8a;color:#fff;font-size:17px}
 .fmTraining iframe{flex:1;width:100%;min-height:0;border:0}
@@ -2132,6 +2131,7 @@ body[data-acc="pm"] .pcard.pm-note.pmv-ph{background:var(--pmv-paper);display:fl
 .pmv-r .m .ai .q{display:inline-block;width:1em;text-align:center}
 .pmv-ai{position:relative;font:inherit;font-weight:800;color:var(--pmv-ai);background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:underline;text-underline-offset:2px}
 .pmv-ai::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
+
 </style>
 <script src="polyfills.js"></script>
 <script src="firebase/firebase-app.js"></script>
@@ -3274,6 +3274,7 @@ function awardsForFamily(){
 const familyAnswers=['Tak','Nie','Trudno powiedzieć']
 function familyOpen(z){
  const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=famIds(z.names)
+ if(!fmDemo && (!z.k || (r!==11 && z.deck[z.k-1].r!==r)) && (r!==9.5 || (d.phase==='ask' && !d.history.length))) cue(z.k?'start':'gamestart')
  z.turn++;z.frames=[];z.at=0;z.due=0;z.inbox={}
  const same=z.deck.filter(t=>t.r===r)
  const g=z.g={key:z.id+'.'+z.turn,r,tag:familyStages[r]+(same.length>1?'   ·   '+(same.indexOf(d)+1)+' / '+same.length:''),q:d.q,need:ids,got:[],scores:z.scores,opts:d.opts}
@@ -3315,7 +3316,11 @@ function familyReveal(z){
  delete g.forms;delete g.identity;delete g.board;delete g.removed;delete g.roles;delete g.opts;delete g.note;delete g.caseInfo;delete g.ph;delete g.res
  const [title,rows,note,ok,pic,kind]=z.frames[z.at++]
  Object.assign(g,{result:true,q:title,rows,note,ok,pic,kind,last:z.at===z.frames.length})
- if(g.last){z.due=0;g.scores=z.scores}
+ if(!fmDemo && kind==='winner') cue('champion')
+ if(g.last){
+  z.due=0;g.scores=z.scores
+  if(!fmDemo && g.r!==11) cue('ok')
+ }
  else z.due=Date.now()+(g.r===11?({place:2400,wait:2600,winner:4800,award:4300}[kind]||3000):kind?4500:g.r===6?2200:g.r===9.5?2600:g.r===10?1700:z.at===z.frames.length-1?2300:900)
 }
 function familyTick(){
@@ -3421,6 +3426,7 @@ function familyFinish(z){
  }
  familyReveal(z)
 }
+const famPad=()=>{const x=h('span',{});x.innerHTML='<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffd05e" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 5l1 7q-1 5-6-1H8q-5 6-6 1l1-7q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>';return x.firstChild}
 // Trening w oknie nad grą: zamyka go zawsze widoczny przycisk, a telefon gospodarza nie traci połączenia.
 function famTraining(){
  const close=()=>box.close(),box=h('dialog',{class:'fmTraining','aria-label':'Trening'},h('header',{},h('b',{text:'Trening'}),h('button',{type:'button',class:'btn',onclick:close,text:'✕ Zamknij'})),h('iframe',{src:'rodzina/proba.html',title:'Minigry'}))
@@ -8041,8 +8047,7 @@ Impreza | drętwa | legendarna`
   function openGamesOverview() {
     var old = document.querySelector(".picker.govp");
     if (old) old.remove();
-    var ready = GAMES.filter(g => !g.soon),
-      soon = GAMES.filter(g => g.soon);
+    var ready = GAMES.filter(g => !g.soon);
     var close = () => {
       box.remove();
       document.removeEventListener("keydown", esc);
@@ -8083,10 +8088,7 @@ Impreza | drętwa | legendarna`
       }), h("small", {
         text: g.meta
       })));
-    })), soon.length ? h("p", {
-      class: "gov-soon",
-      text: "Wkrótce: " + soon.map(g => g.name).join(", ")
-    }) : null));
+    }))));
     document.body.append(box);
     document.addEventListener("keydown", esc);
     var cb = $("#govClose");
@@ -10605,7 +10607,7 @@ Impreza | drętwa | legendarna`
  h("div",{class:"fmCount"},h("b",{text:String(n)}),h("span",{text:plural(n,"gracz","graczy","graczy")+" w grze"}),h("small",{text:"od "+FAM_MIN+" do "+FAM_MAX+" osób"})),
  h("div",{class:"fmWho"},_S.roster.map(p=>h("span",{},avEl(p.av),h("b",{text:p.name})))),
  h("p",{text:"Każdy skanuje kod z telewizora i gra na swoim telefonie."}),
- h("button",{type:"button",class:"btn fmTrain",onclick:famTraining},h("span",{class:"ic","aria-hidden":"true",text:"🎯"}),h("span",{},h("b",{text:"Trening"}),h("small",{text:"10 minigier na rozgrzewkę"})),h("i",{"aria-hidden":"true",text:"›"}))))
+ h("button",{type:"button",class:"btn fmTrain",onclick:famTraining},h("span",{class:"ic","aria-hidden":"true"},famPad()),h("span",{},h("b",{text:"Trening"}),h("small",{text:"10 minigier na rozgrzewkę"})),h("i",{"aria-hidden":"true",text:"›"}))))
  const online=phoneIdxSet().size
  if(_S.roster.some(p=>p.bot))err="Usuń boty. W tej grze każdy odpowiada za siebie."
  else if(n<FAM_MIN)err=`Potrzebne są co najmniej ${FAM_MIN} osoby. Brakuje: ${FAM_MIN-n}.`
@@ -18002,12 +18004,20 @@ Impreza | drętwa | legendarna`
     var infoLayer = $("#tvGameInfo");
     if (infoLayer) infoLayer.hidden = !live;
     var net = tvNet === "on" ? "" : tvNet === "none" ? " · brak połączenia z serwerem gry (sprawdź internet)" : tvNet.startsWith("denied") ? " · brak dostępu do sieci gry" : " · łączenie z siecią…";
-    c.textContent = (live ? "Połączono z grą" : T ? "Brak sygnału od gospodarza…" : "Czekam na graczy") + " · kod " + TVCODE + net + (TEST && T && T.iw ? ` · INTRO: ${String(T.iw).slice(0, 40)}` : "") + (TEST && started ? ` · AUDIO sfx ${auDiag.n}/${SFX_NAMES.length} ${auDiag.t} ${auDiag.e} muz ${JSON.stringify(auDiag.m)} ctx ${audio ? audio.state : "-"}` : "");
+    c.textContent = (live ? "Połączono z grą" : T ? "Brak sygnału od gospodarza…" : "Czekam na graczy") + " · kod " + TVCODE + net + (TEST && T && T.iw ? ` · INTRO: ${String(T.iw).slice(0, 40)}` : "") + (TEST && started ? ` · AUDIO sfx ${auDiag.n}/${effectFiles.length} ${auDiag.t} ${auDiag.e} muz ${JSON.stringify(auDiag.m)} ctx ${audio ? audio.state : "-"}` : "");
 
     c.className = live ? "chip on" : "chip warn";
   }
   var menuEffects = {choose: "menu-card", ready: "menu-confirm", join: "menu-join"};
   var SFX_NAMES = ["menu-card", "menu-confirm", "menu-join", "menu-info", "ok", "join", "pass", "start", "choose", "ready", "duelwin", "champion", "gamestart", "timeout", "pmtype", "pmbell", "pmpage", "pmstamp"];
+  // Each game has four 800 ms slots: action, reveal, soft miss, celebration.
+  var gamePacks = ["floor", "mys", "ank", "quiz", "pm", "fam", "cu", "kal", "kzn", "targ"];
+  var gameSlot = {
+    choose: 0, join: 0, ready: 0, pmtype: 0, pmstamp: 2,
+    ok: 1, start: 1, pmpage: 1, pmbell: 3, pass: 2, timeout: 2,
+    gamestart: 3, duelwin: 3, champion: 3
+  };
+  var effectFiles = ["game-fx", "menu-card", "menu-info", "menu-join", "menu-confirm"];
   var auDiag = {
     n: 0,
     e: "",
@@ -18020,7 +18030,7 @@ Impreza | drętwa | legendarna`
     nextEffect = 0, duckUntil = 0;
   var effectLevel = {
     "menu-card": .34, "menu-confirm": .54, "menu-join": .42, "menu-info": .45,
-    join: .34, choose: .4, ready: .5, ok: .65, pass: .48,
+    join: .28, choose: .34, ready: .44, ok: .56, pass: .36, start: .5,
     timeout: .45, pmtype: .35, pmbell: .35, pmpage: .45, pmstamp: .5
   };
   var gameTracks = {
@@ -18067,7 +18077,7 @@ Impreza | drętwa | legendarna`
         while (1) switch (_context4.n) {
           case 0:
             _context4.n = 1;
-            return Promise.all(SFX_NAMES.map(function () {
+            return Promise.all(effectFiles.map(function () {
               var _ref6 = _asyncToGenerator(_regenerator().m(function _callee3(n) {
                 var r, ab, _t4, _t5, _t6;
                 return _regenerator().w(function (_context3) {
@@ -18089,7 +18099,7 @@ Impreza | drętwa | legendarna`
                       return r.arrayBuffer();
                     case 3:
                       ab = _context3.v;
-                      if (n === "ok") auDiag.t = (r.headers.get("content-type") || "?") + " " + ab.byteLength + "B";
+                      if (n === "game-fx") auDiag.t = (r.headers.get("content-type") || "?") + " " + ab.byteLength + "B";
                       _t4 = sfxBuf;
                       _t5 = n;
                       _context3.n = 4;
@@ -18150,22 +18160,32 @@ Impreza | drętwa | legendarna`
     });
   }
   function sfx(name) {
-    if (T && T.app === "menu" && menuEffects[name]) name = menuEffects[name];
-    var b = sfxBuf[name], now = performance.now(), A = AUc();
+    var app = T && T.app, pack = gamePacks.indexOf(app);
+    var themed = pack >= 0 && Number.isInteger(gameSlot[name]);
+    if (!themed) name = menuEffects[name] || (name === "pass" ? "menu-card" : name);
+    var b = sfxBuf[themed ? "game-fx" : name], now = performance.now(), A = AUc();
     if (!audio || !b || !A.s || !A.sv || document.hidden) return;
     var gap = name === "join" || name === "menu-join" ? 1400 :
-      name === "menu-card" ? 380 : name === "choose" ? 650 : 320;
-    if (now - lastEffect[name] < gap || (now < nextEffect && effectLevel[name])) return;
+      name === "menu-card" ? 380 : name === "choose" ? 650 :
+      name === "pmpage" || name === "pmstamp" ? 750 : 320;
+    var key = themed ? app + "/" + name : name;
+    var important = name === "champion" || name === "duelwin" || name === "gamestart";
+    if (now - lastEffect[key] < gap || (now < nextEffect && !important)) return;
     try {
       var src = audio.createBufferSource(), gain = audio.createGain();
       src.buffer = b;
       gain.gain.value = effectLevel[name] || .75;
       src.connect(gain);
       gain.connect(sfxGain);
-      src.start();
-      lastEffect[name] = now;
-      nextEffect = now + 150;
-      if (!effectLevel[name]) duckUntil = now + Math.min(2200, b.duration * 1000);
+      if (themed) {
+        var offset = (pack * 4 + gameSlot[name]) * .8;
+        src.playbackRate.value = name === "timeout" ? .88 : name === "champion" ? 1.08 :
+          name === "join" ? .92 : name === "start" ? .96 : 1;
+        src.start(0, offset, .78);
+      } else src.start();
+      lastEffect[key] = now;
+      nextEffect = now + (themed ? 230 : 150);
+      if (important) duckUntil = now + 490;
     } catch (e) {}
   }
   function syncSfxVol() {
@@ -18266,7 +18286,7 @@ Impreza | drętwa | legendarna`
       if (!c || int(c.id, 0) <= lastCue) return;
       if (!SFX_NAMES.includes(c.n)) return;
       var delay = Math.min(3000, Math.max(0, Number(c.d) || 0));
-      if (started) {
+      if (started && AUc().s && AUc().sv && !document.hidden) {
         if (delay) setTimeout(() => { if (T && T.e === d.e && T.app === d.app) sfx(c.n); }, delay);else sfx(c.n);
       }
     });
