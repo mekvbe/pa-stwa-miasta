@@ -14,6 +14,7 @@ function fakeFirebase() {
     const key = path.split("/").pop();
     return {
       child: k => ref(path + "/" + k),
+      orderByChild: () => ({endAt:()=>({limitToFirst:()=>({once:async()=>snap("expiry",{OLD1:{t:1}})})})}),
       onDisconnect: () => ({remove: async () => {},update:async()=>{}}),
       on(event, cb) {
         watchers.add({path, event, cb, uid});
@@ -116,8 +117,10 @@ async function advance(ms) {
 (async()=>{
   const a=add("Ala");
   await advance(200);
+  parent.records.set("wmg/v2/rooms/OLD1",{t:1});
   const b=add("Ola"),tv=add("tv"),other=add("other","MIX2");
   await advance(4100);
+  assert.equal(parent.records.has("wmg/v2/rooms/OLD1"),false);
   assert.equal(a.__wmg.engine(),true);
   assert.equal(b.__wmg.engine(),false);
   assert.equal(a.__wmg.S().roster.length,2);
