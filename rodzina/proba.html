@@ -5,7 +5,19 @@
 
 dialog{background:#152934;color:white;border:1px solid #58737b;border-radius:22px;width:min(94vw,630px);padding:22px}dialog::backdrop{background:#030e19b8}#trainList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#trainList button{text-align:left;background:#25414d}#trainList small{display:block;color:#a6e6ce;margin-top:5px}.rail{height:20px;position:relative;background:#b9c9c3;border-radius:20px;margin:36px 6%}.rail i{position:absolute;background:#118153;height:100%;border-radius:8px}.rail b{position:absolute;width:6px;top:-35%;height:170%;transform:translateX(-50%);background:#d21b36;border-radius:9px}#miniTV .rail{width:53cqw;margin:6cqw auto;height:3cqw}.maze{display:grid;grid-template-columns:repeat(5,1fr);margin:10px auto;width:90%;gap:3px}.maze span{display:grid;place-items:center;aspect-ratio:1;background:#e1eee7;border-radius:5px;font-size:21px}.maze span.wall{background:#175548}.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#miniTV .maze{width:30cqw}#miniTV .maze span{font-size:3.4cqw}#miniTV .extra{width:calc(var(--cols)*7.4cqw);font-size:3.1cqw}.word{font-weight:900;font-size:1.28em;padding:12px;white-space:nowrap}.phone .extra button{touch-action:manipulation}.phone .extra{font-size:20px}.phone .extra button:hover{transform:none}.phone .extra button{font-size:23px}
 body{background:#0e1322;color:#edf1ff;font:16px system-ui;margin:0 auto;text-align:center;max-width:380px;padding:8px}button{background:#222a43;border:1px solid #364363;border-radius:12px;padding:14px;color:inherit;font:inherit;font-weight:700;width:100%;margin-bottom:6px;cursor:pointer}button:disabled{opacity:.5}.red{background:#ffb547;color:#140e12}.phone .minifield>*{background:#222a43;color:white}.phone .minifield .sel{background:#16ac7c}.phone .memory .wrong{background:#db2646}.phone .memory .missing{background:#ffb547;color:#141421}.maze span{background:#303652}.maze span.wall{background:#050915}.phone h2{margin:12px 0}.phone small{color:#ffb547}
-</style><body class=phone><div id=miniTV hidden></div><div id=miniPhone></div><script>
+
+/* Wygląd zgodny z grą: ciemna zieleń, jasny tekst, duże przyciski */
+html{background:#06191f}body{box-sizing:border-box;min-height:100vh;max-width:460px;padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(165deg,#0e3a37,#06191f 70%) no-repeat;color:#fff;font:600 17px/1.4 Manrope,system-ui,sans-serif}
+button,.home{box-sizing:border-box;background:#1b5a4d;border:1px solid #6fae9b;border-radius:16px;color:#fff;font-size:18px;font-weight:800;min-height:52px;touch-action:manipulation}button.red{background:linear-gradient(#d13947,#ad1f37);border-color:#ff8a8a;color:#fff;font-size:20px;min-height:60px}
+.phone h2{font:900 32px/1.08 "Big Shoulders Display",system-ui,sans-serif;text-transform:uppercase;margin:12px 0}.phone p{font-size:17px;margin:10px 0 14px}.phone small{color:#ffd58b;font-size:15px;font-weight:800}
+#phSecs,.secs{display:inline-block;padding:4px 16px;border-radius:20px;background:#ffd05e;color:#2b1c02;font-size:19px}
+.phone .minifield>*,.maze span{background:#24695a;color:#fff}.phone .minifield .sel{background:#ffd05e;color:#2b1c02}.phone .memory .wrong{background:#d13947}.phone .memory .missing{background:#fff;color:#8a1b2d}.maze span.wall{background:#03100f}.word{color:#ffd05e;font-size:26px}.rail{background:#d8ece5}.rail i{background:#16a06f}
+#bar{display:flex}#bar:empty{display:none}#bar button,.home{display:inline-flex;align-items:center;width:auto;margin:0 0 6px;padding:10px 18px;text-decoration:none;font-size:17px;min-height:46px}
+.phone .minifield>*,.maze span{font-size:28px;min-width:0}.phone .minifield .coal{background:#d5e2de}.phone .extra button{font-size:28px}.row{display:flex;gap:8px}.row button{margin:0}
+.phone .extra{width:min(100%,46vh);margin:8px auto}.phone .memory{width:min(100%,50vh)}.maze{width:min(82%,38vh);margin:6px auto 10px}.pad{gap:8px}.pad button{margin:0;font-size:24px}.word{padding:4px;font-size:30px}
+@media(max-height:640px){.phone h2{font-size:27px;margin:4px 0 6px}.phone p{font-size:15.5px;line-height:1.3;margin:6px 0 8px}#bar button{min-height:40px;padding:7px 14px;margin:0}body{padding-top:10px}.minifield{margin:8px auto}}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.games button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:116px;margin:0;padding:12px 8px;font-size:17px;line-height:1.18}.games span{font-size:34px;line-height:1.1}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Manrope:wght@600;800&display=swap"><body class=phone><nav id=bar></nav><div id=miniTV hidden></div><div id=miniPhone></div><script>
 const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),ids=seq(8),join=a=>a.join(''),names=['Gracz'],face=()=>'',tag=x=>x,h=x=>'<h2>'+x+'</h2>',p=x=>'<p>'+x+'</p>',btn=(label,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'
 let shown=false,runClock,card
 const D=()=>card,stopAuto=()=>{},render=()=>{}
@@ -245,22 +257,28 @@ function drawMini(){
  let cells=seq([9,10,12,9][g]).map(i=>{
  let x=m.layout[i],ok=[!!x,m.found.includes(i),x<=m.n,false][g]
  let label=[x?'💡':'○',ok||m.open.includes(i)?x:'?',ok?'✓':x,m.spot===i?'🍪':m.coal===i?'⚫':''][g]
- return [label,ok?'sel':'']
+ return [label,ok?'sel':g===3&&m.coal===i?'coal':'']
  })
  let grid=tv=>'<div class="minifield" style="--cols:'+ [3,5,4,3][g]+'">'+join(cells.map(([l,c],i)=>tv||m.bot?'<span class="'+c+'">'+l+'</span>':btn(l,'playMini('+i+')',c)))+'</div>'
  $('miniTV').innerHTML=p(face(d.a,'5cqw')+' '+names[d.a]+' • '+d.title)+grid(true)+tag(status+' • '+secs+' s'+(m.bot?' • demo':''))
- $('miniPhone').innerHTML='<h2>'+status+'</h2>'+p(secs+' s'+(m.bot?' • symulacja':' '+d.q))+grid(false)
+ $('miniPhone').innerHTML='<h2>'+status+'</h2><b class=secs>'+secs+' s</b>'+p(d.q)+grid(false)
 }
 const root=$('miniPhone'),training=!location.hash
 function endMini(win){
  clearInterval(runClock);live=null;shown=true;root.innerHTML=h(win?'Udało się!':'Koniec próby')
- if(training)root.innerHTML+=btn('Jeszcze raz','choose('+card.game+')','red')+btn('Wybierz grę','list()')
+ if(training)root.innerHTML+=btn('Jeszcze raz','choose('+card.game+')','red')+btn('Wybierz inną','list()')
  else if(window.finishFamily)window.finishFamily(win)
 }
 function choose(i){
  card=miniCard(0,i);shown=false
- root.innerHTML=h(card.title)+p(card.q)+btn(card.game===4?'Start • 3 rundy':'Start • '+card.limit+' s','startMini(false)','red')+(training?btn('Wróć','list()'):'')
+ if(training)bar.innerHTML=btn('‹ Wszystkie minigry','list()')
+ root.innerHTML=h(card.title)+p(card.q)+btn(card.game===4?'Start • 3 rundy':'Start • '+card.limit+' s','startMini(false)','red')
 }
-function list(){root.innerHTML=h('Trening')+join(minis.map(([title],i)=>btn(title,'choose('+i+')')))}
+const icons=['💡','🎁','🔢','🍪','⭐','🎯','🔤','➕','🔍','🛷'],bar=$('bar'),alone=window.parent===window
+function list(){
+ clearInterval(runClock);live=null
+ bar.innerHTML=alone?'<a class="home" href="../">‹ Wróć do gry</a>':''
+ root.innerHTML=(alone?h('Trening'):'')+p('Wybierz minigrę. Trening nie zmienia punktów.')+'<div class="games">'+join(minis.map(([title],i)=>btn('<span>'+icons[i]+'</span>'+title,'choose('+i+')')))+'</div>'
+}
 if(training)list();else choose(Number(location.hash.slice(1)))
 </script></body></html>
