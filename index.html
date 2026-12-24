@@ -821,7 +821,11 @@ body.lite *,body.lite *::before,body.lite *::after{animation-duration:1ms!import
 .gtile.soon{opacity:.5;cursor:not-allowed}
 .gtile.soon:hover{transform:none;border-color:var(--line)}
 #pickGo:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.4)}
-.pick-desc{margin:0;text-align:center;color:var(--muted);font-size:15px;line-height:1.45;min-height:2.9em;text-wrap:balance}
+.pickwrap .cta{grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:12px}
+#pickInfo{width:52px;height:52px;border-radius:50%;font:italic 700 28px Georgia,serif}
+.pick-info{margin:auto;color:inherit;width:min(420px,calc(100% - 32px));text-align:center;gap:16px}
+.pick-info::backdrop{background:rgba(6,8,15,.82)}
+.pick-info p{margin:0;color:var(--muted);font-size:16px;line-height:1.5;text-wrap:balance}
 /* ustawienia gry */
 .s-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;grid-gap:12px;gap:12px}
 .s-title{display:grid;grid-gap:2px;gap:2px;min-width:0}
@@ -1040,7 +1044,6 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
 .pickwrap > *,.setupwrap > *{flex:none}
 .pickwrap .fan{flex:1 1 auto;min-height:0}
 .phonefan{--cw:min(54vw,31dvh)}
-.pickwrap .pick-desc{min-height:0}
 .s-body{flex:1 1 auto !important;min-height:0;overflow-y:auto;display:grid;grid-gap:12px;gap:12px;align-content:start;padding-bottom:4px}
 .cta.sticky{position:static;padding-top:4px;padding-bottom:0;background:none;margin-top:0}
 #hostMain > #handBanner{margin-bottom:10px}
@@ -1052,7 +1055,6 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
   .scr-head h2,.s-title h2{font-size:26px}
   .setupwrap{gap:10px}.s-mini{--cw:52px}
   .btn.big{padding:14px 18px;font-size:18px}
-  .pick-desc{font-size:14px}
   .sgroup-pad{padding:10px 12px;gap:8px}
   .teams .team{padding:8px;gap:6px}
   .pcard{padding:14px;gap:12px}
@@ -3456,7 +3458,7 @@ function familyPhone(root,g,i){
     id: "floor",
     name: "Plansza",
     av: 8,
-    desc: "Pojedynki na czas o pola planszy. Kto zgarnie całą podłogę?",
+    desc: "Wyzwij sąsiada na pojedynek na czas. Jeśli wygrasz, przejmiesz jego pola na planszy.",
     meta: "4–16 graczy · 1 na 1",
     host: true,
     tag: "Pojedynki o pola",
@@ -3469,7 +3471,7 @@ function familyPhone(root,g,i){
     id: "mys",
     name: "Czytanie w myślach",
     av: 9,
-    desc: "Telepata zna ukrytą liczbę 0–100 i daje przykład. Reszta celuje na tarczy – im bliżej, tym mniej punktów.",
+    desc: "Jedna osoba zna liczbę od 0 do 100 i podaje wskazówkę. Jak blisko tej liczby traficie?",
     meta: "3–12 graczy · każdy na siebie",
     tag: "Wyczuj liczbę",
     badge: "3–12",
@@ -3481,7 +3483,7 @@ function familyPhone(root,g,i){
     id: "ank",
     name: "Ankieta",
     av: 5,
-    desc: "Zgadnijcie najpopularniejsze odpowiedzi. Trzy pudła i rywale mogą ukraść pulę.",
+    desc: "Co najczęściej zabieramy na plażę? Spróbujcie trafić w najpopularniejsze odpowiedzi, zanim rywale przejmą pulę.",
     meta: "2 drużyny",
     host: true,
     tag: "Zgadnij ankietę",
@@ -3494,7 +3496,7 @@ function familyPhone(root,g,i){
     id: "quiz",
     name: "Quiz",
     av: 1,
-    desc: "Pytania z czterema odpowiedziami. Drużynowo albo solo – kto pierwszy i dobrze, ten zgarnia najwięcej.",
+    desc: "Gracie solo albo w drużynach. Oprócz pytań z odpowiedziami A–D są też zagadki liczbowe i zadania na kolejność.",
     meta: "drużyny do 16 · solo do 12",
     tag: "A, B, C czy D?",
     badge: "solo · drużyny",
@@ -3507,7 +3509,7 @@ function familyPhone(root,g,i){
     id: "pm",
     name: "Państwa-Miasta Party",
     av: 11,
-    desc: "Kurier Mix Gier szuka reporterów! Litera z maszyny do pisania, hasła w telefonie, a potem redakcja wspólnie tropi fake newsy i rozdaje gwiazdki.",
+    desc: "Miasto, zwierzę i coś do jedzenia na tę samą literę. Wpisujecie hasła na telefonach, a potem razem je sprawdzacie.",
     meta: "3–10 graczy · każdy na siebie",
     tag: "Redakcja na literę",
     badge: "3–10",
@@ -3516,12 +3518,12 @@ function familyPhone(root,g,i){
     max: 10,
     modes: ["Każdy na siebie"]
   }, {
-    id:"fam",name:"No przecież to Ty!",av:14,desc:"Kto ukrywa sekret? Za ile tata odda pilota? Poznajcie się od nowa i zgarnijcie rodzinne nagrody.",meta:"8 graczy · każdy na siebie",host:true,beta:true,tag:"Edycja świąteczna",badge:"8",bg:"✦",min:8,max:8,modes:["Rodzina"]
+    id:"fam",name:"No przecież to Ty!",av:14,desc:"Za ile tata oddałby pilota? Spróbujcie przewidzieć, co odpowiedzą pozostali przy stole.",meta:"8 graczy · każdy na siebie",host:true,beta:true,tag:"Edycja świąteczna",badge:"8",bg:"✦",min:8,max:8,modes:["Rodzina"]
   }, {
     id: "cu",
     name: "Czas ucieka",
     av: 6,
-    desc: "Zasłonięty obrazek odsłania się z każdą sekundą. Kto pierwszy zgadnie, ten zgarnia punkty – a po drodze plot twisty: pół czasu, podwójne punkty, pojedynki i złodziej punktów.",
+    desc: "Obrazek odsłania się kawałek po kawałku. Ile wystarczy ci zobaczyć, żeby zgadnąć, co na nim jest?",
     meta: "2–12 graczy · każdy na siebie",
     host: true,
     tag: "Co jest na obrazku?",
@@ -3535,7 +3537,7 @@ function familyPhone(root,g,i){
     id: "kal",
     name: "Kalambury",
     av: 3,
-    desc: "Pokazujesz hasło bez słów, twoja drużyna zgaduje, zanim skończy się czas.",
+    desc: "Pokaż hasło bez słów. Twoja drużyna ma czas na zgadywanie, dopóki nie skończy się odliczanie.",
     meta: "2 drużyny",
     tag: "Pokaż bez słów",
     badge: "drużyny",
@@ -3548,7 +3550,7 @@ function familyPhone(root,g,i){
     id: "kzn",
     name: "Kto z nas?",
     av: 14,
-    desc: "Pytanie, odliczanie i wszyscy naraz wskazują palcem. Zero wiedzy, sama beka.",
+    desc: "Kto z was najprędzej zgubiłby klucze? Po odliczaniu wszyscy naraz wskazujecie jedną osobę.",
     meta: "3–12 graczy",
     tag: "Wskaż winnego",
     badge: "3–12",
@@ -3561,7 +3563,7 @@ function familyPhone(root,g,i){
     id: "targ",
     name: "Targ",
     av: 2,
-    desc: "Sprzedajesz dwa owoce. Najniższa cena wygrywa rynek – zawieraj pakty, a potem… dotrzymaj słowa albo zdradź.",
+    desc: "Ustalacie ceny owoców i próbujecie sprzedać je taniej niż inni. Jak nisko zejdą rywale?",
     meta: "6–15 graczy · pakty i zdrady · beta",
     tag: "Najtańszy wygrywa",
     badge: "6–15",
@@ -8843,7 +8845,8 @@ Impreza | drętwa | legendarna`
       s: ++seq,
       app: _S.app,
       code: _S.code,
-      pv: _S.app === "menu" && _S.browseOn && gameById(_S.browse) ? {
+      pv: _S.app === "menu" && (_S.browseOn || gameInfoId) && gameById(_S.browse) ? {
+        info: !_S.cfgOpen && gameInfoId === _S.browse,
         g: _S.browse,
         s: _S.cfgOpen ? settingsSummary(_S.browse) : [],
         t: !!_S.cfgOpen && isTeamGame(_S.browse),
@@ -9724,11 +9727,35 @@ Impreza | drętwa | legendarna`
       go.textContent = pickGoText(id);
       go.disabled = gameLocked(id);
     }
-    var ds = $("#pickDesc");
-    if (ds) ds.textContent = gameById(id).desc;
     setAcc(id);
   }
-  var pickGoText = id => gameLocked(id) ? `${gameById(id).name} – w trakcie tworzenia` : `Wybierz: ${gameById(id).name}`;
+  var pickGoText = id => gameLocked(id) ? "W trakcie tworzenia" : "Zagraj!";
+  var gameInfoId = null;
+  function showGameInfo() {
+    var game = gameById(_S.browse);
+    var info = h("dialog", {
+      class: "picker-box pick-info",
+      "aria-labelledby": "pickInfoTitle",
+      "aria-describedby": "pickInfoDesc",
+      onkeydown: e => e.stopPropagation(),
+      onclose: () => {
+        info.remove();
+        gameInfoId = null;
+        queueSend();
+      },
+      onclick: e => {
+        if (e.target !== info) return;
+        var r = info.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) info.close();
+      }
+    }, h("h3", {id: "pickInfoTitle", text: game.name}),
+       h("p", {id: "pickInfoDesc", text: game.desc}),
+       h("button", {type: "button", class: "btn", text: "Zamknij", onclick: () => info.close()}));
+    document.body.append(info);
+    info.showModal();
+    gameInfoId = game.id;
+    queueSend();
+  }
   function openSettings(id) {
     if (gameLocked(id)) return;
     _S.app = "menu";
@@ -9808,11 +9835,7 @@ Impreza | drętwa | legendarna`
       class: "hint",
       id: "pickHint",
       text: pickHintText()
-    })), fan, h("p", {
-      class: "pick-desc",
-      id: "pickDesc",
-      text: g.desc
-    }), h("div", {
+    })), fan, h("div", {
       class: "pick-nav"
     }, h("button", {
       class: "iconbtn",
@@ -9843,6 +9866,14 @@ Impreza | drętwa | legendarna`
       disabled: gameLocked(g.id),
       text: pickGoText(g.id),
       onclick: () => openSettings(_S.browse)
+    }), h("button", {
+      class: "iconbtn",
+      id: "pickInfo",
+      type: "button",
+      "aria-label": "Informacje o grze",
+      "aria-haspopup": "dialog",
+      text: "i",
+      onclick: showGameInfo
     }))));
     fanLayout(fan, _S.browse);
   }
@@ -18402,13 +18433,15 @@ Impreza | drętwa | legendarna`
       $("#lEye").hidden = true;
       $("#lTitle").textContent = g.name;
       $("#lTitle").className = "";
-      $("#lSub").textContent = g.desc;
+      $("#lSub").hidden = !T.pv.info;
+      $("#lSub").textContent = T.pv.info ? g.desc : "";
       tvFanIdx = GAMES.findIndex(x => x.id === g.id);
     } else {
       $("#lEye").hidden = true;
       $("#lEye").textContent = "";
       $("#lTitle").textContent = T.code;
       $("#lTitle").className = "codebig";
+      $("#lSub").hidden = false;
       $("#lSub").textContent = n ? `${n} ${plural(n, "gracz", "graczy", "graczy")} w grze` : "Czekamy na pierwszych graczy…";
     }
     fanLayout($("#tvFan"), GAMES[tvFanIdx].id);
@@ -18505,7 +18538,7 @@ Impreza | drętwa | legendarna`
     }, joinBox, joinQr) : joinBox;
     return h("div", {
       class: "tvscreen"
-    }, heroSplit(id, `${gn && gn !== "prowadzący" ? gn : "Prowadzący"} ustawia grę…`, g.name, g.desc, sets, T.pv.t ? tvTeams(null) : joinCode, fresh), h("div", {
+    }, heroSplit(id, `${gn && gn !== "prowadzący" ? gn : "Prowadzący"} ustawia grę…`, g.name, null, sets, T.pv.t ? tvTeams(null) : joinCode, fresh), h("div", {
       class: "pv-strip"
     }, T.ros.slice(0, 36).map((p, i) => h("div", {}, avEl(p[1]), h("span", {
       style: `color:${pcol(i)}`,
