@@ -2150,12 +2150,16 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 .game-setup .seg{background:#070b14c9;border-radius:13px;padding:3px;gap:3px}
 .game-setup .seg button{border-radius:10px;padding:6px 9px;min-height:36px;font-size:14px;color:#b1bbd1}
 .game-setup .seg button[aria-pressed=true]{background:#2b3751;color:#fff}
-.game-setup #cuT{display:grid;width:100%;grid-template-columns:repeat(4,1fr)}
+.game-setup #cuT,.game-setup #aSeconds{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+.game-setup #aSeconds button{min-height:44px;white-space:nowrap;padding-inline:4px}
 .game-setup .stp{border-radius:50%;background:#243047;border:0}
-.game-setup .team{border:0;background:#ffffff06;padding:6px}
+.game-setup .team{border:0;background:#ffffff06;padding:7px;gap:12px;grid-template-columns:minmax(0,1fr)}
 .game-setup .team input{min-width:0;padding:8px}
 .game-setup .teams{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.game-setup .member{min-width:0;padding-right:6px}
+.game-setup .members{gap:10px;min-width:0}
+.game-setup .member{min-width:0;gap:10px;padding:6px 12px 6px 7px;min-height:44px}
+.game-setup .member .av{flex:none}
+.game-setup .member>span:last-child{white-space:normal;overflow-wrap:anywhere;line-height:1.25;text-align:left}
 .game-setup .cta.sticky{gap:6px;padding:0}
 .game-setup .cta .btn:disabled{opacity:1;color:#b9c3d6;background:#232c40;border:1px solid #ffffff1a;box-shadow:none}
 .game-setup .why{font-size:13px;line-height:1.3}
@@ -10214,7 +10218,7 @@ Impreza | drętwa | legendarna`
       role: "radio",
       "aria-checked": String(v === val),
       "aria-pressed": v === val ? "true" : "false",
-      text: v + unit,
+      text: typeof v === "number" ? v + unit : v,
       onclick: e => {
         var me = e.currentTarget;
         seg.querySelectorAll("button").forEach(b => {
@@ -10468,14 +10472,22 @@ Impreza | drętwa | legendarna`
       packs.onchange = () => { cfg.pack = packs.value; changed(); };
       if (!available) err = "Wybierz pakiet z pytaniami.";
       cfg.count = Math.min(cfg.count, Math.max(1, available));
-      groups.push(sgroup(null, null, srow("Pakiet pytań", packs, "Punkty są umowne. Dostępnych pytań: " + available),
-        srow("Liczba pytań", stepper("aCount", cfg.count, 1, Math.min(30, available), 1, "", v => cfg.count = v))));
-      const rules = [];
+      notes.push("Punkty są umowne. W tym pakiecie jest " + available + " " + plural(available,"pytanie","pytania","pytań") + ".");
+      const rules = [
+        srow("Pakiet", packs),
+        srow("Liczba pytań", stepper("aCount", cfg.count, 1, Math.min(30, available), 1, "", v => cfg.count = v))
+      ];
       if (autoMode()) {
-        rules.push(srow("Kto pierwszy?", toggleSw("aBuzz", cfg.buzz, v => cfg.buzz = v), "Przez 8 sekund obie drużyny mogą się zgłosić. Pierwsza zaczyna rundę."),
-          srow("Czas na odpowiedź", optSeg("aSeconds", "Sekundy na odpowiedź", ["Bez", 15, 30, 45], cfg.seconds || "Bez", "", v => cfg.seconds = Number(v) || 0), "Czas w sekundach. Po upływie limitu drużyna traci próbę."));
+        notes.push("W trybie „Kto pierwszy?” drużyny mają 8 sekund na zgłoszenie. Zaczyna szybsza drużyna.",
+          "Po upływie czasu na odpowiedź drużyna traci próbę.");
+        rules.push(
+          h("div", {class:"sgroup-pad"},
+            h("small", {class:"hint",text:"Czas na odpowiedź"}),
+            optSeg("aSeconds", "Sekundy na odpowiedź", ["Bez",15,30,45], cfg.seconds || "Bez", " s", v => cfg.seconds = Number(v) || 0)),
+          srow("Kto pierwszy?", toggleSw("aBuzz", cfg.buzz, v => cfg.buzz = v)));
       }
-      rules.push(srow("Finał za podwójne punkty", toggleSw("aDouble", cfg.doubleLast, v => cfg.doubleLast = v), "W ostatnim pytaniu cała pula liczy się podwójnie."));
+      notes.push("Jeśli włączysz podwójne punkty, w ostatnim pytaniu cała pula liczy się podwójnie.");
+      rules.push(srow("Podwójne punkty w finale", toggleSw("aDouble", cfg.doubleLast, v => cfg.doubleLast = v)));
       groups.push(sgroup(null, null, ...rules));
       team = true;
     } else if (id === "quiz") {
