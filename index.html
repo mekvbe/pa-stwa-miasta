@@ -3812,7 +3812,8 @@ function familyPhone(root,g,i){
     modes: ["Każdy na siebie", "Pakty"],
     beta: true
   }];
-  var GAMES = PMONLY ? GAMES_ALL.filter(g => g.id === "pm") : GAMES_ALL;
+  var GAMES = PMONLY ? GAMES_ALL.filter(g => g.id === "pm") : GAMES_ALL.slice().sort((a, b) => Number(!!a.soon) - Number(!!b.soon));
+  var playableGames = GAMES.filter(g => !g.soon);
   var FLOOR_TIMES = [25, 30],
     FLOOR_PENS = [3, 5];
   var snapTo = (v, opts) => opts.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, opts[0]);
@@ -8191,7 +8192,7 @@ Impreza | drętwa | legendarna`
   function openGamesOverview() {
     var old = document.querySelector(".picker.govp");
     if (old) old.remove();
-    var ready = GAMES.filter(g => !g.soon);
+    var ready = playableGames;
     var close = () => {
       box.remove();
       document.removeEventListener("keydown", esc);
@@ -9364,8 +9365,7 @@ Impreza | drętwa | legendarna`
       return;
     }
     if (_S.app === "menu" && !_S.cfgOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-      var i = GAMES.findIndex(g => g.id === _S.browse);
-      selectGame(GAMES[(i + (e.key === "ArrowRight" ? 1 : -1) + GAMES.length) % GAMES.length].id);
+      stepGame(e.key === "ArrowRight" ? 1 : -1);
       return;
     }
     var t = e.target;
@@ -9876,9 +9876,11 @@ Impreza | drętwa | legendarna`
     return `perspective(calc(var(--cw) * 4)) translateX(-50%) translateX(calc(var(--drag, 0px) + var(--cw) * ${(d * .74).toFixed(2)})) translateY(calc(var(--cw) * ${(ad * .1 + (ad > 1 ? .05 : 0) - (d === 0 ? .08 : 0)).toFixed(2)})) rotate(calc(${d * 8}deg + var(--dragn, 0) * 6deg)) rotateY(${-d * 9}deg) scale(${sc.toFixed(2)})`;
   };
   function fanLayout(fan, activeId) {
-    var n = GAMES.length,
-      a = Math.max(0, GAMES.findIndex(g => g.id === activeId)),
-      half = Math.floor(n / 2);
+    var a = Math.max(0, GAMES.findIndex(g => g.id === activeId));
+    if (fan.id === "phoneFan") {
+      $("#pickPrev").disabled = a === 0;
+      $("#pickNext").disabled = a === GAMES.length - 1;
+    }
     if (fan.dataset.g !== activeId) {
       fan.dataset.g = activeId;
       fan.classList.remove("glowpulse");
@@ -9887,11 +9889,11 @@ Impreza | drętwa | legendarna`
     }
     fan.querySelectorAll(".gcard").forEach(card => {
       var i = GAMES.findIndex(g => g.id === card.dataset.g);
-      var d = ((i - a) % n + n + half) % n - half,
+      var d = i - a,
         ad = Math.abs(d),
         vis = ad <= 2;
       var px = card.dataset.x == null ? null : +card.dataset.x;
-      var x = vis ? d : (px != null && px !== 0 ? Math.sign(px) : Math.sign(d || 1)) * 3;
+      var x = vis ? d : Math.sign(d) * 3;
       if (px != null && Math.abs(x - px) > 3) {
         card.style.transition = "none";
         card.style.opacity = "0";
@@ -10021,6 +10023,10 @@ Impreza | drętwa | legendarna`
     }[String(c.limit)]}`, `${_S.roster.length} + ${c.bots} ${plural(c.bots, "bot", "boty", "botów")}`];
     return [];
   }
+  function stepGame(delta) {
+    var next = GAMES[GAMES.findIndex(g => g.id === _S.browse) + delta];
+    if (next) selectGame(next.id);
+  }
   function selectGame(id) {
     if (!gameById(id)) return;
     if (_S.browse !== id) cue("choose");
@@ -10128,8 +10134,6 @@ Impreza | drętwa | legendarna`
       queueSend();
     }
     if (_S.cfgOpen) return renderSetup(root, _S.browse);
-    var idx = () => GAMES.findIndex(g => g.id === _S.browse);
-    var step = k => selectGame(GAMES[(idx() + k + GAMES.length) % GAMES.length].id);
     var fan = buildFan("phonefan");
     fan.id = "phoneFan";
     fan.removeAttribute("aria-hidden");
@@ -10160,7 +10164,7 @@ Impreza | drętwa | legendarna`
       x0 = null;
       drag(null);
       if (Math.abs(dx) > 40) {
-        step(dx < 0 ? 1 : -1);
+        stepGame(dx < 0 ? 1 : -1);
         return;
       }
       if (moved) return;
@@ -10191,7 +10195,7 @@ Impreza | drętwa | legendarna`
       type: "button",
       "aria-label": "Poprzednia gra",
       text: "‹",
-      onclick: () => step(-1)
+      onclick: () => stepGame(-1)
     }), h("div", {
       class: "dots",
       id: "pickDots",
@@ -10204,7 +10208,7 @@ Impreza | drętwa | legendarna`
       type: "button",
       "aria-label": "Następna gra",
       text: "›",
-      onclick: () => step(1)
+      onclick: () => stepGame(1)
     })), h("div", {
       class: "cta"
     }, h("button", {
@@ -18816,7 +18820,7 @@ Impreza | drętwa | legendarna`
     if (!tvFanTimer) tvFanTimer = setInterval(() => {
       var f = $("#tvFan");
       if (!f || !T || T.app !== "menu" || T.pv && gameById(T.pv.g)) return;
-      tvFanIdx = (tvFanIdx + 1) % GAMES.length;
+      tvFanIdx = tvFanIdx + 1 < playableGames.length ? tvFanIdx + 1 : 0;
       fanLayout(f, GAMES[tvFanIdx].id);
       setAcc(GAMES[tvFanIdx].id);
     }, 3200);
