@@ -48,5 +48,5 @@ Jedna gra na 10 osób zużywa około 60–80 MB na godzinę, więc na imprezy wy
 - `audio/`, `sfx/`, `pm/`, `mx/`: dźwięki, hasła i grafiki.
 
 ## Zdjęcia do Planszy
-- `mx/kategorie.js` i `mx/<kategoria>/`: kategorie obrazkowe w stylu MIXPL.
+- `mx/kategorie.js` i `mx/<kategoria>/`: kategorie obrazkowe.
 - `tools/plansza_import.py`: dodaje kolejne paczki zdjęć. Bez `--zapisz` tylko pokazuje, co by zrobił.

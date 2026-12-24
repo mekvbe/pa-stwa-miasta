@@ -7970,7 +7970,6 @@ Impreza | drętwa | legendarna`
       time: 25,
       pen: 3,
       shuffle: true,
-      style: "normal",
       adult: false,
       intro: true
     },
@@ -9651,7 +9650,7 @@ Impreza | drętwa | legendarna`
   var isTeamGame = id => id === "kal" || id === "ank" || id === "quiz" && _S.cfg.quiz.mode !== "solo";
   function settingsSummary(id) {if(id==="fam")return ["8 telefonów","4 wyzwania","Rodzinna gala"];
     var c = _S.cfg[id];
-    if (id === "floor") return [c.style === "mixpl" ? "MIXPL" + (c.adult ? " 18+" : "") : "Normalny", `${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie"];
+    if (id === "floor") return [`${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
     if (id === "ank") return [`pakiet: ${packName(C.ank, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`];
     if (id === "quiz") return [c.mode === "solo" ? "każdy na siebie" : "drużynowo", c.cat !== "pack" && autoMode() ? "kategorie: głosowanie" : `pakiet: ${packName(C.quiz, c.pack)}`, `${c.count} ${plural(c.count, "pytanie", "pytania", "pytań")}`, `${c.time} s na pytanie`];
@@ -10026,11 +10025,7 @@ Impreza | drętwa | legendarna`
       type: "button",
       text: "Losuj",
       onclick: () => {
-        fRedeal();
-        if (!isMixStyle()) {
-          var c = shuffle(C.floorCats.map(x => x.id));
-          _S.roster.forEach((p, i) => p.cat = c[i % c.length]);
-        }
+        fDealRandom();
         quiet();
         openFloorCats();
       }
@@ -10051,38 +10046,15 @@ Impreza | drętwa | legendarna`
       err = "";
     if (id === "floor") {
       groups.push(sgroup("Zasady", null, srow("Czas na gracza", optSeg("fTime", "Czas na gracza", FLOOR_TIMES, snapTo(cfg.time, FLOOR_TIMES), " s", v => cfg.time = v)), srow("Kara za pas", optSeg("fPen", "Kara za pas", FLOOR_PENS, snapTo(cfg.pen, FLOOR_PENS), " s", v => cfg.pen = v)), srow("Losowe miejsca", toggleSw("shufIn", cfg.shuffle, v => cfg.shuffle = v), "rozstawienie na planszy")));
-      var segF = h("div", {
-        class: "seg wide",
-        role: "radiogroup",
-        "aria-label": "Styl zagadek"
-      }, [["normal", "Normalny"], ["mixpl", "MIXPL"]].map(([v, l]) => h("button", {
-        type: "button",
-        role: "radio",
-        "aria-checked": String(cfg.style === v),
-        "aria-pressed": cfg.style === v ? "true" : "false",
-        text: l,
-        onclick: () => {
-          if (cfg.style === v) return;
-          cfg.style = v;
-          fRedeal();
-          changed();
-        }
-      })));
-      groups.push(sgroup("Styl zagadek", null, h("div", {
-        class: "sgroup-pad"
-      }, segF, h("p", {
-        class: "hint",
-        text: cfg.style === "mixpl" ? "Zdjęcia, parodie i rebusy z emoji. Kategorie MIXPL trafiają do graczy jako pierwsze, reszta dostaje zwykłe." : "Klasyczne kategorie: hasła, emoji i skojarzenia."
-      })), cfg.style === "mixpl" ? srow("Treści 18+", toggleSw("adultIn", cfg.adult, v => {
+      groups.push(sgroup("Kategorie", null, srow("Treści 18+", toggleSw("adultIn", cfg.adult, v => {
         cfg.adult = v;
         changed();
-      }), "pikantne obrazki i parodie logo") : null));
-      if (n) groups.push(sgroup("Kategorie", null, h("div", {
+      }), "pikantne obrazki i parodie logo"), h("div", {
         class: "sgroup-pad"
       }, h("p", {
         class: "hint",
         style: "margin:0",
-        text: "Losowe dla każdego gracza. Kategorie rozdajemy w chwili startu – nikt nie wybiera swojej i nie wie wcześniej, co dostanie."
+        text: `${floorCatList().length} kategorii: zdjęcia, parodie, emoji i hasła. Rozdajemy je losowo w chwili startu, więc nikt nie wie wcześniej, co dostanie.`
       }))));
       if (n < MIN_FLOOR) err = `Potrzeba co najmniej ${MIN_FLOOR} graczy – jest ${n}.`;
     } else if (id === "kal") {
@@ -10966,25 +10938,8 @@ Impreza | drętwa | legendarna`
       items: c.src.filter(x => adult || !x[2]).map(x => [c.img ? "img:" + x[0] : x[0], x[1]])
     }));
   }
-  var isMixStyle = () => !!(_S && _S.cfg && _S.cfg.floor && _S.cfg.floor.style === "mixpl");
-  var floorCatList = () => isMixStyle() ? [...mixCats(), ...C.floorCats] : C.floorCats;
-  function fRedeal() {
-    var R = _S.roster;
-    if (!R.length) return;
-    if (isMixStyle()) {
-      var ids = [...shuffle(mixCats().map(c => c.id)), ...shuffle(C.floorCats.map(c => c.id))];
-      shuffle(R.map((_, i) => i)).forEach((pi, k) => R[pi].cat = ids[k % ids.length]);
-    } else {
-      var ok = new Set(C.floorCats.map(c => c.id)),
-        kept = R.filter(p => ok.has(p.cat));
-      R.forEach(p => {
-        if (!ok.has(p.cat)) {
-          p.cat = freeCat(kept);
-          kept.push(p);
-        }
-      });
-    }
-  }
+  /* wszystkie kategorie w jednej puli: obrazkowe (mixCats) i tekstowe */
+  var floorCatList = () => [...mixCats(), ...C.floorCats];
   var isImgClue = q => typeof q === "string" && q.startsWith("img:");
   var clueImgSrc = q => q.slice(4).replace(/[^a-zA-Z0-9/_.-]/g, "");
   var catById = id => mixCats().find(c => c.id === id) || C.floorCats.find(c => c.id === id) || C.floorCats[0] || {
@@ -11022,7 +10977,7 @@ Impreza | drętwa | legendarna`
   function fDealRandom() {
     var R = _S.roster;
     if (!R.length) return;
-    var ids = isMixStyle() ? [...shuffle(mixCats().map(c => c.id)), ...shuffle(C.floorCats.map(c => c.id))] : shuffle(C.floorCats.map(c => c.id));
+    var ids = shuffle(floorCatList().map(c => c.id));
     if (!ids.length) return;
     shuffle(R.map((_, i) => i)).forEach((pi, k) => R[pi].cat = ids[k % ids.length]);
   }
