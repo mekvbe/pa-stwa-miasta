@@ -99,9 +99,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:12px;padding-bottom:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
 .hbar .logo{font-size:26px;line-height:1}
 @media (max-width:767px){
-  .hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo menu" "chip menu";align-items:center;grid-gap:4px 10px;gap:4px 10px;padding-top:8px;padding-bottom:8px}
+  .hbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo menu";align-items:center;grid-gap:4px 10px;gap:4px 10px;padding-top:8px;padding-bottom:8px}
   .hbar .logo{grid-area:logo;font-size:21px;white-space:nowrap;min-width:0;overflow:hidden}
-  .hbar #chipCode{grid-area:chip;justify-self:start;font-size:12px;padding:3px 9px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hbar .menubtn{grid-area:menu;margin:0}
 }
 .tabs{display:flex;gap:4px;background:var(--ink);padding:4px;border-radius:10px}
@@ -2093,15 +2092,17 @@ body[data-acc="pm"] .pcard.pm-note.pmv-ph{background:var(--pmv-paper);display:fl
 .pmv-ai::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-14px}
 
 /* Family lobby */
-body[data-bg=fam]:has(.family-lobby)::after{filter:brightness(.46) saturate(.78)}
-.family-lobby{margin:auto;max-width:460px;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
-.family-lobby header{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
-.family-lobby header h2{font-size:clamp(22px,6.6vw,32px);line-height:1.05}
-.family-lobby .iconbtn{background:#071922b3;border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px}
-.family-lobby .info-art{position:relative;cursor:default;--cw:clamp(72px,min(33vw,20dvh),154px);transform:rotate(-5deg);margin:auto 0;box-shadow:0 12px 25px #0005,inset 0 0 0 1px #ffffff42}
-.family-lobby .gc-bg{color:#ffdc91;font-size:calc(var(--cw)*.26)}
-.family-seats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:306px;margin:12px auto 0}
-.family-seats>span{width:min(44px,calc((100% - 30px)/6))}
+body[data-bg]:has(.game-lobby)::after{filter:brightness(.63) saturate(.83)}
+body[data-bg=fam]:has(.game-lobby)::after{filter:brightness(.46) saturate(.78)}
+.game-lobby{margin:auto;max-width:460px;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.game-lobby header{width:100%;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
+.game-lobby header h2{margin:0;text-wrap:balance;font-size:clamp(22px,6.6vw,32px);line-height:1.05}
+.game-lobby .iconbtn{background:#071922b3;border:1px solid #ffffff24;border-radius:50%;width:44px;height:44px}
+.game-lobby>*{flex:none}
+.game-lobby .info-art{position:relative;cursor:default;--cw:clamp(72px,min(33vw,20dvh),154px);transform:rotate(-5deg);margin:auto 0;box-shadow:0 12px 25px #0005,inset 0 0 0 1px #ffffff42}
+.game-lobby[data-game=fam] .gc-bg{color:#ffdc91;font-size:calc(var(--cw)*.26)}
+.game-seats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:306px;margin:12px auto 0}
+.game-seats>span{width:min(44px,calc((100% - 30px)/6))}
 .training-modal{width:100%;height:100%;max-width:none;max-height:none;background:#0c1421;color:white;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;margin:0}
 .training-modal[open]{display:flex;flex-direction:column;align-items:center}
 .training-modal .linkbtn{width:min(100%,480px);padding:0 16px;text-align:left;min-height:44px;color:#ffca70}
@@ -2113,21 +2114,20 @@ body[data-bg=fam]:has(.family-lobby)::after{filter:brightness(.46) saturate(.78)
 .large-family .fmOpts span{font-size:2vh;padding:.55vh .7vw}
 .large-family .fmRoster>div{font-size:2vh;padding:.6vh}
 .large-family .fmRoster .av{width:7vh;height:7vh}
-.family-seats>span{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px dashed #c9e8e56b;background:#08192399;border-radius:50%;color:#d7eae6aa;font-size:18px}
-.family-seats>span.filled{background:#c9fff51c;border:1px solid #a7f3d9}
-.family-seats .av{width:92%;height:92%}
-.family-lobby .players{width:100%;font-size:17px;font-weight:700}
-.family-lobby .players b{color:#ffcb73;white-space:nowrap}
-.family-lobby .training-link{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:9px;color:#f0fff9;border:1px solid #d5fff53d;background:#112c32;border-radius:30px;text-decoration:none;font-weight:700}
-.family-lobby footer{width:100%;margin-top:auto;display:grid;gap:9px}
-.family-lobby .privacy{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:#e3efee;font:inherit;font-size:13px;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
-.family-lobby .start:disabled{opacity:1;background:#23383e;color:#b8caca;border:1px solid #ffffff24;box-shadow:none}
-.family-lobby .start{width:100%;min-height:52px}
+.game-seats>span{display:grid;place-items:center;min-width:0;aspect-ratio:1;border:1px dashed #c9e8e56b;background:#08192399;border-radius:50%;color:#d7eae6aa;font-size:18px}
+.game-seats>span.filled{background:#c9fff51c;border:1px solid #a7f3d9}
+.game-seats .av{width:92%;height:92%}
+.game-lobby .players{width:100%;font-size:17px;font-weight:700}
+.game-lobby .players b{color:#ffcb73;white-space:nowrap}
+.game-lobby .training-link,.game-lobby .settings-link{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:9px;color:#f0fff9;border:1px solid #d5fff53d;background:#112c32;border-radius:30px;text-decoration:none;font-weight:700}
+.game-lobby footer{width:100%;margin-top:auto;display:grid;gap:9px}
+.game-lobby .start:disabled{opacity:1;background:#23383e;color:#b8caca;border:1px solid #ffffff24;box-shadow:none}
+.game-lobby .start{width:100%;min-height:52px}
 .family-note{background:#10222b;color:white;padding:24px;border:1px solid #ffffff26;border-radius:22px;width:min(90vw,360px)}
 .family-note::backdrop{background:#020a11c9}
 .family-note p{font-size:15px;line-height:1.5;color:#dbebee;margin:12px 0 20px}
 .family-note .btn{width:100%}
-@media(max-height:610px){.family-lobby{gap:9px}.family-lobby .info-art{--cw:76px}.family-lobby footer{gap:3px}}
+@media(max-height:610px){.game-lobby{gap:9px}.game-lobby .info-art{--cw:76px}.game-lobby footer{gap:3px}}
 /* Game settings */
 body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 .game-setup{max-width:480px;gap:10px;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2136,8 +2136,6 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 .setup-nav .iconbtn{background:#101622bf;border:1px solid #ffffff24;border-radius:50%}
 .setup-nav .setup-i{font:bold 23px Georgia,serif}
 .game-setup .s-body{display:flex;flex-direction:column;gap:0;overscroll-behavior:contain}
-.setup-art{flex:none;display:grid;place-items:center;min-height:0;padding:12px 0 20px;--cw:clamp(64px,14vh,117px);--cw:clamp(64px,14dvh,117px)}
-.setup-art .info-art{position:relative;cursor:default;transform:rotate(-5deg);box-shadow:0 10px 18px #0004,inset 0 0 0 1px #ffffff36}
 .setup-panel{flex:none;background:#0e1424ee;border:1px solid #ffffff12;border-radius:21px;padding:4px 14px;min-width:0}
 .game-setup .sgroup{gap:0;grid-template-columns:minmax(0,1fr)}
 .game-setup .sgroup-b{border:0;border-radius:0;background:none;overflow:visible}
@@ -2165,7 +2163,7 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 .game-setup .why{font-size:13px;line-height:1.3}
 .setup-help{background:#11192b;max-height:85dvh;overflow:auto}
 @media(max-width:365px){.setup-panel{padding:3px 10px}.game-setup .seg button{font-size:13px;padding:5px}.game-setup .srow-l span{font-size:14px}}
-@media(max-height:510px){.game-setup .setup-art{display:none}.game-setup{gap:5px}.game-setup .cta .btn{min-height:42px;padding:8px}}
+@media(max-height:510px){.game-setup{gap:5px}.game-setup .cta .btn{min-height:42px;padding:8px}}
 </style>
 <script src="polyfills.js"></script>
 <script src="touch-feedback.js"></script>
@@ -2215,7 +2213,6 @@ body[data-bg]:has(.game-setup)::after{filter:brightness(.63) saturate(.83)}
 .pcard .tprice{gap:4px}
 #host:has(.gamehead,.end-screen) .hbar{display:flex;padding-block:4px;justify-content:space-between}
 #host:has(.gamehead,.end-screen) .hbar .logo{font-size:19px}
-#host:has(.gamehead,.end-screen) #chipCode{display:none}
 #hostMain .gamehead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;margin-bottom:10px}
 #hostMain .gamehead h2{font-size:clamp(20px,5.6vw,28px);overflow-wrap:anywhere}
 .gamehead .iconbtn{border-radius:50%}
@@ -2312,8 +2309,35 @@ summary::-webkit-details-marker{display:none}
 #phoneRoot>.pcard:not(.pm-note)>*{flex-shrink:0}
 
 </style>
+<style>
+/* Warstwy za treścią. Animujemy tylko położenie i przezroczystość. */
+body[data-bg]::before{z-index:-3}
+body[data-bg]::after{z-index:-2}
+.game-lobby .settings-link{background:#10182aed;border-color:#ffffff36}
+.game-lobby .why{margin:0;font-size:13px;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){
+  body[data-bg]:not(.lite) .ambience{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;--glow:var(--g1)}
+  body[data-bg]:not(.lite) .ambience::before{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse 42% 52% at 25% 35%,var(--glow),transparent 80%),radial-gradient(ellipse 40% 40% at 74% 70%,var(--g2),transparent 85%);animation:light-drift var(--speed,19s) ease-in-out infinite alternate}
+  body[data-bg=mys] .ambience,body[data-bg=kzn] .ambience{--speed:25s}
+  body[data-bg=kal] .ambience,body[data-bg=cu] .ambience{--speed:14s}
+  body[data-bg=fam] .ambience::after,body[data-bg=ank] .ambience::after,body[data-bg=quiz] .ambience::after,body[data-bg=targ] .ambience::after{
+    content:"";position:absolute;inset:-180px -36px;opacity:.34;
+    background:radial-gradient(circle at 20% 45%,var(--glow) 1px,transparent 2px),radial-gradient(circle at 80% 73%,var(--glow) 1.5px,transparent 2.5px),radial-gradient(circle at 50% 12%,var(--glow) 1px,transparent 1.5px);
+    background-size:177px 180px;animation:sparks 18s linear infinite reverse
+  }
+  body[data-bg=fam] .ambience::after{--glow:#fff;animation:sparks 12s linear infinite}
+  body[data-bg=floor] .ambience::after,body[data-bg=pm] .ambience::after{
+    content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 25%,var(--glow) 45%,transparent 65%);animation:soft-sweep 14s ease-in-out infinite alternate
+  }
+}
+@keyframes light-drift{0%{transform:translate(-9%,-8%);opacity:.085}50%{opacity:.18}100%{transform:translate(12%,9%);opacity:.1}}
+@keyframes sparks{from{transform:translateY(-90px)}to{transform:translateY(90px)}}
+@keyframes soft-sweep{from{transform:translateX(-40%);opacity:.03}to{transform:translateX(42%);opacity:.09}}
+
+</style>
 </head>
 <body>
+<div class="ambience" aria-hidden="true"></div>
 
 
 <!-- START -->
@@ -2341,7 +2365,6 @@ summary::-webkit-details-marker{display:none}
 <section id="host" class="view" hidden>
   <div class="hbar">
     <div class="logo">Wielki mix gier<span class="pl">PL</span></div>
-    <span class="chip" id="chipCode">Kod</span>
     <button class="menubtn" id="menuBtn" type="button" aria-label="Menu: dźwięk, sterowanie grą, gracze" aria-expanded="false">☰</button>
   </div>
   <div class="hmenu" id="hmenu" hidden></div>
@@ -3645,7 +3668,7 @@ function familyPhone(root,g,i){
  const [si,ci]=g.forms[i],question=secretBank.flat()[si][0],ch=challenges[i%challenges.length][ci],cost='Za ile złotych '+ch[0]+' '+ch[2]+'?'
  const input=h('textarea',{maxlength:120,rows:3,placeholder:'Twoja odpowiedź bez imienia',oninput:()=>s.txt=input.value})
  input.value=s.txt
- box.append(el('h2',question),input,el('p',cost),field(99999999,'Kwota w zł'),el('small','Wybierz zabawną historię bez prywatnych danych. Odpowiedzi i głosy są przesyłane publicznie.'),btn('Gotowe',()=>s.txt.trim()&&valid(99999999)?send([s.txt,+s.num]):warn.textContent='Wpisz odpowiedź i pełną kwotę.',true))
+ box.append(el('h2',question),input,el('p',cost),field(99999999,'Kwota w zł'),btn('Gotowe',()=>s.txt.trim()&&valid(99999999)?send([s.txt,+s.num]):warn.textContent='Wpisz odpowiedź i pełną kwotę.',true))
  }else if(r===5&&g.play){
  const frame=h('iframe',{src:'rodzina/proba.html#'+g.game,title:'Wyzwanie'})
  box.append(frame)
@@ -3735,6 +3758,7 @@ function familyPhone(root,g,i){
   }, {
     id:"fam",name:"No przecież to Ty!",av:14,desc:"Odpowiadacie na pytania o sobie i zgadujecie, co na te same pytania odpowiedzieli pozostali.",meta:"4-12 graczy · każdy na siebie",host:true,beta:true,tag:"Jak dobrze się znacie?",badge:"4-12",bg:"✦",min:4,max:12,modes:["Rodzina"]
   }, {
+    soon: true,
     id: "cu",
     name: "Czas ucieka",
     av: 6,
@@ -8471,7 +8495,16 @@ Impreza | drętwa | legendarna`
       text: label
     });
   }
+  function lockHostPanel() {
+    editingGame = null;
+    hostRevoked = true;
+    $("#host").hidden = true;
+    $("#hostMain").textContent = "";
+    $("#hmenu").textContent = "";
+    document.querySelectorAll(".setup-help,.training-modal").forEach(d=>d.close());
+  }
   function handOver() {
+    lockHostPanel();
     try {
       sessionStorage.setItem("wmg.yield", String(Date.now()));
     } catch (e) {}
@@ -9174,11 +9207,6 @@ Impreza | drętwa | legendarna`
     queueSend();
   }
   function renderChips() {
-    var cc = $("#chipCode");
-    if (cc) {
-      cc.textContent = `Kod ${_S.code} · ${_S.roster.length} ${plural(_S.roster.length, "gracz", "graczy", "graczy")}`;
-      cc.className = phoneIdxSet().size ? "chip on" : "chip";
-    }
     var n = $("#chipNet"),
       t = $("#chipTv");
     if (!n || !t) return;
@@ -9331,6 +9359,10 @@ Impreza | drętwa | legendarna`
       return;
     }
     if (vipPlayView() || menuOpen) return;
+    if (editingGame && e.key === "Escape" && !document.querySelector("dialog[open]")) {
+      showOptions(null);
+      return;
+    }
     if (_S.app === "menu" && !_S.cfgOpen && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       var i = GAMES.findIndex(g => g.id === _S.browse);
       selectGame(GAMES[(i + (e.key === "ArrowRight" ? 1 : -1) + GAMES.length) % GAMES.length].id);
@@ -9567,6 +9599,7 @@ Impreza | drętwa | legendarna`
     })));
   }
   function renderMenuSheet() {
+    if (!canConfigureGame()) return;
     var m = $("#hmenu");
     if (!m || !menuOpen) return;
     m.textContent = "";
@@ -9733,6 +9766,9 @@ Impreza | drętwa | legendarna`
   }
   var lastMenuSig = "";
   function renderHost() {
+    if (!canConfigureGame()) return;
+    if (_S.cfgOpen && gameLocked(_S.browse)) _S.cfgOpen = false;
+    if (_S.app !== "menu" || !_S.cfgOpen || editingGame !== _S.browse) editingGame = null;
     renderChips();
     liveEls = null;
     setAcc(_S.app !== "menu" ? _S.app : gameById(_S.browse) ? _S.browse : GAMES[0].id);
@@ -9764,6 +9800,7 @@ Impreza | drętwa | legendarna`
     if (menuOpen) renderMenuSheet();
   }
   function startGame(id) {
+    if (!canConfigureGame()) return;
     if (gameLocked(id) || id === "fam" && !familyReady()) return;
     var gm = gameById(id),
       mx = id === "quiz" && _S.cfg.quiz.mode === "solo" ? gm.soloMax : gm.max;
@@ -10050,8 +10087,24 @@ Impreza | drętwa | legendarna`
     cue("menu-info");
     queueSend();
   }
-  function openSettings(id) {
+  // This subview belongs to the host, never to the shared TV state.
+  var editingGame = null, hostRevoked = false;
+  function canConfigureGame() {
+    // Includes a host who plays along. The role selected on a phone is not a room claim.
+    return isEngine && !hostRevoked && PH && PH.joined;
+  }
+  function showOptions(id) {
+    if (!canConfigureGame() || _S.app !== "menu" || !_S.cfgOpen || (id && id !== _S.browse)) return;
+    editingGame = id;
+    lastMenuSig = "";
+    renderHost();
+    var target = document.querySelector(id ? ".setup-nav .iconbtn" : ".game-lobby .settings-link");
+    if (target) target.focus({preventScroll:true});
+  }
+  function openSettings(id, edit=false) {
+    if (!canConfigureGame()) return;
     if (gameLocked(id)) return;
+    editingGame = edit && id !== "fam" ? id : null;
     _S.app = "menu";
     _S.browse = id;
     _S.browseOn = true;
@@ -10060,10 +10113,11 @@ Impreza | drętwa | legendarna`
     changed();
   }
   function closeSettings() {
+    editingGame = null;
     _S.cfgOpen = false;
     changed();
   }
-  var pickHintText = () => `${_S.roster.length} ${plural(_S.roster.length, "gracz", "graczy", "graczy")} · przesuń, żeby wybrać`;
+  var pickHintText = () => "Przesuń, żeby wybrać";
   function renderPicker(root) {
     if (!gameById(_S.browse)) _S.browse = GAMES[0].id;
     if (PMONLY && (!_S.cfgOpen || !_S.browseOn || _S.browse !== "pm")) {
@@ -10400,44 +10454,48 @@ Impreza | drętwa | legendarna`
     document.body.append(dialog);
     dialog.showModal();
   }
-  function familyLobby(root) {
-    var players = _S.roster, connected = phoneIdxSet();
-    var online = players.filter((p, i) => connected.has(i) && !p.bot);
-    var ready = familyReady();
-    var problem = players.length > 12 ? "Maksymalnie 12 graczy." :
-      players.some(p => p.bot) ? "Usuń boty, aby zacząć grę." : online.length < players.length ? "Czekamy na połączenie graczy." : "";
-    var slots = Array.from({length:Math.min(12, Math.max(4, players.length))}, (_, i) => {
-      var p = online[i];
-      return h("span", {class:p ? "filled" : "", title:p && p.name, "aria-label":p ? p.name : "Wolne miejsce"},
-        p ? avEl(avIdx(p.av)) : "+");
-    });
-    function details() {
-      var dialog = h("dialog", {class:"family-note", "aria-labelledby":"family-help",
-        onkeydown:e=>e.stopPropagation(), onclose:()=>dialog.remove()},
-        h("h2", {id:"family-help", text:"Jak dołączyć?"}),
-        h("p", {text:"Zeskanujcie kod QR z telewizora. Każdy gra na swoim telefonie i dodaje zdjęcie przed ankietą. Gospodarz przechodzi do kolejnych pytań."}),
-        h("h2", {text:"Prywatność"}),
-        h("p", {text:"Dane gry i głosy są dostępne w publicznej bazie. Wpisujcie tylko historie, które możecie ujawnić publicznie."}),
-        h("button", {type:"button",class:"btn primary",text:"Rozumiem",onclick:()=>dialog.close()}));
-      document.body.append(dialog);
-      dialog.showModal();
+  function gameLobby(root, game, max, error) {
+    const id = game.id, family = id === "fam";
+    const min = id === "cu" ? 3 : game.min;
+    let players = _S.roster;
+    let ready = !error;
+    if (family) {
+      const connected = phoneIdxSet();
+      players = players.filter((p,i)=>connected.has(i) && !p.bot);
+      ready = familyReady();
+      error = _S.roster.length > max ? "Maksymalnie 12 graczy." :
+        _S.roster.some(p=>p.bot) ? "Usuń boty, aby zacząć grę." :
+        players.length < _S.roster.length ? "Czekamy na połączenie graczy." : "";
     }
-    var train = h("button", {type:"button",class:"training-link","aria-haspopup":"dialog",onclick:showTraining});
-    train.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffca70" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 5l1 7q-1 5-6-1H8q-5 6-6 1l1-7q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>Trening';
-    root.append(h("section",{class:"family-lobby"},
-      h("header",{},h("button",{class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings}),
-        h("h2",{text:gameById("fam").name})),
-      gameInfoArt(gameById("fam")),
-      h("div",{class:"players"},h("b",{text:online.length+" "+plural(online.length,"gracz","graczy","graczy")})," · 4-12 osób",
-        h("div",{class:"family-seats"},slots)),
-      train,
-      h("footer",{},
-        h("button",{type:"button",class:"privacy",onclick:details,"aria-haspopup":"dialog",
-          "aria-label":"Dane gry i głosy są publiczne. Jak dołączyć i prywatność",text:"ⓘ  Dane gry i głosy są publiczne."}),
-        problem ? h("p",{class:"why",text:problem}) : null,
-        h("button",{type:"button",class:"btn primary big start",disabled:!ready,text:"Zacznij grę",onclick:()=>startGame("fam")}))));
+    const bots = id === "targ" ? _S.cfg.targ.bots : 0;
+    const count = players.length + bots;
+    const seats = Array.from({length:Math.min(max,Math.max(min,count))}, (_,i)=>{
+      const p = players[i], bot = !p && i < count;
+      return h("span",{class:p||bot?"filled":"",title:p && p.name,
+        "aria-label":p ? p.name : bot ? "Bot" : "Wolne miejsce"},
+        p ? avEl(avIdx(p.av)) : bot ? "🤖" : "+");
+    });
+    const action = h("button",{type:"button",class:family?"training-link":"settings-link",
+      "aria-haspopup":family?"dialog":null, onclick:family?showTraining:()=>showOptions(id)});
+    if (family) {
+      action.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffca70" stroke-width="1.8" stroke-linecap="round"><path d="M8 5h8q4 0 5 5l1 7q-1 5-6-1H8q-5 6-6 1l1-7q1-5 5-5Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2-2h.1"/></svg>Trening';
+    } else {
+      action.innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#ffca70" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Ustawienia gry';
+    }
+    // Empty seats already explain a short roster. Keep actionable setup errors.
+    const reason = count < min && id !== "targ" && !family ? "" : error;
+    root.append(h("section",{class:"game-lobby","data-game":id},
+      h("header",{},PMONLY?h("span"):h("button",{class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings}),
+        h("h2",{text:game.name})),
+      gameInfoArt(game),
+      h("div",{class:"players"},h("b",{text:count+" "+plural(count,"gracz","graczy","graczy")}),
+        " · "+min+"-"+max+" osób",h("div",{class:"game-seats"},seats)),
+      action,
+      h("footer",{},reason ? h("p",{class:"why",role:"status",text:reason}) : null,
+        h("button",{type:"button",class:"btn primary big start",disabled:!ready,text:"Zacznij grę",onclick:()=>startGame(id)}))));
   }
   function setupHelp(game, notes) {
+    if (!canConfigureGame()) return;
     var dialog = h("dialog", {class:"family-note setup-help", "aria-labelledby":"setup-help-title",
       onkeydown:e=>e.stopPropagation(), onclose:()=>dialog.remove()},
       h("h2",{id:"setup-help-title",text:game.name}),
@@ -10448,7 +10506,8 @@ Impreza | drętwa | legendarna`
     dialog.showModal();
   }
   function renderSetup(root, id) {
-    if (id === "fam") return familyLobby(root);
+    if (!canConfigureGame()) return;
+    if (id === "fam") return gameLobby(root,gameById(id),gameById(id).max,"");
     var g = gameById(id),
       cfg = _S.cfg[id],
       n = _S.roster.length;
@@ -10769,7 +10828,7 @@ Impreza | drętwa | legendarna`
     }
     var mx = id === "quiz" && cfg.mode === "solo" ? g.soloMax : g.max;
     if (!err && n > mx && id !== "targ") err = id === "quiz" ? `Solo do ${mx} osób. Wybierz drużyny.` : `Maksymalnie ${mx} graczy.`;
-    var hero = h("div",{class:"setup-art"},gameInfoArt(g));
+    if (editingGame !== id) return gameLobby(root,g,mx,err);
     var panel = h("div",{class:"setup-panel"},groups);
     panel.querySelectorAll(".srow").forEach(row=>{
       var label=row.querySelector(".srow-l span").textContent;
@@ -10778,15 +10837,15 @@ Impreza | drętwa | legendarna`
       row.querySelectorAll(".stp").forEach(b=>b.setAttribute("aria-label",label+" · "+b.getAttribute("aria-label")));
     });
     root.append(h("div",{class:"setupwrap game-setup","data-game":id},
-      h("header",{class:"setup-nav"},PMONLY?h("span"):h("button",{
-        class:"iconbtn",type:"button","aria-label":"Wróć do wyboru gry",text:"‹",onclick:closeSettings
+      h("header",{class:"setup-nav"},h("button",{
+        class:"iconbtn",type:"button","aria-label":"Wróć do poczekalni",text:"‹",onclick:()=>showOptions(null)
       }),h("h2",{text:g.name}),h("button",{
         type:"button",class:"iconbtn setup-i","aria-haspopup":"dialog","aria-label":"Informacje o grze",
         text:"i",onclick:()=>setupHelp(g,notes)
       })),
-      h("div",{class:"s-body"},hero,panel),
+      h("div",{class:"s-body"},panel),
       h("div",{class:"cta sticky"},err?h("p",{class:"why",role:"status",text:err}):null,
-        h("button",{class:"btn primary big",type:"button",disabled:!!err,text:"Zacznij grę",onclick:()=>startGame(id)}))));
+        h("button",{class:"btn primary big",type:"button",text:"Gotowe",onclick:()=>showOptions(null)}))));
   }
   function resultCard(root, id) {
     var z = _S[id],
@@ -10888,7 +10947,7 @@ Impreza | drętwa | legendarna`
       h("div",{class:"s-body"},h("section",{class:"end-panel"},...body)),
       h("div",{class:"cta"},
         h("div",{class:"row"},
-          h("button",{class:"linkbtn",type:"button",text:"Zmień ustawienia",onclick:()=>openSettings(id)}),
+          h("button",{class:"linkbtn",type:"button",text:"Zmień ustawienia",onclick:()=>openSettings(id,true)}),
           id==="floor" && (z.hist||[]).length ? h("button",{class:"linkbtn",type:"button",text:"Cofnij pojedynek",onclick:fUndo}) : null),
         h("div",{class:"end-actions"},
           h("button",{class:"btn primary",type:"button",text:"Rewanż",onclick:replay}),
@@ -21618,7 +21677,7 @@ Impreza | drętwa | legendarna`
     getRoom().then(r => {
       phoneRoom = r;
       if (!r) return;
-      r.onLost = () => location.reload();
+      r.onLost = () => { lockHostPanel(); location.reload(); };
       r.on("state", m => {
         if (isEngine) engineSeesState(m.data);else phoneAccept(m.data, m.age);
       }, () => {});
@@ -21738,7 +21797,7 @@ Impreza | drętwa | legendarna`
   }
   function engineSeesState(d) {
     if (!d || typeof d !== "object" || d.code !== _S.code || !d.eng || d.eng === DEV || !Array.isArray(d.er)) return;
-    if (cmpRank(d.er, myRank()) < 0) location.reload();
+    if (cmpRank(d.er, myRank()) < 0) { lockHostPanel(); location.reload(); }
   }
   var phoneLive = () => !!(PT && Date.now() - pRecv < 7000);
   var yielding = () => {
@@ -21909,9 +21968,9 @@ Impreza | drętwa | legendarna`
     }, avEl(PH.av), h("div", {}, h("b", {
       text: PH.role === "host" ? "Prowadzący" : PH.name
     }), h("small", {
-      hidden: !pMenuOpen && PT && PT.app !== "menu",
+      hidden: !pMenuOpen,
       style: "display:block",
-      text: `Kod ${PH.code}`
+      text: `Kod ${PH.code}` + (PT && PT.ros && PT.ros.length ? ` · ${PT.ros.length} ${plural(PT.ros.length,"gracz","graczy","graczy")}` : "")
     })), h("button", {
       class: "menubtn",
       type: "button",
