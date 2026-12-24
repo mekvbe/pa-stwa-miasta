@@ -2120,6 +2120,7 @@ body[data-bg=fam]::after{z-index:-1}
 <script src="firebase/firebase-app.js"></script>
 <script src="firebase/firebase-database.js"></script>
 <script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="net-firebase.js"></script>
 <script src="cast.js"></script>
 <script src="qr.js"></script>
@@ -7829,11 +7830,21 @@ Impreza | drętwa | legendarna`
   }
   var SAMPLE_NAMES = ["Ania", "Bartek", "Celina", "Darek", "Ewa", "Filip", "Gosia", "Hubert"];
   var bc = null;
-  try {
-    bc = new BroadcastChannel("wielkimixgier");
-  } catch (e) {
+  function localChannel(code, handler) {
+    if (bc) bc.close();
     bc = null;
+    // Local-only fallback. Never bypass the server lease in a network game.
+    if (!code || (window.__wmgNet && window.__wmgNet.ok)) return;
+    try {
+      bc = new BroadcastChannel("wielkimixgier:" + code);
+      if (handler) bc.onmessage = handler;
+    } catch (e) {}
   }
+
+
+
+
+
   var roomP = null;
   function getRoom() {
     if (!roomP) roomP = _asyncToGenerator(_regenerator().m(function _callee() {
@@ -8085,7 +8096,7 @@ Impreza | drętwa | legendarna`
       code: genCode()
     };
   }
-  function initHost() {
+  function initHost(backup) {
     C = LS.get("wmg.content", null) || defaultContent();
     var dc = defaultContent();
     for (var k in dc) if (!Array.isArray(C[k]) || !C[k].length) C[k] = dc[k];
@@ -8117,8 +8128,11 @@ Impreza | drętwa | legendarna`
         });
       });
     } catch (e) {}
-    _S = LS.get("wmg.state", null);
-    if (!_S || _S.v !== 5) _S = freshS();
+    _S = backup ? backup.state : LS.get("wmg.state." + PH.code, null);
+    if (!_S || _S.v !== 5 || _S.code !== PH.code) _S = freshS();
+    if (backup && backup.actions) lastActBy = backup.actions;
+    lastT = Date.now();
+
     _S.cfg = withDefaults(_S.cfg, DEF_CFG);
     if (gameLocked(_S.app)) {
       _S.app = "menu";
@@ -8129,6 +8143,7 @@ Impreza | drętwa | legendarna`
     _S.cfg.floor.pen = snapTo(+_S.cfg.floor.pen || 3, FLOOR_PENS);
     _S.cues = [];
     _S.code = PH.code;
+    if (!backup || !backup.state) {
     var f = _S.floor;
     if (f.duel) {
       f.duel.run = false;
@@ -8156,20 +8171,43 @@ Impreza | drętwa | legendarna`
       phase: "setup"
     };
     _S.cu.run = false;
+    }
+    if (_S.app === "pm" && _S.pm.phase === "collect" && !_S.pm.vReady)
+      setTimeout(pmVerifyAll, Math.max(200, _S.pm.t - 400));
     setupHostUi();
     hostNet();
     renderHost();
     setInterval(tick, 50);
     setInterval(() => {
       sendState();
+      checkpoint();
       targSendPriv();
     }, 1000);
     setInterval(pruneRoster, 2000);
     document.addEventListener("keydown", hostKeys);
   }
-  function saveHost() {
-    LS.set("wmg.state", _S);
+  var saving = false, saveAgain = false;
+  function checkpoint() {
+    if (!isEngine || !phoneRoom || !phoneRoom.connected()) return;
+    if (saving) { saveAgain = true; return; }
+    saving = true;
+    phoneRoom.checkpoint({state: _S, actions: lastActBy})
+      .catch(netError).finally(() => {
+        saving = false;
+        if (saveAgain) { saveAgain = false; checkpoint(); }
+      });
   }
+  function saveHost() {
+    if (!phoneRoom) LS.set("wmg.state." + _S.code, _S);
+    else queueMicrotask(checkpoint);
+  }
+  function netError(e) {
+    console.warn("[game]", e.code || e.message);
+    netState = e.code === "firebase_denied" ? "denied" : "connecting";
+    renderChips();
+  }
+
+
   function saveContent() {
     LS.set("wmg.content", C);
   }
@@ -8187,7 +8225,9 @@ Impreza | drętwa | legendarna`
     try {
       sessionStorage.setItem("wmg.yield", String(Date.now()));
     } catch (e) {}
-    location.reload();
+    if (!phoneRoom) return location.reload();
+    phoneRoom.checkpoint({state:_S, actions:lastActBy})
+      .then(() => phoneRoom.release()).catch(netError).finally(() => location.reload());
   }
   var autoMode = () => vipMode();
   function normTxt(s) {
@@ -8434,7 +8474,7 @@ Impreza | drętwa | legendarna`
     st.name = name.toLowerCase();
     var a = pres.act;
     if (a && typeof a === "object") {
-      var id = String(pres.dev || "") + ":" + int(a.n, -1);
+      var id = String(a.source || pres.dev || "") + ":" + int(a.n, -1);
       if (int(a.n, -1) >= 0 && lastActBy[name.toLowerCase()] !== id) {
         lastActBy[name.toLowerCase()] = id;
         phoneAction(idx, a);
@@ -8780,6 +8820,7 @@ Impreza | drętwa | legendarna`
                 if (p.presence && (p.presence.role === "player" || p.presence.role === "left")) {
                   seen.add(p.peer);
                   var st = phonesRoom[p.peer] || (phonesRoom[p.peer] = {});
+                  st.uid = p.peer;
                   handlePhone(st, p.presence);
                 }
               });
@@ -8834,10 +8875,10 @@ Impreza | drętwa | legendarna`
       msg.ros = [];
     }
     if(_S.app==="fam")msg.g=_S.fam.g;
-    if (_bytes(JSON.stringify(msg)) > 3900) {
-      if (msg.p) msg.p = msg.p.map(x => [x[0], "", x[2]]);
-      if (msg.g && msg.g.got) msg.g.got = msg.g.got.slice(0, 8);
-    }
+
+
+
+
     return msg;
   }
   function sendState() {
@@ -8848,16 +8889,18 @@ Impreza | drętwa | legendarna`
     } catch (e) {}
     if (room && netState !== "denied") {
       try {
-        if (room.connected()) room.emit("state", msg).catch(err => {
-          if (err && err.code === "not_permitted") {
-            netState = "denied";
-            renderChips();
-            try {
-              sessionStorage.setItem("wmg.nh", "1");
-            } catch (e) {}
-            setTimeout(() => location.reload(), 2500);
-          }
-        });
+        if (room.connected()) room.emit("state", msg).then(() => {
+          if (netState !== "on" && room.connected()) { netState = "on"; renderChips(); }
+        }).catch(netError);
+
+
+
+
+
+
+
+
+
       } catch (e) {}
     }
   }
@@ -13417,6 +13460,10 @@ Impreza | drętwa | legendarna`
       m = a.match(/^pick:(\d+)$/);
     if (m) cuPick(+m[1]);else if (a === "ok") cuJudge(true);else if (a === "bad") cuJudge(false);else if (a === "cancel") cuCancel();else if (a === "toggle") cuToggle();else if (a === "reveal") cuReveal();else if (a === "next") cuNext();else if (a === "go") cuGo();
   }
+  function privateAddress(to) {
+    var p = Object.values(phonesRoom).find(x => x.idx != null && !x.left && x.name === to);
+    return {code: _S.code, recipient: p && p.uid};
+  }
   var cuPrivCache = "";
   function cuSendPriv(force) {
     var z = _S.cu;
@@ -13436,7 +13483,7 @@ Impreza | drętwa | legendarna`
     cuPrivCache = js;
     privAt = now;
     var msg = {
-      e: EPOCH,
+      ...privateAddress(to), e: EPOCH,
       to,
       d
     };
@@ -17482,7 +17529,7 @@ Impreza | drętwa | legendarna`
       if (!all && privCache[to] === js) return;
       privCache[to] = js;
       var msg = {
-        e: EPOCH,
+        ...privateAddress(to), e: EPOCH,
         to,
         d
       };
@@ -17775,6 +17822,7 @@ Impreza | drętwa | legendarna`
     if (codes.length === 1) tvSetCode(codes[0]);
   }
   function initTv() {
+    localChannel(TVCODE);
     renderTvWait();
     if (bc) {
       bc.onmessage = e => accept(e.data);
@@ -21285,10 +21333,11 @@ Impreza | drętwa | legendarna`
       }
     } catch (e) {}
     clientAt = Date.now();
-    if (bc) bc.onmessage = e => clientBc(e.data);
+    localChannel(PH.joined && PH.code, e => clientBc(e.data));
     getRoom().then(r => {
       phoneRoom = r;
       if (!r) return;
+      r.onLost = () => location.reload();
       r.on("state", m => {
         if (isEngine) engineSeesState(m.data);else phoneAccept(m.data);
       }, () => {});
@@ -21338,6 +21387,7 @@ Impreza | drętwa | legendarna`
   }
   function privAccept(m) {
     if (!m || typeof m !== "object" || !PH || !PH.joined || !m.d || typeof m.d !== "object") return;
+    if (m.code !== PH.code || m.e !== pLastE || (phoneRoom && m.recipient !== window.__wmgNet.pid)) return;
     if (String(m.to || "") !== PH.name.trim().toLowerCase()) return;
     var js = JSON.stringify(m.d);
     if (js === privLast) return;
@@ -21366,7 +21416,8 @@ Impreza | drętwa | legendarna`
     }
     if (typeof d.s === "number") phoneAccept(d);
   }
-  function electionTick() {
+  var claiming = false;
+  async function electionTick() {
     if (!PH.joined || isEngine || NOHOST) return;
     var now = Date.now();
     if (yielding()) return;
@@ -21374,14 +21425,29 @@ Impreza | drętwa | legendarna`
     if (now - clientAt < 3000) return;
     var mine = myRank();
     var better = Object.entries(cPeers).some(([dev, p]) => dev !== DEV && (p.room || now - p.seen < 6000) && p.code === PH.code && (p.role === "host" || p.role === "player") && !p.nh && cmpRank([p.role === "host" ? 0 : 1, p.ja, dev], mine) < 0);
-    if (!better) becomeEngine();
+    if (better || claiming) return;
+    if (!phoneRoom) {
+      if (!window.__wmgNet || !window.__wmgNet.ok) becomeEngine(null);
+      return;
+    }
+    if (!phoneRoom.connected()) return;
+    claiming = true;
+    var code = PH.code;
+    try {
+      var backup = await phoneRoom.claim(code);
+      if (backup && PH.joined && PH.code === code && !isEngine) becomeEngine(backup);
+    } catch (e) { console.warn("[election]", e.code || e.message); }
+    finally { claiming = false; }
   }
-  function becomeEngine() {
+  function becomeEngine(backup) {
+
+
     isEngine = true;
     wakeWant(true);
     $("#phone").hidden = true;
     $("#host").hidden = false;
-    initHost();
+    initHost(backup);
+    checkpoint();
     setRoleUi();
     if (PH.role === "player") {
       handlePhone(selfSt, phonePres());
@@ -21430,7 +21496,7 @@ Impreza | drętwa | legendarna`
       k,
       q,
       v,
-      n: ++phoneN
+      source: window.__wmgNet && window.__wmgNet.pid || DEV, n: ++phoneN
     };
     phoneSend();
     if (isEngine) handlePhone(selfSt, phonePres());
@@ -21446,6 +21512,7 @@ Impreza | drętwa | legendarna`
       gn = String(raw.gn || "");
     var d = sanitize(raw);
     if (!d) return;
+    if (pLastE !== d.e) { PP = null; privLast = ""; }
     pLastE = d.e;
     pLastS = d.s;
     pRecv = Date.now();
@@ -21738,7 +21805,15 @@ Impreza | drętwa | legendarna`
         return;
       }
       if (c !== PH.code || !PH.ja) PH.ja = Date.now();
+      if (PH.code !== c) {
+        PT = PP = lastEng = pLastE = null;
+        pRecv = 0;
+        pLastS = -1;
+        privLast = "";
+        cPeers = {};
+      }
       PH.code = c;
+      localChannel(c, e => clientBc(e.data));
       PH.name = clamp(n, 20);
       PH.joined = true;
       savePH();
