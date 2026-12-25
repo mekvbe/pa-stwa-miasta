@@ -2016,6 +2016,14 @@ body[data-bg=fam]::after{z-index:-1}
 .fmTV small{color:#ffdc91}.fmTV .fmOpts span,.fmRows>div{background:linear-gradient(125deg,#174842f2,#0b2f32f7);border:1px solid #a9debb4d;color:#fff9de}
 .fmRoster{width:68vw}.fmRoster>div{color:#fff7e2}.fmRoster .answered{border-color:#ffdc85aa;background:#ffcd6017;color:#ffe08c}
 .fmFace.av>img{position:absolute;inset:0;max-width:none;max-height:none;object-position:center}
+.fmHand .fmBet .btn{min-width:0;gap:12px;padding:22px 4px;overflow-wrap:anywhere}
+.fmHand .fmBet .btn:first-child{border-color:#64e3c1}
+.fmHand .fmBet .btn:last-child{border-color:#ffbf69}
+.fmHand .fmBet .av{width:68px;height:68px}
+.fmHits{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vh 1vw;width:82vw}
+.fmHits>div{display:grid;justify-items:center;gap:.8vh;width:15vw;font-size:2.2vh}
+.fmHits b{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fmHits .av{width:6vh;height:6vh}
 .fmVersus{width:88vw;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
 .fmVersus section{--team:#64e3c1;min-width:0}
 .fmVersus section+section{--team:#ffbf69}
@@ -3205,16 +3213,43 @@ const familyPics=["Mikołaj", "Elf", "Król", "Królowa", "Strażak", "Lekarka",
 const familyStages=['Poczekalnia','Tajna ankieta','1. Palec wskazujący','2. Czyj to sekret?','3. Ile kosztuje Twoja godność?','Wyzwanie bez instrukcji','4. Rodzinny casting','5. Kto zna mnie najlepiej?','6. Rodzinny sąd','7. Czy myślimy tak samo?','8. Rodzinny milion','Gala rodzinna','Pamiątka']
 familyStages[9.5]="8. Kim jestem?";familyStages[10]="9. Rodzinny milion"
 familyStages[14]='Pojedynek'
+const fmBetPoints=100
+function fmCloseBets(z){
+ const g=z.g
+ g.closed=true
+ if(g.got.length!==2)return
+ g.play=true;g.got=[]
+ z.duelStart=Date.now()+3000
+ z.duelEnd=z.duelStart+g.limit*1000+4000
+}
+function fmPlaceBet(z,i,v){
+ const g=z.g
+ if(g.play||g.closed||!g.bettors||Date.now()>=z.betEnd||!Number.isInteger(i)||i<0||i>=z.names.length)return
+ if(g.need.includes(i)||g.bettors.includes(i)||!Array.isArray(v)||v.length!==1||!g.need.includes(v[0]))return
+ // Only the host stores picks. The public state acknowledges participants.
+ const d=z.deck[z.k]
+ d.bets[i]=v[0]
+ g.bettors.push(i)
+ if(g.bettors.length===z.names.length-2)fmCloseBets(z)
+ changed()
+}
+function fmBetClock(tv){
+ const el=h('span')
+ const tick=()=>{
+ const state=tv?T:PT
+ const left=Math.max(0,Math.ceil(((state?.g?.t||0)+(tv?recvAt:pRecv)-Date.now())/1000))
+ el.textContent=left+' s'
+ if(left&&el.isConnected)setTimeout(tick,120)
+ }
+ setTimeout(tick,0)
+ return el
+}
 function fmDuelAction(z,i,v){
  const g=z.g
  if(!g.play){
  if(v!=='ready')return
  g.got.push(i)
- if(g.got.length===2){
- g.play=true;g.got=[]
- z.duelStart=Date.now()+3000
- z.duelEnd=z.duelStart+g.limit*1000+4000
- }
+ if(g.got.length===2&&(g.closed||!g.bettors||Date.now()>=z.betEnd))fmCloseBets(z)
  }else{
  if(!Number.isInteger(v)||v<0||v>g.limit*1000||Date.now()<z.duelStart)return
  if(v>Date.now()-z.duelStart+2000)return
@@ -3229,19 +3264,41 @@ function fmDuelFinish(z){
  const best=Math.min(...times.filter(t=>t>0))
  const winners=g.need.filter((i,j)=>times[j]===best)
  d.winners=winners
+ g.hits=(g.bettors||[]).filter(i=>winners.length===1&&d.bets[i]===winners[0])
  const bonus=winners.length===2?150:300
  const title=!g.play?'Pojedynek pominięty':!winners.length?'Nikt nie ukończył próby':winners.length===2?'Remis!':z.names[winners[0]]+' wygrywa!'
  const rows=g.need.map((i,j)=>[i,!g.play?'Bez punktów':!times[j]?'Bez wyniku':fmDuelTime(times[j])+(winners.includes(i)?' • +'+bonus+' pkt':'')])
  g.correct=winners
  z.frames=[[title,rows,d.title]]
  z.scores=familyRules(z).score(z.k+1)
- delete z.duelStart;delete z.duelEnd
+ delete z.duelStart;delete z.duelEnd;delete z.betEnd
  familyReveal(z)
 }
 const fmDuelTime=t=>(t/1000).toFixed(2).replace('.',',')+' s'
 function fmDuelPhone(box,g,i,send){
  const slot=g.need.indexOf(i)
  box.append(h('small',{text:g.tag}),h('h2',{text:g.q}))
+ if(slot<0&&g.bettors){
+ if(g.bettors.includes(i)){
+ const pick=familyDraft.bet
+ box.append(h('p',{text:g.need.includes(pick)?'Twój typ • '+PT.ros[pick][0]:'Typ zapisany!'}))
+ }else if(!g.closed&&!g.play){
+ const list=h('div',{class:'fmGrid fmBet'})
+ for(const j of g.need){
+ const b=familyButton(PT.ros[j][0],()=>{
+ for(const item of list.children)item.disabled=true
+ familyDraft.bet=j
+ send([j])
+ })
+ b.prepend(fmFace(fmSession(g),j,PT.ros[j][1]))
+ list.append(b)
+ }
+ box.append(h('p',{},'Kto wygra? • ',fmBetClock(false)),list,h('small',{text:'Trafny typ +'+fmBetPoints+' pkt'}))
+ return
+ }else box.append(h('p',{text:'Typowanie zakończone'}))
+ box.append(h('p',{text:'Obserwuj pojedynek na TV.'}))
+ return
+ }
  if(slot<0||g.play&&g.got.includes(i)){
  box.append(h('p',{text:slot<0?g.need.map(j=>PT.ros[j][0]).join(' kontra '):g.times[slot]?fmDuelTime(g.times[slot]):'Koniec próby'}),h('p',{text:'Obserwuj obie plansze na TV.'}))
  return
@@ -3258,7 +3315,7 @@ function fmDuelPhone(box,g,i,send){
  if(!frame.isConnected||state?.key!==g.key||state.result||armed)return
  if(!state.play){
  ready.disabled=state.got.includes(i)
- ready.textContent=ready.disabled?'Czekamy na rywala…':'Gotowe!'
+ ready.textContent=ready.disabled?(state.got.length===2?'Trwa typowanie…':'Czekamy na rywala…'):'Gotowe!'
  return
  }
  armed=true
@@ -3291,7 +3348,9 @@ function fmDuelTV(box,g,A,N){
  else panel.dataset.lane=String(j)
  return h('section',{},label,panel)
  })
- box.append(h('div',{class:'fmVersus'},lanes),h('p',{text:g.play?g.note:'Potwierdźcie gotowość na telefonach. Szybszy gracz zdobywa 300 pkt.'}))
+ box.append(h('div',{class:'fmVersus'},lanes))
+ if(g.bettors&&!g.closed&&!g.play)box.append(h('p',{},'Kto wygra? Typujcie na telefonach • ',fmBetClock(true)))
+ else box.append(h('p',{text:g.play?g.note:'Potwierdźcie gotowość na telefonach. Szybszy gracz zdobywa 300 pkt.'}))
  if(g.play){
  fmPaint(T)
  const start=recvAt+g.t
@@ -3821,6 +3880,7 @@ if(r===9.5&&j===a)p=d.won||0
 if(r===12&&d.guesser>=0)p=j===a?200:j===d.guesser?150:0
 if(r===13&&d.won&&j===a)p=200
 if(r===14&&d.winners?.includes(j))p=d.winners.length===2?150:300
+else if(r===14&&d.winners?.length===1&&d.bets?.[j]===d.winners[0])p=fmBetPoints
 if(r===10){let delta=Math.abs(guesses[j]-count(v,j));p=(delta===0?500:delta===1?150:0)+(v[x]===j?250:0);stats[j][3]=p}
 scores[j]+=p})}}
 function awardsForFamily(){
@@ -3876,6 +3936,9 @@ function familyOpen(z){
  if([3,4,7,9,12,13].includes(r))g.musicRound=[3,7,9,4][Math.floor(z.k/6)%4]
  if(r===14){
  Object.assign(g,{a,b,need:[a,b],game:d.game,seed:d.seed,limit:d.limit,times:[null,null],q:d.title,note:d.q})
+ d.bets={}
+ g.bettors=[]
+ z.betEnd=Date.now()+8000
  z.duelEnd=Date.now()+60000
  }
  if(r===12||r===13){
@@ -3914,6 +3977,7 @@ function familyReveal(z){
 function familyTick(){
  const z=_S.fam
  if(z.g.r===14&&!z.g.result&&Date.now()>=z.duelEnd){fmDuelFinish(z);return true}
+ if(z.g.r===14&&!z.g.result&&!z.g.closed&&z.g.bettors&&Date.now()>=z.betEnd){fmCloseBets(z);return true}
  if(z.g.party==='show'&&Date.now()>=z.partyEnd){fmPartyPhase(z,'judge');return true}
  if(z.due&&Date.now()>=z.due){familyReveal(z);return true}
  return false
@@ -3927,7 +3991,9 @@ function familyNext(){
 }
 function familyAction(i,{q,v}){
  const z=_S.fam,g=z.g,{r,need,got}=g
- if(g.result||q!==g.key||!need.includes(i)||got.includes(i))return
+ if(g.result||q!==g.key)return
+ if(r===14&&!need.includes(i))return fmPlaceBet(z,i,v)
+ if(!need.includes(i)||got.includes(i))return
  if(r===14)return fmDuelAction(z,i,v)
  if(g.party)return fmPartyAction(z,i,v)
  if(r===0){
@@ -4138,6 +4204,9 @@ function familyTV(root){
  return
  }
  if(rows.length)box.append(h('div',{class:'fmRows'+(rows.length===1?' solo':rows.length<=4?' few':'')},rows.map(([i,x])=>h('div',{class:g.correct&&g.correct.includes(i)?'fmHit':''},i>=0?A(i):null,h('b',{text:N(i)}),h('span',{text:x})))))
+ if(g.r===14&&g.hits?.length){
+ box.append(h('small',{text:'Trafne typy • +'+fmBetPoints+' pkt'}),h('div',{class:'fmHits'},g.hits.map(j=>h('div',{},A(j),h('b',{text:N(j)})))))
+ }
  }else if(g.board){
  box.append(h('div',{class:'fmPics'},g.board.map(x=>h('div',{},familyPic(x),h('span',{text:familyPics[x]})))))
  }else{
@@ -4191,6 +4260,10 @@ function familyPhone(root,g,i){
  box.append(el('small',g.tag+(g.scores?'  ·  '+g.scores[i]+' pkt':'')))
  if(g.result){
  box.append(el('h2',g.q),el('p',g.note||'Spójrz na telewizor.'))
+ if(g.r===14&&g.bettors?.includes(i)){
+ const won=g.hits?.includes(i)
+ box.append(el('small',won?'Trafny typ! +'+fmBetPoints+' pkt':g.correct.length===1?'Nietrafiony typ • 0 pkt':'Brak zwycięzcy • 0 pkt'))
+ }
  if(g.last&&g.scores){
  const rank=1+g.scores.filter(n=>n>g.scores[i]).length
  const max=Math.max(1,...g.scores)
@@ -9764,6 +9837,7 @@ Impreza | drętwa | legendarna`
     }
     if(_S.app==="fam"){
       msg.g=_S.fam.g;
+      if(msg.g.r===14&&msg.g.bettors&&!msg.g.closed&&!msg.g.result)msg.g={...msg.g,t:_S.fam.betEnd-Date.now()};
       if(msg.g.r===14&&msg.g.play&&!msg.g.result)msg.g={...msg.g,t:_S.fam.duelStart-Date.now()};
       if(msg.g.party==='show')msg.g={...msg.g,t:Math.max(0,_S.fam.partyEnd-Date.now())};
       if(msg.g.play&&!msg.g.result&&fmLive?.key===msg.g.key)msg.famLive=fmLive;
