@@ -42,9 +42,18 @@ document.addEventListener("dblclick",function(e){
 const $=id=>document.getElementById(id),seq=n=>Array.from({length:n},(_,i)=>i),ids=seq(8),join=a=>a.join(''),names=['Gracz'],face=()=>'',tag=x=>x,h=x=>'<h2>'+x+'</h2>',p=x=>'<p>'+x+'</p>',btn=(label,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'
 let shown=false,runClock,card
 const D=()=>card,stopAuto=()=>{},render=()=>{}
+// Both phones use the same shuffled layouts. Training and solo stay random.
+let duelSeed=Number(new URLSearchParams(location.search).get('duel'))>>>0
+function miniRandom(){
+ if(!duelSeed)return Math.random()
+ duelSeed^=duelSeed<<13
+ duelSeed^=duelSeed>>>17
+ duelSeed^=duelSeed<<5
+ return (duelSeed>>>0)/4294967296
+}
 function mix(list){
  let a=list.slice()
- for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(miniRandom()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
 const minis=[
@@ -342,5 +351,5 @@ function list(){
  root.className='catalog'
  root.innerHTML=h('Trening')+'<div class="training-grid">'+join(labels.map((label,i)=>btn(icon(i)+label,'choose('+i+')')))+'</div>'
 }
-if(training)list();else choose(Number(location.hash.slice(1)))
+if(training)list();else if(duelSeed)card=miniCard(0,Number(location.hash.slice(1)));else choose(Number(location.hash.slice(1)))
 </script></body></html>

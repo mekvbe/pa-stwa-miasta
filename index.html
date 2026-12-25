@@ -2016,6 +2016,15 @@ body[data-bg=fam]::after{z-index:-1}
 .fmTV small{color:#ffdc91}.fmTV .fmOpts span,.fmRows>div{background:linear-gradient(125deg,#174842f2,#0b2f32f7);border:1px solid #a9debb4d;color:#fff9de}
 .fmRoster{width:68vw}.fmRoster>div{color:#fff7e2}.fmRoster .answered{border-color:#ffdc85aa;background:#ffcd6017;color:#ffe08c}
 .fmFace.av>img{position:absolute;inset:0;max-width:none;max-height:none;object-position:center}
+.fmVersus{width:88vw;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
+.fmVersus section{--team:#64e3c1;min-width:0}
+.fmVersus section+section{--team:#ffbf69}
+.fmRival{display:flex;align-items:center;justify-content:center;gap:1vw;font-size:3.3vh;color:var(--team);margin-bottom:1vh}
+.fmRival b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmRival .av{width:6vh;height:6vh}
+.fmVersus .fmScreen{width:100%;height:54vh;min-height:0;border:2px solid var(--team);gap:1vh;padding:1vh;font-size:3vh}
+.fmVersus .fmScreen p{font-size:2.4vh}
+.fmHand iframe[hidden]{display:none}
 .fmBroadcast{display:flex;align-items:center;justify-content:center;gap:4vw;width:86vw}
 .fmSide{display:grid;justify-items:center;gap:3vh;width:22vw}
 .fmSide .av{width:18vh;height:18vh}
@@ -3195,6 +3204,107 @@ function fmEdit(g,ros,i,sourceIndex){
 const familyPics=["Mikołaj", "Elf", "Król", "Królowa", "Strażak", "Lekarka", "Kucharz", "Pilotka", "Pirat", "Astronautka", "Kowboj", "Iluzjonistka", "Budowlaniec", "Ogrodniczka", "Nurek", "Malarka", "Policjantka", "Naukowiec", "Piekarka", "Pszczelarz", "Rycerz", "Łuczniczka", "Czarodziej", "Wróżka", "Narciarka", "Bokser", "Tenisistka", "Hokeista", "Kominiarz", "Fotografka", "Marynarz", "Skrzypaczka"]
 const familyStages=['Poczekalnia','Tajna ankieta','1. Palec wskazujący','2. Czyj to sekret?','3. Ile kosztuje Twoja godność?','Wyzwanie bez instrukcji','4. Rodzinny casting','5. Kto zna mnie najlepiej?','6. Rodzinny sąd','7. Czy myślimy tak samo?','8. Rodzinny milion','Gala rodzinna','Pamiątka']
 familyStages[9.5]="8. Kim jestem?";familyStages[10]="9. Rodzinny milion"
+familyStages[14]='Pojedynek'
+function fmDuelAction(z,i,v){
+ const g=z.g
+ if(!g.play){
+ if(v!=='ready')return
+ g.got.push(i)
+ if(g.got.length===2){
+ g.play=true;g.got=[]
+ z.duelStart=Date.now()+3000
+ z.duelEnd=z.duelStart+g.limit*1000+4000
+ }
+ }else{
+ if(!Number.isInteger(v)||v<0||v>g.limit*1000||Date.now()<z.duelStart)return
+ if(v>Date.now()-z.duelStart+2000)return
+ g.times[g.need.indexOf(i)]=v
+ g.got.push(i)
+ if(g.got.length===2)fmDuelFinish(z)
+ }
+ changed()
+}
+function fmDuelFinish(z){
+ const g=z.g,d=z.deck[z.k],times=g.times
+ const best=Math.min(...times.filter(t=>t>0))
+ const winners=g.need.filter((i,j)=>times[j]===best)
+ d.winners=winners
+ const bonus=winners.length===2?150:300
+ const title=!g.play?'Pojedynek pominięty':!winners.length?'Nikt nie ukończył próby':winners.length===2?'Remis!':z.names[winners[0]]+' wygrywa!'
+ const rows=g.need.map((i,j)=>[i,!g.play?'Bez punktów':!times[j]?'Bez wyniku':fmDuelTime(times[j])+(winners.includes(i)?' • +'+bonus+' pkt':'')])
+ g.correct=winners
+ z.frames=[[title,rows,d.title]]
+ z.scores=familyRules(z).score(z.k+1)
+ delete z.duelStart;delete z.duelEnd
+ familyReveal(z)
+}
+const fmDuelTime=t=>(t/1000).toFixed(2).replace('.',',')+' s'
+function fmDuelPhone(box,g,i,send){
+ const slot=g.need.indexOf(i)
+ box.append(h('small',{text:g.tag}),h('h2',{text:g.q}))
+ if(slot<0||g.play&&g.got.includes(i)){
+ box.append(h('p',{text:slot<0?g.need.map(j=>PT.ros[j][0]).join(' kontra '):g.times[slot]?fmDuelTime(g.times[slot]):'Koniec próby'}),h('p',{text:'Obserwuj obie plansze na TV.'}))
+ return
+ }
+ const frame=h('iframe',{title:g.q,'data-fm-key':g.key,src:'rodzina/proba.html?duel='+g.seed+'#'+g.game})
+ const info=h('p',{text:g.note+' Wygrywa krótszy czas.'})
+ const ready=familyButton('Gotowe!',()=>{ready.disabled=true;send('ready')},true)
+ ready.disabled=true
+ frame.hidden=true
+ frame.addEventListener('load',()=>{
+ let armed=false
+ frame.fmSync=()=>{
+ const state=PT?.g
+ if(!frame.isConnected||state?.key!==g.key||state.result||armed)return
+ if(!state.play){
+ ready.disabled=state.got.includes(i)
+ ready.textContent=ready.disabled?'Czekamy na rywala…':'Gotowe!'
+ return
+ }
+ armed=true
+ ready.remove()
+ const start=pRecv+state.t
+ const count=()=>{
+ if(!frame.isConnected||PT?.g?.key!==g.key||PT.g.result)return
+ const left=start-Date.now()
+ if(left>0){info.textContent='Start za '+Math.ceil(left/1000);setTimeout(count,Math.min(left,80));return}
+ if(left< -1600){info.textContent='Start minął. Poczekaj na wynik rywala.';send(0);return}
+ info.remove();frame.hidden=false
+ const origin=performance.now()
+ fmStream(frame,g,win=>send(win?Math.max(1,Math.min(g.limit*1000,Math.round((performance.now()-origin)/10)*10)):0))
+ frame.contentWindow.startMini(false)
+ }
+ count()
+ }
+ frame.fmSync()
+ })
+ box.append(info,ready,frame)
+}
+function fmDuelTV(box,g,A,N){
+ const heading=h('strong',{text:g.tag})
+ box.append(heading,h('h1',{text:g.q}))
+ const lanes=g.need.map((i,j)=>{
+ const label=h('div',{class:'fmRival'},A(i),h('b',{text:N(i)}))
+ const panel=h('div',{class:'fmScreen'})
+ if(!g.play)panel.textContent=g.got.includes(i)?'✓ Gotowe':'Czeka na start'
+ else if(g.got.includes(i))panel.textContent=g.times[j]?fmDuelTime(g.times[j]):'Koniec próby'
+ else panel.dataset.lane=String(j)
+ return h('section',{},label,panel)
+ })
+ box.append(h('div',{class:'fmVersus'},lanes),h('p',{text:g.play?g.note:'Potwierdźcie gotowość na telefonach. Szybszy gracz zdobywa 300 pkt.'}))
+ if(g.play){
+ fmPaint(T)
+ const start=recvAt+g.t
+ const tick=()=>{
+ if(!heading.isConnected)return
+ const left=Math.ceil((start-Date.now())/1000)
+ heading.textContent=left>0?'Start za '+left:g.tag
+ if(left>0)setTimeout(tick,100)
+ }
+ tick()
+ }
+}
+
 familyStages[12]='Pokaż to!'
 familyStages[13]='5 sekund'
 const fmMime=[
@@ -3605,6 +3715,19 @@ const live=solo.map((a,j)=>j%2
  ? {r:13,a,v:[],yes:0,prompt:topics.pop()}
  : {r:12,a,v:[],group:Math.floor(j/2),groups:Math.ceil(solo.length/2)})
 const interludes=breaks.flatMap((game,j)=>live[j]?[live[j],game]:[game])
+// Pair without replacement and rotate the spare seat between games.
+const rivals=mix(ids),raceGames=mix(seq(minis.length))
+if(ids.length%2){
+ const last=LS.get('fm.bye','')
+ if(names[rivals[0]]===last)rivals.push(rivals.shift())
+ LS.set('fm.bye',names[rivals.shift()])
+}
+const races=[]
+while(rivals.length){
+ const game=raceGames.pop(),[title,q,limit]=minis[game]
+ races.push({r:14,a:rivals.pop(),b:rivals.pop(),game,title,q,limit:game===4?56:limit,v:[],seed:1+Math.floor(Math.random()*2147483646)})
+}
+races.forEach((race,j)=>interludes.splice(3*j+1,0,race))
 const by=r=>deck.filter(d=>d.r===r)
 const words=by(3),prices=by(4),quiz=by(7),pairs=by(9)
 const middle=[]
@@ -3697,6 +3820,7 @@ if(r===9)p=[a,d.b].includes(j)?pair(d,v)?0:100:x===pair(d,v)?100:0
 if(r===9.5&&j===a)p=d.won||0
 if(r===12&&d.guesser>=0)p=j===a?200:j===d.guesser?150:0
 if(r===13&&d.won&&j===a)p=200
+if(r===14&&d.winners?.includes(j))p=d.winners.length===2?150:300
 if(r===10){let delta=Math.abs(guesses[j]-count(v,j));p=(delta===0?500:delta===1?150:0)+(v[x]===j?250:0);stats[j][3]=p}
 scores[j]+=p})}}
 function awardsForFamily(){
@@ -3750,6 +3874,10 @@ function familyOpen(z){
  const g=z.g={key:z.id+'.'+z.turn,r,tag:familyStages[r].replace(/^\d+\. /,'')+(same.length>1?'   ·   '+(same.indexOf(d)+1)+' / '+same.length:''),q:d.q,need:ids,got:[],scores:z.scores,opts:d.opts}
  // Keep short alternating questions on one music bed.
  if([3,4,7,9,12,13].includes(r))g.musicRound=[3,7,9,4][Math.floor(z.k/6)%4]
+ if(r===14){
+ Object.assign(g,{a,b,need:[a,b],game:d.game,seed:d.seed,limit:d.limit,times:[null,null],q:d.title,note:d.q})
+ z.duelEnd=Date.now()+60000
+ }
  if(r===12||r===13){
  Object.assign(g,{a,need:[a],party:'ready',q:z.names[a]+' zaczyna',group:d.group,groups:d.groups,
  note:r===12?'Jedna osoba pokazuje, reszta zgaduje na głos.':'Trzy odpowiedzi w pięć sekund. Wy oceniacie!'})
@@ -3785,6 +3913,7 @@ function familyReveal(z){
 }
 function familyTick(){
  const z=_S.fam
+ if(z.g.r===14&&!z.g.result&&Date.now()>=z.duelEnd){fmDuelFinish(z);return true}
  if(z.g.party==='show'&&Date.now()>=z.partyEnd){fmPartyPhase(z,'judge');return true}
  if(z.due&&Date.now()>=z.due){familyReveal(z);return true}
  return false
@@ -3799,6 +3928,7 @@ function familyNext(){
 function familyAction(i,{q,v}){
  const z=_S.fam,g=z.g,{r,need,got}=g
  if(g.result||q!==g.key||!need.includes(i)||got.includes(i))return
+ if(r===14)return fmDuelAction(z,i,v)
  if(g.party)return fmPartyAction(z,i,v)
  if(r===0){
  if(v!=='portrait')return
@@ -3915,18 +4045,26 @@ function fmStream(frame,g,send){
 let fmLive=null
 function fmRelay(i,{q,v}){
  const g=_S.fam.g
- if(g.r!==5||!g.play||g.result||i!==g.a||q!==g.key||!v)return
+ if(![5,14].includes(g.r)||!g.play||g.result||!g.need.includes(i)||g.got.includes(i)||q!==g.key||!v)return
  const {cells,cols,status,hint,pin}=v
  if(!Number.isInteger(cols)||cols<2||cols>6||!Array.isArray(cells)||cells.length>36)return
  if(typeof status!=='string'||status.length>120||typeof hint!=='string'||hint.length>60)return
  if(!cells.every(c=>Array.isArray(c)&&c.length===2&&typeof c[0]==='string'&&c[0].length<=12&&['','wall','sel','wrong','missing'].includes(c[1])))return
  if(pin!==null&&(!Array.isArray(pin)||pin.length!==3||!pin.every(x=>Number.isInteger(x)&&x>=0&&x<=100)))return
  if(!cells.length&&!pin)return
- fmLive={key:q,cells,cols,status,hint,pin}
+ const view={key:q,cells,cols,status,hint,pin}
+ if(g.r===14){
+ if(fmLive?.key!==q)fmLive={key:q,lanes:[null,null]}
+ fmLive.lanes[g.need.indexOf(i)]=view
+ }else fmLive=view
  queueSend()
 }
 function fmPaint(d){
- const screen=document.querySelector('.fmScreen'),v=d.famLive
+ if(d.g.r===14){
+ for(const screen of document.querySelectorAll('.fmScreen[data-lane]'))fmPaintBoard(d,screen,d.famLive?.lanes?.[screen.dataset.lane])
+ }else fmPaintBoard(d,document.querySelector('.fmScreen'),d.famLive)
+}
+function fmPaintBoard(d,screen,v){
  if(!screen)return
  if(!v||v.key!==d.g.key){screen.textContent='Za chwilę start';return}
  if(!screen.querySelector('.fmTiles'))screen.replaceChildren(h('b'),h('div',{class:'fmTiles'}),h('p'))
@@ -3942,7 +4080,7 @@ function fmPaint(d){
  return
  }
  grid.style.setProperty('--cols',v.cols)
- grid.style.setProperty('--tile',Math.min(14,48/Math.ceil(v.cells.length/v.cols),68/v.cols)+'vh')
+ grid.style.setProperty('--tile',Math.min(14,(d.g.r===14?40:48)/Math.ceil(v.cells.length/v.cols),(d.g.r===14?54:68)/v.cols)+'vh')
  if(grid.childElementCount!==v.cells.length)grid.replaceChildren(...v.cells.map(()=>h('div')))
  v.cells.forEach(([text,cls],i)=>{
  const cell=grid.children[i]
@@ -3971,6 +4109,7 @@ function familyTV(root){
  },box=h('div',{class:'fmTV'+(T.ros.length>8?' large-family':'')})
  root.append(box)
  if(g.r===0)return fmIntroTV(box,g,N)
+ if(g.r===14&&!g.result)return fmDuelTV(box,g,A,N)
  if(g.play&&!g.result){
  box.append(h('strong',{text:'Wyzwanie'}),h('h1',{text:g.q}),h('div',{class:'fmBroadcast'},h('div',{class:'fmSide'},A(g.a),h('p',{text:g.note})),h('div',{class:'fmScreen'})))
  fmPaint(T)
@@ -4042,6 +4181,7 @@ function familyPhone(root,g,i){
  const valid=max=>s.num!==''&&Number.isInteger(+s.num)&&+s.num>=0&&+s.num<=max
  const warn=el('p','')
  if(r===0)return fmIntroPhone(box,g,i)
+ if(r===14&&!g.result)return fmDuelPhone(box,g,i,send)
  if(g.party&&!g.result){
  box.append(el('small',g.tag))
  fmPartyPhone(box,g,i,send,grid,N)
@@ -4226,7 +4366,7 @@ function familyPhone(root,g,i){
   var snapTo = (v, opts) => opts.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, opts[0]);
   var gameById = id => GAMES.find(g => g.id === id);
   var gameLocked = id => !gameById(id);
-  var RULES = {fam:["Odpowiedz na dwa pytania","Wskaż osobę i obstawiaj odpowiedzi","Pokaż hasło lub zgaduj na głos","W 5 sekund podaj 3 odpowiedzi","Odbierz rodzinną nagrodę"],
+  var RULES = {fam:["Odpowiedz na dwa pytania","Wskaż osobę i obstawiaj odpowiedzi","Ścigaj się w pojedynkach na dwóch telefonach","Pokaż hasło lub zgaduj na głos","W 5 sekund podaj 3 odpowiedzi","Odbierz rodzinną nagrodę"],
     floor: ["Pretendent wyzywa sąsiada", "Kategoria broniącego się", "Dobrze = zegar przechodzi", "Kto straci czas, traci pola"],
     kal: ["Jedna osoba pokazuje, bez słów", "Drużyna zgaduje na czas", "Każde hasło = 1 punkt", "Pominięte hasło przepada"],
     ank: ["Zgadujcie najczęstsze odpowiedzi", "Trzy błędy = szansa rywali", "Kradzież zabiera całą pulę", "Wygrywa więcej punktów"],
@@ -9624,6 +9764,7 @@ Impreza | drętwa | legendarna`
     }
     if(_S.app==="fam"){
       msg.g=_S.fam.g;
+      if(msg.g.r===14&&msg.g.play&&!msg.g.result)msg.g={...msg.g,t:_S.fam.duelStart-Date.now()};
       if(msg.g.party==='show')msg.g={...msg.g,t:Math.max(0,_S.fam.partyEnd-Date.now())};
       if(msg.g.play&&!msg.g.result&&fmLive?.key===msg.g.key)msg.famLive=fmLive;
     }
@@ -18790,7 +18931,7 @@ Impreza | drętwa | legendarna`
     if (mode === "2") return "2-hour-delay";
     if (mode === "shuffle") return T.mus && T.mus[0] === "b2" ? "2-hour-delay" : "ghosts";
     if(game==="fam"&&T.g){
-      const themes={2:"keeping-cool",3:"ghosts",4:"hidden-market",5:"jazzy-battle",6:"electro-swing",7:"look-up",8:"hidden-market",9:"funky-disco",9.5:"sci-fi-puzzle",10:"something-in-the-air"};
+      const themes={2:"keeping-cool",3:"ghosts",4:"hidden-market",5:"jazzy-battle",14:"jazzy-battle",6:"electro-swing",7:"look-up",8:"hidden-market",9:"funky-disco",9.5:"sci-fi-puzzle",10:"something-in-the-air"};
       return themes[T.g.musicRound||T.g.r]||gameTracks.fam;
     }
     return gameTracks[game];
@@ -22409,7 +22550,11 @@ Impreza | drętwa | legendarna`
   }
   var myTeam = me => me < 0 || !PT ? -1 : PT.tm.findIndex(t => t[1].includes(me));
   function renderPhone(force) {
-    if(PT&&PT.app==="fam"&&phoneLive()&&PT.g&&PT.g.play&&!PT.g.result&&PT.g.a===myIdx()){
+    if(PT?.app==="fam"&&phoneLive()&&PT.g?.r===14&&!PT.g.result&&PT.g.need.includes(myIdx())&&!(PT.g.play&&PT.g.got.includes(myIdx()))){
+      const frame=document.querySelector(".fmHand iframe[data-fm-key]")
+      if(frame&&frame.dataset.fmKey===PT.g.key){frame.fmSync?.();return}
+    }
+    if(PT&&PT.app==="fam"&&phoneLive()&&PT.g&&PT.g.r===5&&PT.g.play&&!PT.g.result&&PT.g.a===myIdx()){
       const frame=document.querySelector(".fmHand iframe[data-fm-key]")
       if(frame&&frame.dataset.fmKey===PT.g.key)return
     }
