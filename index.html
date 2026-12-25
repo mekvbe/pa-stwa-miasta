@@ -2036,6 +2036,15 @@ body[data-bg=fam]::after{z-index:-1}
 .fmChart b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fmChart em{font-weight:800;font-style:normal;color:#e3f5ea}
 .fmChart>div>div{grid-column:2/4;height:.95vh;background:#ffffff20;border-radius:1vh}
+.fmDial{--size:18vh;display:grid;place-items:center;align-self:center;flex:none;width:var(--size);height:var(--size);border-radius:50%;font:900 calc(var(--size)*.52)/1 var(--display);color:#fff7d9;background:radial-gradient(circle,#092e31 60%,transparent 61%),conic-gradient(var(--ring,#63ebbc) var(--time),#ffffff22 0)}
+.fmDial.urgent{--ring:#ff9b72}
+.fmHand .fmDial{--size:clamp(94px,21dvh,160px)}
+.fmNumbers,.fmPrices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.fmNumbers{grid-template-columns:repeat(6,1fr)}
+.fmHand .fmGrid .btn{min-width:0;overflow-wrap:anywhere}
+.fmHand .fmPrices .btn,.fmHand .fmNumbers .btn{min-width:0;font-size:clamp(12px,3.8vw,15px);min-height:44px;padding:5px 2px}
+@media(max-width:350px){.fmNumbers{grid-template-columns:repeat(4,1fr)}}
+.fmHand .fmPrices .btn[aria-pressed=true]{background:#ffcb69;color:#122425}
 .fmStanding{display:grid;grid-template-columns:1fr auto;gap:10px;text-align:left;background:#103736;border-radius:16px;padding:16px;color:#ffdf9a}
 .fmStanding>div{grid-column:1/3;background:#ffffff20;height:8px;border-radius:6px}
 .fmStanding i{display:block;height:100%;border-radius:inherit;background:#ffc459}
@@ -3186,6 +3195,127 @@ function fmEdit(g,ros,i,sourceIndex){
 const familyPics=["Mikołaj", "Elf", "Król", "Królowa", "Strażak", "Lekarka", "Kucharz", "Pilotka", "Pirat", "Astronautka", "Kowboj", "Iluzjonistka", "Budowlaniec", "Ogrodniczka", "Nurek", "Malarka", "Policjantka", "Naukowiec", "Piekarka", "Pszczelarz", "Rycerz", "Łuczniczka", "Czarodziej", "Wróżka", "Narciarka", "Bokser", "Tenisistka", "Hokeista", "Kominiarz", "Fotografka", "Marynarz", "Skrzypaczka"]
 const familyStages=['Poczekalnia','Tajna ankieta','1. Palec wskazujący','2. Czyj to sekret?','3. Ile kosztuje Twoja godność?','Wyzwanie bez instrukcji','4. Rodzinny casting','5. Kto zna mnie najlepiej?','6. Rodzinny sąd','7. Czy myślimy tak samo?','8. Rodzinny milion','Gala rodzinna','Pamiątka']
 familyStages[9.5]="8. Kim jestem?";familyStages[10]="9. Rodzinny milion"
+familyStages[12]='Pokaż to!'
+familyStages[13]='5 sekund'
+const fmMime=[
+ 'Ubieranie choinki','Lepienie bałwana','Pakowanie prezentu','Łowienie karpia',
+ 'Wchodzenie przez komin','Walka z plątaniną lampek','Jazda na łyżwach','Lepienie pierogów',
+ 'Odśnieżanie samochodu','Rzucanie śnieżkami','Rozbijanie orzecha','Zjazd na sankach',
+ 'Przymierzanie za małego swetra','Krojenie cebuli','Otwieranie zamarzniętych drzwi','Łapanie spadającej choinki',
+ 'Poślizg na lodzie','Wieszanie bombki na czubku choinki','Picie gorącego kakao','Niesienie ogromnego prezentu',
+ 'Budowanie igloo','Robienie aniołka na śniegu','Skradanie się do prezentów','Jazda na nartach'
+]
+const fmFive=[
+ 'Wymień 3 rzeczy na choince','Wymień 3 zimowe sporty','Wymień 3 wigilijne potrawy',
+ 'Wymień 3 czerwone rzeczy','Wymień 3 rodzaje ciasta','Wymień 3 rzeczy na literę M',
+ 'Wymień 3 gorące napoje','Wymień 3 zwierzęta z lasu','Wymień 3 rzeczy w lodówce',
+ 'Wymień 3 smaki lodów','Wymień 3 tytuły kolęd','Wymień 3 rzeczy do lepienia bałwana',
+ 'Wymień 3 instrumenty','Wymień 3 prezenty dla kota','Wymień 3 rzeczy z kieszeni',
+ 'Wymień 3 składniki sałatki','Wymień 3 rzeczy, które topnieją','Wymień 3 białe rzeczy'
+]
+function fmPartyPhase(z,phase){
+ const g=z.g,d=z.deck[z.k],mime=g.r===12
+ g.key=z.id+'.'+(++z.turn)
+ g.party=phase;g.got=[];g.need=[g.a]
+ if(phase==='show'){
+ z.partyEnd=Date.now()+(mime?30000:5000)
+ g.q=mime?z.names[g.a]+' pokazuje':d.prompt
+ g.note=mime?'Zgadujcie na głos!':z.names[g.a]+' odpowiada na głos'
+ }else{
+ delete z.partyEnd
+ g.q=mime?'Kto odgadł?':d.prompt
+ g.note=mime?z.names[g.a]+' wskazuje gracza':z.names[g.a]+' • Czy padły 3 poprawne odpowiedzi na czas?'
+ if(!mime)g.need=familyIds(z.names).filter(i=>i!==g.a)
+ }
+}
+function fmPartyAction(z,i,v){
+ const g=z.g,d=z.deck[z.k]
+ if(g.party==='ready'){
+ if(v!=='start')return
+ fmPartyPhase(z,'show')
+ }else if(g.party==='show'){
+ if(g.r!==12||v!=='stop')return
+ fmPartyPhase(z,'judge')
+ }else if(g.r===12){
+ if(!Array.isArray(v)||v.length!==2)return
+ const [who,word]=v
+ if(!Number.isInteger(who)||who< -1||who>=z.names.length||who===i||!Number.isInteger(word)||!fmMime[word])return
+ d.guesser=who
+ const won=who>=0
+ z.frames=[[fmMime[word],won?[[i,'+200 pkt'],[who,'+150 pkt']]:[[i,'Bez punktów']],won?'Odgadnięte!':'Tym razem nikt nie zgadł']]
+ }else{
+ if(v!==0&&v!==1)return
+ g.got.push(i)
+ if(v===1)d.yes++
+ if(g.got.length===g.need.length){
+ d.won=d.yes>g.need.length/2
+ g.verdict=[g.need.length-d.yes,d.yes]
+ z.frames=[[d.won?'W samą porę!':d.yes*2===g.need.length?'Remis!':'Tym razem bez punktów',[[g.a,d.won?'+200 pkt':'Bez punktów']],'Tak • '+d.yes+'     Nie • '+(g.need.length-d.yes)]]
+ }
+ }
+ if(z.frames.length){
+ z.scores=familyRules(z).score(z.k+1)
+ familyReveal(z)
+ }
+ changed()
+}
+function fmPartyClock(g,tv){
+ const clock=h('div',{class:'fmDial'})
+ const update=()=>{
+ const state=tv?T:PT
+ if(state?.g?.key!==g.key)return
+ const left=Math.max(0,(state.g.t||0)-Date.now()+(tv?recvAt:pRecv))
+ clock.textContent=Math.ceil(left/1000)
+ clock.style.setProperty('--time',Math.min(100,left/(g.r===12?300:50))+'%')
+ clock.classList.toggle('urgent',left<=2000)
+ }
+ update()
+ const timer=setInterval(()=>clock.isConnected?update():clearInterval(timer),80)
+ return clock
+}
+function fmPartyPhone(box,g,i,send,grid,N){
+ const mime=g.r===12,actor=i===g.a
+ const title=text=>box.append(h('h2',{text}))
+ const note=text=>box.append(h('p',{text}))
+ if(g.party==='ready'){
+ title(actor?'Twoja kolej!':g.q)
+ note(actor?(mime?'Pokaż hasło bez słów. Masz 30 sekund.':'Podaj 3 odpowiedzi na głos w 5 sekund.'):g.note)
+ if(actor)box.append(familyButton(mime?'Pokaż mi hasło':'Start!',()=>send('start'),true))
+ return
+ }
+ if(g.party==='judge'&&!mime){
+ title(g.q)
+ if(actor||g.got.includes(i)){note(actor?'Rodzina głosuje':'Głos zapisany');return}
+ note(g.note)
+ box.append(grid(['✓ Tak','✕ Nie'],j=>send(1-j)))
+ return
+ }
+ // The mime prompt stays on the performer's device until the reveal.
+ if(mime&&actor){
+ const key=fmSession(g)+'.'+i
+ const cached=fmPartyPhone.last||LS.get('fm.mime.last',{})||{}
+ let word=cached.key===key?cached.word:null
+ if(!Number.isInteger(word)||!fmMime[word]){
+ const pool=familyIds(fmMime).filter(x=>x%g.groups===g.group)
+ word=pool[Math.floor(Math.random()*pool.length)]
+ fmPartyPhone.last={key,word}
+ LS.set('fm.mime.last',fmPartyPhone.last)
+ }
+ title(fmMime[word])
+ if(g.party==='judge'){
+ note('Kto zgadł pierwszy?')
+ const list=grid(familyIds(PT.ros).map(N),j=>send([j,word]),true)
+ list.children[i].remove()
+ box.append(list,familyButton('Nikt nie zgadł',()=>send([-1,word])))
+ return
+ }
+ }else{title(g.q);note(g.note)}
+ if(g.party==='show'){
+ box.append(fmPartyClock(g,false))
+ if(mime&&actor)box.append(familyButton('Zgadli!',()=>send('stop'),true))
+ }
+}
+
 const secretBank=[[["Jaki był Twój najbardziej niedorzeczny pomysł na dorosłe życie w dzieciństwie?","W planach był domek na drzewie z windą i automat do lodów zamiast lodówki."],["Czego z dzieciństwa do dziś trochę się boisz?","Wciąż przyspieszam kroku, kiedy gaszę światło w piwnicy."],["Jakie było Twoje sekretne miejsce na skarby w dzieciństwie?","W pudełku po puzzlach pod ostatnią warstwą elementów."],["Jaką historię dorosłych udało Ci się kiedyś wziąć całkiem na serio?","Przez kilka lat myśl o połknięciu pestki arbuza wywoływała wizję ogródka w brzuchu."],["Jaki dziecięcy wynalazek przyniósł więcej szkody niż pożytku?","Zjeżdżalnia ze schodów na pokrywce od kosza na pranie."],["Co w dzieciństwie wydawało Ci się oznaką wielkiego bogactwa?","Lodówka, z której same wypadają kostki lodu."],["Jaką zabawkę z dzieciństwa chętnie kupisz sobie jeszcze raz?","Kolejkę elektryczną. Tym razem tory zajęłyby cały salon."],["Jaki był Twój sposób na odwleczenie pory spania?","Tuż przed dobranocką nagle bardzo interesowało mnie, jak powstał świat."],["Co udało Ci się kiedyś zmalować i długo trzymać w tajemnicy?","Na odwrocie drzwi od szafy do dziś jest mój rysunek kredką."],["Jakie słowo z dzieciństwa długo brzmiało u Ciebie zupełnie inaczej?","Na helikopter można było u mnie mówić wyłącznie „helikoperek”."]],[["Co robisz w domu tylko wtedy, kiedy nikt nie patrzy?","Prowadzę program kulinarny podczas robienia kanapek."],["Jaki masz nietypowy rytuał przed snem?","Sprawdzam budzik, odkładam telefon i sprawdzam budzik jeszcze raz."],["Jakiej rzeczy w domu uparcie używasz niezgodnie z przeznaczeniem?","Rower treningowy jest u mnie wieszakiem na ubrania."],["Co zdarza Ci się ćwiczyć przed lustrem?","Minę na wypadek niespodziewanego wręczenia nagrody."],["Jaki drobiazg musi być u Ciebie zawsze ułożony w konkretny sposób?","Wszystkie uszka kubków muszą patrzeć w prawo."],["Jaką dziwną rzecz zdarza Ci się liczyć bez powodu?","Schody. Nawet te, po których chodzę codziennie."],["Co mówisz do przedmiotów, kiedy odmawiają współpracy?","Proszę drukarkę, żeby mnie przy ludziach nie kompromitowała."],["Co masz w szufladzie, choć już dawno miało z niej zniknąć?","Kluczyk do kłódki, której nikt nie widział od dekady."],["Jakie zajęcie pochłania Cię tak, że tracisz poczucie czasu?","Sprawdzanie w internecie cen domów, do których nigdy się nie przeprowadzę."],["Jaki dźwięk lub zapach sprawia Ci zaskakującą przyjemność?","Zapach klatki schodowej tuż po myciu podłogi."]],[["Jaka była Twoja najśmieszniejsza pomyłka podczas zakupów?","Zamiast jednej marchewki przyszło dziesięć kilogramów. Zakupy przez internet."],["Co ostatnio udało Ci się zgubić w najbardziej oczywistym miejscu?","Okulary. Szukanie skończyło się przy pierwszym spojrzeniu w lustro."],["Jaka była Twoja największa wpadka z pomyleniem osób?","Przez pół sklepu trwała moja rozmowa z obcym człowiekiem w znajomej kurtce."],["Co najbardziej absurdalnego zdarzyło Ci się zrobić w pośpiechu?","W drodze do pracy w ręce zamiast telefonu był pilot."],["Jaka Twoja drobna naprawa skończyła się większym problemem?","Po dokręceniu jednej śrubki szuflada otwierała się razem z drugą."],["Jaki był Twój najzabawniejszy powód spóźnienia?","Trzeba było poczekać, aż kot przestanie spać na kurtce."],["Jaka Twoja próba zrobienia dobrego wrażenia skończyła się odwrotnie?","Elegancki ukłon przy powitaniu i prosto z kieszeni wypadają trzy widelce."],["Jaka była Twoja największa pomyłka w podróży?","Pociąg się zgadzał, godzina też. Tylko kierunek był przeciwny."],["Jakie zdanie palnęło Ci się kiedyś w najgorszym momencie?","Na życzenie smacznego od kelnera odpowiedź brzmiała „nawzajem”."],["Co niespodziewanego wypadło Ci kiedyś z kieszeni lub torby?","Na spotkaniu zamiast długopisu na stół wjechał ogórek kiszony."]],[["Jakie połączenie jedzenia lubisz, choć inni kręcą nosem?","Frytki maczane w lodach waniliowych."],["Co najchętniej podjadasz po kryjomu w nocy?","Żółty ser prosto z opakowania, przy świetle lodówki."],["Jaką potrawę zjadasz głównie z grzeczności?","Zimne nóżki. Uśmiech przy dokładce kosztuje mnie sporo wysiłku."],["Co najczęściej znika z Twojej kuchni jeszcze przed podaniem obiadu?","Chrupiące brzegi wszystkich kotletów."],["Jaką kuchenną katastrofę pamiętasz do dziś?","Ciasto tak twarde, że rodzina próbowała kroić je nożem do chleba."],["Co zawsze zostawiasz sobie na ostatni kęs?","Środek drożdżówki z największą ilością kruszonki."],["Gdzie najskuteczniej chowasz smakołyki przed domownikami?","W zamrażarce, w torbie po mieszance warzywnej."],["Jaki jest Twój najpilniej strzeżony kuchenny skrót?","Mój popisowy sos zaczyna życie w słoiku."],["Co mogłoby Cię skłonić do wstania z łóżka o czwartej rano?","Zapach świeżych pączków z piekarni za rogiem."],["Jaki produkt kupujesz na zapas, choć masz go już pod dostatkiem?","Makaron. Na wypadek gdyby wszystkie sklepy nagle zamknięto na rok."]],[["Jakie masz małe marzenie, o którym rzadko opowiadasz?","Chcę kiedyś polecieć balonem o wschodzie słońca."],["W jakim zupełnie innym zawodzie chcesz spędzić jeden dzień?","W kabinie maszynisty na trasie przez Alpy."],["Jaką umiejętnością chcesz kiedyś zaskoczyć całą rodzinę?","Zagrać na akordeonie bez wcześniejszego uprzedzenia."],["Jaki niepraktyczny zakup chodzi Ci po głowie od lat?","Własna maszyna do waty cukrowej."],["Co zrobisz, jeśli przez godzinę możesz być niewidzialną osobą?","Sprawdzę, co naprawdę robi pies, gdy wychodzimy."],["Jakie miejsce chcesz zobaczyć z bardzo nietypowego powodu?","Jadę kiedyś do Włoch wyłącznie po to, żeby sprawdzić rozmiar prawdziwego tiramisu."],["Co znajdzie się w Twoim wymarzonym tajnym pokoju?","Małe kino, wielki fotel i drzwi ukryte za regałem."],["Jak nazwiesz własną łódź, jeśli ją kiedyś dostaniesz?","„Jakoś to płynie”."],["Co chcesz zrobić choć raz, choć wydaje Ci się to trochę szalone?","Wystąpić jako statysta w operze i udawać drzewo."],["Jaką jedną rzecz zamówisz u dżina, jeśli życzenie musi być śmieszne?","Żeby po każdym moim wejściu do pokoju rozlegały się brawa."]],[["Jaką wymówkę stosujesz, żeby uniknąć domowego obowiązku?","Kiedy zaczyna się zmywanie, nagle trzeba pilnie podlać kwiaty."],["Jak udajesz, że rozumiesz temat rozmowy, kiedy już dawno się gubisz?","Kiwam głową i pytam, czy wcześniej też tak było."],["Jakie powiedzonko bliskiej osoby niechcący przechodzi Ci do słownika?","Coraz częściej słyszę z własnych ust „zostaw, bo się przyda”."],["Jaką małą rzecz robisz dla bliskich tak, żeby nikt nie zauważył?","Zostawiam najlepszą kromkę chleba na wierzchu dla następnej osoby."],["Co zdarza Ci się pożyczyć od rodziny i zapomnieć oddać?","Ładowarki same przeprowadzają się do mojej szuflady."],["W jakiej sytuacji najtrudniej Ci powstrzymać śmiech?","Gdy podczas poważnej rozmowy ktoś przekręci moje imię, a reszta udaje, że nie słyszy."],["Jakie słowa wypowiadasz, gdy kompletnie nie pamiętasz czyjegoś imienia?","„No proszę, kogo ja tu widzę!”."],["Co zazwyczaj robisz podczas długiego pożegnania w przedpokoju?","Powoli rozpinam kurtkę, bo wiem, że to jeszcze potrwa."],["W co zdarza Ci się grać mniej ambitnie, żeby dać wygrać komuś z rodziny?","W warcaby czasem celowo zostawiam pionek do zbicia."],["Co udajesz, że Ci przeszkadza, choć po cichu to lubisz?","Rodzinne opowieści, które wszyscy znamy już na pamięć."]],[["Co najdziwniejszego zdarzyło Ci się znaleźć w galerii telefonu?","Czterdzieści zdjęć wnętrza kieszeni i jeden całkiem udany portret buta."],["Jaki filmik możesz oglądać w kółko bez znudzenia?","Koty, które próbują wejść do za małego pudełka."],["Co wpisujesz w wyszukiwarkę, kiedy już dawno pora spać?","Czy pingwiny mają kolana."],["Jaka była Twoja najzabawniejsza wpadka z autokorektą?","Zamiast „będę za chwilę” rodzina dostała „będę za choinką”."],["Jakie powiadomienie najczęściej ignorujesz?","Cotygodniowy raport o czasie przed ekranem."],["Co robisz, gdy ktoś niespodziewanie dzwoni z kamerą?","W trzy sekundy porządkuję ten jeden kawałek pokoju, który widać za mną."],["Jaki masz dziwny sposób zapisywania czegoś ważnego w telefonie?","Robię zrzut ekranu, którego potem nigdy więcej nie otwieram."],["Jaką aplikację otwierasz z przyzwyczajenia chwilę po jej zamknięciu?","Pogodę. Może przez te dwie sekundy przestało padać."],["Czego internet nauczył Cię zupełnie przypadkiem?","Potrafię złożyć ręcznik w kształt łabędzia."],["Jaka rzecz na Twoim telefonie najbardziej zaskoczyłaby bliskich?","Mam osobny album ze zdjęciami wszystkich miejsc, gdzie parkuję."]],[["Co robisz po kryjomu jeszcze przed wigilijną kolacją?","Sprawdzam, czy w każdym pudełku pierników smakują tak samo."],["Jak zdarzyło Ci się kiedyś odkryć niespodziankę przed świętami?","Na drukarce leżało potwierdzenie zamówienia z wielkim zdjęciem prezentu."],["Jaki był najdziwniejszy prezent, który do Ciebie trafił?","Jedna rękawiczka i obietnica drugiej na urodziny."],["Jaką świąteczną tradycję najchętniej zamienisz na coś zupełnie innego?","Zamiast mycia okien proponuję rodzinny turniej drzemek."],["Co najchętniej podkradasz z choinki?","Czekoladowe dzwoneczki. Sreberka czasem wracają na gałąź."],["Jaką sztuczkę stosujesz przy pakowaniu prezentów?","Brzydką stronę paczki zawsze kładę do dołu."],["Jaki prezent ucieszyłby Cię dziś dokładnie tak samo jak w dzieciństwie?","Wielki zestaw klocków i wolna podłoga w salonie."],["Co według Ciebie koniecznie trzeba zrobić, gdy po świętach wszyscy już wyjdą?","Przebrać się w piżamę i zjeść ostatni kawałek ciasta w ciszy."],["Jaka świąteczna dekoracja podoba Ci się wbrew opinii reszty rodziny?","Migający renifer, który zajmuje pół balkonu."],["Co zdarza Ci się robić podczas śpiewania kolęd, gdy zabraknie słów?","Przechodzę na bardzo przekonujące drugie głosy bez tekstu."]]]
 const challenges=[[["wytrzymasz","wytrzyma","miesiąc bez telefonu",20000],["oddasz","odda","rodzinie wybór swojego zdjęcia profilowego na rok",2500],["pozwolisz","pozwoli","rodzinie zaprojektować tapetę na swoim komputerze na rok",300],["będziesz","będzie","przez tydzień odpowiadać na wiadomości tylko głosówkami",750],["przeprowadzisz","przeprowadzi","dla rodziny trzygodzinny kurs obsługi pilota",500],["ustawisz","ustawi","na miesiąc głos kogoś z rodziny jako dźwięk budzika",600],["wytrzymasz","wytrzyma","tydzień z internetem tylko przez godzinę dziennie",4000],["pozwolisz","pozwoli","rodzinie wybrać pseudonim do wszystkich gier na rok",1200],["będziesz","będzie","przez tydzień odbierać każdy telefon słowami „Biuro Świętego Mikołaja, słucham”",1500],["zmontujesz","zmontuje","z rodzinnych nagrań zwiastun filmu grozy na sylwestra",800]],[["założysz","założy","na sylwestra strój wybrany przez rodzinę",1500],["wytrzymasz","wytrzyma","pół roku bez zakupów przez internet",7000],["pójdziesz","pójdzie","na zakupy w piżamie i kapciach",800],["będziesz","będzie","przez miesiąc nosić sweter z własnym zdjęciem",3500],["oddasz","odda","rodzinie wybór fryzury na rodzinne zdjęcie",600],["założysz","założy","na każdą rodzinną imprezę przez rok tę samą cekinową marynarkę",3000],["pozwolisz","pozwoli","rodzinie wybrać wszystkie ubrania na weekendowy wyjazd",1300],["zrobisz","zrobi","wszystkie zakupy odzieżowe przez rok tylko w sklepach z drugiej ręki",2200],["będziesz","będzie","przez tydzień nosić dwie różne skarpetki i sandały w domu",250],["poprowadzisz","poprowadzi","pokaz mody z ubrań znalezionych na strychu",900]],[["będziesz","będzie","przez rok jeździć różową Multiplą",5000],["wytrzymasz","wytrzyma","cały sezon bez oglądania wyścigów",10000],["pozwolisz","pozwoli","rodzinie wybierać muzykę przez 1000 km podróży",300],["umyjesz","umyje","ręcznie wszystkie auta rodziny po zimie",1200],["skomentujesz","skomentuje","całą Wigilię jak wyścig Formuły 1",500],["będziesz","będzie","przez miesiąc myć rodzinne auta w stroju renifera",2500],["zamienisz","zamieni","na tydzień wszystkie rozmowy o autach na rozmowy o ogrodnictwie",700],["przejedziesz","przejedzie","cały urlop koleją zamiast samochodem",4000],["nauczysz","nauczy","całą rodzinę odgłosów dziesięciu różnych silników",600],["wystąpisz","wystąpi","w rodzinnej reklamie używanego malucha jako ekspert od luksusowych aut",1000]],[["zaśpiewasz","zaśpiewa","solo kolędę w środku galerii handlowej",3500],["poprowadzisz","poprowadzi","rodzinną galę w stroju pieroga",1000],["odtworzysz","odtworzy","przed rodziną taniec z dzieciństwa",400],["będziesz","będzie","przez całą kolację mówić rymami",650],["zagrasz","zagra","wszystkich domowników w jednym świątecznym skeczu",1500],["wygłosisz","wygłosi","trzyminutowy toast na cześć sałatki jarzynowej",450],["przeczytasz","przeczyta","listę zakupów głosem lektora zwiastuna filmowego przed całą rodziną",300],["będziesz","będzie","przez godzinę reagować na każdy żart owacją na stojąco",750],["nauczysz","nauczy","wszystkich przy stole własnego układu tanecznego w pięć minut",1200],["odegrasz","odegra","scenę romantycznego pożegnania z ostatnim kawałkiem sernika",550]],[["pozwolisz","pozwoli","rodzinie przemeblować garaż bez nadzoru",10000],["złożysz","złoży","szafę dokładnie według instrukcji pod okiem całej rodziny",500],["oddasz","odda","na rok wszystkie narzędzia pod opiekę rodziny",8000],["wyrzucisz","wyrzuci","wszystkie pudełka po sprzęcie trzymane na wszelki wypadek",2500],["wytrzymasz","wytrzyma","miesiąc bez poprawiania cudzych napraw",1200],["pozwolisz","pozwoli","rodzinie posegregować wszystkie śrubki według koloru",1600],["zbudujesz","zbuduje","z kartonów po prezentach naturalnej wielkości sanie",2200],["będziesz","będzie","przez miesiąc na każdą usterkę odpowiadać „zadzwońmy po fachowca”",3500],["oddasz","odda","na całe lato dowodzenie grillem najmniej doświadczonej osobie w rodzinie",2600],["poprowadzisz","poprowadzi","poważny wykład o montażu jednej półki z pokazem slajdów",850]],[["oddasz","odda","rodzinie całą organizację następnej Wigilii",3000],["pozwolisz","pozwoli","Tacie samodzielnie zaplanować wakacje w ciemno",6000],["zostawisz","zostawi","po Wigilii wszystkie naczynia do rana",350],["będziesz","będzie","przez tydzień odpowiadać „tak, kochanie” na każde pytanie o obiad",900],["pozwolisz","pozwoli","dzieciom udekorować całe mieszkanie bez żadnych poprawek",1500],["pozwolisz","pozwoli","rodzinie wybrać wszystkie obiady na miesiąc w drodze losowania",2800],["spędzisz","spędzi","całą niedzielę bez przypominania komukolwiek o obowiązkach",600],["oddasz","odda","na tydzień zarządzanie domową listą zakupów rodzinie",1250],["będziesz","będzie","przez cały wieczór zwracać się do rodziny wyłącznie per „szanowni goście”",350],["urządzisz","urządzi","uroczysty obiad złożony wyłącznie z dań na literę P",1100]],[["wytrzymasz","wytrzyma","całą Wigilię bez proponowania dokładki",500],["zdradzisz","zdradzi","rodzinie wszystkie sekrety swojej najlepszej potrawy",2500],["podasz","poda","na Wigilię wyłącznie sklepowe pierogi",5000],["wypuścisz","wypuści","wszystkich gości bez pudełek z jedzeniem",750],["pozwolisz","pozwoli","wnukom wymyślić nowy farsz do świątecznych uszek",300],["pozwolisz","pozwoli","rodzinie zrobić świąteczny sernik bez zaglądania do kuchni",1200],["przygotujesz","przygotuje","dla rodziny sto pierogów, każdy o innym kształcie",3000],["wystąpisz","wystąpi","w domowym programie kulinarnym z kimś z rodziny w roli surowego jurora",850],["będziesz","będzie","przez miesiąc odmierzać każdy składnik na wadze zamiast na oko",2400],["podasz","poda","na niedzielny obiad pizzę z ananasem zamiast rosołu",1600]],[["pozwolisz","pozwoli","wnukom zamienić ogród w pole do minigolfa na lato",4500],["postawisz","postawi","w ogrodzie dziesięć różowych flamingów na rok",1000],["oddasz","odda","pilot do telewizora na cały miesiąc",2000],["wytrzymasz","wytrzyma","całe święta bez drzemki w fotelu",550],["przebierzesz","przebierze","się za Mikołaja i rozdasz prezenty sąsiadom",400,"się za Mikołaja i rozda prezenty sąsiadom"],["nazwiesz","nazwie","każdą grządkę imieniem innego członka rodziny i zrobisz tabliczki",650,"każdą grządkę imieniem innego członka rodziny i zrobi tabliczki"],["pozwolisz","pozwoli","rodzinie zamienić ulubiony fotel na worek do siedzenia na miesiąc",3200],["będziesz","będzie","przez tydzień komentować pogodę jak prezenter telewizyjny przy śniadaniu",500],["zorganizujesz","zorganizuje","w ogrodzie uroczyste otwarcie sezonu z przecięciem wstęgi dla sąsiadów",1250],["oddasz","odda","wnukom wybór wszystkich sadzonek na jeden sezon",2300]]]
 function familyStart(){
@@ -3238,11 +3368,11 @@ const fingerBank=[
 ['Kto zabrałby na spacer psa, a wrócił ze znajomością całego osiedla?','Zamiana krótkiego spaceru w zebranie mieszkańców','Pies dawno wróciłby sam, ale trzyma go smycz.',7]
 ]
 function drawFinger(){
- const key='rodzinnyPalec.v1'
+ const key='rodzinnyPalec.v2'
  let pool=[]
  try{pool=JSON.parse(localStorage.getItem(key))}catch{}
- if(!Array.isArray(pool)||!pool.length||pool.length%8||new Set(pool).size!==pool.length||!pool.every(i=>Number.isInteger(i)&&fingerBank[i]))pool=mix(seq(fingerBank.length))
- const picks=pool.splice(0,8)
+ if(!Array.isArray(pool)||!pool.length||pool.length%4||new Set(pool).size!==pool.length||!pool.every(i=>Number.isInteger(i)&&fingerBank[i]))pool=mix(seq(fingerBank.length))
+ const picks=pool.splice(0,4)
  try{localStorage.setItem(key,JSON.stringify(pool))}catch{}
  return picks
 }
@@ -3417,7 +3547,7 @@ for(const {a,topic,q,opts} of drawFamilyQuiz()){
  add(7,q,ids.map(i=>i===a||Math.random()<.30?actual:Math.floor(Math.random()*4)),{a,opts,topic})
 }
 
-const courtDraw=mix(seq(8))
+const courtDraw=mix(seq(4))
 ;[0,1].forEach(i=>add(8,'',mix(ids.map(i=>i%2)),{opts:['Winny','Niewinny'],case:i}))
 const duoPool=[[["Kto z was dłużej szykuje się do wyjścia?"],["Kto pierwszy dałby się namówić na spontaniczny wyjazd?"],["Kto lepiej dochowa rodzinnego sekretu?"],["Kto z was ma większą szansę wygrać teleturniej?"],["Kto pierwszy zgubiłby się w hotelu?"],["Kto częściej mówi „zaraz”, a potem znika na godzinę?"],["Kto lepiej udawałby zachwyt nad nietrafionym prezentem?"],["Kto pierwszy zacząłby tańczyć na pustym parkiecie?"],["Kto dłużej wytrzyma bez zaglądania do telefonu?"],["Kto szybciej zaprzyjaźni się z obcym psem?"],["Kto z was pierwszy zaśnie podczas filmu?"],["Kto dłużej potrafi zachować powagę, gdy nie wolno się śmiać?"],["Kto lepiej poprowadziłby rodzinny zespół muzyczny?"],["Kto z was szybciej znajdzie zgubione klucze?"],["Kto z was częściej ma ostatnie słowo?"],["Kto zrobiłby lepszą niespodziankę urodzinową?"],["Kto pierwszy zapyta w drodze „daleko jeszcze”?"],["Kto lepiej wytłumaczyłby kosmicie, czym jest Wigilia?"],["Kto z was pierwszy wydałby całą wygraną?"],["Kto prędzej zabierze do domu coś, co „jeszcze się przyda”?"]],[["Kto z was lepiej poradziłby sobie na bezludnej wyspie?"],["Kto prędzej pomyli sól z cukrem?"],["Kto pierwszy sprawdzi, co jest w paczce pod choinką?"],["Kto lepiej wymyśli wymówkę na poczekaniu?"],["Kto szybciej rozkręci imprezę w windzie?"],["Kto wziąłby więcej bagażu na jedną noc?"],["Kto pierwszy się roześmie podczas robienia poważnego zdjęcia?"],["Kto lepiej poradzi sobie bez nawigacji?"],["Kto dłużej pamięta, że ktoś jest mu winien pięć złotych?"],["Kto prędzej zacznie śpiewać w samochodzie?"],["Kto z was bardziej przeżywa przegraną w planszówkę?"],["Kto kupiłby coś tylko dlatego, że było na promocji?"],["Kto lepiej odgadłby cenę pełnego koszyka zakupów?"],["Kto z was pierwszy wyjdzie sprawdzić dziwny hałas na strychu?"],["Kto szybciej rozpozna bliską osobę po samych krokach?"],["Kto lepiej nadaje się na tajnego agenta?"],["Kto z was miałby większe szanse w konkursie jedzenia pierogów?"],["Kto prędzej nauczy papugę czegoś, czego nie powinna mówić?"],["Kto długo opowiada dowcip, a potem zapomina puenty?"],["Kto z was lepiej ukryje prezent w domu?"]],[["Co powinno trafić na świąteczny stół?","Barszcz z uszkami","Grzybowa"],["Został ostatni kawałek sernika. Co robicie?","Dzielimy na pół","Zostawiamy dla gości"],["Jak wygląda idealna Wigilia?","W kapciach","W eleganckich strojach"],["Który zapach bardziej kojarzy się ze świętami?","Mandarynki","Świeża choinka"],["Jak otwieracie prezenty?","Wszyscy naraz","Po kolei"],["Czego nie może zabraknąć na choince?","Kolorowych lampek","Starych ozdób"],["Co wolicie robić razem w pierwszy dzień świąt?","Lepić bałwana","Oglądać filmy"],["Jaki prezent lepiej dostać?","Coś z listy życzeń","Pełną niespodziankę"],["Jakie pierogi wygrywają następnego dnia?","Odsmażane","Gotowane"],["Co lepiej pasuje do zimowego wieczoru?","Gorąca czekolada","Herbata z pomarańczą"],["Jak powinien wyglądać rodzinny portret?","Wszyscy elegancko","Każdy robi minę"],["Jakie święta wybieracie?","W domu","W górskiej chacie"],["Jak świętujecie sylwestra?","Bal do rana","Kanapa i przekąski"],["Co najlepiej smakuje na zimno prosto z lodówki?","Sałatka jarzynowa","Śledzie"],["Co robicie z papierem po prezentach?","Zachowujemy na później","Od razu do kosza"],["Jaki makowiec wybieracie?","Więcej maku","Więcej ciasta"],["Kiedy stroicie choinkę?","Na początku grudnia","Tuż przed Wigilią"],["Jakie kolędy wolicie?","Śpiewane przez rodzinę","Z nagrania"],["Co wybieracie po świątecznym obiedzie?","Spacer","Drzemkę"],["Jak robicie zakupy przed świętami?","Z listą w ręce","Na żywioł"]],[["Dokąd jedziecie jutro na wspólny urlop?","Nad morze","W góry"],["Gdzie najchętniej zamieszkacie na rok?","W centrum miasta","W domku w lesie"],["Co zamawiacie na wspólną kolację?","Pizzę","Kebab"],["Przycisk przenosi was w czasie. Dokąd lecicie?","W przeszłość","W przyszłość"],["Co wolicie wygrać jako duet?","Rok darmowych podróży","Rok wolnego od pracy"],["Na jaki kurs zapisujecie się razem?","Gotowania","Tańca"],["Wybieracie wspólną supermoc. Jaką?","Czytanie w myślach","Teleportację"],["Co zabieracie na całodniową wycieczkę?","Kanapki z domu","Pieniądze na obiad"],["Który los brzmi gorzej?","Rok bez słodyczy","Rok bez internetu"],["Co wolicie prowadzić razem?","Małą kawiarnię","Schronisko dla psów"],["Jak rozwiązujecie spór o pilota?","Rzut monetą","Dwa osobne ekrany"],["Dostajecie wolną sobotę. Co wybieracie?","Długie spanie","Wyjazd o świcie"],["Jaki film nakręcicie o swojej rodzinie?","Komedię","Kryminał"],["Czym ruszacie w podróż po Europie?","Kamperem","Pociągiem"],["Co robicie po zauważeniu pająka w pokoju?","Wynosimy go w szklance","Wołamy posiłki"],["Które miejsce wybieracie w kinie?","Ostatni rząd","Sam środek"],["Jak wykorzystacie dodatkowy pokój w domu?","Domowe kino","Siłownia"],["Macie wystąpić przed publicznością. Co wybieracie?","Duet na karaoke","Pokaz magii"],["Co robicie, gdy w restauracji przynoszą inne danie?","Prosimy o wymianę","Próbujemy nowości"],["Jak wolicie rozegrać ostatnią rundę?","Razem przeciw reszcie","Przeciwko sobie"]]]
 let duoMemory
@@ -3469,12 +3599,28 @@ const whoCards=mix(seq(24)),idPlayers=mix(ids).slice(0,3)
 idPlayers.forEach((a,i)=>add(9.5,'Kim jestem?',[],{a,secret:whoCards[i],phase:'ask',history:[],removed:[],pending:[],pick:null,ballots:{},draft:''}))
 add(10,'Z kim dzielisz się milionem?',gift)
 add(11,'Rodzinne podium')
-// Keep the casting, court and identity blocks contiguous.
-const slots=deck.map((d,i)=>[d.r,i+1]).filter(([r,i])=>[3,4,7,9].includes(r)||r===2&&deck[i].r!==2)
-breaks.forEach((card,j)=>{
- const pos=Math.round(j*(slots.length-1)/breaks.length)
- deck.splice(slots[pos][1]+j,0,card)
-})
+// Keep linked court cases, casting and identity turns together.
+const solo=mix(ids.filter(i=>!breaks.some(d=>d.a===i))),topics=mix(fmFive)
+const live=solo.map((a,j)=>j%2
+ ? {r:13,a,v:[],yes:0,prompt:topics.pop()}
+ : {r:12,a,v:[],group:Math.floor(j/2),groups:Math.ceil(solo.length/2)})
+const interludes=breaks.flatMap((game,j)=>live[j]?[live[j],game]:[game])
+const by=r=>deck.filter(d=>d.r===r)
+const words=by(3),prices=by(4),quiz=by(7),pairs=by(9)
+const middle=[]
+for(let j=0;j<ids.length;j++){
+ const trio=mix([words[j],prices[j],quiz[j]])
+ if(middle.length&&middle[middle.length-1].r===trio[0].r)trio.reverse()
+ middle.push(...trio)
+ if(j%2)middle.push(pairs.shift())
+}
+const half=Math.floor(middle.length/2)
+const blocks=[...middle.slice(0,half),by(6),by(8),...middle.slice(half)]
+for(let j=interludes.length-1;j>=0;j--){
+ const at=Math.floor(j*blocks.length/interludes.length)
+ blocks.splice(at,0,interludes[j])
+}
+deck=[...by(0),...by(1),...by(2),...blocks.flat(),...by(9.5),...by(10),...by(11)]
  _S.fam={phase:'play',id:Date.now(),turn:0,k:0,deck,story,boardIDs,courtDraw,names,
  prompts:prompts.map((t,i)=>[secretBank.flat().findIndex(x=>x[0]===t.q),activeChallenge[i]]),price:[],secrets:[],answers:{},guesses:[],scores:ids.map(()=>0)}
  familyOpen(_S.fam); changed()
@@ -3549,6 +3695,8 @@ if(r===6)p=x===cast[cast.length-1]?100:0
 if(r===7&&j!==a&&x===v[a]){p=200;stats[j][2]++}
 if(r===9)p=[a,d.b].includes(j)?pair(d,v)?0:100:x===pair(d,v)?100:0
 if(r===9.5&&j===a)p=d.won||0
+if(r===12&&d.guesser>=0)p=j===a?200:j===d.guesser?150:0
+if(r===13&&d.won&&j===a)p=200
 if(r===10){let delta=Math.abs(guesses[j]-count(v,j));p=(delta===0?500:delta===1?150:0)+(v[x]===j?250:0);stats[j][3]=p}
 scores[j]+=p})}}
 function awardsForFamily(){
@@ -3596,20 +3744,26 @@ function awardsForFamily(){
 }
 function familyOpen(z){
  const f=familyRules(z),d=z.deck[z.k],{r,a,b}=d,ids=familyIds(z.names)
- if(!fmDemo && (!z.k || (r!==11 && z.deck[z.k-1].r!==r))) cue(z.k?'start':'gamestart')
+ if(!fmDemo && (!z.k || (![3,4,7,9,11].includes(r) && z.deck[z.k-1].r!==r))) cue(z.k?'start':'gamestart')
  z.turn++;z.frames=[];z.at=0;z.due=0;z.inbox={}
  const same=z.deck.filter(t=>t.r===r)
- const g=z.g={key:z.id+'.'+z.turn,r,tag:familyStages[r]+(same.length>1?'   ·   '+(same.indexOf(d)+1)+' / '+same.length:''),q:d.q,need:ids,got:[],scores:z.scores,opts:d.opts}
+ const g=z.g={key:z.id+'.'+z.turn,r,tag:familyStages[r].replace(/^\d+\. /,'')+(same.length>1?'   ·   '+(same.indexOf(d)+1)+' / '+same.length:''),q:d.q,need:ids,got:[],scores:z.scores,opts:d.opts}
+ // Keep short alternating questions on one music bed.
+ if([3,4,7,9,12,13].includes(r))g.musicRound=[3,7,9,4][Math.floor(z.k/6)%4]
+ if(r===12||r===13){
+ Object.assign(g,{a,need:[a],party:'ready',q:z.names[a]+' zaczyna',group:d.group,groups:d.groups,
+ note:r===12?'Jedna osoba pokazuje, reszta zgaduje na głos.':'Trzy odpowiedzi w pięć sekund. Wy oceniacie!'})
+ }
  if(r===0){g.seen=0;g.q='Czas na selfie!';g.tag='Świąteczny album'}
  if(r===1){g.forms=z.prompts;g.q='Na rozgrzewkę dwa pytania dla każdego';g.note='Wpiszcie odpowiedzi na telefonach. Bez nazwisk i prywatnych danych.'}
  if(r===3){g.note=d.q;g.q='„'+z.secrets[a]+'”'}
  if(r===4||r===5){g.a=a;g.need=ids.filter(i=>i!==a)}
  if(r===5){g.q=z.names[a]+' • '+d.title;g.note='Czy uda się wykonać zadanie? Najpierw obstawcie wynik.'}
- if(r===6){g.q=z.story.title;g.roles=z.story.roles;g.note='Obsadź wszystkie role. Każda osoba może wystąpić tylko raz.';g.tag='4. Rodzinny casting'}
+ if(r===6){g.q=z.story.title;g.roles=z.story.roles;g.note='Obsadź wszystkie role. Każda osoba może wystąpić tylko raz.';g.tag='Rodzinny casting'}
  if(r===7||r===9){g.a=a;g.b=b;g.note=r===7?'Jak odpowie '+z.names[a]+'?':z.names[a]+' i '+z.names[b]+' • Czy odpowiedzą tak samo?'}
  if(r===8){f.prepareHearings();let [acc,def,pro]=f.jury(d);g.q=d.q;g.note='Oskarżenie • '+z.names[acc]+'   /   Obrona • '+z.names[def]+'   /   Oskarżyciel • '+z.names[pro];g.need=ids.filter(i=>![acc,def,pro].includes(i));g.caseInfo=z.deck[d.source].q;g.waitCourt=true;g.need=[]}
  if(r===9.5){g.need=[a];g.a=a;g.board=z.boardIDs;g.removed=d.removed;g.note=z.names[a]+' • Zadaj rodzinie pytanie na głos. Pozostali widzą Twoją postać na telefonach.';g.identity=d.secret;g.n=d.history.length}
- if(r===10)g.note='Oddaj połowę miliona jednej osobie i przewidź, ile osób wybierze Ciebie.'
+ if(r===10)g.note='Wybierz osobę, której oddasz pół miliona.'
  if(r===11){
  const awards=f.awards(),order=ids.slice().sort((x,y)=>z.scores[x]-z.scores[y])
  g.need=[];delete g.scores
@@ -3627,10 +3781,11 @@ function familyReveal(z){
   z.due=0;g.scores=z.scores
   if(!fmDemo) cue(g.r===11?'champion':'ok')
  }
- else z.due=Date.now()+(g.r===11?2950:g.r===6?2200:g.r===9.5?2050:g.r===10?1400:z.at===z.frames.length-1?2100:1550)
+ else z.due=Date.now()+(g.r===11?2950:g.r===6?2200:g.r===9.5?2050:g.r===10?3800:z.at===z.frames.length-1?2100:1550)
 }
 function familyTick(){
  const z=_S.fam
+ if(z.g.party==='show'&&Date.now()>=z.partyEnd){fmPartyPhase(z,'judge');return true}
  if(z.due&&Date.now()>=z.due){familyReveal(z);return true}
  return false
 }
@@ -3644,6 +3799,7 @@ function familyNext(){
 function familyAction(i,{q,v}){
  const z=_S.fam,g=z.g,{r,need,got}=g
  if(g.result||q!==g.key||!need.includes(i)||got.includes(i))return
+ if(g.party)return fmPartyAction(z,i,v)
  if(r===0){
  if(v!=='portrait')return
  got.push(i);changed();return
@@ -3706,7 +3862,7 @@ function familyFinish(z){
  if(r===7){order.filter(i=>i!==a).forEach(i=>add(q,i,o[v[i]]));L.push([N[a]+' • '+o[v[a]],rows.filter(x=>v[x[0]]===v[a]),'Trafne odpowiedzi'])}
  if(r===8){order.forEach(i=>add('Głosowanie ławy',-1,o[v[i]]));let n=order.filter(i=>v[i]===0).length;L.push([o[n>order.length/2?0:1]+'!',[[a,n+' za skazaniem • '+(order.length-n)+' za uniewinnieniem']]])}
  if(r===9){order.filter(i=>i!==a&&i!==b).forEach(i=>add('Czy będą zgodni?',i,v[i]?'Nie':'Tak'));add('Pierwsza odpowiedź',a,o[v[a]]);add(v[a]===v[b]?'Pełna zgodność!':'Dwa różne zdania!',b,o[v[b]])}
- if(r===10){order.forEach(i=>L.push(['Pół miliona trafia do…',[[i,'przekazuje'],[v[i],M(500000)]]]));L.push(['Rodzinny milion',I.map(i=>[i,M(count(i)*500000)+(guesses[i]===count(i)?' ✓':'')]),'✓ Trafna prognoza'])}
+ if(r===10){L.push(['Kto komu dał pół miliona?',I.map(i=>[i,'→ '+N[v[i]]])]);L.push(['Rodzinny milion',I.map(i=>[i,M(count(i)*500000)+(guesses[i]===count(i)?' ✓':'')]),'✓ Trafna prognoza'])}
  // Reveal grouped guesses together instead of replaying every vote.
  if([4,7,8,9].includes(r)&&L.length>2)L.splice(0,L.length-(r===9?3:2))
  if(r===8)g.verdict=[order.filter(i=>v[i]===0).length,order.filter(i=>v[i]===1).length]
@@ -3824,6 +3980,15 @@ function familyTV(root){
  box.append(h('strong',{text:g.tag}),h('h1',{text:title,style:title.length>78?'font-size:4.7vh':''}))
  if(g.note)box.append(h('p',{text:g.note}))
  if(g.caseInfo)box.append(h('p',{text:g.caseInfo}))
+ if(g.party&&!g.result&&(g.party!=='judge'||g.r===12)){
+ box.append(A(g.a))
+ if(g.party==='show')box.append(fmPartyClock(g,true))
+ return
+ }
+ if(g.r===13&&g.result&&g.verdict){
+ const [no,yes]=g.verdict
+ box.append(h('div',{class:'fmVerdict'},h('div',{style:'flex:'+no}),h('div',{style:'flex:'+yes})))
+ }
  if(g.result){
  const rows=g.rows
  if((g.r===2||g.r===3||g.r===11&&g.last)&&rows.length)return fmChart(box,g,A,N)
@@ -3861,9 +4026,27 @@ function familyPhone(root,g,i){
  const input=h('input',{type:'number',inputmode:'numeric',min:0,max,value:s.num,placeholder,oninput:()=>s.num=input.value})
  return input
  }
+ const amount=()=>{
+ const input=field(99999999,'Kwota w zł')
+ const presets=h('div',{class:'fmPrices'})
+ for(const price of [0,100,500,1000,5000,10000]){
+ const pick=familyButton(familyMoney(price),()=>{s.num=input.value=String(price);mark()})
+ presets.append(pick)
+ }
+ function mark(){
+ Array.from(presets.children).forEach(b=>b.setAttribute('aria-pressed',String(s.num!==''&&b.textContent===familyMoney(+s.num))))
+ }
+ input.addEventListener('input',mark);mark()
+ return h('div',{},presets,input)
+ }
  const valid=max=>s.num!==''&&Number.isInteger(+s.num)&&+s.num>=0&&+s.num<=max
  const warn=el('p','')
  if(r===0)return fmIntroPhone(box,g,i)
+ if(g.party&&!g.result){
+ box.append(el('small',g.tag))
+ fmPartyPhone(box,g,i,send,grid,N)
+ return
+ }
  if(!g.play||g.result)box.append(h('button',{type:'button',class:'fmProfile',onclick:()=>fmEdit(g,PT.ros,i)},fmFace(fmSession(g),i,PT.ros[i][1]),h('span',{text:'Zmień zdjęcie'})))
  box.append(el('small',g.tag+(g.scores?'  ·  '+g.scores[i]+' pkt':'')))
  if(g.result){
@@ -3891,7 +4074,7 @@ function familyPhone(root,g,i){
  const [si,ci]=g.forms[i],question=secretBank.flat()[si][0],ch=challenges[i%challenges.length][ci],cost='Za ile złotych '+ch[0]+' '+ch[2]+'?'
  const input=h('textarea',{maxlength:120,rows:3,placeholder:'Twoja odpowiedź bez imienia',oninput:()=>s.txt=input.value})
  input.value=s.txt
- box.append(el('h2',question),input,el('p',cost),field(99999999,'Kwota w zł'),btn('Gotowe',()=>s.txt.trim()&&valid(99999999)?send([s.txt,+s.num]):warn.textContent='Wpisz odpowiedź i pełną kwotę.',true))
+ box.append(el('h2',question),input,el('p',cost),amount(),btn('Gotowe',()=>s.txt.trim()&&valid(99999999)?send([s.txt,+s.num]):warn.textContent='Wpisz odpowiedź i pełną kwotę.',true))
  }else if(r===5&&g.play){
  const frame=h('iframe',{src:'rodzina/proba.html#'+g.game,title:'Wyzwanie'})
  box.append(frame)
@@ -3904,9 +4087,10 @@ function familyPhone(root,g,i){
  if(s.picks.length)box.append(btn('Cofnij',()=>{s.picks.pop();redraw()}))
  }else{
  box.append(el('h2',g.q))
- if(g.note)box.append(el('p',g.note))
- if(r===4)box.append(field(99999999,'Kwota w zł'),btn('Obstawiam',()=>valid(99999999)?send(+s.num):warn.textContent='Podaj pełną kwotę.',true))
- else if(r===10){const list=grid(familyIds(g.scores || PT.ros).map(N),j=>valid((g.scores || PT.ros).length-1)?send([j,+s.num]):warn.textContent='Wpisz liczbę od 0 do '+((g.scores || PT.ros).length-1)+'.',true);list.children[i].disabled=true;box.append(field((g.scores || PT.ros).length-1,'Ile osób wybierze Ciebie?'),list)}
+ if(g.note&&r!==10)box.append(el('p',g.note))
+ if(r===4)box.append(amount(),btn('Obstawiam',()=>valid(99999999)?send(+s.num):warn.textContent='Podaj pełną kwotę.',true))
+ else if(r===10){const list=grid(familyIds(g.scores || PT.ros).map(N),j=>valid((g.scores || PT.ros).length-1)?send([j,+s.num]):warn.textContent='Wybierz liczbę od 0 do '+((g.scores || PT.ros).length-1)+'.',true);list.children[i].disabled=true;const picks=h('div',{class:'fmNumbers'},familyIds(PT.ros).map(x=>familyButton(String(x),()=>{s.num=String(x);redraw()},s.num===String(x))))
+ box.append(el('p','Ile osób wybierze Ciebie?'),picks,el('p',g.note),list)}
  else if(r===2||r===3){box.append(el('p',r===3?'Autor też głosuje, ale jego głos się nie liczy.':'Wskaż jedną osobę.'),grid(familyIds(g.scores || PT.ros).map(N),send,true))}
  else {const actor=i===g.a||i===g.b
  if(r===7||r===9)box.append(el('p',actor?'Wybierz swoją odpowiedź.':r===9?'Czy będą zgodni?':'Obstaw odpowiedź.'))
@@ -4042,7 +4226,7 @@ function familyPhone(root,g,i){
   var snapTo = (v, opts) => opts.reduce((a, b) => Math.abs(b - v) < Math.abs(a - v) ? b : a, opts[0]);
   var gameById = id => GAMES.find(g => g.id === id);
   var gameLocked = id => !gameById(id);
-  var RULES = {fam:["Odpowiedz na dwa pytania","Wskaż osobę i obstawiaj odpowiedzi","Zagraj w wyzwania","Odbierz rodzinną nagrodę"],
+  var RULES = {fam:["Odpowiedz na dwa pytania","Wskaż osobę i obstawiaj odpowiedzi","Pokaż hasło lub zgaduj na głos","W 5 sekund podaj 3 odpowiedzi","Odbierz rodzinną nagrodę"],
     floor: ["Pretendent wyzywa sąsiada", "Kategoria broniącego się", "Dobrze = zegar przechodzi", "Kto straci czas, traci pola"],
     kal: ["Jedna osoba pokazuje, bez słów", "Drużyna zgaduje na czas", "Każde hasło = 1 punkt", "Pominięte hasło przepada"],
     ank: ["Zgadujcie najczęstsze odpowiedzi", "Trzy błędy = szansa rywali", "Kradzież zabiera całą pulę", "Wygrywa więcej punktów"],
@@ -8849,7 +9033,7 @@ Impreza | drętwa | legendarna`
     var app = _S.app;
     if (app === "fam" && _S.fam && _S.fam.g) {
       const g = _S.fam.g;
-      const level = g.result ? .5 : g.play ? .85 : g.r === 8 || g.r === 9.5 ? .32 : .62;
+      const level = g.party ? .25 : g.result ? .5 : g.play ? .85 : g.r === 8 || g.r === 9.5 ? .32 : .62;
       return ["theme", level];
     }
     if (app === "floor") {
@@ -9440,6 +9624,7 @@ Impreza | drętwa | legendarna`
     }
     if(_S.app==="fam"){
       msg.g=_S.fam.g;
+      if(msg.g.party==='show')msg.g={...msg.g,t:Math.max(0,_S.fam.partyEnd-Date.now())};
       if(msg.g.play&&!msg.g.result&&fmLive?.key===msg.g.key)msg.famLive=fmLive;
     }
 
@@ -10246,7 +10431,7 @@ Impreza | drętwa | legendarna`
   }
   var packName = (list, id) => id === "all" ? "wszystkie" : (list.find(p => p.id === id) || list[0] || {}).name || "";
   var isTeamGame = id => id === "kal" || id === "ank" || id === "quiz" && _S.cfg.quiz.mode !== "solo";
-  function settingsSummary(id) {if(id==="fam")return ["4-12 graczy",Math.ceil(_S.roster.length/2)+" "+plural(Math.ceil(_S.roster.length/2),"wyzwanie","wyzwania","wyzwań"),"Rodzinna gala"];
+  function settingsSummary(id) {if(id==="fam")return ["4-12 graczy","Pokaż to! • 5 sekund","Rodzinna gala"];
     var c = _S.cfg[id];
     if (id === "floor") return [...(floorPresenterIndex() >= 0 ? ["Prowadzi " + c.presenter] : []), `${c.time} s na gracza`, `kara za pas ${c.pen} s`, "losowe kategorie", c.adult ? "treści 18+" : "bez treści 18+"];
     if (id === "kal") return [`pakiet: ${packName(C.kal, c.pack)}`, `${c.time} s na turę`, `${c.rounds} ${plural(c.rounds, "tura", "tury", "tur")} na drużynę`];
@@ -18606,7 +18791,7 @@ Impreza | drętwa | legendarna`
     if (mode === "shuffle") return T.mus && T.mus[0] === "b2" ? "2-hour-delay" : "ghosts";
     if(game==="fam"&&T.g){
       const themes={2:"keeping-cool",3:"ghosts",4:"hidden-market",5:"jazzy-battle",6:"electro-swing",7:"look-up",8:"hidden-market",9:"funky-disco",9.5:"sci-fi-puzzle",10:"something-in-the-air"};
-      return themes[T.g.r]||gameTracks.fam;
+      return themes[T.g.musicRound||T.g.r]||gameTracks.fam;
     }
     return gameTracks[game];
   }
