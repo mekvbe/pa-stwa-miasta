@@ -2032,6 +2032,12 @@ body[data-bg=fam]::after{z-index:-1}
 .fmRival .av{width:6vh;height:6vh}
 .fmVersus .fmScreen{width:100%;height:54vh;min-height:0;border:2px solid var(--team);gap:1vh;padding:1vh;font-size:3vh}
 .fmVersus .fmScreen p{font-size:2.4vh}
+.fmTV.fmWithFans{gap:.8vh}
+.fmWithFans h1{font-size:5.4vh}
+.fmWithFans .fmScreen{height:50vh;gap:.45vh}
+.fmFans{display:flex;justify-content:center;align-items:center;gap:.7vw;margin-top:1.2vh}
+.fmFans>div{line-height:0}
+.fmFans .fmFace.av{width:min(5.4vh,3.4vw);height:min(5.4vh,3.4vw);box-shadow:0 0 0 .2vh var(--team),0 .35vh 1vh #001b1ca6}
 .fmHand iframe[hidden]{display:none}
 .fmBroadcast{display:flex;align-items:center;justify-content:center;gap:4vw;width:86vw}
 .fmSide{display:grid;justify-items:center;gap:3vh;width:22vw}
@@ -3216,6 +3222,11 @@ familyStages[14]='Pojedynek'
 const fmBetPoints=100
 function fmCloseBets(z){
  const g=z.g
+ // Reveal the two groups only when no more picks can be made.
+ if(!g.closed&&g.bettors?.length){
+ const bets=z.deck[z.k].bets
+ g.supporters=g.need.map(rival=>g.bettors.filter(i=>bets[i]===rival))
+ }
  g.closed=true
  if(g.got.length!==2)return
  g.play=true;g.got=[]
@@ -3226,7 +3237,7 @@ function fmPlaceBet(z,i,v){
  const g=z.g
  if(g.play||g.closed||!g.bettors||Date.now()>=z.betEnd||!Number.isInteger(i)||i<0||i>=z.names.length)return
  if(g.need.includes(i)||g.bettors.includes(i)||!Array.isArray(v)||v.length!==1||!g.need.includes(v[0]))return
- // Only the host stores picks. The public state acknowledges participants.
+ // Keep each pick on the host while betting is open.
  const d=z.deck[z.k]
  d.bets[i]=v[0]
  g.bettors.push(i)
@@ -3338,6 +3349,7 @@ function fmDuelPhone(box,g,i,send){
  box.append(info,ready,frame)
 }
 function fmDuelTV(box,g,A,N){
+ if(g.closed&&g.supporters)box.classList.add('fmWithFans')
  const heading=h('strong',{text:g.tag})
  box.append(heading,h('h1',{text:g.q}))
  const lanes=g.need.map((i,j)=>{
@@ -3346,7 +3358,10 @@ function fmDuelTV(box,g,A,N){
  if(!g.play)panel.textContent=g.got.includes(i)?'✓ Gotowe':'Czeka na start'
  else if(g.got.includes(i))panel.textContent=g.times[j]?fmDuelTime(g.times[j]):'Koniec próby'
  else panel.dataset.lane=String(j)
- return h('section',{},label,panel)
+ const fans=g.closed&&g.supporters?.[j]
+ const row=fans?.length?h('div',{class:'fmFans',role:'group','aria-label':'Kibice • '+N(i)},
+ fans.map(k=>h('div',{role:'img','aria-label':N(k),title:N(k)},A(k)))):null
+ return h('section',{},label,panel,row)
  })
  box.append(h('div',{class:'fmVersus'},lanes))
  if(g.bettors&&!g.closed&&!g.play)box.append(h('p',{},'Kto wygra? Typujcie na telefonach • ',fmBetClock(true)))
