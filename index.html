@@ -2478,6 +2478,22 @@ summary::-webkit-details-marker{display:none}
 .fmHand.fmQuestion h2{font:800 clamp(21px,5.7vw,28px)/1.2 var(--body);text-transform:none;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
 .fmHand .fmProfile{order:10}
 .fmStanding i,.fmVerdict{transform-origin:left}
+.fmPodium{display:flex;align-items:flex-end;justify-content:center;gap:1vw;width:85vw;height:59vh;position:relative}
+.fmStep{width:26vw;position:relative;display:grid;gap:1.6vh;visibility:hidden;--metal:#ecac7e;--height:12vh}
+.fmStep[data-place="2"]{order:-1;--metal:#d2e7fa;--height:17vh}
+.fmStep[data-place="1"]{--metal:#ffcf61;--height:23vh;width:29vw}
+.fmStep[data-place="3"]{order:1}
+.fmStep[data-place="1"]:before{content:"";position:absolute;inset:-8vh -5vw 0;background:radial-gradient(ellipse,#ffbc3940,transparent 69%);z-index:-1}
+.fmMedal{height:var(--height);background:linear-gradient(145deg,#fff5,transparent 52%,#0002),var(--metal);color:#18282c;box-shadow:inset 0 .55vh #fff7,inset 0 -.8vh #0002,0 1.6vh 3vh #00191999;border-radius:2vh 2vh .6vh .6vh;display:flex;align-items:center;justify-content:center;gap:1.1vw;font:900 7vh/1 var(--display)}
+.fmMedal span{font:800 3.3vh/1 var(--body);border-left:1px solid #14262655;padding-left:1.1vw;white-space:nowrap}
+.fmWinners{display:grid;justify-content:center;gap:1.2vh .6vw;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.fmWinners b{display:grid;justify-items:center;gap:1vh;min-width:0;font:900 min(4.6vh,2.7vw)/1.15 var(--display);color:#fff7e2;text-shadow:0 .4vh #001817}
+.fmWinners b span:last-child{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fmWinners .fmFace.av{width:var(--size);height:var(--size);box-shadow:0 0 0 .52vh var(--metal),0 1vh 2vh #00171999}
+.fmWinners.many b{font-size:min(2.9vh,1.8vw)}
+.fmCrown{width:7vh;height:4.7vh;justify-self:center;fill:var(--metal);filter:drop-shadow(0 .3vh .6vh #ffb63866)}
+.fmConfetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.fmConfetti i{position:absolute;width:.75vh;height:1.55vh;border-radius:.2vh;opacity:0}
 .fmBurst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .fmBurst i{position:absolute;font:normal 3vh/1 sans-serif;opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -4049,7 +4065,8 @@ function familyOpen(z){
  if(r===11){
  const awards=f.awards(),order=ids.slice().sort((x,y)=>z.scores[x]-z.scores[y])
  g.need=[];delete g.scores
- z.frames=order.map(i=>[awards[i].title,[[i,awards[i].why]]])
+ z.frames=shuffle(ids.slice()).map(i=>[awards[i].title,[[i,awards[i].why]]])
+ z.frames.push(['Rodzinne podium',[],null,z.scores])
  z.frames.push(['Rodzinne podium',order.reverse().map(i=>[i,z.scores[i]+' pkt'])])
  familyReveal(z)
  }
@@ -4062,7 +4079,8 @@ function fmCountDuration(ballots){
 function familyReveal(z){
  const g=z.g
  delete g.forms;delete g.identity;delete g.board;delete g.removed;delete g.roles;delete g.opts;delete g.note;delete g.caseInfo
- const [title,rows,note]=z.frames[z.at++]
+ const [title,rows,note,podium]=z.frames[z.at++]
+ delete g.podium
  Object.assign(g,{result:true,q:title,rows,note,last:z.at===z.frames.length})
  if(g.last){
   delete g.ballots
@@ -4072,7 +4090,11 @@ function familyReveal(z){
    z.rankAt=Date.now()+(g.r===6?Math.max(9000,(g.note||'').length*72):g.r===10?5500:3500)
   }
   z.due=0;g.scores=z.scores
-  if(!fmDemo) cue(g.r===11?'champion':'ok')
+  if(!fmDemo&&g.r!==11)cue('ok')
+ }
+ else if(podium){
+ g.podium=podium
+ z.due=Date.now()+fmPodiumDuration(fmPlaces(podium).length)
  }
  else if(g.ballots)z.due=Date.now()+fmCountDuration(g.ballots)
  else z.due=Date.now()+(g.r===11?2950:g.r===6?2200:g.r===9.5?2050:g.r===10?3800:z.at===z.frames.length-1?2100:1550)
@@ -4394,6 +4416,78 @@ function fmRanking(box,g,A,N){
  if(delay>0)setTimeout(show,delay)
  else show()
 }
+function fmPlaces(scores){
+ return [3,2,1].map(rank=>({
+ rank,ids:familyIds(scores).filter(i=>1+scores.filter(n=>n>scores[i]).length===rank)
+ })).filter(p=>p.ids.length)
+}
+const fmMedalGap=1900,fmPodiumDuration=n=>4300+(n-1)*fmMedalGap
+function fmMedalSound(rank){
+ if(!audio||audio.state!=='running'||!sfxGain||!AUc().s||!AUc().sv||document.hidden)return
+ if(rank===1&&sfxBuf['game-fx']){sfx('champion');return}
+ // A short mallet strike with a soft metallic tail.
+ try{
+ const t=audio.currentTime,f=[0,630,510,390][rank]
+ for(const [ratio,level,decay] of [[1,.118,.68],[2.67,.029,.26],[4.12,.011,.11]]){
+ const src=audio.createOscillator(),gain=audio.createGain()
+ src.frequency.value=f*ratio
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(level,t+.008)
+ gain.gain.exponentialRampToValueAtTime(.0001,t+decay)
+ src.connect(gain);gain.connect(sfxGain)
+ src.start(t);src.stop(t+decay)
+ }
+ }catch{}
+}
+function fmConfetti(box){
+ if(!fmMotion())return
+ const layer=h('div',{class:'fmConfetti','aria-hidden':'true'})
+ box.append(layer)
+ for(let i=0;i<88;i++){
+ const side=i%2,dx=13+Math.random()*65,peak=48+Math.random()*51
+ const paper=h('i',{style:'left:'+(side?99:1)+'%;top:76%;background:'+['#ffce58','#fffcdf','#70efc6','#fe7087','#efaa44'][i%5]})
+ layer.append(paper)
+ const spin=540+Math.random()*800
+ const frames=Array.from({length:25},(_,j)=>{
+ const t=j/24
+ const x=(side?-1:1)*dx*(1-(1-t)**2),y=4*peak*t*(t-1)+32*t*t
+ return {opacity:Math.min(1,t*18,(1-t)*5),transform:'translate('+x+'vw,'+y+'vh) rotate('+spin*t+'deg) scaleX('+Math.cos(spin*t/24)+')'}
+ })
+ paper.animate?.(frames,{duration:2200+Math.random()*1050,delay:Math.random()*320})
+ }
+ setTimeout(()=>layer.remove(),3700)
+}
+function fmShowPodium(box,g,A,N){
+ const places=fmPlaces(g.podium),duration=fmPodiumDuration(places.length)
+ const start=(recvAt||Date.now())+(g.t??duration)-duration
+ const podium=h('div',{class:'fmPodium'})
+ box.append(h('strong',{text:'Finał'}),h('h1',{text:'Rodzinne podium'}),podium)
+ places.forEach(({rank,ids},j)=>{
+ const n=ids.length,cols=n===1?1:n<=4?2:n<=9?3:4
+ const size=n===1?(rank===1?16:13):n<=2?10:n<=4?7:n<=6?4.8:3.3
+ const winners=h('div',{class:'fmWinners'+(n>1?' many':''),style:'--cols:'+cols+';--size:'+size+'vh'})
+ for(const i of ids)winners.append(h('b',{},A(i),h('span',{text:N(i)})))
+ const step=h('div',{class:'fmStep','data-place':rank},winners,h('div',{class:'fmMedal'},String(rank),h('span',{text:g.podium[ids[0]]+' pkt'})))
+ if(rank===1){
+ const crown=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ crown.setAttribute('viewBox','0 0 60 40');crown.setAttribute('class','fmCrown')
+ crown.innerHTML='<path d="M3 7l15 11L30 1l12 17L57 7l-6 24H9zm6 27h42v5H9z"/>'
+ step.prepend(crown)
+ }
+ podium.append(step)
+ const at=start+420+j*fmMedalGap
+ function reveal(){
+ if(!step.isConnected)return
+ step.style.visibility='visible'
+ if(Date.now()-at>320)return
+ fmTween(step,[{opacity:0,transform:'translateY(12vh)'},{opacity:1,transform:'translateY(-1vh)',offset:.74},{opacity:1,transform:'none'}],640)
+ fmMedalSound(rank)
+ if(rank===1)fmConfetti(box)
+ }
+ if(at>Date.now())setTimeout(reveal,at-Date.now())
+ else reveal()
+ })
+}
 function fmChart(box,g,A,N){
  const counting=!!g.ballots,podium=g.r===11,rows=counting?g.rows:g.rows.slice().sort((a,b)=>parseInt(b[1])-parseInt(a[1]))
  const max=Math.max(1,parseInt(rows[0][1]))
@@ -4481,7 +4575,7 @@ function fmEntrance(box,g,phone,i){
  stagger('.fmChart>div')
  box.querySelectorAll('.fmChart i,.fmVerdict').forEach((bar,j)=>fmTween(bar,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],430,j*24))
  }
- if(g.last&&!box.querySelector('.fmRanking')&&(g.r===11||g.r===14&&g.correct?.length)){
+ if(g.last&&!box.querySelector('.fmRanking')&&g.r===14&&g.correct?.length){
  const burst=h('div',{class:'fmBurst','aria-hidden':'true'})
  box.append(burst)
  for(let j=0;j<20;j++){
@@ -4521,6 +4615,7 @@ function fmDrawTV(root){
  return fmDemo?h('button',{class:'fmClick',title:'Zmień zdjęcie • '+N(i),onclick:()=>fmEdit(g,T.ros,i)},f):f
  },box=h('div',{class:'fmTV'+(T.ros.length>8?' large-family':'')})
  root.append(box)
+ if(g.podium)return fmShowPodium(box,g,A,N)
  if(g.before&&Number.isFinite(g.t)){
  fmRanking(box,g,A,N)
  if(box.querySelector('.fmRanking'))return
@@ -10210,7 +10305,7 @@ Impreza | drętwa | legendarna`
     if(_S.app==="fam"){
       msg.g=_S.fam.g;
       if(msg.g.before)msg.g={...msg.g,t:_S.fam.rankAt-Date.now()};
-      if(msg.g.ballots)msg.g={...msg.g,t:Math.max(0,_S.fam.due-Date.now())};
+      if(msg.g.ballots||msg.g.podium)msg.g={...msg.g,t:Math.max(0,_S.fam.due-Date.now())};
       if(msg.g.r===14&&msg.g.bettors&&!msg.g.closed&&!msg.g.result)msg.g={...msg.g,t:_S.fam.betEnd-Date.now()};
       if(msg.g.r===14&&msg.g.play&&!msg.g.result)msg.g={...msg.g,t:_S.fam.duelStart-Date.now()};
       if(msg.g.party==='show')msg.g={...msg.g,t:Math.max(0,_S.fam.partyEnd-Date.now())};
