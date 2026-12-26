@@ -4269,6 +4269,26 @@ function fmPaintBoard(d,screen,v){
 function fmVoteText(n){
  return n===1?'1 głos':n+' głos'+(n>=2&&n<=4?'y':'ów')
 }
+// Short, local TV effects share the existing volume control and compressor.
+function fmTickSound(kind,progress=0){
+ if(!audio||!sfxGain||audio.state!=='running'||document.hidden||!AUc().s||!AUc().sv)return
+ const now=performance.now()
+ if(now<nextEffect||now-lastEffect.fmTick<175)return
+ try{
+ const t=audio.currentTime,osc=audio.createOscillator(),env=audio.createGain()
+ const rank=kind==='rank',vote=kind==='vote'
+ const length=rank ? .29:vote ? .105:.085
+ const hz=rank?310:vote?580:410+145*progress
+ osc.frequency.setValueAtTime(hz,t)
+ osc.frequency.exponentialRampToValueAtTime(rank?510:vote?330:hz*.8,t+length*.68)
+ env.gain.setValueAtTime(0,t)
+ env.gain.linearRampToValueAtTime(rank ? .063:vote ? .072:.049,t+(rank ? .035:.006))
+ env.gain.exponentialRampToValueAtTime(.0001,t+length)
+ osc.connect(env);env.connect(sfxGain)
+ osc.start(t);osc.stop(t+length)
+ lastEffect.fmTick=now
+ }catch{}
+}
 function fmCountVotes(chart,g){
  const counts=g.rows.map(()=>0)
  const totals=counts.slice()
@@ -4277,7 +4297,7 @@ function fmCountVotes(chart,g){
  const duration=fmCountDuration(g.ballots)
  const start=(recvAt||Date.now())+(g.t??duration)-duration
  const tiles=Array.from(chart.children)
- let shown=0
+ let shown=0,live=false
  function tick(){
  if(!chart.isConnected)return
  const elapsed=Date.now()-start
@@ -4286,6 +4306,7 @@ function fmCountVotes(chart,g){
  const score=tile.querySelector('em'),bar=tile.querySelector('i')
  score.textContent=fmVoteText(n)
  bar.style.width=100*n/max+'%'
+ if(live&&elapsed-(fmCountLead+(shown-1)*fmCountStep)<145)fmTickSound('vote')
  // Catch up silently after a reconnect, without replaying missed animations.
  if(elapsed<fmCountLead+shown*fmCountStep&&fmMotion()){
  fmTween(bar,[{transform:'scaleX('+((n-1)/n)+')'},{transform:'scaleX(1)'}],240)
@@ -4296,6 +4317,7 @@ function fmCountVotes(chart,g){
  setTimeout(()=>plus.remove(),320)
  }
  }
+ live=true
  if(shown<g.ballots.length)setTimeout(tick,Math.max(1,fmCountLead+shown*fmCountStep-elapsed))
  }
  tick()
@@ -4329,13 +4351,17 @@ function fmRanking(box,g,A,N){
  place(previous,before)
  box.replaceChildren(h('strong',{text:g.tag}),h('h1',{text:'Ranking'}),chart)
  if(Date.now()-start<180)fmTween(chart,[{opacity:0},{opacity:1}],220)
+ // One shared pulse for all active counters, regardless of player count.
+ let lastBeat=-1,live=false
  function update(){
  if(!chart.isConnected)return
  const elapsed=Date.now()-start,done=elapsed>=finish
  const points=before.slice()
+ let counting=false
  previous.forEach((i,j)=>{
  const p=done?1:Math.max(0,Math.min(1,(elapsed-350-j*step)/1050))
  points[i]+=Math.round(gain[i]*p)
+ if(gain[i]&&p>0&&p<1)counting=true
  if(p>0&&gain[i]&&!tiles[i].delta.textContent){
  tiles[i].delta.textContent=(gain[i]>0?'+':'')+gain[i]
  if(p<.2)fmPulse(tiles[i].delta)
@@ -4348,7 +4374,12 @@ function fmRanking(box,g,A,N){
  if(score.textContent!==label)score.textContent=label
  bar.style.width=100*points[i]/max+'%'
  })
- if(!done){setTimeout(update,40);return}
+ const beat=Math.floor((elapsed-350)/310)
+ if(live&&counting&&beat>lastBeat&&elapsed<finish-240)fmTickSound('points',elapsed/finish)
+ if(counting)lastBeat=beat
+ if(!done){live=true;setTimeout(update,40);return}
+ if(live&&moving&&elapsed<finish+150&&ids.some(i=>
+ before.filter(x=>x>before[i]).length!==after.filter(x=>x>after[i]).length))fmTickSound('rank')
  const animate=moving&&fmMotion()&&elapsed<finish+150
  const from=animate&&tiles.map(t=>t.row.getBoundingClientRect())
  place(final,after)
