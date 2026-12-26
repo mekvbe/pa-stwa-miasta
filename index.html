@@ -2113,6 +2113,10 @@ body[data-bg=fam]::after{z-index:-1}
 .fmCounting .fmPlus{position:absolute;right:100%;margin-right:.4em;color:#79f4c2;pointer-events:none}
 .fmCounting>div{grid-template-columns:auto minmax(0,1fr) auto}
 .fmCounting>div>div{overflow:hidden}
+.fmRanking>div{grid-template-columns:auto minmax(0,1fr) auto}
+.fmRanking em{display:flex;align-items:center;gap:1vw}
+.fmRanking em span{color:#7df4ca;font-size:2.3vh}
+.fmRanking em strong{font:inherit;text-align:right;min-width:6em;color:inherit;background:none;padding:0;border:0;letter-spacing:normal;text-transform:none}
 .fmRows .fmHit:after{content:'✓';color:#72ebbc;font-weight:900}
 .fmTV>.fmFace.av{width:15vh;height:15vh}
 .fmVerdict{display:flex;width:56vw;border-radius:1vh;height:2.4vh;overflow:hidden}
@@ -4062,6 +4066,11 @@ function familyReveal(z){
  Object.assign(g,{result:true,q:title,rows,note,last:z.at===z.frames.length})
  if(g.last){
   delete g.ballots
+  if(g.r!==11&&g.scores){
+   g.before=g.scores
+   // Leave the story on screen long enough to read it aloud.
+   z.rankAt=Date.now()+(g.r===6?Math.max(9000,(g.note||'').length*72):g.r===10?5500:3500)
+  }
   z.due=0;g.scores=z.scores
   if(!fmDemo) cue(g.r===11?'champion':'ok')
  }
@@ -4291,6 +4300,69 @@ function fmCountVotes(chart,g){
  }
  tick()
 }
+// Render the score change locally from the same deadline on every screen.
+function fmRanking(box,g,A,N){
+ const start=(recvAt||Date.now())+g.t
+ const ids=familyIds(g.scores),before=g.before,after=g.scores
+ const order=points=>ids.slice().sort((a,b)=>points[b]-points[a])
+ const previous=order(before),final=order(after)
+ const gain=ids.map(i=>after[i]-before[i])
+ const moving=gain.some(Boolean)
+ const step=moving?Math.min(100,650/(ids.length-1)):0
+ const finish= moving?350+step*(ids.length-1)+1050:0
+ function show(){
+ if(!box.isConnected)return
+ const chart=h('div',{class:'fmChart fmRanking'+(ids.length>6?' split':'')})
+ chart.style.setProperty('--rows',Math.ceil(ids.length/(ids.length>6?2:1)))
+ const tiles=ids.map(i=>{
+ const name=h('b'),delta=h('span'),score=h('strong'),bar=h('i')
+ const row=h('div',{'data-rank-id':i},A(i),name,h('em',{},delta,score),h('div',{},bar))
+ return {row,name,delta,score,bar}
+ })
+ const place=(list,points)=>list.forEach(i=>{
+ const rank=1+points.filter(x=>x>points[i]).length
+ const {row,name}=tiles[i]
+ name.textContent=rank+'. '+N(i)
+ row.classList.toggle('first',rank===1)
+ chart.append(row)
+ })
+ place(previous,before)
+ box.replaceChildren(h('strong',{text:g.tag}),h('h1',{text:'Ranking'}),chart)
+ if(Date.now()-start<180)fmTween(chart,[{opacity:0},{opacity:1}],220)
+ function update(){
+ if(!chart.isConnected)return
+ const elapsed=Date.now()-start,done=elapsed>=finish
+ const points=before.slice()
+ previous.forEach((i,j)=>{
+ const p=done?1:Math.max(0,Math.min(1,(elapsed-350-j*step)/1050))
+ points[i]+=Math.round(gain[i]*p)
+ if(p>0&&gain[i]&&!tiles[i].delta.textContent){
+ tiles[i].delta.textContent=(gain[i]>0?'+':'')+gain[i]
+ if(p<.2)fmPulse(tiles[i].delta)
+ }
+ })
+ const max=Math.max(1,...after)
+ ids.forEach(i=>{
+ const {score,bar}=tiles[i]
+ const label=points[i]+' pkt'
+ if(score.textContent!==label)score.textContent=label
+ bar.style.width=100*points[i]/max+'%'
+ })
+ if(!done){setTimeout(update,40);return}
+ const animate=moving&&fmMotion()&&elapsed<finish+150
+ const from=animate&&tiles.map(t=>t.row.getBoundingClientRect())
+ place(final,after)
+ if(animate)tiles.forEach(({row},i)=>{
+ const to=row.getBoundingClientRect(),x=from[i].x-to.x,y=from[i].y-to.y
+ if(x||y)fmTween(row,[{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],580)
+ })
+ }
+ update()
+ }
+ const delay=start-Date.now()
+ if(delay>0)setTimeout(show,delay)
+ else show()
+}
 function fmChart(box,g,A,N){
  const counting=!!g.ballots,podium=g.r===11,rows=counting?g.rows:g.rows.slice().sort((a,b)=>parseInt(b[1])-parseInt(a[1]))
  const max=Math.max(1,parseInt(rows[0][1]))
@@ -4374,11 +4446,11 @@ function fmEntrance(box,g,phone,i){
  })
  if(g.result){
  stagger('.fmRows>div,.fmHits>div')
- if(!g.ballots&&(!old?.chart||old.key!==g.key)){
+ if(!box.querySelector('.fmRanking')&&!g.ballots&&(!old?.chart||old.key!==g.key)){
  stagger('.fmChart>div')
  box.querySelectorAll('.fmChart i,.fmVerdict').forEach((bar,j)=>fmTween(bar,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],430,j*24))
  }
- if(g.last&&(g.r===11||g.r===14&&g.correct?.length)){
+ if(g.last&&!box.querySelector('.fmRanking')&&(g.r===11||g.r===14&&g.correct?.length)){
  const burst=h('div',{class:'fmBurst','aria-hidden':'true'})
  box.append(burst)
  for(let j=0;j<20;j++){
@@ -4418,6 +4490,10 @@ function fmDrawTV(root){
  return fmDemo?h('button',{class:'fmClick',title:'Zmień zdjęcie • '+N(i),onclick:()=>fmEdit(g,T.ros,i)},f):f
  },box=h('div',{class:'fmTV'+(T.ros.length>8?' large-family':'')})
  root.append(box)
+ if(g.before&&Number.isFinite(g.t)){
+ fmRanking(box,g,A,N)
+ if(box.querySelector('.fmRanking'))return
+ }
  if(g.r===0)return fmIntroTV(box,g,N)
  if(g.r===14&&!g.result)return fmDuelTV(box,g,A,N)
  if(g.play&&!g.result){
@@ -10102,6 +10178,7 @@ Impreza | drętwa | legendarna`
     }
     if(_S.app==="fam"){
       msg.g=_S.fam.g;
+      if(msg.g.before)msg.g={...msg.g,t:_S.fam.rankAt-Date.now()};
       if(msg.g.ballots)msg.g={...msg.g,t:Math.max(0,_S.fam.due-Date.now())};
       if(msg.g.r===14&&msg.g.bettors&&!msg.g.closed&&!msg.g.result)msg.g={...msg.g,t:_S.fam.betEnd-Date.now()};
       if(msg.g.r===14&&msg.g.play&&!msg.g.result)msg.g={...msg.g,t:_S.fam.duelStart-Date.now()};
