@@ -2494,6 +2494,18 @@ summary::-webkit-details-marker{display:none}
 .fmCrown{width:7vh;height:4.7vh;justify-self:center;fill:var(--metal);filter:drop-shadow(0 .3vh .6vh #ffb63866)}
 .fmConfetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
 .fmConfetti i{position:absolute;width:.75vh;height:1.55vh;border-radius:.2vh;opacity:0}
+.np.pmEdition .np-body{display:grid;place-items:center}
+.pmEdition .fmPodium{height:100%;padding-bottom:3vh;border-bottom:.65vh double;gap:1.6vw}
+.pmEdition .fmStep{color:#744225;gap:2.4vh}
+.pmEdition .fmStep[data-place="2"]{color:#294861}
+.pmEdition .fmStep[data-place="1"]{color:var(--np-red)}
+.pmEdition .fmStep:before{display:none}
+.pmEdition .pmSeal{justify-self:center;transform:rotate(-6deg);font:900 3.2vh/1 var(--np-type);letter-spacing:.08em;text-transform:uppercase;padding:.7vh .9vw;border:.65vh double}
+.pmEdition .fmWinners b{color:var(--np-ink);font-family:var(--np-serif);text-shadow:none}
+.pmEdition .fmWinners .av{width:var(--size);height:var(--size);filter:sepia(.38);box-shadow:0 0 0 .32vh var(--np-ink);border-radius:50%}
+.pmEdition .fmMedal{border:.6vh double;color:inherit;background:radial-gradient(#382d1a26 .12vh,transparent .14vh) 0 0/.62vh .62vh;font:900 8vh/1 var(--np-serif);border-radius:0;box-shadow:none}
+.pmEdition .fmMedal span{font:900 3.6vh/1 var(--np-type);border-left:.25vh solid}
+.pmEdition [data-place="1"] .fmMedal{background:var(--np-red);color:var(--np-paper);outline:.24vh solid var(--np-red)}
 .fmBurst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .fmBurst i{position:absolute;font:normal 3vh/1 sans-serif;opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -4439,13 +4451,13 @@ function fmMedalSound(rank){
  }
  }catch{}
 }
-function fmConfetti(box){
+function fmConfetti(box,palette=['#ffce58','#fffcdf','#70efc6','#fe7087','#efaa44']){
  if(!fmMotion())return
  const layer=h('div',{class:'fmConfetti','aria-hidden':'true'})
  box.append(layer)
  for(let i=0;i<88;i++){
  const side=i%2,dx=13+Math.random()*65,peak=48+Math.random()*51
- const paper=h('i',{style:'left:'+(side?99:1)+'%;top:76%;background:'+['#ffce58','#fffcdf','#70efc6','#fe7087','#efaa44'][i%5]})
+ const paper=h('i',{style:'left:'+(side?99:1)+'%;top:76%;background:'+palette[i%palette.length]})
  layer.append(paper)
  const spin=540+Math.random()*800
  const frames=Array.from({length:25},(_,j)=>{
@@ -4457,18 +4469,46 @@ function fmConfetti(box){
  }
  setTimeout(()=>layer.remove(),3700)
 }
-function fmShowPodium(box,g,A,N){
+function pmPressSound(rank){
+ if(!audio||audio.state!=='running'||!sfxGain||!AUc().s||!AUc().sv||document.hidden)return
+ try{
+ const t=audio.currentTime
+ // A short paper impact with a carriage bell for the front page.
+ const buf=audio.createBuffer(1,Math.ceil(audio.sampleRate*.13),audio.sampleRate)
+ const data=buf.getChannelData(0)
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*Math.exp(-55*i/audio.sampleRate)
+ const src=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain()
+ src.buffer=buf;filter.type='lowpass';filter.frequency.value=rank===3?950:1350
+ gain.gain.value=.42
+ src.connect(filter);filter.connect(gain);gain.connect(sfxGain);src.start(t)
+ for(const [hz,level,life] of [[155,.13,.106],[865,.077,.82],[2030,.019,.41]]){
+ if(hz>155&&rank!==1)continue
+ const at=t+(hz===155?0:.14),osc=audio.createOscillator(),env=audio.createGain()
+ osc.frequency.setValueAtTime(hz,at)
+ if(hz===155)osc.frequency.exponentialRampToValueAtTime(82,at+.08)
+ env.gain.setValueAtTime(0,at)
+ env.gain.linearRampToValueAtTime(level,at+.005)
+ env.gain.exponentialRampToValueAtTime(.0001,at+life)
+ osc.connect(env);env.connect(sfxGain);osc.start(at);osc.stop(at+life)
+ }
+ }catch{}
+}
+let lastPodiumReveal
+function showGamePodium(box,g,A,N,press=false){
  const places=fmPlaces(g.podium),duration=fmPodiumDuration(places.length)
  const start=(recvAt||Date.now())+(g.t??duration)-duration
  const podium=h('div',{class:'fmPodium'})
- box.append(h('strong',{text:'Finał'}),h('h1',{text:'Rodzinne podium'}),podium)
+ if(press)box.append(podium)
+ else box.append(h('strong',{text:'Finał'}),h('h1',{text:'Rodzinne podium'}),podium)
  places.forEach(({rank,ids},j)=>{
  const n=ids.length,cols=n===1?1:n<=4?2:n<=9?3:4
  const size=n===1?(rank===1?16:13):n<=2?10:n<=4?7:n<=6?4.8:3.3
  const winners=h('div',{class:'fmWinners'+(n>1?' many':''),style:'--cols:'+cols+';--size:'+size+'vh'})
  for(const i of ids)winners.append(h('b',{},A(i),h('span',{text:N(i)})))
  const step=h('div',{class:'fmStep','data-place':rank},winners,h('div',{class:'fmMedal'},String(rank),h('span',{text:g.podium[ids[0]]+' pkt'})))
- if(rank===1){
+ const seal=press?h('div',{class:'pmSeal',text:rank===1?'Na okładce':rank===2?'Srebro':'Brąz'}):null
+ if(press)step.prepend(seal)
+ else if(rank===1){
  const crown=document.createElementNS('http://www.w3.org/2000/svg','svg')
  crown.setAttribute('viewBox','0 0 60 40');crown.setAttribute('class','fmCrown')
  crown.innerHTML='<path d="M3 7l15 11L30 1l12 17L57 7l-6 24H9zm6 27h42v5H9z"/>'
@@ -4480,9 +4520,15 @@ function fmShowPodium(box,g,A,N){
  if(!step.isConnected)return
  step.style.visibility='visible'
  if(Date.now()-at>320)return
+ // Rebuilding the TV view during a reveal must not replay the stamp or confetti.
+ if(lastPodiumReveal?.press===press&&lastPodiumReveal.rank===rank&&Math.abs(lastPodiumReveal.at-at)<900)return
+ lastPodiumReveal={press,rank,at}
  fmTween(step,[{opacity:0,transform:'translateY(12vh)'},{opacity:1,transform:'translateY(-1vh)',offset:.74},{opacity:1,transform:'none'}],640)
- fmMedalSound(rank)
- if(rank===1)fmConfetti(box)
+ if(press){
+ fmTween(seal,[{opacity:0,transform:'scale(2) rotate(-17deg)'},{opacity:1,transform:'scale(.93) rotate(-5deg)',offset:.7},{transform:'rotate(-6deg)'}],300)
+ if(g.snd)pmPressSound(rank)
+ }else fmMedalSound(rank)
+ if(rank===1)fmConfetti(box,press?['#c4271d','#294861','#c28a31','#312619','#eee0bf']:undefined)
  }
  if(at>Date.now())setTimeout(reveal,at-Date.now())
  else reveal()
@@ -4615,7 +4661,7 @@ function fmDrawTV(root){
  return fmDemo?h('button',{class:'fmClick',title:'Zmień zdjęcie • '+N(i),onclick:()=>fmEdit(g,T.ros,i)},f):f
  },box=h('div',{class:'fmTV'+(T.ros.length>8?' large-family':'')})
  root.append(box)
- if(g.podium)return fmShowPodium(box,g,A,N)
+ if(g.podium)return showGamePodium(box,g,A,N)
  if(g.before&&Number.isFinite(g.t)){
  fmRanking(box,g,A,N)
  if(box.querySelector('.fmRanking'))return
@@ -17081,13 +17127,17 @@ Impreza | drętwa | legendarna`
     _S.roster.forEach((_, i) => {
       z.pts[i] = (z.pts[i] || 0) + (z.gain[i] || 0);
     });
-    z.phase = "table";
+    z.phase = z.r+1>=z.R ? "podium" : "table";
+    if(z.phase==="podium"){
+      z.podium=_S.roster.map((_,i)=>z.pts[i]||0)
+      z.podiumEnd=Date.now()+fmPodiumDuration(fmPlaces(z.podium).length)
+    }
     z.run = false;
     z.t = 0;
     z.aAct = null;
     z.rid++;
     pmCue("pmpage");
-    cue("duelwin", 500);
+    if(z.phase==="table")cue("duelwin", 500);
     changed();
   }
   function pmNext() {
@@ -17099,7 +17149,6 @@ Impreza | drętwa | legendarna`
       z.run = false;
       z.rid++;
       pmCue("pmpage");
-      cue("champion", 1300);
       changed();
       return;
     }
@@ -17109,6 +17158,13 @@ Impreza | drętwa | legendarna`
   function pmTick(dt) {
     var z = _S.pm;
     if (!z || !z.cats) return false;
+    if(z.phase==="podium"){
+      if(Date.now()<z.podiumEnd)return false
+      z.phase="table";z.rid++
+      delete z.podiumEnd;delete z.podium
+      pmCue("pmpage")
+      return true
+    }
     if (z.phase === "draw") {
       z.t -= dt;
       if (z.t <= 0) pmWrite();
@@ -17170,6 +17226,7 @@ Impreza | drętwa | legendarna`
     if (!ph || ph === "setup" || !z.cats) return {
       ph: "setup"
     };
+    if(ph==="podium")return {ph,podium:z.podium,t:Math.max(0,z.podiumEnd-Date.now()),snd:!!_S.cfg.pm.snd,rid:z.rid}
     if (ph === "final") return Object.assign({
       ph,
       lb: pmBoard().slice(0, 12),
@@ -17273,6 +17330,7 @@ Impreza | drętwa | legendarna`
     }
   }
   function hostPm(root) {
+    if(_S.pm.phase==="podium")return phoneWait(root,"Wydanie specjalne","Spójrz na telewizor.")
     var z = _S.pm,
       R = _S.roster,
       nm = i => (R[i] || {}).name || "?";
@@ -17580,6 +17638,7 @@ Impreza | drętwa | legendarna`
       st.append(intro("pm"));
       return;
     }
+    if(ph==="podium")return showGamePodium(pmSheet(st,{compact:true,cls:"pmEdition",issue:"Wydanie specjalne"}),g,i=>avEl(tvAv(i)),tvName,true)
     if (ph === "final") return tvPmFinal(st, g);
     var L = String(g.L || "?"),
       cats = Array.isArray(g.cats) ? g.cats.map(String) : [],
@@ -18067,6 +18126,7 @@ Impreza | drętwa | legendarna`
     if (!u.done && mine !== filled && Date.now() - u.sent > 2500) pmSend(u.k, u.vals);
   }
   function phonePm(root, g, me) {
+    if(g.ph==="podium")return phoneWait(root,"Wydanie specjalne","Spójrz na telewizor.")
     var ph = g.ph;
     pmUI = null;
     pmRV = null;
@@ -18150,7 +18210,7 @@ Impreza | drętwa | legendarna`
         text: "+" + int(row[2], 0)
       }) : null, h("p", {
         class: "pm-ntxt big",
-        text: pos >= 0 ? `${int(lb[pos][1], 0)} pkt · ${pos + 1}. miejsce` : ""
+        text: pos >= 0 ? `${int(lb[pos][1], 0)} pkt · ${lb.findIndex(x=>x[1]===lb[pos][1])+1}. miejsce` : ""
       }), isEngine ? h("button", {
         class: "btn primary big",
         type: "button",
